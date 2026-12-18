@@ -4,8 +4,8 @@ import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 // questions; after post-training it answers.
 
 const PERIOD_MS = 8000;
-const BEFORE_TEXT = "What's the capital of Spain? What's…";
-const AFTER_TEXT = "The capital of France is Paris.";
+const BEFORE_TEXT = "Столица Испании? Столица…";
+const AFTER_TEXT = "Столица Франции — Париж.";
 const TEXT_X = 76;
 const BEFORE_Y = 96;
 const AFTER_Y = 142;
@@ -68,7 +68,7 @@ export function PostTrainingArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="pt"
       css={css}
-      label="Before post-training the model continues a question with more questions; afterwards it answers it"
+      label="До постобучения модель продолжает вопрос новыми вопросами; после постобучения — отвечает на него"
     >
       <defs>
         <clipPath id="pt-clip-before">
@@ -80,11 +80,11 @@ export function PostTrainingArt({ accent }: { accent: string }) {
       </defs>
       <rect x={24} y={22} width={272} height={34} rx={17} fill="#f1f5f9" />
       <text x={160} y={44} fontSize={13} textAnchor="middle" fill="#334155" fontWeight={500} fontFamily="var(--font-geist-sans)">
-        What&apos;s the capital of France?
+        Какая столица у Франции?
       </text>
 
       <text className="pt-label-before" x={TEXT_X - 10} y={BEFORE_Y} fontSize={9} textAnchor="end" fill="#94a3b8" fontFamily="var(--font-geist-mono)">
-        BEFORE
+        ДО
       </text>
       <text clipPath="url(#pt-clip-before)" x={TEXT_X} y={BEFORE_Y} fontSize={11.5} fill="#94a3b8" fontStyle="italic" fontFamily="var(--font-geist-sans)">
         {BEFORE_TEXT}
@@ -92,7 +92,7 @@ export function PostTrainingArt({ accent }: { accent: string }) {
       <line className="pt-strike" x1={TEXT_X - 2} y1={BEFORE_Y - 4} x2={TEXT_X + 196} y2={BEFORE_Y - 4} pathLength={1} stroke="#ef4444" strokeOpacity={0.7} strokeWidth={1.5} />
 
       <text className="pt-label-after" x={TEXT_X - 10} y={AFTER_Y} fontSize={9} textAnchor="end" fill={accent} fontWeight={700} fontFamily="var(--font-geist-mono)">
-        AFTER
+        ПОСЛЕ
       </text>
       <text clipPath="url(#pt-clip-after)" x={TEXT_X} y={AFTER_Y} fontSize={13} fill="#1e293b" fontWeight={600} fontFamily="var(--font-geist-sans)">
         {AFTER_TEXT}

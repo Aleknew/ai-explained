@@ -4,14 +4,14 @@ import { useState, useCallback } from "react";
 import { WidgetContainer } from "../shared/WidgetContainer";
 
 const SENTENCES = [
-  { text: "The cat sat on the", answers: ["mat", "floor", "chair", "bed", "couch"], note: "Simple — you probably got this!" },
-  { text: "The capital of France is", answers: ["Paris"], note: "Only one right answer. To predict this, you'd need to KNOW this fact." },
-  { text: "She opened the letter and began to", answers: ["read", "cry", "smile", "laugh", "tremble"], note: "Many valid answers — predicting well requires understanding emotions and context." },
-  { text: "The scientist discovered a new", answers: ["species", "element", "planet", "gene", "particle", "method"], note: "Requires knowing what scientists discover." },
-  { text: "I couldn't believe how", answers: ["fast", "beautiful", "big", "strange", "easy", "hard", "quickly"], note: "Almost anything works — some contexts are very open." },
-  { text: "Two plus two equals", answers: ["four"], note: "Math! A next-word predictor needs to understand arithmetic too." },
-  { text: "The dog chased the", answers: ["cat", "ball", "rabbit", "squirrel", "car", "stick"], note: "Common sense about what dogs chase." },
-  { text: "In 1969, humans first walked on the", answers: ["moon", "Moon"], note: "Historical knowledge from just predicting text!" },
+  { text: "Кот сидел на", answers: ["коврике", "полу", "стуле", "кровати", "диване", "окне", "подоконнике"], note: "Просто — наверняка вы легко угадали!" },
+  { text: "Столица Франции —", answers: ["Париж"], note: "Только один верный ответ. Чтобы его предсказать, нужно ЗНАТЬ этот факт." },
+  { text: "Она открыла письмо и начала", answers: ["читать", "плакать", "улыбаться", "смеяться", "дрожать"], note: "Много подходящих вариантов — для точного предсказания нужно понимать эмоции и контекст." },
+  { text: "Учёный открыл новый", answers: ["вид", "элемент", "ген", "метод", "закон", "вирус", "минерал"], note: "Нужно знать, что именно открывают учёные." },
+  { text: "Я не мог поверить, насколько это", answers: ["быстро", "красиво", "просто", "сложно", "странно", "здорово", "легко", "трудно"], note: "Подойдёт почти что угодно — некоторые контексты очень открытые." },
+  { text: "Два плюс два равно", answers: ["четыре", "четырём", "4"], note: "Математика! Предсказателю следующего слова нужно понимать и арифметику." },
+  { text: "Собака погналась за", answers: ["кошкой", "котом", "мячом", "зайцем", "белкой", "машиной", "палкой"], note: "Здравый смысл о том, за кем гоняются собаки." },
+  { text: "В 1969 году человек впервые ступил на", answers: ["Луну", "луну"], note: "Знание истории — просто из задачи предсказания текста!" },
 ];
 
 export function NextWordGame() {
@@ -64,8 +64,8 @@ export function NextWordGame() {
 
   return (
     <WidgetContainer
-      title="Guess the Next Word"
-      description="Can you predict what comes next? See what it takes."
+      title="Угадай следующее слово"
+      description="Сможете ли вы предсказать, что будет дальше? Посмотрим, что для этого нужно."
       onReset={resetState}
     >
       {finished ? (
@@ -74,22 +74,22 @@ export function NextWordGame() {
             {score} / {SENTENCES.length}
           </div>
           <div className="text-sm text-muted">
-            You got {score} out of {SENTENCES.length} right.
+            Вы угадали {score} из {SENTENCES.length}.
           </div>
           <div className="mx-auto max-w-md rounded-lg bg-surface px-4 py-3 text-left text-sm text-foreground">
-            To predict the next word well, you need to understand{" "}
-            <span className="font-semibold">grammar</span>,{" "}
-            <span className="font-semibold">facts about the world</span>,{" "}
-            <span className="font-semibold">emotions</span>, and{" "}
-            <span className="font-semibold">common sense</span>. A model that
-            can do this well must have learned a lot about language — and the
-            world.
+            Чтобы хорошо предсказывать следующее слово, нужно понимать{" "}
+            <span className="font-semibold">грамматику</span>,{" "}
+            <span className="font-semibold">факты о мире</span>,{" "}
+            <span className="font-semibold">эмоции</span> и{" "}
+            <span className="font-semibold">здравый смысл</span>. Модель, которая
+            хорошо справляется с этим, неизбежно выучила очень многое о языке — и о
+            мире.
           </div>
           <button
             onClick={resetState}
             className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
           >
-            Play Again
+            Сыграть ещё раз
           </button>
         </div>
       ) : (
@@ -97,10 +97,10 @@ export function NextWordGame() {
           {/* Progress */}
           <div className="flex items-center justify-between text-xs text-muted">
             <span>
-              Question {currentIdx + 1} of {SENTENCES.length}
+              Вопрос {currentIdx + 1} из {SENTENCES.length}
             </span>
             <span className="font-mono">
-              Score: {score}/{currentIdx + (checked ? 1 : 0)}
+              Счёт: {score}/{currentIdx + (checked ? 1 : 0)}
             </span>
           </div>
 
@@ -120,7 +120,7 @@ export function NextWordGame() {
                 value={guess}
                 onChange={(e) => setGuess(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Type your guess..."
+                placeholder="Введите ваш вариант..."
                 className="flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent/30"
                 autoFocus
               />
@@ -129,7 +129,7 @@ export function NextWordGame() {
                 disabled={!guess.trim()}
                 className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark disabled:opacity-40"
               >
-                Check
+                Проверить
               </button>
             </div>
           ) : (
@@ -137,13 +137,13 @@ export function NextWordGame() {
               {/* Result */}
               {isCorrect ? (
                 <div className="flex items-center gap-2 rounded-md bg-green-50 px-3 py-2 text-sm font-medium text-green-700">
-                  <span className="text-lg">&#10003;</span> Nice! &ldquo;{guess.trim()}&rdquo; is a
-                  great prediction.
+                  <span className="text-lg">&#10003;</span> Отлично! &laquo;{guess.trim()}&raquo; —
+                  прекрасное предсказание.
                 </div>
               ) : (
                 <div className="space-y-2">
                   <div className="rounded-md bg-error/10 px-3 py-2 text-sm text-error">
-                    &ldquo;{guess.trim()}&rdquo; wasn&apos;t in our list. Common answers:
+                    Варианта &laquo;{guess.trim()}&raquo; нет в нашем списке. Частые ответы:
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {sentence.answers.map((a) => (
@@ -166,7 +166,7 @@ export function NextWordGame() {
                 onClick={handleNext}
                 className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
               >
-                {currentIdx + 1 >= SENTENCES.length ? "See Results" : "Next"}
+                {currentIdx + 1 >= SENTENCES.length ? "Посмотреть результаты" : "Далее"}
               </button>
             </div>
           )}

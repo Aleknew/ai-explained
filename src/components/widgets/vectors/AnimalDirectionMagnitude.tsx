@@ -24,22 +24,22 @@ function angleName(angle: number): string {
   // Normalize to 0..2π
   const a = ((angle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
   const deg = a * 180 / Math.PI;
-  if (deg < 22.5) return "east";
-  if (deg < 67.5) return "north-east";
-  if (deg < 112.5) return "north";
-  if (deg < 157.5) return "north-west";
-  if (deg < 202.5) return "west";
-  if (deg < 247.5) return "south-west";
-  if (deg < 292.5) return "south";
-  if (deg < 337.5) return "south-east";
-  return "east";
+  if (deg < 22.5) return "на восток";
+  if (deg < 67.5) return "на северо-восток";
+  if (deg < 112.5) return "на север";
+  if (deg < 157.5) return "на северо-запад";
+  if (deg < 202.5) return "на запад";
+  if (deg < 247.5) return "на юго-запад";
+  if (deg < 292.5) return "на юг";
+  if (deg < 337.5) return "на юго-восток";
+  return "на восток";
 }
 
 function brightnessName(mag: number): string {
-  if (mag <= 1) return "very dim";
-  if (mag <= 2) return "dim";
-  if (mag <= 3) return "bright";
-  return "very bright";
+  if (mag <= 1) return "очень тусклый";
+  if (mag <= 2) return "тусклый";
+  if (mag <= 3) return "яркий";
+  return "очень яркий";
 }
 
 function colorFromAngle(angle: number): string {
@@ -58,39 +58,39 @@ function colorFromAngle(angle: number): string {
 function colorName(angle: number): string {
   const a = ((angle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
   const deg = a * 180 / Math.PI;
-  if (deg < 15 || deg > 345) return "red";
-  if (deg < 35) return "magenta";
-  if (deg < 55) return "purple";
-  if (deg < 75) return "indigo";
-  if (deg < 105) return "blue";
+  if (deg < 15 || deg > 345) return "красный";
+  if (deg < 35) return "пурпурный";
+  if (deg < 55) return "фиолетовый";
+  if (deg < 75) return "индиго";
+  if (deg < 105) return "синий";
   // Beyond the first quadrant, colors wrap weirdly — just describe the angle
-  return "mixed";
+  return "смешанный";
 }
 
 const EXAMPLES: Example[] = [
   {
     id: "velocity",
-    label: "Velocity",
-    xAxisLabel: "East",
-    yAxisLabel: "North",
+    label: "Скорость",
+    xAxisLabel: "Восток",
+    yAxisLabel: "Север",
     centered: true,
-    magnitudeLabel: "Speed",
+    magnitudeLabel: "Величина скорости",
     formatMagnitude: (mag) => {
       const v = Math.round(mag * 10) / 10;
-      return `${v < 1 ? v.toFixed(1) : v} mph`;
+      return `${v < 1 ? v.toFixed(1) : v} миль/ч`;
     },
     vectorLabel: (angle, mag) => {
       const v = Math.round(mag * 10) / 10;
-      return `${v < 1 ? v.toFixed(1) : v} mph ${angleName(angle)}`;
+      return `${v < 1 ? v.toFixed(1) : v} миль/ч ${angleName(angle)}`;
     },
   },
   {
     id: "color",
-    label: "Color",
-    xAxisLabel: "Red",
-    yAxisLabel: "Blue",
+    label: "Цвет",
+    xAxisLabel: "Красный",
+    yAxisLabel: "Синий",
     centered: false,
-    magnitudeLabel: "Brightness",
+    magnitudeLabel: "Яркость",
     formatMagnitude: (mag) => {
       const v = Math.round(mag * 10) / 10;
       return `${v < 1 ? v.toFixed(1) : v} (${brightnessName(mag)})`;
@@ -113,15 +113,15 @@ function fmt(n: number): string {
 function directionLabel(angle: number): string {
   const a = ((angle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
   const deg = a * 180 / Math.PI;
-  if (deg < 22.5) return "East";
-  if (deg < 67.5) return "North-East";
-  if (deg < 112.5) return "North";
-  if (deg < 157.5) return "North-West";
-  if (deg < 202.5) return "West";
-  if (deg < 247.5) return "South-West";
-  if (deg < 292.5) return "South";
-  if (deg < 337.5) return "South-East";
-  return "East";
+  if (deg < 22.5) return "Восток";
+  if (deg < 67.5) return "Северо-восток";
+  if (deg < 112.5) return "Север";
+  if (deg < 157.5) return "Северо-запад";
+  if (deg < 202.5) return "Запад";
+  if (deg < 247.5) return "Юго-запад";
+  if (deg < 292.5) return "Юг";
+  if (deg < 337.5) return "Юго-восток";
+  return "Восток";
 }
 
 // --- Rotary direction control ---
@@ -181,13 +181,13 @@ function RotaryControl({
   // Cardinal direction labels around the ring
   const labelR = KNOB_R + 14;
   const cardinals = [
-    { label: "E", a: 0 }, { label: "N", a: Math.PI / 2 },
-    { label: "W", a: Math.PI }, { label: "S", a: -Math.PI / 2 },
+    { label: "В", a: 0 }, { label: "С", a: Math.PI / 2 },
+    { label: "З", a: Math.PI }, { label: "Ю", a: -Math.PI / 2 },
   ];
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Direction</div>
+      <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Направление</div>
       <svg
         ref={svgRef}
         viewBox={`0 0 ${KNOB_SIZE} ${KNOB_SIZE}`}
@@ -339,8 +339,8 @@ export function AnimalDirectionMagnitude() {
 
   return (
     <WidgetContainer
-      title="Direction and Magnitude"
-      description="Direction = what kind of thing. Magnitude = how much."
+      title="Направление и длина"
+      description="Направление = что это за объект. Длина = сколько его."
       onReset={handleReset}
     >
       <WidgetTabs
@@ -351,7 +351,7 @@ export function AnimalDirectionMagnitude() {
 
       {example.id === "color" && (
         <div className="mb-3 text-[11px] text-muted">
-          Real color has three dimensions (red, green, blue), but we show only two here because 2D is easier to visualize.
+          Настоящий цвет имеет три измерения (красный, зелёный, синий), но здесь показаны только два, потому что 2D проще визуализировать.
         </div>
       )}
 
@@ -367,7 +367,7 @@ export function AnimalDirectionMagnitude() {
           label={example.id === "velocity" ? directionLabel(effectiveAngle) : example.id === "color" ? colorName(effectiveAngle) : undefined}
           showCardinals={example.id === "velocity"}
           quarterCircle={example.id === "color"}
-          axisLabels={example.id === "color" ? { x: "Red", y: "Blue" } : undefined}
+          axisLabels={example.id === "color" ? { x: "Красный", y: "Синий" } : undefined}
         />
         <div className="flex-1 pt-1">
           <div className="mb-2 text-[10px] font-bold uppercase tracking-widest text-muted">{example.magnitudeLabel}</div>
@@ -482,7 +482,7 @@ export function AnimalDirectionMagnitude() {
         {/* Unit vector dot */}
         <circle cx={unitTipX} cy={unitTipY} r={5} fill={vecColor} />
         <text x={unitTipX + 10} y={unitTipY + 4} fontSize={9} fill={vecColor} fontWeight={600} opacity={0.7}>
-          direction
+          направление
         </text>
 
         {/* Drag handle at vector tip */}
@@ -496,15 +496,15 @@ export function AnimalDirectionMagnitude() {
       <div className="mt-3">
         <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1" style={{ fontVariantNumeric: "tabular-nums" }}>
           <div className="font-mono text-xs">
-            <span className="text-muted">Direction (unit vector):</span>{" "}
+            <span className="text-muted">Направление (единичный вектор):</span>{" "}
             <span style={{ color: vecColor }}>({fmt(unitX)}, {fmt(unitY)})</span>
           </div>
           <div className="font-mono text-xs">
-            <span className="text-muted">Magnitude:</span>{" "}
+            <span className="text-muted">Длина (модуль):</span>{" "}
             <span style={{ color: vecColor }}>{example.formatMagnitude(magnitude)}</span>
           </div>
           <div className="font-mono text-xs text-muted pt-1 border-t border-foreground/5">
-            Full vector: {magnitude.toFixed(1)} × ({fmt(unitX)}, {fmt(unitY)}) = ({fmt(scaledX)}, {fmt(scaledY)})
+            Полный вектор: {magnitude.toFixed(1)} × ({fmt(unitX)}, {fmt(unitY)}) = ({fmt(scaledX)}, {fmt(scaledY)})
           </div>
         </div>
       </div>

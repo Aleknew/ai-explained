@@ -1,54 +1,54 @@
-The previous chapter ended with a machine that takes a block of text and predicts the word that comes next. That machine is much less useful than ChatGPT or Claude. This chapter is about the training that turns it into something useful.
+Предыдущая глава закончилась на машине, которая берёт фрагмент текста и предсказывает следующее слово. Такая машина гораздо менее полезна, чем ChatGPT или Claude. Эта глава о том, какое обучение превращает её в по-настоящему полезный инструмент.
 
-## Prompts and Completions
+## Промпты и продолжения
 
-The transformer in <Ch slug="transformers" /> takes a block of text and predicts what word comes next (<Ch slug="next-word-prediction" />). Run it once and you get a single word. Add that word to the end of the text and run it again, and again, and what comes out is a whole block of text.
+Трансформер из <Ch slug="transformers" /> берёт фрагмент текста и предсказывает, какое слово пойдёт следующим (<Ch slug="next-word-prediction" />). Запустите его один раз — и вы получите одно слово. Добавьте это слово в конец текста и запустите снова, и снова — и на выходе получится целый фрагмент текста.
 
-The block of text you started with is called a *prompt* and the text the model thinks should follow it is called a *completion*.
+Исходный фрагмент текста, с которого вы начали, называется *промптом* (prompt), а текст, который, по мнению модели, должен за ним следовать, — *продолжением* (completion).
 
-A prompt does not have to be a question, or an instruction, or anything addressed to anybody. It is just text, and the completion is whatever the model thinks should come after it.
+Промпт не обязан быть вопросом, инструкцией или вообще обращением к кому-либо. Это просто текст, а продолжение — всё, что, как считает модель, должно идти дальше.
 
 <PromptsAndCompletionsWidget>
-Step through the tabs. Only the last one is a question. The others are ordinary pieces of text, and in every case the completion is what the model thinks should follow.
+Полистайте вкладки. Лишь последняя из них — вопрос. Остальные — обычные фрагменты текста, и в каждом случае продолжение показывает, что, по мнению модели, должно идти следом.
 </PromptsAndCompletionsWidget>
 
-## What a Base Model Does
+## Что делает базовая модель
 
-If we take a massive amount of text, say all the text on the internet, and train a model to predict what words come after any prompt, we get something called a *base model*. It has read an enormous amount of text, and it has picked up enough about how the world works to write a likely completion for almost any prompt you give it.
+Если взять огромный объём текста — скажем, весь текст из интернета — и обучить модель предсказывать, какие слова идут после любого промпта, мы получим так называемую *базовую модель* (base model). Она прочитала колоссальное количество текстов и усвоила достаточно сведений о том, как устроен мир, чтобы написать правдоподобное продолжение почти к любому промпту, который вы ей дадите.
 
-Often a base model will write exactly what you hoped for. Ask it how to stop a sourdough starter going mouldy and it may well give a good answer, because pages that follow a question with a good answer are part of what it has seen. But it has also seen lists of questions, and other things that aren't what you want.
+Зачастую базовая модель напишет именно то, на что вы надеялись. Спросите её, как не дать закваске для хлеба заплесневеть, и она вполне может дать хороший ответ, потому что веб-страницы, где за вопросом следует хороший ответ, были частью того, что она видела. Но она также видела и списки вопросов, и много других вещей, которые вам совсем не нужны.
 
 <RawCompletionWidget>
-Each <NoG>prompt</NoG> shows two completions. Neither is a mistake, and the model has no opinion about which of them you wanted.
+Для каждого <NoG>промпта</NoG> показаны два продолжения. Ни одно из них не является ошибкой, и у модели нет собственного мнения о том, какое из них вы хотели получить.
 </RawCompletionWidget>
 
-The base model is not confused and it is not stupid. It is doing exactly what we trained it to do. What we trained it to do was predict what text comes next, not to be a useful assistant.
+Базовая модель не запуталась и не глупа. Она делает ровно то, чему мы её учили. А учили мы её предсказывать, какой текст идёт дальше, а не быть полезным ассистентом.
 
-So the useful answer is already in there. It is one of the things the model might write. It is just mixed in with a lot of completions that are less useful.
+Значит, полезный ответ уже есть внутри неё. Это один из вариантов того, что модель может написать. Он просто перемешан с множеством продолжений, которые гораздо менее полезны.
 
-## Post-Training
+## Дообучение (Post-Training)
 
-Closing that gap is a whole second stage of training. The two stages have names:
+Чтобы закрыть этот разрыв, нужен целый второй этап обучения. У этих двух этапов есть свои названия:
 
-- **Pre-training** is next-word prediction over a very large body of text. It is where the model picks up its understanding of how the world works. Nearly all of the compute goes here, often more than 99% of it.
-- **Post-training** takes the model produced by pre-training and tweaks it to produce the completion that would be *most useful*, rather than the completion that is *most likely* in the pre-training data. 
+- **Предобучение (Pre-training)** — предсказание следующего слова на очень большом массиве текстов. Именно здесь модель приобретает понимание того, как устроен мир. Почти все вычислительные ресурсы уходят сюда — зачастую более 99%.
+- **Дообучение (Post-training)** берёт модель, полученную после предобучения, и настраивает её так, чтобы она выдавала продолжение, которое будет *наиболее полезным*, а не то, которое было *наиболее вероятным* в данных предобучения.
 
-There are several ways to do that, and a modern chat model has usually been through most of them. Most work the same way underneath: produce several candidate responses, score them somehow, and adjust the model's weights so that the model is more likely to produce completions that score highly.
+Есть несколько способов это сделать, и современная чат-модель обычно проходит через большинство из них. Под капотом почти все они работают одинаково: генерируют несколько вариантов ответа, как-то их оценивают и корректируют веса модели так, чтобы она с большей вероятностью выдавала продолжения с высокими оценками.
 
 <TrainingSignalWidget>
-Step through the five tabs. Each is a different way of telling the model which answer you wanted, and the last two rest on the same idea: checking an answer is far easier than producing one.
+Пройдитесь по пяти вкладкам. Каждая из них — свой способ подсказать модели, какой ответ вы хотели получить, а последние две опираются на одну и ту же идею: проверить готовый ответ намного проще, чем придумать его с нуля.
 </TrainingSignalWidget>
 
-It is worth being clear about what post-training is not. The model has already read a great deal of real back-and-forth conversation, and a great many genuinely helpful answers. It already knows how to produce the kind of responses you want, but it also knows how to produce plenty you don't. Post-training does not teach the model a new kind of completion. It encourages it to produce the completions we want rather than the ones we do not want.
+Стоит чётко понимать, чем дообучение *не является*. Модель уже прочитала огромное количество настоящих диалогов и множество действительно полезных ответов. Она уже умеет порождать именно такие ответы, какие вам нужны, — но также умеет порождать и массу таких, которые вам не нужны. Дообучение не учит модель какому-то новому типу продолжений. Оно лишь подталкивает её выдавать те продолжения, которые мы хотим, а не те, которые не хотим.
 
-Nothing about the machinery changes either. A post-trained model is still handed a prompt and still writes a completion, one token at a time, exactly as before. What changes is the target it was trained against. Pre-training asked: which completion is most likely? Post-training asks a different question: which completion would we score as being the best?
+В самой машине тоже ничего не меняется. Дообученная модель по-прежнему получает промпт и по-прежнему дописывает продолжение по одному токену за раз, точно так же, как раньше. Меняется лишь целевой ориентир, под который её обучали. Предобучение спрашивало: какое продолжение наиболее вероятно? Дообучение задаёт другой вопрос: какое продолжение мы оценили бы как лучшее?
 
-## Putting It Together
+## Собираем всё воедино
 
-A base model and a chat model are the same machine, and they know almost exactly the same things. What separates them is a thin layer of training that made the helpful completion the likely one.
+Базовая модель и чат-модель — это одна и та же машина, и знают они почти одно и то же. Их разделяет тонкий слой обучения, который сделал полезное продолжение наиболее вероятным.
 
-That is half of what turns a next word predictor into something you can talk to. The other half is not training at all. <Ch slug="conversations" /> is about the plumbing: how a back-and-forth conversation gets turned into the single piece of text a model can complete.
+Это половина того, что превращает предсказатель следующего слова в собеседника, с которым можно поговорить. Вторая половина вообще не связана с обучением. <Ch slug="conversations" /> посвящена «водопроводу» — тому, как диалог в формате вопрос-ответ превращается в единый фрагмент текста, который модель может продолжать.
 
 <TryItInPyTorch notebook="post-training">
-Run a base model and a chat model from the same family on the same prompts and watch the difference, then measure how well a small model can spot a user who is unhappy with an answer.
+Запустите базовую модель и чат-модель из одного семейства на одних и тех же промптах и посмотрите на разницу, а затем проверьте, насколько хорошо небольшая модель умеет распознавать пользователя, недовольного ответом.
 </TryItInPyTorch>

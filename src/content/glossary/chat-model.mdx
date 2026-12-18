@@ -1,18 +1,18 @@
 ---
-term: chat model
-aliases: [chat models]
+term: чат-модель
+aliases: [чат-модели, чат-моделей, чат-моделью, чат-моделям, чат-моделями, чат-моделях, chat model]
 firstAppearance: post-training
 ---
 
-A **chat model** is a base model that has been through post-training, so that it answers you instead of continuing whatever document your words came from.
+**Чат-модель** — это базовая модель, прошедшая постобучение, благодаря чему она отвечает вам, а не продолжает документ, из которого могли бы быть взяты ваши слова.
 
-ChatGPT, Claude and Gemini are all chat models. Almost everything they know about the world they knew as base models, because that is where the knowledge came from. What post-training added is the habit of treating your message as a request meant for them.
+ChatGPT, Claude и Gemini — всё это чат-модели. Почти всё, что они знают о мире, они знали ещё будучи базовыми моделями, ведь знания пришли именно оттуда. Постобучение же добавило привычку воспринимать ваше сообщение как запрос, обращённый к ним.
 
-What that changes:
+Что это меняет:
 
-- **It answers** — ask it how to stop a sourdough starter going mouldy and you get advice, rather than three more baking questions.
-- **It takes turns** — it stops when its reply is finished, instead of carrying on and writing your next message too.
-- **It knows whose words are whose** — the conversation reaches it as one stream of text with markers saying who is speaking, and it has been trained to continue only its own part.
-- **It behaves consistently** — its tone, its formatting, and what it declines to do are all decided in post-training rather than by whoever happened to write the text it was pre-trained on.
+- **Она отвечает** — спросите её, как уберечь закваску от плесени, и вы получите совет, а не ещё три вопроса про выпечку.
+- **Она соблюдает очерёдность** — она останавливается, когда ответ закончен, вместо того чтобы продолжать и дописывать ваше следующее сообщение.
+- **Она знает, чьи это слова** — разговор поступает к ней как единый поток текста с маркерами говорящего, и она обучена продолжать только свою часть.
+- **Она ведёт себя предсказуемо** — её тон, форматирование и то, от чего она отказывается, определяются на этапе постобучения, а не тем, кто случайно написал текст в претрейне.
 
-The model underneath is the same machine doing the same thing: predicting one token at a time.
+Сама машина внутри остаётся прежней и делает всё то же самое: предсказывает по одному токену за раз.

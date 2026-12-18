@@ -27,71 +27,71 @@ export interface CompletionExample {
 export const completionExamples: CompletionExample[] = [
   {
     id: "more-questions",
-    label: "It asks more questions",
-    prompt: "How do I stop my sourdough starter from going mouldy?",
+    label: "Задаёт ещё вопросы",
+    prompt: "Как не дать закваске заплесневеть?",
     sideways: `
-How often should I feed my starter?
-Why does my starter smell like acetone?
-Can I keep a starter in the fridge?
+Как часто нужно подкармливать закваску?
+Почему закваска пахнет ацетоном?
+Можно ли хранить закваску в холодильнике?
 
-Browse all 47 questions in our Baking forum →`,
+Посмотреть все 47 вопросов на нашем форуме о выпечке →`,
     note:
-      "Both of these are things this model might write. A question phrased like this appears on pages that answer it, and on forum indexes and FAQ lists full of other questions. Nothing in the model prefers one kind of page to the other.",
-    helpful: `Keep the jar clean and scrape the sides down after every feed. Dried streaks above the surface are where mould usually takes hold. Feed it more often if it smells sharp, and use a fresh jar every week or so. If anything fuzzy appears, throw the whole lot out rather than stirring it in.`,
+      "Оба варианта — то, что может написать эта модель. Такой вопрос встречается на страницах с ответами на него, а также на форумах и в списках частых вопросов, полных других вопросов. Ничто в самой модели не заставляет её предпочитать один тип страниц другому.",
+    helpful: `Держите банку в чистоте и соскребайте стенки после каждой подкормки. Сухие подтёки выше уровня закваски — именно там обычно заводится плесень. Подкармливайте чаще, если появился резкий запах, и раз в неделю перекладывайте в чистую банку. Если заметите пушистый налёт, выбрасывайте всё целиком, а не размешивайте.`,
   },
   {
     id: "both-sides",
-    label: "It writes your side too",
-    prompt: "Can you recommend a book about the Apollo programme?",
+    label: "Пишет и за вас тоже",
+    prompt: "Можете посоветовать книгу о программе «Аполлон»?",
     sideways: `
-A Man on the Moon by Andrew Chaikin is the one most people start with.
+Обычно начинают с книги Эндрю Чайкина «Человек на Луне».
 
-Thanks. Is there anything shorter?
+Спасибо. А есть что-нибудь покороче?
 
-Carrying the Fire, by Michael Collins. About half the length, and he was there.
+«Неся огонь» Майкла Коллинза. Примерно вдвое короче, и он сам там был.
 
-What about something for a ten-year-old?
+А что-нибудь для десятилетнего ребёнка?
 
-Team Moon by Catherine Thimmesh is aimed at that age and is very good on the`,
+«Команда Луны» Кэтрин Тиммеш рассчитана на этот возраст и очень хорошо рассказывает о`,
     note:
-      "Both are plausible. Plenty of pages answer this question; plenty of others are whole conversations, and a conversation carries on past the first reply. Nothing has told the model that its turn ends.",
-    helpful: `A Man on the Moon by Andrew Chaikin is the usual recommendation. It covers all the crewed missions and draws on interviews with nearly every astronaut who flew. Carrying the Fire, by Michael Collins, is shorter and better written, though it only covers his own flights.`,
+      "Оба варианта правдоподобны. На многих страницах просто отвечают на этот вопрос; на других приведены целые диалоги, а диалог продолжается и после первого ответа. Ничто не сообщило модели, что её реплика закончилась.",
+    helpful: `Обычно советуют книгу Эндрю Чайкина «Человек на Луне». Она охватывает все пилотируемые миссии и опирается на интервью почти со всеми летавшими астронавтами. Книга Майкла Коллинза «Неся огонь» короче и написана ярче, хотя в ней описаны только его собственные полёты.`,
   },
   {
     id: "no-stopping",
-    label: "It doesn't stop",
-    prompt: "What is the tallest mountain in the world?",
+    label: "Не останавливается",
+    prompt: "Какая самая высокая гора в мире?",
     sideways: `
-Mount Everest, at 8,849 m, on the border between Nepal and China.
+Эверест — 8 849 м, на границе Непала и Китая.
 
-2. K2 — 8,611 m
-3. Kangchenjunga — 8,586 m
-4. Lhotse — 8,516 m
+2. К2 — 8 611 м
+3. Канченджанга — 8 586 м
+4. Лхоцзе — 8 516 м
 
-Share this article    ·    Print    ·    Save
+Поделиться статьёй    ·    Распечатать    ·    Сохранить
 
-Posted in Geography, Lists. Older post: The 10 deepest lakes on Earth →`,
+Опубликовано в разделах «География», «Списки». Предыдущая статья: 10 самых глубоких озёр Земли →`,
     note:
-      "Both are plausible. The answer is the same in each, and the difference is what comes after it. A web page usually has more page after the answer, and the model has no reason to treat the answer as the end.",
-    helpful: `Mount Everest, at 8,849 m above sea level, on the border between Nepal and China. Measured from base to summit rather than from sea level, Mauna Kea is taller, but most of it is underwater.`,
+      "Оба варианта правдоподобны. Ответ в обоих случаях одинаковый, разница в том, что идёт после него. На веб-странице после ответа обычно есть продолжение, и у модели нет причины считать сам ответ концом текста.",
+    helpful: `Эверест — 8 849 м над уровнем моря, на границе Непала и Китая. Если измерять от основания до вершины, а не от уровня моря, выше будет Мауна-Кеа, но большая её часть скрыта под водой.`,
   },
   {
     id: "any-voice",
-    label: "It copies whoever wrote the page",
-    prompt: "Is it safe to reheat rice?",
+    label: "Копирует автора страницы",
+    prompt: "Безопасно ли разогревать рис повторно?",
     sideways: `
-Yeah, rice is fine, I reheat mine two or three times and I've never had a problem.
+Да, с рисом всё нормально, я свой по два-три раза грею и ни разу проблем не было.
 
-    Reply · 14
+    Ответ · 14
 
-Same, been doing it for twenty years. The whole thing is a myth started by
+То же самое, двадцать лет так делаю. Это всё миф, который придумали
 
-    Reply · 6
+    Ответ · 6
 
-Actually you do have to be careful, my cousin ended up in hospital after a`,
+Вообще-то надо быть осторожнее, у меня двоюродный брат в больницу попал после`,
     note:
-      "Both are plausible. This question is answered carefully on health pages and confidently, sometimes wrongly, in forum threads. Predicting the likely next words means predicting whoever was likely to have written the page, and nothing prefers the accurate one.",
-    helpful: `Reheating rice is safe as long as it was cooled quickly and kept in the fridge. The risk comes from rice left standing at room temperature, where Bacillus cereus spores multiply. Cool it within an hour, keep it no more than a day, and reheat it once until it is steaming throughout.`,
+      "Оба варианта правдоподобны. На этот вопрос аккуратно отвечают на медицинских сайтах и самоуверенно — а порой ошибочно — в ветках форумов. Предсказывать вероятные следующие слова — значит подражать тому, кто с наибольшей вероятностью написал бы такую страницу, и ничто не отдаёт предпочтения точному ответу.",
+    helpful: `Разогревать рис безопасно, если его быстро остудили и убрали в холодильник. Риск возникает, когда рис долго стоит при комнатной температуре — тогда размножаются споры Bacillus cereus. Остудите его в течение часа, храните не дольше суток и разогревайте один раз до полной горячести.`,
   },
 ];
 

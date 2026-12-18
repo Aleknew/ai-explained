@@ -1,6 +1,6 @@
 import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 
-// A pixel heart and the word "cat" both dissolve into the numbers a computer
+// A pixel heart and the word "кот" both dissolve into the numbers a computer
 // actually stores: everything is numbers.
 
 const PERIOD_MS = 7000;
@@ -66,7 +66,7 @@ export function ComputationArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="ca"
       css={css}
-      label='A pixel heart and the word "cat" turning into the numbers a computer stores'
+      label="Пиксельное сердце и слово «кот» превращаются в числа, которые хранит компьютер"
     >
       {HEART.map((row, r) =>
         row.split("").map((cell, c) => {
@@ -102,12 +102,12 @@ export function ComputationArt({ accent }: { accent: string }) {
         })
       )}
       <text x={236} y={78} fontSize={30} textAnchor="middle" fill="#334155" fontFamily="var(--font-serif)">
-        cat
+        кот
       </text>
       <g className="ca-codes">
         <path d="M236,90 v14 m-5,-5 l5,5 l5,-5" fill="none" stroke="#94a3b8" strokeWidth={1.5} />
-        <text x={236} y={128} fontSize={16} textAnchor="middle" fill={accent} fontWeight={600} fontFamily="var(--font-geist-mono)">
-          99 97 116
+        <text x={236} y={128} fontSize={14} textAnchor="middle" fill={accent} fontWeight={600} fontFamily="var(--font-geist-mono)">
+          1082 1086 1090
         </text>
       </g>
     </ArtFrame>

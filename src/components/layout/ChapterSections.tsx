@@ -106,7 +106,7 @@ export function ChapterSections({ onNavigate, fallback }: ChapterSectionsProps) 
   return (
     <>
       <h2 className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-muted">
-        In this chapter
+        В этой главе
       </h2>
       <ul className="space-y-0.5">
         {sections.map((section) => (

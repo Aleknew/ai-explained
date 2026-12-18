@@ -4,7 +4,7 @@ import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 // neural-network layers, and the next word pops out of the top.
 
 const PERIOD_MS = 6500;
-const WORDS = ["The", "cat", "sat", "on", "the"];
+const WORDS = ["Кот", "сел", "на", "тёплый", "пол"];
 const LAYERS = 3;
 const STACK_X = 58;
 const STACK_W = 204;
@@ -75,7 +75,7 @@ export function TransformersArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="ta"
       css={css}
-      label='"The cat sat on the" flowing up through a stack of transformer layers, producing "mat"'
+      label="Фраза «Кот сел на тёплый» проходит через слои трансформера и даёт на выходе «пол»"
     >
       {bars.map((b, k) => (
         <g key={k}>
@@ -96,7 +96,7 @@ export function TransformersArt({ accent }: { accent: string }) {
             fill="white"
             fontFamily="var(--font-geist-mono)"
           >
-            {b.isAttention ? "attention" : "neural net"}
+            {b.isAttention ? "внимание" : "нейросеть"}
           </text>
         </g>
       ))}
@@ -115,14 +115,14 @@ export function TransformersArt({ accent }: { accent: string }) {
         />
       ))}
       {WORDS.map((w, i) => (
-        <text key={i} x={columnXs[i]} y={WORD_Y} fontSize={11} textAnchor="middle" fill="#475569" fontFamily="var(--font-geist-mono)">
+        <text key={i} x={columnXs[i]} y={WORD_Y} fontSize={10.5} textAnchor="middle" fill="#475569" fontFamily="var(--font-geist-mono)">
           {w}
         </text>
       ))}
       <g className="ta-out">
         <rect x={136} y={STACK_TOP - 30} width={48} height={22} rx={11} fill={accent} />
         <text x={160} y={STACK_TOP - 15} fontSize={13} textAnchor="middle" fill="white" fontWeight={700} fontFamily="var(--font-geist-mono)">
-          mat
+          пол
         </text>
       </g>
     </ArtFrame>

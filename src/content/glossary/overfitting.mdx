@@ -1,18 +1,18 @@
 ---
-term: overfitting
-aliases: [overfit, overfits, overfitted]
+term: переобучение
+aliases: [переобучения, переобучению, переобучением, переобучении, переобучиться, переобучается, переобучилась, переобученная, overfitting]
 firstAppearance: next-word-prediction
 ---
 
-**Overfitting** is when a model has learned its training data so precisely that it predicts well on examples it has seen, but poorly on anything new.
+**Переобучение** — это ситуация, когда модель настолько точно выучила свои обучающие данные, что хорошо предсказывает на уже виденных примерах, но плохо работает на всём новом.
 
-A model that overfits has memorised quirks of the training set instead of learning the underlying patterns. It's the opposite of useful generalisation: training error keeps falling, but real-world performance gets worse.
+Переобученная модель зазубрила случайные особенности обучающей выборки вместо того, чтобы усвоить глубинные закономерности. Это противоположность полезному обобщению: ошибка на обучении продолжает падать, но качество работы в реальности ухудшается.
 
-Some examples:
+Несколько примеров:
 
-- **A student who memorises past exam papers** — aces those exact questions but gets stuck on anything slightly different. Same shape as overfitting.
-- **A bigram model trained on a tiny corpus** — assigns high probability only to the exact word pairs it saw, and is helpless when new sentences contain unseen pairs.
-- **A neural network with too many parameters for too little training data** — fits every training example exactly, including the noise, and generalises poorly.
-- **A frontier model trained too long on a narrow slice of data** — starts reproducing specific training examples verbatim rather than generalising from the patterns in them.
+- **Студент, зазубривший прошлые экзаменационные билеты** — идеально отвечает на эти точные вопросы, но застревает на чём-то чуть отличающемся. Точная аналогия переобучения.
+- **Биграммная модель, обученная на крошечном корпусе** — присваивает высокую вероятность только тем точным парам слов, которые видела, и беспомощна, когда новые предложения содержат незнакомые пары.
+- **Нейросеть со слишком большим числом параметров при нехватке данных** — точно подгоняется под каждый обучающий пример, включая шум, и плохо обобщает.
+- **Передовая модель, слишком долго дообучавшаяся на узком срезе данных** — начинает воспроизводить конкретные обучающие примеры дословно вместо того, чтобы обобщать заложенные в них закономерности.
 
-The opposite is *underfitting* — a model that hasn't even managed to fit the training data well. The sweet spot is in between: fit the patterns, ignore the noise.
+Противоположное явление — *недообучение* (underfitting), когда модель не смогла хорошо освоить даже обучающие данные. Золотая середина находится между ними: уловить закономерности и проигнорировать шум.

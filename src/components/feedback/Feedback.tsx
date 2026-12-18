@@ -13,22 +13,21 @@ export function Feedback() {
 
   return (
     <section className="mt-12 border-t border-foreground/10 pt-8">
-      <Callout type="info" title="I&apos;d love to hear from you.">
-        I want every chapter to be easy for everyone to understand. Please
-        send a message if anything was unclear, if you&apos;d like something
-        explained in more depth, or if there&apos;s something about this part
-        of AI you wanted to understand that the chapter didn&apos;t cover.
-        I&apos;ll get an email and reply when I can.
+      <Callout type="info" title="Буду рад вашей обратной связи.">
+        Я хочу, чтобы каждая глава была понятна каждому. Напишите, если что-то
+        оказалось неясным, если какую-то тему хочется разобрать глубже или если
+        в главе не хватило ответа на интересующий вас вопрос об этом разделе ИИ.
+        Я получу письмо и отвечу, когда смогу.
       </Callout>
       {status === "success" ? (
         <p className="mt-4 rounded-md bg-success/10 p-4 text-sm">
-          Thanks — your message is on its way. I&apos;ll reply when I can.
+          Спасибо — ваше сообщение отправлено. Я отвечу, когда смогу.
         </p>
       ) : (
         <form onSubmit={handleSubmit} className="mt-4 grid gap-4">
           <HoneypotField />
           <label className="grid gap-1 text-sm">
-            <span>Your name (optional)</span>
+            <span>Ваше имя (необязательно)</span>
             <input
               type="text"
               name="name"
@@ -38,9 +37,9 @@ export function Feedback() {
           </label>
           <label className="grid gap-1 text-sm">
             <span>
-              Your email{" "}
+              Ваш email{" "}
               <span className="text-foreground/60">
-                (required, so I can reply)
+                (обязательно, чтобы я мог ответить)
               </span>
             </span>
             <input
@@ -52,7 +51,7 @@ export function Feedback() {
             />
           </label>
           <label className="grid gap-1 text-sm">
-            <span>Message</span>
+            <span>Сообщение</span>
             <textarea
               name="message"
               required
@@ -73,7 +72,7 @@ export function Feedback() {
               disabled={status === "submitting"}
               className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-background disabled:opacity-60"
             >
-              {status === "submitting" ? "Sending…" : "Send"}
+              {status === "submitting" ? "Отправка…" : "Отправить"}
             </button>
           </div>
         </form>

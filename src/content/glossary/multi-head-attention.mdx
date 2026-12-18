@@ -1,17 +1,17 @@
 ---
-term: multi-head attention
-aliases: [multi-headed attention, multihead attention]
+term: многоголовое внимание
+aliases: [многоголового внимания, многоголовому вниманию, многоголовым вниманием, многоголовом внимании, multi-head attention]
 firstAppearance: attention
 ---
 
-**Multi-head attention** is running the attention computation several times in parallel at the same layer, each copy with its own query, key, and value weights, so the model can learn many different relationships between tokens at once.
+**Многоголовое внимание** — это параллельный запуск вычисления внимания несколько раз на одном и том же слое, причём каждая копия имеет собственные веса запросов, ключей и значений, чтобы модель могла одновременно улавливать множество разных связей между токенами.
 
-Understanding a sentence requires asking several kinds of question at the same time: what does this pronoun refer to? What's the subject of this verb? Which clause does this word belong to? A single attention computation can only learn one of these patterns, so transformers run several side-by-side at each layer and combine the results. Each one of these parallel runs is called an **attention head**.
+Понимание предложения требует задавать сразу несколько типов вопросов: к чему относится это местоимение? Какое слово является подлежащим этого глагола? К какой части предложения относится это слово? Одно вычисление внимания способно выучить только один такой шаблон, поэтому трансформеры запускают сразу несколько копий бок о бок на каждом слое и объединяют результаты. Каждый из этих параллельных запусков называется **головой внимания**.
 
-Some examples:
+Несколько примеров:
 
-- **Two heads** — one head specialises in pronoun resolution, the other in subject–verb linking. Both run on the same tokens at the same time, and their outputs are combined into the next layer's input.
-- **GPT-3** — 96 heads per layer; every token gets 96 simultaneous "questions" asked about it at every layer.
-- **Frontier models** — even more heads, learning a wider variety of patterns.
+- **Две головы** — одна специализируется на разрешении местоимений, другая — на связи подлежащего и сказуемого. Обе работают с одними и теми же токенами одновременно, а их выходы объединяются во вход следующего слоя.
+- **GPT-3** — 96 голов на слой; о каждом токене на каждом слое одновременно задаётся 96 «вопросов».
+- **Передовые модели** — ещё больше голов, изучающих более широкий спектр закономерностей.
 
-Multi-head attention is what gives transformers their remarkable ability to handle complex grammar and reasoning — the model isn't picking one kind of attention, it's getting them all in parallel.
+Многоголовое внимание даёт трансформерам поразительную способность справляться со сложной грамматикой и рассуждениями — модель не выбирает какой-то один вид внимания, она получает их все сразу.

@@ -1,148 +1,148 @@
-In <Ch slug='optimization' /> we saw that, if we have a suitable model, we can optimize its parameters to produce whatever function we want - whether that function translates text, writes code, generates images, or anything else.
+В <Ch slug='optimization' /> мы увидели, что если у нас есть подходящая модель, мы можем оптимизировать её параметры для получения любой нужной нам функции — будь то перевод текста, написание кода, генерация изображений или что-то ещё.
 
-For this to work, the model needs to have two properties:
+Чтобы это работало, модель должна обладать двумя свойствами:
 
-- **It must be a universal approximator** - This means that the model can compute any function of finite input, provided you make it big enough and find the right parameters (<Ch slug="computation" />).
-- **It must be smooth** - This means that a tiny change to its parameters makes only a tiny change to its output (<Ch slug="optimization" />).
+- **Она должна быть универсальным аппроксиматором** — то есть модель способна вычислить любую функцию с конечным входом, если сделать её достаточно большой и подобрать правильные параметры (<Ch slug="computation" />).
+- **Она должна быть гладкой** — то есть крошечное изменение её параметров вызывает лишь крошечное изменение её выхода (<Ch slug="optimization" />).
 
-The most widely used model that has both properties is the **neural network**. This chapter builds one from scratch, starting with logic gates, which can build any function but aren't smooth.
+Самая распространённая модель, обладающая обоими свойствами, — это **нейронная сеть**. В этой главе мы соберём её с нуля, начав с логических вентилей, которые умеют строить любую функцию, но не являются гладкими.
 
-## Logic Gates Can Build Any Function, but Aren't Smooth
+## Логические вентили могут построить любую функцию, но они не гладкие
 
-Every computer is built from **logic gates**: tiny components that combine true-or-false values, written as 1 and 0.
+Любой компьютер построен из **логических вентилей**: крошечных элементов, которые комбинируют значения «истина» и «ложь», записываемые как 1 и 0.
 
-- **AND**: "Are *both* things true?" You need an umbrella if it's raining AND you're going outside.
-- **OR**: "Is *at least one* thing true?" You'll get wet if it's raining OR someone sprays you with a hose.
-- **XOR** (short for "exclusive or"): "Is *exactly one* thing true?" "You can have cake or ice cream" usually means one or the other, but not both.
-- **NOT**: Flips the answer. NOT true is false, NOT false is true.
+- **AND (И)**: «Оба ли утверждения истинны?» Зонт нужен, если идёт дождь И вы выходите на улицу.
+- **OR (ИЛИ)**: «Истинно ли *хотя бы одно* утверждение?» Вы промокнете, если идёт дождь ИЛИ кто-то обольёт вас из шланга.
+- **XOR** (сокращение от «исключающее ИЛИ»): «Истинно ли *ровно одно* утверждение?» «Можно торт или мороженое» обычно означает одно или другое, но не оба сразу.
+- **NOT (НЕ)**: Переворачивает ответ. НЕ истина — это ложь, НЕ ложь — это истина.
 
 <LogicGatePlaygroundWidget>
-Tap the inputs to toggle them between 0 and 1. Switch between AND, OR, XOR, and NOT with the tabs. Tap the truth table rows to jump to that input combination.
+Нажимайте на входы, чтобы переключать их между 0 и 1. Переключайтесь между AND, OR, XOR и NOT с помощью вкладок. Нажимайте на строки таблицы истинности, чтобы сразу перейти к нужной комбинации входов.
 </LogicGatePlaygroundWidget>
 
-Wire gates together, with the output of one feeding the input of the next, and you can compute anything a computer can. A couple of gates can add two digits of binary (numbers written using only 0s and 1s). A few thousand gates flew astronauts to the Moon. The chip in your phone has billions.
+Соедините вентили вместе — так, чтобы выход одного подавался на вход следующего, — и вы сможете вычислить всё, что способен вычислить компьютер. Пара вентилей может сложить два двоичных разряда (числа, записанные только из 0 и 1). Несколько тысяч вентилей отправили астронавтов на Луну. В процессоре вашего телефона их миллиарды.
 
 <GateScaleWidget>
-Step through the tabs, from one gate to billions. You don't need to follow how any of these circuits work. Just notice that every one is built from the same simple gates, wired together.
+Пройдите по вкладкам — от одного вентиля до миллиардов. Вам не нужно разбираться, как устроена каждая из этих схем. Просто обратите внимание, что каждая из них собрана из одних и тех же простых вентилей, соединённых вместе.
 </GateScaleWidget>
 
-But you can't train a circuit of gates. The only things you can change are choices like "is this gate an AND or an OR?", and you can't make a gate 1% more like an OR. Its outputs snap between 0 and 1, so a small change either does nothing or flips the answer completely. There's no slope to follow.
+Но схему из вентилей нельзя обучить. Единственное, что вы можете менять, — это дискретные выборы вроде «этот вентиль AND или OR?», и нельзя сделать вентиль на 1% больше похожим на OR. Его выходы скачут между 0 и 1, поэтому маленькое изменение либо не делает ничего, либо переворачивает ответ целиком. Здесь нет наклона, за которым можно было бы следовать.
 
 <KeyInsight>
-**Logic gates can build any function, but they aren't smooth.** What we want is something that acts like a logic gate, but whose behavior slides smoothly as you turn its knobs. We'll build it in three steps.
+**Логические вентили могут построить любую функцию, но они не гладкие.** Нам нужно нечто, что ведёт себя как логический вентиль, но чьё поведение плавно сдвигается по мере вращения регуляторов. Мы построим это в три шага.
 </KeyInsight>
 
-## Step 1: Values Between True and False
+## Шаг 1: Значения между истиной и ложью
 
-Logic gates work on 0 (false) and 1 (true). But what if, rather than just 0 or 1, an input could be any number between 0 and 1? Then 0.2 could mean "probably not", 0.5 "not sure", and 0.9 "almost certainly". That's closer to the real world, where we're rarely completely sure of anything.
+Логические вентили работают с 0 (ложь) и 1 (истина). Но что, если вместо только 0 или 1 вход может быть любым числом от 0 до 1? Тогда 0,2 могло бы означать «скорее нет», 0,5 — «не уверен», а 0,9 — «почти наверняка». Это ближе к реальному миру, где мы редко бываем в чём-то уверены на 100%.
 
-Here's a way to compute AND that works with numbers like these: add up the two inputs, and if the total is more than 1.5, output 1. Otherwise output 0. When the inputs are exactly 0 or 1, only 1 + 1 gets over 1.5, so this is exactly AND.
+Вот способ вычислять AND, который работает и с такими числами: сложите два входа, и если сумма больше 1,5, выдайте 1. Иначе выдайте 0. Когда на входе ровно 0 или 1, только 1 + 1 превышает 1,5, так что это в точности AND.
 
 <ThresholdGateWidget gate="AND">
-Tap each row of the table and check that the output matches AND. Then slide the inputs to in-between values and read what each one means. How sure do both inputs need to be before AND says yes?
+Нажмите на каждую строку таблицы и убедитесь, что выход совпадает с AND. Затем сдвиньте входы к промежуточным значениям и посмотрите, что каждое из них означает. Насколько уверенными должны быть оба входа, чтобы AND ответил «да»?
 </ThresholdGateWidget>
 
-OR works the same way with a lower bar: output 1 if the total is more than 0.5. Any single 1 gets over that.
+OR работает так же, только с более низким порогом: выдаёт 1, если сумма больше 0,5. Любая одиночная единица преодолевает этот порог.
 
 <ThresholdGateWidget gate="OR">
-Tap each row and check that the output matches OR. The only difference from AND is where the bar sits.
+Нажмите на каждую строку и проверьте, что выход совпадает с OR. Единственное отличие от AND — в том, где установлен порог.
 </ThresholdGateWidget>
 
-NOT needs one more idea: multiply the input by −1 before adding. Then output 1 if the total is more than −0.5. An input of 0 gives a total of 0, which is more than −0.5, so the output is 1. An input of 1 gives −1, which isn't, so the output is 0.
+Для NOT нужна ещё одна идея: перед сложением умножить вход на −1. Затем выдать 1, если итог больше −0,5. Вход 0 даёт итог 0, что больше −0,5, поэтому выход равен 1. Вход 1 даёт −1, что меньше порога, поэтому выход равен 0.
 
 <ThresholdGateWidget gate="NOT">
-Slide the input from 0 to 1 and watch the total move the *other* way. Multiplying by −1 is what flips the answer.
+Сдвиньте вход от 0 к 1 и проследите, как сумма движется в *обратную* сторону. Именно умножение на −1 переворачивает ответ.
 </ThresholdGateWidget>
 
-## Step 2: The Gate That Does Everything
+## Шаг 2: Вентиль, который умеет всё
 
-All three gates follow the same pattern, so we can make one machine that can be any of them:
+Все три вентиля устроены по одной схеме, поэтому мы можем сделать одну машину, способную быть любым из них:
 
-1. Multiply each input by a number called its **weight**. The weight says how much that input counts, and a negative weight means the input counts *against* the answer.
-2. Add up the weighted inputs, plus one more number called the **bias**. The bias replaces the bar. Instead of asking "is the total more than 1.5?", we add a bias of −1.5 and ask "is the total more than 0?" It's the same question.
-3. If the total is more than 0, output 1. Otherwise output 0. We'll call this the **cutoff**.
+1. Умножить каждый вход на число, называемое его **весом**. Вес показывает, насколько сильно этот вход учитывается, а отрицательный вес означает, что вход голосует *против* положительного ответа.
+2. Сложить взвешенные входы и прибавить ещё одно число, называемое **смещением (bias)**. Смещение заменяет порог. Вместо вопроса «больше ли сумма 1,5?» мы прибавляем смещение −1,5 и спрашиваем «больше ли сумма 0?» Это один и тот же вопрос.
+3. Если итог больше 0, выдать 1. Иначе выдать 0. Назовём это **отсечкой**.
 
 <CutoffGateWidget>
-Tap AND, OR, and NOT A to see the weights and bias for each gate, and check the table underneath. Then set the knobs yourself. Can you find other settings that also compute AND? What does a weight of 0 do?
+Нажимайте AND, OR и NOT A, чтобы увидеть веса и смещение для каждого вентиля, и сверяйтесь с таблицей ниже. Затем покрутите регуляторы сами. Сможете ли вы найти другие настройки, которые тоже вычисляют AND? Что делает вес, равный 0?
 </CutoffGateWidget>
 
-This is real progress. Which gate we get is no longer a choice between separate parts. It's set by numbers, the weights and the bias, and those are knobs, just like the knobs of the models in <Ch slug="computation" />. (This add-then-compare machine is called a *perceptron*, and it was invented in 1958.)
+Это уже серьёзный прогресс. Какой вентиль мы получаем — больше не выбор между разными деталями. Он задаётся числами: весами и смещением, а это регуляторы, точно такие же, как у моделей из <Ch slug="computation" />. (Эта машина «сложить и сравнить с порогом» называется *перцептроном*, и её изобрели в 1958 году.)
 
-But it's still not smooth. Try nudging the bias in the playground above: the output doesn't change at all, until suddenly it flips from 0 to 1. That's the stepped curve from <Ch slug="optimization" /> again.
+Но она всё ещё не гладкая. Попробуйте чуть сдвинуть смещение на площадке выше: выход вообще не меняется, пока внезапно не перескочит с 0 на 1. Это снова ступенчатая кривая из <Ch slug="optimization" />.
 
-## Step 3: Replace the Cutoff With a Slope
+## Шаг 3: Заменить отсечку на плавный склон
 
-The fix is to replace the sudden cutoff with a smooth S-shaped curve called the **sigmoid**. It squashes any number into the range 0 to 1. Large positive totals become close to 1. Large negative totals become close to 0. Totals near 0 get a value in between. Think of it as a **dimmer switch** instead of a light switch: instead of snapping between off and on, it slides smoothly between them.
+Решение — заменить резкую отсечку плавной S-образной кривой, которая называется **сигмоидой**. Она сжимает любое число в диапазон от 0 до 1. Большие положительные суммы становятся близки к 1. Большие отрицательные суммы становятся близки к 0. Суммы около 0 получают промежуточное значение. Представьте её как **диммер** вместо обычного выключателя: вместо резкого щелчка между «выкл» и «вкл» она плавно переходит от одного к другому.
 
 <SigmoidExplorerWidget>
-Drag the input slider left and right. The output stays glued near 0 or 1 for extreme values, but changes rapidly in the middle. Where does the steepest part of the curve fall?
+Двигайте ползунок входа влево и вправо. Выход остаётся прижатым к 0 или 1 при крайних значениях, но быстро меняется посередине. Где находится самая крутая часть кривой?
 </SigmoidExplorerWidget>
 
-The key property for us: when you change a weight by a small amount, the output now changes by a small amount. No sudden jumps. That's exactly what <Ch slug="optimization" /> told us we need.
+Ключевое свойство для нас: когда вы чуть меняете вес, выход теперь тоже меняется чуть-чуть. Никаких резких скачков. Именно это, как мы узнали в <Ch slug="optimization" />, нам и нужно.
 
-## The Artificial Neuron
+## Искусственный нейрон
 
-Put Steps 2 and 3 together and you have an **artificial neuron**, the building block of every neural network. A neuron does two things:
+Объедините шаги 2 и 3 — и вы получите **искусственный нейрон**, строительный блок любой нейронной сети. Нейрон делает две вещи:
 
-1. **Weighted sum.** Multiply each input by its weight, add them up, and add the bias.
-2. **Activation function.** Pass the total through a smooth function, such as the sigmoid, which decides how strongly the neuron responds.
+1. **Взвешенная сумма.** Умножает каждый вход на его вес, складывает всё вместе и прибавляет смещение.
+2. **Функция активации.** Пропускает итоговую сумму через гладкую функцию, например сигмоиду, которая решает, насколько сильно нейрон реагирует.
 
-The name comes from brain cells, which we'll compare at the end of this chapter. Below is the same machine you played with in Step 2, with the cutoff swapped for the sigmoid.
+Название пришло от клеток мозга, с которыми мы сравним искусственные нейроны в конце главы. Ниже — та же машина, с которой вы играли на шаге 2, но отсечка заменена на сигмоиду.
 
 <NeuronFreePlayWidget>
-Tap **AND**, **OR**, and **NOT A** and watch the weights glide to each gate. Unlike the cutoff machine, the output now slides smoothly as the weights move, instead of jumping. Then slide the inputs to in-between values and see how the output responds. Finally, try to set the knobs so the neuron computes XOR.
+Нажимайте **AND**, **OR** и **NOT A** и смотрите, как веса плавно перетекают к нужному вентилю. В отличие от машины с отсечкой, выход теперь скользит плавно при изменении весов, а не прыгает. Затем сдвиньте входы к промежуточным значениям и посмотрите, как отвечает выход. Наконец, попробуйте настроить регуляторы так, чтобы нейрон вычислял XOR.
 </NeuronFreePlayWidget>
 
-This neuron has two inputs, so that it can work like a logic gate. In practice, neurons can have many more. Neurons in modern AI systems often have thousands of inputs, each with its own weight. The recipe stays the same: multiply each input by its weight, add them all up along with the bias, and pass the total through the activation function.
+У этого нейрона два входа, чтобы он мог работать как логический вентиль. На практике у нейронов бывает куда больше входов. Нейроны в современных системах ИИ часто имеют тысячи входов, каждый со своим весом. Рецепт остаётся тем же: умножить каждый вход на его вес, всё сложить вместе со смещением и пропустить сумму через функцию активации.
 
 <KeyInsight>
-**A neuron is a smooth, trainable logic gate.** With the right weights it can compute AND, OR, NOT, and more. Because small changes to the weights produce small changes in the output, we can find those weights using optimization. And neurons handle in-between values naturally, which suits messy, uncertain real-world data.
+**Нейрон — это гладкий, обучаемый логический вентиль.** При правильных весах он может вычислять AND, OR, NOT и многое другое. Поскольку малые изменения весов вызывают малые изменения выхода, мы можем находить эти веса с помощью оптимизации. А ещё нейроны естественно работают с промежуточными значениями, что идеально подходит для нечётких, неопределённых данных реального мира.
 </KeyInsight>
 
-## Three Neurons Solve XOR
+## Три нейрона решают XOR
 
-Logic gates become powerful when you wire them together, and the same is true of neurons. The simplest example is **XOR**, which means "one or the other, but not both." A single neuron can't compute XOR: whatever weights you give it, it can't get all four input combinations right at once. But two neurons feeding into a third can. The two middle neurons are called **hidden neurons**, because they don't produce the final answer. They work out partial answers that the output neuron needs:
+Логические вентили становятся мощными, когда их соединяют вместе, и то же самое верно для нейронов. Простейший пример — **XOR**, то есть «одно или другое, но не оба». Один нейрон не способен вычислить XOR: какие бы веса вы ему ни задали, он не сможет одновременно выдать правильный ответ для всех четырёх комбинаций входов. Но два нейрона, подающих сигнал третьему, могут. Два средних нейрона называются **скрытыми нейронами**, потому что они не выдают окончательный ответ. Они вычисляют промежуточные ответы, которые нужны выходному нейрону:
 
-- **Hidden Neuron 1** computes OR: "is *at least one* input on?"
-- **Hidden Neuron 2** computes NAND (not-and): "are they *not both* on?"
-- **Output neuron** computes AND of those two results: "at least one is on, AND they're not both on." That's XOR.
+- **Скрытый нейрон 1** вычисляет OR: «включён ли *хотя бы один* вход?»
+- **Скрытый нейрон 2** вычисляет NAND (НЕ-И): «правда ли, что они включены *не оба*?»
+- **Выходной нейрон** вычисляет AND от этих двух результатов: «включён хотя бы один И не оба сразу». Это и есть XOR.
 
 <TwoNeuronXORWidget>
-Tap each neuron to see its weights. Tap the input nodes to toggle them between 0 and 1 and trace the signal through. Then hit Optimize and watch all three neurons find the right weights together.
+Нажмите на каждый нейрон, чтобы увидеть его веса. Нажимайте на входные узлы, чтобы переключать их между 0 и 1 и проследить прохождение сигнала. Затем нажмите Optimize и посмотрите, как все три нейрона вместе находят правильные веса.
 </TwoNeuronXORWidget>
 
-<Callout type="info" title="The XOR Crisis">
-In 1969, Minsky and Papert published *Perceptrons*, proving that single-layer networks can't solve XOR. This was taken as proof that neural networks were a dead end, and it killed most neural network research for over a decade: the "AI winter." The fix was always sitting there, obvious in hindsight: use more than one layer.
+<Callout type="info" title="Кризис XOR">
+В 1969 году Минский и Пейперт опубликовали книгу *«Перцептроны»*, доказав, что однослойные сети не способны решить XOR. Это восприняли как доказательство того, что нейронные сети — тупиковая ветвь, и на целое десятилетие исследования в этой области почти замерли: наступила «зима ИИ». А решение всё время лежало на поверхности, очевидное задним числом: использовать больше одного слоя.
 </Callout>
 
-## Neural Networks
+## Нейронные сети
 
-A **neural network** is just many neurons wired together like this, arranged in **layers**. Each neuron takes its inputs from the layer before and passes its output to the layer after. Every connection has its own weight, and every neuron has its own bias. Together, those weights and biases are the network's knobs, which training adjusts.
+**Нейронная сеть** — это просто множество соединённых таким образом нейронов, организованных в **слои**. Каждый нейрон берёт входы из предыдущего слоя и передаёт свой выход следующему. У каждой связи свой вес, а у каждого нейрона своё смещение. Вместе эти веса и смещения образуют регуляторы сети, которые настраивает обучение.
 
 <NetworkOverviewWidget>
-Tap the different neurons to see what each type does.
+Нажимайте на разные нейроны, чтобы увидеть, что делает каждый тип.
 </NetworkOverviewWidget>
 
-XOR needed a single hidden layer working out partial answers. Harder problems need many. You can't jump straight from raw pixels to "that's a cat," so you build up through stepping stones. The first hidden layer might detect simple patterns: edges, color patches, textures. The next combines those into parts: eyes, ears, fur. A later layer combines *those* into whole objects: "cat" or "dog." GPT-3 has 96 layers, and the most advanced models today likely have more.
+Для XOR хватило одного скрытого слоя, вычисляющего промежуточные ответы. Для более сложных задач требуется много слоёв. Нельзя прыгнуть напрямую от сырых пикселей к выводу «это кошка» — приходится подниматься по ступенькам. Первый скрытый слой может распознавать простые узоры: края, цветовые пятна, текстуры. Следующий собирает их в части: глаза, уши, шерсть. Более поздний слой объединяет *их* в целые объекты: «кошка» или «собака». В GPT-3 96 слоёв, а у самых передовых современных моделей их, вероятно, ещё больше.
 
-No human decides what each layer computes. The network learns that as part of its training, using the same recipe as always: make a tiny change to the knobs that reduces the error. Every weight affects the final output, so for every weight we can work out which way to nudge it to reduce the error (its **gradient**, from <Ch slug="optimization" />). An algorithm called **backpropagation** works this out for every weight at once, by flowing the error signal backward through the layers.
+Ни один человек не решает, что именно должен вычислять каждый слой. Сеть учится этому сама в ходе обучения по всё тому же рецепту: внести в регуляторы крошечное изменение, уменьшающее ошибку. Каждый вес влияет на итоговый выход, поэтому для каждого веса можно выяснить, в какую сторону его подтолкнуть, чтобы уменьшить ошибку (его **градиент** из <Ch slug="optimization" />). Алгоритм под названием **обратное распространение ошибки (backpropagation)** вычисляет это сразу для всех весов, пропуская сигнал ошибки назад через слои.
 
-## A Smooth Universal Approximator
+## Гладкий универсальный аппроксиматор
 
-Now we can see why a neural network has both properties from the start of this chapter. Each neuron can act as a logic gate, and logic gates can build any function, so a big enough network can too. And every weight is a smooth knob, so optimization can find the right settings. Smooth logic gates are only one way to think about neural networks, though: trained networks rarely look like tidy circuits, and later chapters offer more realistic pictures, starting with <Ch slug="vectors" />'s view of a neuron as a detector.
+Теперь мы видим, почему нейронная сеть обладает обоими свойствами из начала этой главы. Каждый нейрон может работать как логический вентиль, а логические вентили способны построить любую функцию — значит, достаточно большая сеть тоже сможет. И каждый вес — это гладкий регулятор, так что оптимизация способна найти правильные настройки. Впрочем, гладкие логические вентили — лишь один из способов думать о нейронных сетях: обученные сети редко выглядят как аккуратные схемы, и в следующих главах мы увидим более реалистичные картины, начиная с взгляда на нейрон как на детектор в <Ch slug="vectors" />.
 
-## How Do Networks Compare to Brains?
+## Как нейросети соотносятся с мозгом?
 
-Artificial neurons were inspired by the neurons in our brains, which also add up weighted signals from many others and fire when the total is high enough. Each connection between brain neurons, called a **synapse**, plays roughly the role of a weight. So here's how brains and AI systems compare, counting synapses and weights:
+Искусственные нейроны были вдохновлены нейронами нашего мозга, которые тоже суммируют взвешенные сигналы от множества других нейронов и срабатывают, когда сумма достаточно велика. Каждая связь между нейронами мозга, называемая **синапсом**, играет примерно ту же роль, что и вес. Вот как мозг и системы ИИ соотносятся по числу синапсов и весов:
 
 <NeuronScaleComparisonWidget />
 
-There's something strange in this chart. Today's largest language models have roughly as many parameters as a mouse brain has synapses (though comparing artificial parameters to biological synapses is not an exact match). Yet they can write essays and translate languages, and mice generally can't. And elephants have more brain neurons than humans, yet aren't smarter than us. The number of connections isn't everything. What matters most is **how good the weights are**. That's what training is all about, and we'll get deeper into it in later chapters.
+На этом графике есть кое-что странное. У современных крупнейших языковых моделей примерно столько же параметров, сколько синапсов в мозге мыши (хотя сравнение искусственных параметров с биологическими синапсами весьма условно). И при этом они умеют писать эссе и переводить языки, а мыши — обычно нет. А у слонов нейронов в мозге больше, чем у людей, но слоны не умнее нас. Количество связей — ещё не всё. Главнее всего, **насколько хороши веса**. Именно в этом смысл обучения, и в следующих главах мы разберём это глубже.
 
-## What's Next
+## Что дальше
 
-A neuron is just a weighted sum and an activation function. But what *is* that weighted sum, really? In <Ch slug="vectors" />, we'll meet **vectors**, lists of numbers that describe things, and discover that a neuron's weighted sum is actually a geometric operation called a dot product. It measures how closely the input matches what the neuron is looking for, which turns out to be a powerful way to think about what each neuron does.
+Нейрон — это всего лишь взвешенная сумма и функция активации. Но что *такое* эта взвешенная сумма на самом деле? В <Ch slug="vectors" /> мы познакомимся с **векторами** — списками чисел, описывающими объекты, — и обнаружим, что взвешенная сумма нейрона на самом деле представляет собой геометрическую операцию, называемую скалярным произведением. Она измеряет, насколько близко вход совпадает с тем, что ищет нейрон, и это оказывается удивительно мощным способом понять работу каждого нейрона.
 
 <TryItInPyTorch notebook="neurons">
-Build a neuron from scratch, implement AND/OR gates, watch a single neuron fail on XOR, then train a two-layer network that succeeds, and see how it splits up its inputs.
+Соберите нейрон с нуля, реализуйте вентили AND/OR, посмотрите, как одиночный нейрон не справляется с XOR, а затем обучите двухслойную сеть, которая решает задачу, и увидьте, как она разделяет входы.
 </TryItInPyTorch>

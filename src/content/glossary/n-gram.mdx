@@ -1,18 +1,18 @@
 ---
-term: n-gram
-aliases: [n-grams, bigram, bigrams, bigram model, trigram, trigrams]
+term: n-грамма
+aliases: [n-граммы, n-грамм, n-грамме, n-граммам, n-граммой, n-граммами, биграмма, биграммы, триграмма, триграммы, n-gram]
 firstAppearance: next-word-prediction
 ---
 
-An **n-gram** is a sequence of *n* consecutive words (or tokens), used by simple next-word predictors that look up "what usually follows" for each such sequence.
+**N-грамма** — это последовательность из *n* идущих подряд слов (или токенов), используемая простыми предсказателями следующего слова, которые ищут в таблице, «что обычно идёт дальше» после такой последовательности.
 
-Early language models worked by counting n-grams in a giant pile of text and building a giant lookup table: given the last n−1 words, what's the most common next word? Simple and fast — but limited, because the number of possible n-grams explodes with n. A vocabulary of 50 000 words has more 10-grams than there are atoms in the observable universe.
+Ранние языковые модели работали за счёт подсчёта n-грамм в гигантском массиве текста и построения огромной таблицы поиска: если известны последние n−1 слов, какое слово встречается следом чаще всего? Просто и быстро — но ограничено, так как число возможных n-грамм стремительно взрывается с ростом n. Для словаря из 50 000 слов возможных 10-грамм больше, чем атомов в наблюдаемой Вселенной.
 
-Some examples:
+Несколько примеров:
 
-- **bigram (n = 2)** — predict from one previous word: "of" → "the" 33% of the time, "he" → "was" frequently. Each pair sounds fine, but stringing them together produces nonsense.
-- **trigram (n = 3)** — predict from two previous words. More context, much bigger table.
-- **5-gram** — already needs more entries than the entire internet contains.
-- **10-gram** — the number of possibilities exceeds the atoms in the universe.
+- **биграмма (n = 2)** — предсказание по одному предыдущему слову: «из» → «них» в 33% случаев, «он» → «был» часто. Каждая пара звучит нормально, но при связывании их в цепочку получается бессмыслица.
+- **триграмма (n = 3)** — предсказание по двум предыдущим словам. Больше контекста, но таблица намного больше.
+- **5-грамма** — уже требует больше записей, чем содержится во всём интернете.
+- **10-грамма** — число возможных комбинаций превышает количество атомов во Вселенной.
 
-The fundamental problem with n-grams is that they can't generalise — they only predict for sequences they've literally seen before. Neural-network language models replaced them by working with continuous embeddings instead, so similar sentences automatically produce similar predictions.
+Фундаментальная проблема n-грамм в том, что они не умеют обобщать — они предсказывают только для последовательностей, которые буквально встречали раньше. Нейросетевые языковые модели заменили их, перейдя на непрерывные эмбеддинги, благодаря чему похожие предложения автоматически дают похожие предсказания.

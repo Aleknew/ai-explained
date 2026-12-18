@@ -4,7 +4,7 @@ import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 // rotary position encodings tell the model where each word sits.
 
 const PERIOD_MS = 7000;
-const WORDS = ["the", "dog", "bit", "the", "man"];
+const WORDS = ["кот", "лёг", "на", "тёплый", "плед"];
 const DEGREES_PER_POSITION = 50;
 const DIAL_R = 19;
 const SPACING = 58;
@@ -49,7 +49,7 @@ export function PositionsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="pa"
       css={css}
-      label="Each word in a sentence gets a dial rotated according to its position"
+      label="Каждое слово в предложении получает циферблат, повёрнутый в соответствии с его позицией"
     >
       {WORDS.map((word, i) => {
         const x = FIRST_X + i * SPACING;
@@ -58,7 +58,7 @@ export function PositionsArt({ accent }: { accent: string }) {
             <text className={`pa-num${i}`} x={x} y={WORD_Y - 24} fontSize={10} textAnchor="middle" fill="#94a3b8" fontFamily="var(--font-geist-mono)">
               #{i + 1}
             </text>
-            <text x={x} y={WORD_Y} fontSize={16} textAnchor="middle" fill="#334155" fontWeight={500} fontFamily="var(--font-geist-mono)">
+            <text x={x} y={WORD_Y} fontSize={14} textAnchor="middle" fill="#334155" fontWeight={500} fontFamily="var(--font-geist-mono)">
               {word}
             </text>
             <line x1={x} y1={WORD_Y + 8} x2={x} y2={DIAL_Y - DIAL_R - 4} stroke="#e2e8f0" strokeWidth={1.5} />

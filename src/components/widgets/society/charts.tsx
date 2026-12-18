@@ -10,8 +10,8 @@ const SERIES_COLORS = ["#2a78d6", "#eb6834", "#1baf7a"];
 
 export function formatNumber(value: number): string {
   if (value === 0) return "0";
-  if (value >= 100_000) return value.toLocaleString("en-US", { notation: "compact", maximumSignificantDigits: 2 });
-  if (value >= 1000) return value.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  if (value >= 100_000) return value.toLocaleString("ru-RU", { notation: "compact", maximumSignificantDigits: 2 });
+  if (value >= 1000) return value.toLocaleString("ru-RU", { maximumFractionDigits: 0 });
   if (value >= 10) return value.toFixed(0);
   if (value >= 1) return value.toFixed(1).replace(/\.0$/, "");
   return value.toPrecision(2);
@@ -52,7 +52,7 @@ export function BarComparison({ comparison }: { comparison: Comparison }) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <Legend items={[{ label: "AI", color: AI_COLOR }, { label: "Everything else", color: OTHER_COLOR }]} />
+        <Legend items={[{ label: "ИИ", color: AI_COLOR }, { label: "Всё остальное", color: OTHER_COLOR }]} />
         <span className="text-xs text-muted">{comparison.unit}</span>
       </div>
       <div className="space-y-1.5">
@@ -85,7 +85,7 @@ export function BarComparison({ comparison }: { comparison: Comparison }) {
         })}
       </div>
       <p className="mt-3 min-h-[2.5rem] rounded-md bg-surface px-3 py-2 text-sm leading-snug text-foreground">
-        {note ?? "Hover over or tap a bar to see exactly what it measures."}
+        {note ?? "Наведите курсор или нажмите на полосу, чтобы увидеть, что именно она измеряет."}
       </p>
       <p className="mt-2 text-sm leading-relaxed text-muted">{comparison.footnote}</p>
     </div>
@@ -171,7 +171,7 @@ export function TrendLines({ chart }: { chart: TrendChart }) {
                     {hovered === id && (
                       <text x={x(p.year)} y={y(p.value) - 12} fontSize={12} textAnchor="middle" fill="#111827" fontWeight={600}>
                         {p.range ? `${formatNumber(p.range[0])}–${formatNumber(p.range[1])}` : formatNumber(p.value)}
-                        {p.projected ? " (forecast)" : ""}
+                        {p.projected ? " (прогноз)" : ""}
                       </text>
                     )}
                   </g>

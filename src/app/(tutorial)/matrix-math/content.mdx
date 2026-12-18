@@ -1,24 +1,24 @@
-Every layer of a neural network does the same two things to the numbers passing through it: multiply and add. That operation has a name, matrix multiplication, and it also has a geometric meaning. Each layer is a transformation of space itself, and once you can see the shape of that transformation, a lot of what networks do stops being mysterious.
+Каждый слой нейросети делает с проходящими через него числами одни и те же два действия: умножает и складывает. У этой операции есть название — умножение матриц, а ещё у неё есть геометрический смысл. Каждый слой — это преобразование самого пространства, и как только вы увидите форму этого преобразования, многое из того, что делают нейросети, перестанет быть загадкой.
 
-## Starting Simple: One Dimension
+## Начнём с простого: одно измерение
 
-Before we tackle the full complexity of matrices, start with the simplest possible case: one dimension.
+Прежде чем разбираться со всей сложностью матриц, начнём с самого простого случая: одного измерения.
 
-In one dimension, a "matrix" is just a single number. You multiply every input by that number. Multiply by 2, and everything stretches away from zero. Multiply by 0.5, and everything contracts toward zero. Multiply by &minus;1, and everything flips to the other side.
+В одном измерении «матрица» — это просто одно число. Вы умножаете каждый вход на это число. Умножьте на 2 — и всё растягивается от нуля. Умножьте на 0,5 — и всё сжимается к нулю. Умножьте на &minus;1 — и всё отражается на противоположную сторону.
 
 <Transform1DWidget>
-Drag the slider to different values. What happens when you multiply by 0? By &minus;1? By a number between 0 and 1? Zero itself never moves, no matter what you multiply by. It's a **fixed point** of every linear transformation.
+Перетаскивайте ползунок на разные значения. Что происходит при умножении на 0? На &minus;1? На число между 0 и 1? Сам ноль никогда не сдвигается, на что бы вы ни умножали. Это **неподвижная точка** любого линейного преобразования.
 </Transform1DWidget>
 
-A simple but important idea: in 1D, the number "1" is a **basis vector**. Think of it as a building block arrow that you stretch or shrink to reach any other number. Every other number is just some multiple of 1. When you multiply by 2, you're saying "take the basis vector 1, and stretch it to 2." That single number tells you where the basis vector lands after the transformation, and *everything else follows automatically*.
+Простая, но важная идея: в 1D число «1» — это **базисный вектор**. Представьте его как стрелку-кирпичик, которую вы растягиваете или сжимаете, чтобы добраться до любого другого числа. Любое другое число — это просто некоторое кратное единицы. Когда вы умножаете на 2, вы говорите: «возьми базисный вектор 1 и растяни его до 2». Это единственное число говорит вам, куда попадёт базисный вектор после преобразования, а *всё остальное следует автоматически*.
 
-In 1D, there's not much a "matrix" can do: stretch, shrink, flip, or collapse to a point. One number, one effect. Now add a dimension.
+В одном измерении «матрица» мало на что способна: растянуть, сжать, перевернуть или схлопнуть в точку. Одно число — один эффект. Теперь добавим измерение.
 
-## Two Dimensions: Where It Gets Interesting
+## Два измерения: где начинается интересное
 
-In 1D we had one basis vector (one building block arrow). In 2D we have **two**: one pointing right along the x-axis, and one pointing up along the y-axis. Every point in 2D is some combination of "go right" and "go up". It's built from those two building blocks.
+В 1D у нас был один базисный вектор (одна стрелка-кирпичик). В 2D их **два**: один направлен вправо вдоль оси x, а другой — вверх вдоль оси y. Любая точка на плоскости — это некоторая комбинация «пройти вправо» и «пройти вверх». Она строится из этих двух кирпичиков.
 
-A 2&times;2 matrix tells you where each basis vector lands. That takes **four numbers**, arranged in a grid:
+Матрица 2&times;2 говорит, куда попадает каждый базисный вектор. Для этого нужно **четыре числа**, расставленных в таблицу:
 
 <div className="my-6 flex justify-center">
 <div className="inline-block rounded-lg border border-border bg-surface px-6 py-3 font-mono text-lg">
@@ -27,103 +27,103 @@ A 2&times;2 matrix tells you where each basis vector lands. That takes **four nu
 </div>
 </div>
 
-The <span style={{color: "#ef4444"}}>first column</span> (a, c) tells you where the x-axis basis vector ends up. The <span style={{color: "#22c55e"}}>second column</span> (b, d) tells you where the y-axis basis vector ends up. Everything else (every point in the entire plane) just follows along.
+<span style={{color: "#ef4444"}}>Первый столбец</span> (a, c) говорит, куда попадает базисный вектор оси x. <span style={{color: "#22c55e"}}>Второй столбец</span> (b, d) говорит, куда попадает базисный вектор оси y. Всё остальное — каждая точка всей плоскости — просто следует за ними.
 
-Four numbers. That's it. But watch what they can do:
+Четыре числа. И всё. Но посмотрите, что они могут делать:
 
 <Transform2DWidget>
-Switch to the **Cat** and try the presets. Hit **Rotate 90&deg;**. The cat spins a quarter turn. **Shear**. The cat leans over like it's dodging something. **Reflect**. Mirror-image cat! **Collapse**. The cat gets squished into a line (poor cat). Now switch to the **Mona Lisa** and try **Rotate 45&deg;**. Can you tell she's tilted? Try making your own transformation: can you make the Mona Lisa twice as wide but the same height? (Hint: drag *a* to 2. You're stretching the x-axis basis vector to twice its length.)
+Переключитесь на **Cat** (кота) и попробуйте готовые пресеты. Нажмите **Rotate 90&deg;** (поворот на 90&deg;) — кот поворачивается на четверть оборота. **Shear** (сдвиг) — кот наклоняется так, будто от чего-то уворачивается. **Reflect** (отражение) — зеркальный кот! **Collapse** (схлопывание) — кот расплющивается в линию (бедный кот). Теперь переключитесь на **Mona Lisa** (Мону Лизу) и попробуйте **Rotate 45&deg;**. Заметно, что она наклонена? Попробуйте создать собственное преобразование: сможете ли вы сделать Мону Лизу вдвое шире при той же высоте? (Подсказка: перетащите *a* на 2. Вы растягиваете базисный вектор оси x вдвое.)
 </Transform2DWidget>
 
 <KeyInsight>
-A 2&times;2 matrix is completely defined by four numbers. Those four numbers control every possible 2D linear transformation: rotation, scaling, shearing, reflection, and collapse. The first column tells you where the x-axis basis vector goes. The second tells you where the y-axis basis vector goes. Everything else follows.
+Матрица 2&times;2 полностью задаётся четырьмя числами. Эти четыре числа управляют любым возможным линейным преобразованием на плоскости: поворотом, масштабированием, сдвигом, отражением и схлопыванием. Первый столбец показывает, куда переходит базисный вектор оси x. Второй показывает, куда переходит базисный вектор оси y. Всё остальное следует за ними.
 </KeyInsight>
 
-## Another Way to See It: New Axes
+## Другой взгляд: новые оси
 
-Don't worry if this section doesn't fully click right away. The main point is that there are two useful ways to read what a matrix does.
+Не переживайте, если этот раздел не уляжется в голове сразу. Главное здесь в том, что есть два полезных способа читать то, что делает матрица.
 
-There's a second way to read a matrix. Instead of thinking "where do the old basis vectors end up?" (the columns), think about the **rows**: each row defines a new basis vector in terms of the old ones.
+Есть второй способ прочесть матрицу. Вместо того чтобы думать «куда попадают старые базисные векторы?» (столбцы), подумайте о **строках**: каждая строка задаёт новый базисный вектор в терминах старых.
 
-The <span style={{color: "#ef4444"}}>first row</span> says: "my new x-axis is made of this much old-x and this much old-y." The <span style={{color: "#22c55e"}}>second row</span> does the same for the new y-axis. You're defining a new coordinate system by pointing arrows in the old space and saying "measure along *these* directions instead."
+<span style={{color: "#ef4444"}}>Первая строка</span> говорит: «моя новая ось x состоит из вот стольки старого x и вот стольки старого y». <span style={{color: "#22c55e"}}>Вторая строка</span> делает то же самое для новой оси y. Вы задаёте новую систему координат, указывая стрелки в старом пространстве и говоря: «измеряй теперь вдоль *этих* направлений».
 
-The left panel below shows the original image with the new axes drawn on top. The faint colored grid lines show where integer values of each new coordinate fall. The right panel shows the result of re-measuring the image using those new axes.
+Левая панель ниже показывает исходное изображение с нарисованными поверх него новыми осями. Бледные цветные линии сетки показывают, где проходят целые значения каждой новой координаты. Правая панель показывает результат переизмерения изображения в этих новых осях.
 
 <BasisVectorViewWidget>
-Start with **Identity**. The new axes match the old ones, so nothing changes. Now hit **Rotate 90&deg;**. The red arrow (new x-axis) now points down and the green arrow (new y-axis) points right. The cat rotates because we're measuring along different directions. Try **Shear**. The red arrow tilts, mixing in some old-y into the new x-measurement, and the cat leans. Try **Collapse**. The green arrow shrinks to nothing, destroying the y-measurement entirely.
+Начните с **Identity** (единичной матрицы). Новые оси совпадают со старыми, поэтому ничего не меняется. Теперь нажмите **Rotate 90&deg;**. Красная стрелка (новая ось x) теперь указывает вниз, а зелёная (новая ось y) — вправо. Кот поворачивается, потому что мы измеряем вдоль других направлений. Попробуйте **Shear**. Красная стрелка наклоняется, подмешивая немного старого y в новое измерение x, и кот наклоняется. Попробуйте **Collapse**. Зелёная стрелка сжимается в ничто, полностью уничтожая измерение по y.
 
-The faint grid lines on the left are perpendicular to the arrows. They mark where each new coordinate equals 0, 1, 2, etc. The arrow tells you *which direction* you're measuring along.
+Бледные линии сетки слева перпендикулярны стрелкам. Они отмечают места, где каждая новая координата равна 0, 1, 2 и т. д. Стрелка показывает, *в каком направлении* вы проводите измерение.
 </BasisVectorViewWidget>
 
-This dual interpretation ("where do old axes land?" via columns vs. "what are my new measurement directions?" via rows) is the same math read two ways. Both are useful. In neural networks, the row view is especially natural: each output neuron computes a **dot product** (multiply matching pairs of numbers together and add them up) with one row of the weight matrix, measuring how much the input aligns with that row's direction.
+Эта двойная интерпретация («куда попадают старые оси?» через столбцы против «каковы мои новые направления измерения?» через строки) — одна и та же математика, прочитанная двумя способами. Оба полезны. В нейросетях особенно естественен взгляд через строки: каждый выходной нейрон вычисляет **скалярное произведение** (перемножает соответствующие пары чисел и складывает результаты) с одной строкой матрицы весов, измеряя, насколько вход сонаправлен с направлением этой строки.
 
-## Changing Dimensions
+## Изменение размерности
 
-So far our matrices have been square, 2&times;2 matrices mapping 2D to 2D. But matrices don't have to be square. A **1&times;2 matrix** takes a 2D point and produces a single number. It *projects* two dimensions down to one.
+До сих пор наши матрицы были квадратными — матрицами 2&times;2, отображающими 2D в 2D. Но матрицы не обязаны быть квадратными. **Матрица 1&times;2** берёт точку на плоскости (2D) и выдаёт одно число. Она *проецирует* два измерения в одно.
 
-This is dimension reduction, and it's everywhere in neural networks. A layer with 768 inputs and 64 outputs is a 64&times;768 matrix. It takes a high-dimensional representation and squishes it down to a smaller one, keeping (hopefully) the important information and discarding the rest.
+Это снижение размерности, и оно встречается в нейросетях повсюду. Слой со 768 входами и 64 выходами — это матрица 64&times;768. Она берёт многомерное представление и сжимает его в меньшее, сохраняя (как мы надеемся) важную информацию и отбрасывая остальное.
 
-Below, you can see 2D points being projected onto a line. Each colored point has a letter so you can track where it lands. Rotate the line and watch the points slide along it.
+Ниже вы можете увидеть, как двумерные точки проецируются на прямую. У каждой цветной точки есть буква, чтобы вы могли отследить, куда она попадает. Поворачивайте прямую и наблюдайте, как точки скользят вдоль неё.
 
 <DimensionProjectionWidget>
-Start with the **Arrow** shape. At **0&deg;** (horizontal line), you're only keeping each point's x-coordinate, and the arrow gets squished onto the x-axis. Switch to **90&deg;** (vertical) and you keep only the y-coordinate. Now try **45&deg;**. You get a mix of both.
+Начните с фигуры **Arrow** (стрелка). При **0&deg;** (горизонтальная линия) вы сохраняете только x-координату каждой точки, и стрелка сплющивается на ось x. Переключитесь на **90&deg;** (вертикальная линия) — и вы сохраняете только y-координату. Теперь попробуйте **45&deg;** — вы получаете смесь обеих.
 
-Some directions preserve the shape's structure better than others. At 0&deg;, points B and C land in almost the same spot. They're "confused." At 45&deg;, all the points spread out more evenly. Finding the direction that preserves the most information is a key idea in data science.
+Одни направления сохраняют структуру фигуры лучше других. При 0&deg; точки B и C попадают почти в одно и то же место — их становится трудно различить. При 45&deg; все точки распределяются более равномерно. Поиск направления, сохраняющего максимум информации, — ключевая идея в науке о данных.
 </DimensionProjectionWidget>
 
-When the matrix has **more rows than columns**, it does the opposite. It *embeds* a lower dimension into a higher one. A 768&times;1 matrix takes a single number and places it into a 768-dimensional space. Neural networks do both: expanding dimensions to create richer representations, then compressing them back down.
+Когда у матрицы **больше строк, чем столбцов**, она делает обратное. Она *вкладывает* (embeds) меньшую размерность в большую. Матрица 768&times;1 берёт одно число и помещает его в 768-мерное пространство. Нейросети делают и то и другое: расширяют размерность, чтобы создавать более богатые представления, а затем сжимают их обратно.
 
-## The Neural Network Connection
+## Связь с нейросетями
 
-A single layer in a neural network does three things in sequence:
+Один слой нейросети последовательно выполняет три действия:
 
-1. **Matrix multiply**: multiply the inputs by a weight matrix (rotate and stretch the space)
-2. **Add bias**: shift everything by a fixed offset (translate the space)
-3. **Apply activation function**: bend the space non-linearly (e.g., clip all negative values to zero (an operation called **ReLU**, a fancy name for a simple idea))
+1. **Умножение матриц**: умножает входы на матрицу весов (поворачивает и растягивает пространство)
+2. **Добавление смещения (bias)**: сдвигает всё на фиксированную величину (переносит пространство)
+3. **Применение функции активации**: нелинейно изгибает пространство (например, обрезает все отрицательные значения до нуля — операция, называемая **ReLU**, мудрёное название для простой идеи)
 
-The matrix part is everything we've been exploring. The bias is a simple shift; it moves the origin. And the activation function is the crucial non-linear ingredient that lets neural networks learn things that pure matrices can't.
+Матричная часть — это всё то, что мы только что исследовали. Смещение — это простой перенос, сдвиг начала координат. А функция активации — решающий нелинейный ингредиент, позволяющий нейросетям учить вещи, недоступные чистым матрицам.
 
-Without activation functions, stacking layers would be pointless: a matrix times a matrix is just another matrix. Two rotations compose into one rotation. But add a non-linear bend between each layer, and suddenly you can build arbitrarily complex transformations.
+Без функций активации накладывать слои друг на друга было бы бессмысленно: матрица, умноженная на матрицу, — это просто ещё одна матрица. Два поворота складываются в один поворот. Но добавьте нелинейный изгиб между каждыми двумя слоями — и вы внезапно сможете строить сколь угодно сложные преобразования.
 
 <NeuronVsMatrixWidget>
-Adjust the weight sliders and watch both views update at the same time. The neuron diagram and the geometric view are showing the **exact same math**, just drawn differently! Try **Rotate 90&deg;**. The neuron weights become [0, &minus;1, 1, 0] and the colored dots spin a quarter turn. Try **Collapse to line**. One output neuron goes dead and the dots all squish onto a single line.
+Двигайте ползунки весов и смотрите, как оба представления обновляются одновременно. Схема нейронов и геометрическое представление показывают **абсолютно одну и ту же математику**, просто нарисованную по-разному! Попробуйте **Rotate 90&deg;**. Веса нейронов становятся [0, &minus;1, 1, 0], а цветные точки поворачиваются на четверть оборота. Попробуйте **Collapse to line** (схлопнуть в линию). Один выходной нейрон «умирает», и все точки сплющиваются на одну прямую.
 </NeuronVsMatrixWidget>
 
-This dual interpretation is profound:
+Эта двойная интерпретация очень глубока:
 
-- In the **neuron view**, we think: *"Each output computes a weighted sum of inputs."*
-- In the **matrix view**, we think: *"The layer rotates and stretches the input space."*
+- В **нейронном представлении** мы думаем: *«Каждый выход вычисляет взвешенную сумму входов»*.
+- В **матричном представлении** мы думаем: *«Слой поворачивает и растягивает пространство входов»*.
 
-Both are true simultaneously. They're just two ways of seeing the same math.
+Оба утверждения верны одновременно. Это просто два способа видеть одну и ту же математику.
 
 <KeyInsight>
-A neural network layer and a matrix transformation are the same thing, drawn differently. When we train a neural network, we're learning the right matrix at each layer: the right geometric transformation to apply to the data. Real neural networks work in hundreds or thousands of dimensions. A single layer in a typical language model transforms a 768-dimensional space, with over half a million matrix entries, but the math is identical to our 2D examples. Just... bigger.
+Слой нейросети и матричное преобразование — это одно и то же, просто по-разному нарисованное. Когда мы обучаем нейросеть, мы подбираем правильную матрицу на каждом слое: правильное геометрическое преобразование для данных. Настоящие нейросети работают в сотнях и тысячах измерений. Один слой в типичной языковой модели преобразует 768-мерное пространство и содержит более полумиллиона элементов матрицы, но математика там точно такая же, как в наших двумерных примерах. Просто... масштабнее.
 </KeyInsight>
 
-## But Wait, We Forgot the Activation Function
+## Постойте, мы забыли функцию активации
 
-In the previous section, we said a neural network layer is a matrix multiplication. That's almost true, but we left out two ingredients. After the matrix transforms the space, the network adds a **bias** (a fixed shift) and then applies an **activation function** to every output value.
+В предыдущем разделе мы сказали, что слой нейросети — это умножение матриц. Это почти правда, но мы опустили два ингредиента. После того как матрица преобразует пространство, сеть добавляет **смещение** (фиксированный сдвиг), а затем применяет **функцию активации** к каждому выходному значению.
 
-Once again we'll be using the **sigmoid** activation function, which squashes every value into the range 0 to 1. The bias shifts the data before the sigmoid acts on it, controlling *where* in the sigmoid's curve each value lands. What do these extra steps look like geometrically? A matrix transformation preserves straight lines. It can rotate, stretch, and shear, but a straight line always stays straight. The sigmoid breaks that rule. It *warps* the space, bending straight edges into curves and crushing everything into a small box.
+Снова воспользуемся функцией активации **сигмоида**, которая сжимает любое значение в диапазон от 0 до 1. Смещение сдвигает данные до того, как на них подействует сигмоида, определяя, *в какую часть* кривой сигмоиды попадёт каждое значение. Как эти дополнительные шаги выглядят геометрически? Матричное преобразование сохраняет прямые линии. Оно может поворачивать, растягивать и сдвигать, но прямая линия всегда остаётся прямой. Сигмоида нарушает это правило. Она *искажает* пространство, изгибая прямые края в кривые и сжимая всё в небольшой квадрат.
 
 <ActivationEffectWidget>
-Start with **Identity**. The arrow looks normal because sigmoid undoes itself when the matrix doesn't change anything. Now try **Stretch 3&times;**. The arrow warps and squashes because the sigmoid clips values far from zero, bending straight edges into curves. **Spin &amp; grow**. A big rotation gets warped into a blob. **Shift up** keeps the matrix at identity but adds a positive bias to the y-output, pushing everything toward the top of the sigmoid's range. **Funhouse** combines skewed weights with uneven biases for an asymmetric distortion. Try switching to **Cat** or **Mona Lisa** to see the warping effect on a real image.
+Начните с **Identity**. Стрелка выглядит нормально, потому что сигмоида почти не меняет форму, когда матрица ничего не преобразует. Теперь попробуйте **Stretch 3&times;** (растяжение 3&times;). Стрелка искривляется и сплющивается, потому что сигмоида обрезает значения, далёкие от нуля, изгибая прямые рёбра в кривые. **Spin &amp; grow** (вращение и рост) — большой поворот искажается в кляксу. **Shift up** (сдвиг вверх) оставляет матрицу единичной, но добавляет положительное смещение к выходу y, подталкивая всё к верхней границе диапазона сигмоиды. **Funhouse** (комната смеха) сочетает перекошенные веса с неравными смещениями для асимметричного искажения. Попробуйте переключиться на **Cat** или **Mona Lisa**, чтобы увидеть эффект искривления на реальном изображении.
 </ActivationEffectWidget>
 
-This is why activation functions matter so much. Without them, every layer would just be another matrix, and stacking matrices just gives you one big matrix. With activation functions bending the space between each layer, the network can fold and warp its input into shapes that no single matrix could produce.
+Вот почему функции активации так важны. Без них каждый слой был бы просто ещё одной матрицей, а стопка матриц даёт лишь одну большую матрицу. С функциями активации, изгибающими пространство между слоями, сеть может складывать и искривлять входные данные в формы, которые не способна породить ни одна одиночная матрица.
 
-## Training Is Geometry
+## Обучение — это геометрия
 
-When you train a neural network, you're searching for the right sequence of geometric transformations. Each layer rotates, stretches, and (with activation functions) bends the input space, gradually reshaping it until the data is arranged in a way that makes the answer obvious.
+Когда вы обучаете нейросеть, вы ищете правильную последовательность геометрических преобразований. Каждый слой поворачивает, растягивает и (благодаря функциям активации) изгибает пространство входов, постепенно перекраивая его до тех пор, пока данные не расположатся так, что ответ станет очевидным.
 
-Imagine data points from two classes tangled together in a spiral. No single straight line can separate them. But a matrix transformation can stretch and rotate the spiral, and an activation function can fold it. Stack enough of these transform-and-fold operations, and you can untangle any pattern into neatly separated clusters.
+Представьте точки данных двух классов, спутанные в спираль. Ни одна прямая линия не сможет их разделить. Но матричное преобразование может растянуть и повернуть спираль, а функция активации может её сложить. Сложите достаточно таких операций «преобразовать и согнуть» — и вы сможете распутать любой узор в аккуратно разделённые кластеры.
 
-That's what training discovers: the right sequence of rotations, stretches, and folds to make the problem simple.
+Именно это открывает обучение: нужную последовательность поворотов, растяжений и сгибов, чтобы сделать задачу простой.
 
-## What's Next
+## Что дальше
 
-We've seen that every neural network layer is a matrix transformation, a geometric reshaping of space. But how does the network actually *find* the right matrices? In future chapters, we'll see how gradient descent rolls downhill through a landscape with millions of dimensions, automatically discovering the transformations that untangle data.
+Мы увидели, что каждый слой нейросети — это матричное преобразование, геометрическая перестройка пространства. Но как сеть на самом деле *находит* правильные матрицы? В следующих главах мы увидим, как градиентный спуск скатывается вниз по ландшафту с миллионами измерений, автоматически открывая преобразования, которые распутывают данные.
 
 <TryItInPyTorch notebook="matrix-math">
-Apply rotation, stretch, and shear matrices to shapes, prove that nn.Linear is just matrix multiplication, compare ReLU and sigmoid, and see why activation functions prevent layers from collapsing.
+Применяйте матрицы поворота, растяжения и сдвига к фигурам, убедитесь, что nn.Linear — это просто матричное умножение, сравните ReLU и сигмоиду и посмотрите, почему функции активации не дают слоям схлопнуться.
 </TryItInPyTorch>

@@ -81,7 +81,7 @@ function WidgetSlot({ children, tryIt, label }: { children: React.ReactNode; try
     <Suspense
       fallback={
         <div className="my-8 flex items-center justify-center rounded-xl border border-dashed border-border p-12 text-sm text-muted">
-          Loading widget...
+          Загрузка виджета...
         </div>
       }
     >
@@ -94,7 +94,7 @@ function WidgetSlot({ children, tryIt, label }: { children: React.ReactNode; try
 
 export function CombinedNumberLineWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <CombinedNumberLine />
     </WidgetSlot>
   );
@@ -102,7 +102,7 @@ export function CombinedNumberLineWidget({ children }: { children?: React.ReactN
 
 export function Simple2DScatterWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <Simple2DScatter />
     </WidgetSlot>
   );
@@ -110,7 +110,7 @@ export function Simple2DScatterWidget({ children }: { children?: React.ReactNode
 
 export function EmbeddingPlaygroundWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <EmbeddingPlayground />
     </WidgetSlot>
   );
@@ -118,7 +118,7 @@ export function EmbeddingPlaygroundWidget({ children }: { children?: React.React
 
 export function WordPairSpectrumWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <WordPairSpectrum />
     </WidgetSlot>
   );
@@ -126,7 +126,7 @@ export function WordPairSpectrumWidget({ children }: { children?: React.ReactNod
 
 export function EmbeddingLayerDiagramWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <EmbeddingLayerDiagram />
     </WidgetSlot>
   );
@@ -134,7 +134,7 @@ export function EmbeddingLayerDiagramWidget({ children }: { children?: React.Rea
 
 export function EmbeddingTrainerWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <EmbeddingTrainer />
     </WidgetSlot>
   );
@@ -150,7 +150,7 @@ export function EmbeddingClassifierWidget({ children }: { children?: React.React
 
 export function EmbeddingArithmeticWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <EmbeddingArithmetic />
     </WidgetSlot>
   );
@@ -158,7 +158,7 @@ export function EmbeddingArithmeticWidget({ children }: { children?: React.React
 
 export function TokenizationPlaygroundWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <TokenizationPlayground />
     </WidgetSlot>
   );

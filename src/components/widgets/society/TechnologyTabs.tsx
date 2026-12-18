@@ -11,7 +11,7 @@ function SideCard({ kind, side }: { kind: "good" | "bad"; side: Side }) {
   return (
     <div className={`rounded-lg border-l-4 p-4 ${isGood ? "border-success bg-success/5" : "border-error bg-error/5"}`}>
       <div className={`text-xs font-bold uppercase tracking-widest ${isGood ? "text-success" : "text-error"}`}>
-        {isGood ? "The good" : "The bad"}
+        {isGood ? "Польза" : "Вред"}
       </div>
       {side.stat && (
         <div className="mt-2">
@@ -34,8 +34,8 @@ export function TechnologyTabs() {
 
   return (
     <WidgetContainer
-      title="The good and the bad"
-      description="Powerful technologies, the good and harm each one brought, and how societies adapted."
+      title="Польза и вред"
+      description="Мощные технологии прошлого: какую пользу и какой ущерб принесла каждая из них и как общество к ним приспособилось."
       onReset={() => setActiveId(technologies[0].id)}
     >
       <WidgetTabs
@@ -53,7 +53,7 @@ export function TechnologyTabs() {
         <SideCard kind="bad" side={tech.bad} />
       </div>
 
-      <div className="mt-5 text-xs font-bold uppercase tracking-widest text-muted">How societies adapted</div>
+      <div className="mt-5 text-xs font-bold uppercase tracking-widest text-muted">Как общество адаптировалось</div>
       <ul className="mt-2 space-y-2">
         {tech.adapted.map((a) => (
           <li key={a.what} className="text-base leading-relaxed text-foreground">

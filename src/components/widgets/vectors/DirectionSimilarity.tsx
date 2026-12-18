@@ -7,6 +7,14 @@ import { WidgetTabs } from "../shared/WidgetTabs";
 // --- Animal data (same as AnimalPropertyExplorer) ---
 
 const PROPERTIES = ["big", "scary", "hairy", "cuddly", "fast", "fat"] as const;
+const PROPERTY_LABELS: Record<(typeof PROPERTIES)[number], string> = {
+  big: "большой",
+  scary: "страшный",
+  hairy: "пушистый",
+  cuddly: "милый",
+  fast: "быстрый",
+  fat: "упитанный",
+};
 
 interface Animal {
   name: string;
@@ -20,15 +28,15 @@ interface Animal {
 }
 
 const ANIMALS: Animal[] = [
-  { name: "Bear",     emoji: "🐻", big: 0.90, scary: 0.85, hairy: 0.80, cuddly: 0.50, fast: 0.40, fat: 0.75 },
-  { name: "Rabbit",   emoji: "🐰", big: 0.10, scary: 0.02, hairy: 0.60, cuddly: 0.95, fast: 0.70, fat: 0.15 },
-  { name: "Shark",    emoji: "🦈", big: 0.80, scary: 0.95, hairy: 0.00, cuddly: 0.00, fast: 0.75, fat: 0.20 },
-  { name: "Mouse",    emoji: "🐭", big: 0.02, scary: 0.05, hairy: 0.30, cuddly: 0.40, fast: 0.60, fat: 0.10 },
-  { name: "Eagle",    emoji: "🦅", big: 0.35, scary: 0.60, hairy: 0.05, cuddly: 0.02, fast: 0.95, fat: 0.05 },
-  { name: "Elephant", emoji: "🐘", big: 0.98, scary: 0.30, hairy: 0.05, cuddly: 0.40, fast: 0.15, fat: 0.95 },
-  { name: "Snake",    emoji: "🐍", big: 0.20, scary: 0.85, hairy: 0.00, cuddly: 0.02, fast: 0.50, fat: 0.05 },
-  { name: "Cat",      emoji: "🐱", big: 0.15, scary: 0.30, hairy: 0.75, cuddly: 0.85, fast: 0.70, fat: 0.25 },
-  { name: "Dog",      emoji: "🐕", big: 0.45, scary: 0.20, hairy: 0.70, cuddly: 0.90, fast: 0.55, fat: 0.45 },
+  { name: "Медведь", emoji: "🐻", big: 0.90, scary: 0.85, hairy: 0.80, cuddly: 0.50, fast: 0.40, fat: 0.75 },
+  { name: "Кролик",  emoji: "🐰", big: 0.10, scary: 0.02, hairy: 0.60, cuddly: 0.95, fast: 0.70, fat: 0.15 },
+  { name: "Акула",   emoji: "🦈", big: 0.80, scary: 0.95, hairy: 0.00, cuddly: 0.00, fast: 0.75, fat: 0.20 },
+  { name: "Мышь",    emoji: "🐭", big: 0.02, scary: 0.05, hairy: 0.30, cuddly: 0.40, fast: 0.60, fat: 0.10 },
+  { name: "Орёл",    emoji: "🦅", big: 0.35, scary: 0.60, hairy: 0.05, cuddly: 0.02, fast: 0.95, fat: 0.05 },
+  { name: "Слон",    emoji: "🐘", big: 0.98, scary: 0.30, hairy: 0.05, cuddly: 0.40, fast: 0.15, fat: 0.95 },
+  { name: "Змея",    emoji: "🐍", big: 0.20, scary: 0.85, hairy: 0.00, cuddly: 0.02, fast: 0.50, fat: 0.05 },
+  { name: "Кот",     emoji: "🐱", big: 0.15, scary: 0.30, hairy: 0.75, cuddly: 0.85, fast: 0.70, fat: 0.25 },
+  { name: "Собака",  emoji: "🐕", big: 0.45, scary: 0.20, hairy: 0.70, cuddly: 0.90, fast: 0.55, fat: 0.45 },
 ];
 
 function animalVec(a: Animal): number[] {
@@ -49,17 +57,17 @@ function vecDot(a: number[], b: number[]): number {
 
 /** Labels for the arrows tab — full -1 to 1 range */
 function directionSimilarityLabel(sim: number): { text: string; color: string } {
-  if (sim > 0.999) return { text: "Identical!", color: "#22c55e" };
-  if (sim > 0.97) return { text: "Almost identical!", color: "#22c55e" };
-  if (sim > 0.9) return { text: "Very similar", color: "#22c55e" };
-  if (sim > 0.75) return { text: "Quite similar", color: "#86efac" };
-  if (sim > 0.5) return { text: "Somewhat similar", color: "#94a3b8" };
-  if (sim > 0.25) return { text: "Not very similar", color: "#94a3b8" };
-  if (sim > -0.25) return { text: "Very different", color: "#f97316" };
-  if (sim > -0.5) return { text: "Opposing", color: "#ef4444" };
-  if (sim > -0.9) return { text: "Quite opposite", color: "#ef4444" };
-  if (sim > -0.97) return { text: "Very opposite", color: "#ef4444" };
-  return { text: "Exactly opposite!", color: "#ef4444" };
+  if (sim > 0.999) return { text: "Идентичны!", color: "#22c55e" };
+  if (sim > 0.97) return { text: "Почти идентичны!", color: "#22c55e" };
+  if (sim > 0.9) return { text: "Очень похожи", color: "#22c55e" };
+  if (sim > 0.75) return { text: "Довольно похожи", color: "#86efac" };
+  if (sim > 0.5) return { text: "Отчасти похожи", color: "#94a3b8" };
+  if (sim > 0.25) return { text: "Мало похожи", color: "#94a3b8" };
+  if (sim > -0.25) return { text: "Совсем разные", color: "#f97316" };
+  if (sim > -0.5) return { text: "Противоположны", color: "#ef4444" };
+  if (sim > -0.9) return { text: "Довольно противоположны", color: "#ef4444" };
+  if (sim > -0.97) return { text: "Очень противоположны", color: "#ef4444" };
+  return { text: "Полностью противоположны!", color: "#ef4444" };
 }
 
 /**
@@ -77,14 +85,14 @@ function directionSimilarityLabel(sim: number): { text: string; color: string } 
  * Rabbit vs Snake 0.31 → Very different
  */
 function animalSimilarityLabel(sim: number): { text: string; color: string } {
-  if (sim > 0.999) return { text: "Identical!", color: "#22c55e" };
-  if (sim > 0.95) return { text: "Very similar", color: "#22c55e" };
-  if (sim > 0.88) return { text: "Quite similar", color: "#86efac" };
-  if (sim > 0.78) return { text: "Somewhat similar", color: "#94a3b8" };
-  if (sim > 0.65) return { text: "A little similar", color: "#94a3b8" };
-  if (sim > 0.5) return { text: "Not very similar", color: "#f97316" };
-  if (sim > 0.38) return { text: "Quite different", color: "#f97316" };
-  return { text: "Very different", color: "#ef4444" };
+  if (sim > 0.999) return { text: "Идентичны!", color: "#22c55e" };
+  if (sim > 0.95) return { text: "Очень похожи", color: "#22c55e" };
+  if (sim > 0.88) return { text: "Довольно похожи", color: "#86efac" };
+  if (sim > 0.78) return { text: "Отчасти похожи", color: "#94a3b8" };
+  if (sim > 0.65) return { text: "Немного похожи", color: "#94a3b8" };
+  if (sim > 0.5) return { text: "Мало похожи", color: "#f97316" };
+  if (sim > 0.38) return { text: "Довольно разные", color: "#f97316" };
+  return { text: "Совсем разные", color: "#ef4444" };
 }
 
 function SimilarityReadout({ similarity, variant = "direction" }: { similarity: number; variant?: "direction" | "animal" }) {
@@ -97,7 +105,7 @@ function SimilarityReadout({ similarity, variant = "direction" }: { similarity: 
         {text}
       </div>
       <div className="font-mono text-sm text-muted mt-1">
-        similarity = {similarity.toFixed(2)}
+        сходство = {similarity.toFixed(2)}
       </div>
     </div>
   );
@@ -304,7 +312,7 @@ function ArrowsTab() {
         <div className="space-y-3" style={{ fontVariantNumeric: "tabular-nums" }}>
           {/* Vectors */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Vectors</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Векторы</div>
             <div className="font-mono text-sm">
               <span className="text-blue-500 font-bold">a</span> = (<span className="text-blue-500">{ax.toFixed(2)}</span>, <span className="text-blue-500">{ay.toFixed(2)}</span>)
             </div>
@@ -315,7 +323,7 @@ function ArrowsTab() {
 
           {/* Multiply & add */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-2">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply matching parts</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Умножаем соответствующие компоненты</div>
             <div className="space-y-1">
               <div className="font-mono text-sm">
                 <span className="text-muted">x:</span>{" "}
@@ -335,7 +343,7 @@ function ArrowsTab() {
               </div>
             </div>
             <div className="border-t border-foreground/10 pt-2">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Add them up</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Складываем результаты</div>
               <div className="font-mono text-sm">
                 {xProduct.toFixed(2)} + {yProduct.toFixed(2)} ={" "}
                 <span className="font-bold" style={{ color: simColor }}>{similarity.toFixed(2)}</span>
@@ -374,7 +382,7 @@ function AnimalCard({ animal, color, label }: { animal: Animal; color: string; l
       </div>
       {PROPERTIES.map((prop, i) => (
         <div key={prop} className="flex items-center gap-2 py-1.5 px-3 border-b border-foreground/5 last:border-b-0 min-h-[28px]">
-          <span className="w-12 text-xs font-medium capitalize text-muted shrink-0">{prop}</span>
+          <span className="w-16 text-xs font-medium text-muted shrink-0">{PROPERTY_LABELS[prop]}</span>
           <PropBar value={vec[i]} color={color} />
         </div>
       ))}
@@ -399,7 +407,7 @@ function ProductColumn({ vecA, vecB, similarity }: { vecA: number[]; vecB: numbe
   return (
     <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] overflow-hidden shrink-0" style={{ maxWidth: "10rem" }}>
       <div className="py-2 px-3 text-sm font-medium text-foreground border-b border-foreground/10 bg-foreground/[0.02]">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Умножение</span>
       </div>
       {PROPERTIES.map((prop, i) => {
         const product = products[i];
@@ -451,7 +459,7 @@ function AnimalsTab() {
       {/* Selectors above their respective cards */}
       <div className="flex gap-2 mb-1.5">
         <div className="flex-1 min-w-0">
-          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-blue-500">Animal A</div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-blue-500">Животное А</div>
           <div className="flex flex-wrap gap-1">
             {ANIMALS.map((a, i) => (
               <button
@@ -469,7 +477,7 @@ function AnimalsTab() {
           </div>
         </div>
         <div className="flex-1 min-w-0">
-          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-amber-500">Animal B</div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-amber-500">Животное Б</div>
           <div className="flex flex-wrap gap-1">
             {ANIMALS.map((a, i) => (
               <button
@@ -490,8 +498,8 @@ function AnimalsTab() {
 
       {/* Cards row — all tops aligned */}
       <div className="flex gap-2 items-start overflow-x-auto">
-        <AnimalCard animal={animalA} color="#3b82f6" label="A" />
-        <AnimalCard animal={animalB} color="#f59e0b" label="B" />
+        <AnimalCard animal={animalA} color="#3b82f6" label="А" />
+        <AnimalCard animal={animalB} color="#f59e0b" label="Б" />
         <ProductColumn vecA={vecA} vecB={vecB} similarity={similarity} />
       </div>
     </>
@@ -501,8 +509,8 @@ function AnimalsTab() {
 // --- Main component ---
 
 const TABS = [
-  { id: "arrows", label: "Arrows" },
-  { id: "animals", label: "Animals" },
+  { id: "arrows", label: "Стрелки" },
+  { id: "animals", label: "Животные" },
 ];
 
 export function DirectionSimilarity() {
@@ -514,8 +522,8 @@ export function DirectionSimilarity() {
 
   return (
     <WidgetContainer
-      title="Direction Similarity"
-      description="How similar are two directions?"
+      title="Сходство направлений"
+      description="Насколько похожи два направления?"
       onReset={handleReset}
     >
       <WidgetTabs

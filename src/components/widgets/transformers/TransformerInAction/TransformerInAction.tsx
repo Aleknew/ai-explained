@@ -57,7 +57,7 @@ export function TransformerInAction() {
   // have to click to see the passage highlight blue as the relevant token.
   const effectiveFocalIndex = useMemo(() => {
     if (selectedLayerId === "Predict") {
-      const blueIdx = data.tokens.findIndex((t) => t.token === "blue");
+      const blueIdx = data.tokens.findIndex((t) => t.token === "голубую");
       if (blueIdx >= 0) return blueIdx;
     }
     return focalTokenIndex;
@@ -122,19 +122,19 @@ export function TransformerInAction() {
     if (nextLayer) handleSelectLayer(nextLayer.id);
   }, [nextLayer, handleSelectLayer]);
 
-  const predictionSlotToken = "blue";
+  const predictionSlotToken = "голубую";
   const predictionFinalRep = data.tokens[data.tokens.length - 1].reps.L5;
 
   const clickableOverride = useMemo(() => {
     if (selectedLayerId !== "Predict") return null;
-    const blueIndex = data.tokens.findIndex((t) => t.token === "blue");
+    const blueIndex = data.tokens.findIndex((t) => t.token === "голубую");
     return blueIndex >= 0 ? [blueIndex] : null;
   }, [data.tokens, selectedLayerId]);
 
   return (
     <WidgetContainer
-      title="A Transformer In Action"
-      description="Watch this sentence flow through five transformer layers. Tap a layer to see each token's representation there; tap a word to see what the layer's head did to it."
+      title="Трансформер в действии"
+      description="Проследите, как это предложение проходит через пять слоёв трансформера. Нажмите на слой, чтобы увидеть представление каждого токена; нажмите на слово, чтобы увидеть, что с ним сделала голова внимания."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-4 sm:p-4">
@@ -181,22 +181,21 @@ export function TransformerInAction() {
           />
         ) : (
           <div className="rounded-lg border border-dashed border-border bg-foreground/[0.03] p-6 text-center text-sm italic text-muted">
-            Tap a word in the passage above to inspect it.
+            Нажмите на слово в предложении выше, чтобы изучить его.
           </div>
         )}
 
         {selectedLayer && (
           <div className="rounded-lg border-l-4 border-blue-400 bg-blue-50 px-4 py-3 text-base text-foreground/80 dark:bg-blue-900/20">
             <div className="mb-1 text-xs font-medium uppercase tracking-wider text-blue-900 dark:text-blue-300">
-              About this layer
+              Об этом слое
             </div>
             <div>{selectedLayer.description}</div>
           </div>
         )}
 
         <div className="rounded border border-border/60 bg-foreground/[0.03] p-3 text-xs italic text-muted">
-          Real transformers use dozens of narrow heads per layer. We&apos;re showing the five that do the visible
-          work for this sentence. Other heads exist but don&apos;t contribute here.
+          В реальных трансформерах на каждом слое работают десятки специализированных голов внимания. Здесь мы показываем пять, которые выполняют основную работу для этого предложения. Остальные головы тоже есть, но в этом примере они не участвуют.
         </div>
 
         {nextLayer && (
@@ -206,7 +205,7 @@ export function TransformerInAction() {
               onClick={handleNextLayer}
               className="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-dark"
             >
-              Next layer →
+              Следующий слой →
             </button>
           </div>
         )}

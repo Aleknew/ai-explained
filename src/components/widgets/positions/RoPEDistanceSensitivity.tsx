@@ -15,9 +15,9 @@ interface Pair {
 }
 
 const PAIRS: Pair[] = [
-  { label: "Fast pair", speed: 30, color: "#ef4444" },   // red
-  { label: "Medium pair", speed: 10, color: "#f59e0b" }, // amber
-  { label: "Slow pair", speed: 2, color: "#3b82f6" },    // blue
+  { label: "Быстрая пара", speed: 30, color: "#ef4444" },   // red
+  { label: "Средняя пара", speed: 10, color: "#f59e0b" }, // amber
+  { label: "Медленная пара", speed: 2, color: "#3b82f6" },    // blue
 ];
 
 const DISTANCES = [1, 2, 3, 5, 10, 20];
@@ -179,8 +179,8 @@ export function RoPEDistanceSensitivity() {
 
   return (
     <WidgetContainer
-      title="Per-Query Distance Sensitivity"
-      description="Different query vectors can have different attention-vs-distance curves depending on which dimension pairs carry the signal"
+      title="Чувствительность к расстоянию для разных запросов"
+      description="Разные векторы запросов могут иметь разные кривые зависимости внимания от расстояния — в зависимости от того, какие пары измерений несут сигнал"
       onReset={handleReset}
     >
       <div className="flex flex-col gap-4">
@@ -194,7 +194,7 @@ export function RoPEDistanceSensitivity() {
                 : "border border-border text-muted hover:text-foreground"
             }`}
           >
-            Distance-sensitive
+            Чувствителен к расстоянию
           </button>
           <button
             onClick={() => handlePreset("insensitive")}
@@ -204,7 +204,7 @@ export function RoPEDistanceSensitivity() {
                 : "border border-border text-muted hover:text-foreground"
             }`}
           >
-            Distance-insensitive
+            Нечувствителен к расстоянию
           </button>
         </div>
 
@@ -222,7 +222,7 @@ export function RoPEDistanceSensitivity() {
                     <span>
                       {pair.label}{" "}
                       <span className="text-[10px] text-muted">
-                        ({pair.speed}°/pos)
+                        ({pair.speed}°/поз.)
                       </span>
                     </span>
                   }
@@ -245,7 +245,7 @@ export function RoPEDistanceSensitivity() {
               <MiniCircleSVG pair={pair} distance={5} />
               <span className="text-[10px] text-muted">
                 <span style={{ color: pair.color }}>{pair.label}</span>
-                {" at d=5"}
+                {" при d=5"}
               </span>
             </div>
           ))}
@@ -360,7 +360,7 @@ export function RoPEDistanceSensitivity() {
               fill="currentColor"
               opacity={0.4}
             >
-              Distance (positions apart)
+              Расстояние (в позициях)
             </text>
           </svg>
         </div>
@@ -369,30 +369,30 @@ export function RoPEDistanceSensitivity() {
         <div className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground">
           {preset === "sensitive" ? (
             <>
-              Signal concentrated in the <strong style={{ color: PAIRS[0].color }}>fast-rotating pair</strong> — attention drops off sharply with distance. This query strongly prefers nearby tokens.
+              Сигнал сосредоточен в <strong style={{ color: PAIRS[0].color }}>быстро вращающейся паре</strong> — внимание резко падает с расстоянием. Такой запрос предпочитает ближайшие токены.
             </>
           ) : preset === "insensitive" ? (
             <>
-              Signal concentrated in the <strong style={{ color: PAIRS[2].color }}>slow-rotating pair</strong> — attention barely changes with distance. This query attends broadly across the whole context.
+              Сигнал сосредоточен в <strong style={{ color: PAIRS[2].color }}>медленно вращающейся паре</strong> — внимание почти не меняется с расстоянием. Такой запрос смотрит широко на весь контекст.
             </>
           ) : (
             <>
               {pairWeights[dominantIdx] > 0.3 ? (
                 <>
-                  Signal is strongest in the{" "}
+                  Сигнал сильнее всего в{" "}
                   <strong style={{ color: PAIRS[dominantIdx].color }}>
                     {PAIRS[dominantIdx].label.toLowerCase()}
                   </strong>{" "}
-                  ({PAIRS[dominantIdx].speed}°/pos).{" "}
+                  ({PAIRS[dominantIdx].speed}°/поз.).{" "}
                   {dominantIdx === 0
-                    ? "Faster rotation means attention drops off more quickly with distance — this query prefers nearby tokens."
+                    ? "Более быстрое вращение означает более быстрый спад внимания с расстоянием — этот запрос предпочитает ближайшие токены."
                     : dominantIdx === 2
-                      ? "Slower rotation means the angle difference grows slowly — this query attends more uniformly across positions."
-                      : "A moderate rotation speed gives a balanced falloff — this query has a mild preference for nearby tokens."}
+                      ? "Более медленное вращение означает, что разница углов растёт медленно — этот запрос распределяет внимание равномернее по позициям."
+                      : "Умеренная скорость вращения даёт сбалансированный спад — у этого запроса лёгкое предпочтение к ближайшим токенам."}
                 </>
               ) : (
                 <>
-                  All pair weights are low — the overall signal is weak, so attention is spread relatively evenly across distances.
+                  Веса всех пар малы — общий сигнал слабый, поэтому внимание распределяется по расстояниям довольно равномерно.
                 </>
               )}
             </>

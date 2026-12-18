@@ -20,22 +20,22 @@ interface Entry {
 // Exact parameter counts for GPT-5, Gemini, and Claude are not disclosed,
 // so we show estimated ranges based on public reporting.
 const DATA: Entry[] = [
-  { label: "C. elegans (worm)", count: 7_600, type: "bio" },
-  { label: "Fruit fly", count: 50_000_000, type: "bio" },
-  { label: "Honeybee", count: 1_000_000_000, type: "bio" },
-  { label: "Mouse", count: 1_000_000_000_000, type: "bio" },
+  { label: "C. elegans (червь)", count: 7_600, type: "bio" },
+  { label: "Плодовая мушка", count: 50_000_000, type: "bio" },
+  { label: "Медоносная пчела", count: 1_000_000_000, type: "bio" },
+  { label: "Мышь", count: 1_000_000_000_000, type: "bio" },
   { label: "GPT-3 (2020)", count: 175_000_000_000, type: "ai" },
-  { label: "GPT-5 (2025, est.)", count: 2_000_000_000_000, type: "ai" },
-  { label: "Human brain", count: 100_000_000_000_000, type: "bio" },
-  { label: "Elephant", count: 300_000_000_000_000, type: "bio" },
-  { label: "Sperm whale", count: 500_000_000_000_000, type: "bio" },
+  { label: "GPT-5 (2025, оценка)", count: 2_000_000_000_000, type: "ai" },
+  { label: "Мозг человека", count: 100_000_000_000_000, type: "bio" },
+  { label: "Слон", count: 300_000_000_000_000, type: "bio" },
+  { label: "Кашалот", count: 500_000_000_000_000, type: "bio" },
 ];
 
 function formatCount(n: number): string {
-  if (n >= 1_000_000_000_000) return `${(n / 1_000_000_000_000).toFixed(n >= 10_000_000_000_000 ? 0 : 1)}T`;
-  if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(0)}B`;
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(0)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
+  if (n >= 1_000_000_000_000) return `${(n / 1_000_000_000_000).toFixed(n >= 10_000_000_000_000 ? 0 : 1)} трлн`;
+  if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(0)} млрд`;
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(0)} млн`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(1)} тыс.`;
   return String(n);
 }
 
@@ -63,8 +63,8 @@ export function NeuronScaleComparison() {
 
   return (
     <WidgetContainer
-      title="How Big Are Neural Networks?"
-      description="Comparing brains and AI models by number of connections"
+      title="Насколько велики нейросети?"
+      description="Сравнение мозга и ИИ-моделей по количеству связей"
     >
       <svg ref={svgRef} viewBox={`0 0 ${svgW} ${totalH}`} className="w-full max-w-[600px]">
         {DATA.map((entry, i) => {
@@ -122,13 +122,13 @@ export function NeuronScaleComparison() {
         {/* Legend */}
         <g transform={`translate(${LABEL_W}, ${totalH - 16 - (squeezed ? legendRowH : 0)})`}>
           <rect x={0} y={0} width={10} height={10} rx={2} fill="#3b82f6" opacity={0.8} />
-          <text x={14} y={9} fontSize={legendPx * scale} className="fill-muted">Biological synapses</text>
+          <text x={14} y={9} fontSize={legendPx * scale} className="fill-muted">Биологические синапсы</text>
           <rect x={squeezed ? 0 : 140} y={squeezed ? legendRowH : 0} width={10} height={10} rx={2} fill="#f59e0b" opacity={0.8} />
-          <text x={squeezed ? 14 : 154} y={squeezed ? legendRowH + 9 : 9} fontSize={legendPx * scale} className="fill-muted">AI parameters (weights)</text>
+          <text x={squeezed ? 14 : 154} y={squeezed ? legendRowH + 9 : 9} fontSize={legendPx * scale} className="fill-muted">Параметры ИИ (веса)</text>
         </g>
       </svg>
       <div className="mt-2 text-[10px] text-muted leading-relaxed">
-        Connections: synapses for brains, parameters for AI. Scale is logarithmic — each step is 10× larger.
+        Связи: синапсы для мозга, параметры для ИИ. Шкала логарифмическая — каждый шаг в 10 раз больше.
       </div>
     </WidgetContainer>
   );

@@ -105,8 +105,8 @@ function DomainTab({ domain }: { domain: VectorDomain }) {
 
       <p className="mb-4 text-xs text-muted">
         {itemB
-          ? "Comparing two items. Green bars are similar, red bars are different."
-          : "Tap a second item to compare their vectors."}
+          ? "Сравнение двух объектов. Зелёные полосы — похожие признаки, красные — разные."
+          : "Нажмите на второй объект, чтобы сравнить их векторы."}
       </p>
 
       {/* Cards */}
@@ -176,8 +176,8 @@ export function VectorPropertyExplorer() {
 
   return (
     <WidgetContainer
-      title="Describing Things with Vectors"
-      description="Each thing is described by a list of numbers — a vector"
+      title="Описание объектов векторами"
+      description="Каждый объект описывается списком чисел — вектором"
       onReset={handleReset}
     >
       <WidgetTabs

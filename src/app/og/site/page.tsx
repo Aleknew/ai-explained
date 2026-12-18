@@ -46,19 +46,19 @@ export default function SiteOgPage() {
             fontSize: 32,
           }}
         >
-          AI
+          ИИ
         </div>
       </div>
       <div
         style={{
-          fontSize: 88,
+          fontSize: 80,
           fontWeight: 700,
           lineHeight: 1.05,
           letterSpacing: "-0.02em",
           maxWidth: 1000,
         }}
       >
-        Learn AI Layer by Layer
+        Изучаем ИИ слой за слоем
       </div>
       <div
         style={{
@@ -70,7 +70,7 @@ export default function SiteOgPage() {
           maxWidth: 900,
         }}
       >
-        An interactive guide to understanding AI from first principles
+        Интерактивный путеводитель по устройству ИИ с самых основ
       </div>
     </div>
   );

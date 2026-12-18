@@ -1,17 +1,17 @@
 ---
-term: reasoning
-aliases: [reasoning model, reasoning models, thinking tokens, reasoning tokens]
+term: рассуждение
+aliases: [рассуждения, рассуждений, рассуждению, рассуждениям, рассуждением, рассуждениями, рассуждении, рассуждениях, модель с рассуждением, модели с рассуждением, токены рассуждения, reasoning]
 firstAppearance: reasoning
 ---
 
-**Reasoning** is a model writing out its working before it answers, in tokens the app usually hides from you.
+**Рассуждение** — это процесс, при котором модель прописывает ход своих мыслей перед ответом в виде токенов, которые приложение обычно скрывает от вас.
 
-Nothing about the model changes to do this. The thinking is predicted one token at a time exactly like the answer, and the model reads it back as it goes, so its own output becomes its rough paper. A model trained to do this is called a *reasoning model*.
+В самой модели ради этого ничего не меняется. Размышления предсказываются по одному токену за раз точно так же, как и сам ответ, а модель перечитывает их по ходу дела, так что её собственный вывод становится её черновиком. Модель, обученная так делать, называется *моделью с рассуждением* (reasoning model).
 
-Questions where thinking first changes the answer:
+Вопросы, где предварительное обдумывание меняет ответ:
 
-- **A bat and a ball cost $1.10, and the bat costs $1.00 more than the ball** — answer immediately and you say 10 cents, like most people. Check it and you get 5 cents.
-- **How many r's in "strawberry"** — the model has to spell the word out before it can count.
-- **Scaling a recipe** — the rice doubles, but the cooking time does not, and spotting that takes a second thought.
+- **Бита и мяч вместе стоят 1,10 доллара, причём бита дороже мяча на 1,00 доллар** — ответьте сразу, и вы скажете 10 центов, как большинство людей. Проверьте расчётом — и получите 5 центов.
+- **Сколько букв «р» в слове «перераспределение»** — модели нужно буквально прописать слово по буквам, прежде чем она сможет сосчитать.
+- **Масштабирование рецепта** — количество риса удваивается, а время варки — нет, и чтобы заметить это, нужна вторая мысль.
 
-Reasoning models came from training with answers a computer could check automatically, which meant good reasoning could be rewarded without anyone having to define what good reasoning looks like.
+Модели с рассуждением появились благодаря обучению на задачах, ответы на которые компьютер мог проверять автоматически — это позволило вознаграждать качественные рассуждения без необходимости заранее формулировать, как именно выглядит «хорошее рассуждение».

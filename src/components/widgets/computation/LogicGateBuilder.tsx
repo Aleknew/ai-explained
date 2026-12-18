@@ -22,27 +22,27 @@ const GATE_FN: Record<GateType, (a: number, b: number) => number> = {
 
 const CHALLENGES = [
   {
-    name: "AND from NAND",
+    name: "AND из NAND",
     target: [0, 0, 0, 1],
-    hint: "NAND(A,B) gives the opposite of AND. How do you flip a bit?",
+    hint: "NAND(A,B) даёт противоположность AND. Как инвертировать бит?",
     nandOnly: true,
   },
   {
-    name: "OR from NAND",
+    name: "OR из NAND",
     target: [0, 1, 1, 1],
-    hint: "NOT(A) = NAND(A,A). DeMorgan: OR(A,B) = NAND(NOT(A), NOT(B))",
+    hint: "NOT(A) = NAND(A,A). Закон де Моргана: OR(A,B) = NAND(NOT(A), NOT(B))",
     nandOnly: true,
   },
   {
-    name: "XOR from NAND",
+    name: "XOR из NAND",
     target: [0, 1, 1, 0],
-    hint: "XOR needs 4 NAND gates. Think about what makes XOR special.",
+    hint: "Для XOR нужно 4 вентиля NAND. Подумайте, что делает XOR особенным.",
     nandOnly: true,
   },
   {
-    name: "NOT from NAND",
+    name: "NOT из NAND",
     target: [1, 1, 0, 0], // NOT(A), ignoring B
-    hint: "NAND(A,A) = NOT(A). Feed the same input to both.",
+    hint: "NAND(A,A) = NOT(A). Подайте один и тот же вход на оба контакта.",
     nandOnly: true,
   },
 ];
@@ -208,8 +208,8 @@ export function LogicGateBuilder() {
 
   return (
     <WidgetContainer
-      title="Logic Gate Builder"
-      description="Wire together gates from NAND. Challenge: build AND, OR, XOR using only NAND gates."
+      title="Конструктор логических вентилей"
+      description="Соединяйте вентили из NAND. Задача: постройте AND, OR и XOR, используя только вентили NAND."
       onReset={handleReset}
     >
       <div className="grid gap-6 lg:grid-cols-3">
@@ -240,7 +240,7 @@ export function LogicGateBuilder() {
 
           <div>
             <p className="mb-1.5 text-xs font-medium text-muted">
-              Add gate:
+              Добавить вентиль:
             </p>
             <div className="flex flex-wrap gap-1.5">
               {(["NAND", "AND", "OR", "NOT", "XOR"] as GateType[]).map(
@@ -259,7 +259,7 @@ export function LogicGateBuilder() {
 
           <div className="rounded-lg bg-surface p-3">
             <p className="font-mono text-sm">
-              Final output:{" "}
+              Итоговый выход:{" "}
               <span className="font-bold">
                 {gates.length > 0 ? finalOutput : "—"}
               </span>
@@ -269,14 +269,14 @@ export function LogicGateBuilder() {
           {/* Truth table */}
           <div>
             <p className="mb-1.5 text-xs font-medium text-muted">
-              Circuit truth table:
+              Таблица истинности схемы:
             </p>
             <table className="w-full text-center text-xs">
               <thead>
                 <tr className="border-b border-border">
                   <th className="px-2 py-1 font-semibold text-muted">A</th>
                   <th className="px-2 py-1 font-semibold text-muted">B</th>
-                  <th className="px-2 py-1 font-semibold text-muted">Out</th>
+                  <th className="px-2 py-1 font-semibold text-muted">Выход</th>
                 </tr>
               </thead>
               <tbody>
@@ -302,12 +302,12 @@ export function LogicGateBuilder() {
         {/* Gate canvas */}
         <div className="space-y-2">
           <p className="text-xs font-medium text-muted">
-            Circuit ({gates.length} gate{gates.length !== 1 && "s"}):
+            Схема (вентилей: {gates.length}):
           </p>
           {gates.length === 0 ? (
             <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-border">
               <p className="text-xs text-muted">
-                Add gates using the buttons on the left
+                Добавьте вентили кнопками слева
               </p>
             </div>
           ) : (
@@ -333,7 +333,7 @@ export function LogicGateBuilder() {
         {/* Challenges */}
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Challenges (NAND only)
+            Задания (только NAND)
           </p>
           {CHALLENGES.map((ch) => {
             const solved =
@@ -356,7 +356,7 @@ export function LogicGateBuilder() {
                   <span className="font-medium">{ch.name}</span>
                 </div>
                 <p className="mt-0.5 pl-5 text-[10px] text-muted">
-                  Target: [{ch.target.join(", ")}]
+                  Цель: [{ch.target.join(", ")}]
                 </p>
                 {!solved && (
                   <p className="mt-1 pl-5 text-[10px] italic text-muted">
@@ -369,12 +369,12 @@ export function LogicGateBuilder() {
 
           <div className="mt-4 rounded-lg bg-accent/5 p-3">
             <p className="text-xs leading-relaxed text-foreground/70">
-              <strong>Why NAND matters:</strong> Any boolean function can be
-              built from NAND gates alone. This means one simple component —
-              repeated and wired differently — can compute{" "}
-              <em>anything</em>. Sound familiar? That&apos;s exactly what a
-              neural network does: many copies of one simple unit (the neuron),
-              wired together.
+              <strong>Почему важен NAND:</strong> Любую булеву функцию можно
+              построить из одних только вентилей NAND. Это значит, что один
+              простой компонент — повторяемый и по-разному соединённый —
+              способен вычислить <em>что угодно</em>. Звучит знакомо? Именно так
+              работает нейросеть: множество копий одного простого элемента
+              (нейрона), соединённых вместе.
             </p>
           </div>
         </div>

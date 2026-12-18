@@ -5,21 +5,21 @@ import { ArtFrame, keyframes } from "./ArtFrame";
 const PERIOD_MS = 8000;
 
 const CLUSTERS = [
-  { label: "animals", cx: 74, cy: 64, rx: 58, ry: 40 },
-  { label: "fruit", cx: 246, cy: 58, rx: 58, ry: 38 },
-  { label: "vehicles", cx: 166, cy: 136, rx: 62, ry: 34 },
+  { label: "животные", cx: 74, cy: 64, rx: 58, ry: 40 },
+  { label: "фрукты", cx: 246, cy: 58, rx: 58, ry: 38 },
+  { label: "транспорт", cx: 166, cy: 136, rx: 62, ry: 34 },
 ];
 
 const WORDS = [
-  { word: "cat", cluster: 0, dx: -22, dy: -10, sx: 214, sy: 140 },
-  { word: "dog", cluster: 0, dx: 20, dy: -4, sx: 40, sy: 150 },
-  { word: "horse", cluster: 0, dx: -4, dy: 18, sx: 270, sy: 100 },
-  { word: "apple", cluster: 1, dx: -20, dy: -8, sx: 120, sy: 36 },
-  { word: "banana", cluster: 1, dx: 18, dy: 6, sx: 60, sy: 104 },
-  { word: "cherry", cluster: 1, dx: -10, dy: 22, sx: 176, sy: 82 },
-  { word: "car", cluster: 2, dx: -32, dy: -2, sx: 286, sy: 30 },
-  { word: "bus", cluster: 2, dx: 4, dy: 12, sx: 100, sy: 72 },
-  { word: "bike", cluster: 2, dx: 34, dy: -4, sx: 230, sy: 160 },
+  { word: "кот", cluster: 0, dx: -22, dy: -10, sx: 214, sy: 140 },
+  { word: "пёс", cluster: 0, dx: 20, dy: -4, sx: 40, sy: 150 },
+  { word: "конь", cluster: 0, dx: -4, dy: 18, sx: 270, sy: 100 },
+  { word: "яблоко", cluster: 1, dx: -20, dy: -8, sx: 120, sy: 36 },
+  { word: "банан", cluster: 1, dx: 18, dy: 6, sx: 60, sy: 104 },
+  { word: "вишня", cluster: 1, dx: -10, dy: 22, sx: 176, sy: 82 },
+  { word: "авто", cluster: 2, dx: -32, dy: -2, sx: 286, sy: 30 },
+  { word: "автобус", cluster: 2, dx: 4, dy: 12, sx: 100, sy: 72 },
+  { word: "велик", cluster: 2, dx: 34, dy: -4, sx: 230, sy: 160 },
 ];
 
 const words = WORDS.map((w) => ({
@@ -59,7 +59,7 @@ export function EmbeddingsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="ea"
       css={css}
-      label="Scattered words drifting into clusters of animals, fruit, and vehicles"
+      label="Разбросанные слова собираются в кластеры: животные, фрукты и транспорт"
     >
       {CLUSTERS.map((c) => (
         <g key={c.label} className="ea-halo">

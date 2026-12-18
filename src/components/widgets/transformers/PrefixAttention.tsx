@@ -7,19 +7,19 @@ type MaskMode = "causal" | "prefix";
 
 const EXAMPLES = [
   {
-    label: "Story prompt",
-    prompt: ["Once", "upon", "a", "time"],
-    generated: ["there", "was", "a", "cat"],
+    label: "Начало истории",
+    prompt: ["Давным", "давно", "жила", "была"],
+    generated: ["одна", "маленькая", "рыжая", "кошка"],
   },
   {
-    label: "Question",
-    prompt: ["What", "is", "the", "capital", "of"],
-    generated: ["France", "?", "Paris"],
+    label: "Вопрос",
+    prompt: ["Какой", "город", "столица", "страны", "Франции"],
+    generated: ["?", "Это", "Париж"],
   },
   {
-    label: "Instruction",
-    prompt: ["Write", "a", "poem", "about"],
-    generated: ["the", "sea", "and", "stars"],
+    label: "Инструкция",
+    prompt: ["Напиши", "короткий", "стих", "про"],
+    generated: ["синее", "море", "и", "звёзды"],
   },
 ];
 
@@ -63,8 +63,8 @@ export function PrefixAttention() {
 
   return (
     <WidgetContainer
-      title="Prefix Attention"
-      description="Compare causal-only vs prefix attention — prompt words can see each other"
+      title="Префиксное внимание (Prefix Attention)"
+      description="Сравните чисто каузальное и префиксное внимание — слова промпта видят друг друга"
       onReset={handleReset}
     >
       {/* Example selector */}
@@ -100,7 +100,7 @@ export function PrefixAttention() {
               : "bg-surface text-muted hover:text-foreground"
           }`}
         >
-          Causal only (triangle)
+          Только каузальное (треугольник)
         </button>
         <button
           onClick={() => {
@@ -113,14 +113,14 @@ export function PrefixAttention() {
               : "bg-surface text-muted hover:text-foreground"
           }`}
         >
-          Prefix attention (square + triangle)
+          Префиксное внимание (квадрат + треугольник)
         </button>
       </div>
 
       {/* Word display */}
       <div className="mb-4">
         <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-          Click a word to see what it can attend to
+          Нажмите на слово, чтобы увидеть, на что оно может смотреть
         </div>
         <div className="flex flex-wrap gap-1.5">
           {allWords.map((word, i) => {
@@ -148,7 +148,7 @@ export function PrefixAttention() {
                   className="ml-1 text-[8px] font-normal"
                   style={{ color: isPrompt ? PROMPT_COLOR : GEN_COLOR }}
                 >
-                  {isPrompt ? "prompt" : "gen"}
+                  {isPrompt ? "промпт" : "ген."}
                 </span>
               </button>
             );
@@ -159,11 +159,11 @@ export function PrefixAttention() {
             <span className="font-semibold text-accent">
               &ldquo;{allWords[selectedWord]}&rdquo;
             </span>{" "}
-            ({isPromptWord(selectedWord) ? "prompt" : "generated"}) can see{" "}
-            <strong>{visibleCount}</strong> of {n} words
+            ({isPromptWord(selectedWord) ? "промпт" : "сгенерировано"}) видит{" "}
+            <strong>{visibleCount}</strong> из {n} слов
             {mode === "prefix" && isPromptWord(selectedWord) && (
               <span className="ml-1 text-blue-400">
-                — full visibility within the prompt!
+                — полный обзор внутри промпта!
               </span>
             )}
           </div>
@@ -180,14 +180,14 @@ export function PrefixAttention() {
                 className="inline-block h-2.5 w-2.5 rounded"
                 style={{ backgroundColor: PROMPT_COLOR }}
               />
-              Prompt
+              Промпт
             </span>
             <span className="flex items-center gap-1">
               <span
                 className="inline-block h-2.5 w-2.5 rounded"
                 style={{ backgroundColor: GEN_COLOR }}
               />
-              Generated
+              Сгенерировано
             </span>
           </div>
 
@@ -286,18 +286,17 @@ export function PrefixAttention() {
       <div className="mt-3 rounded-md border border-border bg-surface/50 px-3 py-2 text-xs text-muted">
         {mode === "causal" ? (
           <>
-            <strong>Causal only:</strong> Pure triangle mask. Even prompt words
-            are restricted — &ldquo;upon&rdquo; can&apos;t see &ldquo;time&rdquo; even
-            though both are in the input you typed. This is simpler but wastes
-            information.
+            <strong>Только каузальное:</strong> Чистая треугольная маска. Даже слова промпта
+            ограничены — второе слово не видит четвёртое, хотя оба уже введены
+            пользователем. Это проще, но теряет часть информации.
           </>
         ) : (
           <>
-            <strong>Prefix attention:</strong> The prompt block (blue) has{" "}
-            <strong>full attention</strong> — every prompt word can see every
-            other prompt word. Generated words (green) can see the full prompt
-            plus earlier generated words. The shape is a filled square
-            (prompt) with a triangle (generation) extending below.
+            <strong>Префиксное внимание:</strong> Блок промпта (синий) имеет{" "}
+            <strong>полное внимание</strong> — каждое слово промпта видит все
+            остальные слова промпта. Сгенерированные слова (зелёные) видят весь промпт
+            и предыдущие сгенерированные слова. Получается заполненный квадрат
+            (промпт) с треугольником (генерация) внизу.
           </>
         )}
       </div>

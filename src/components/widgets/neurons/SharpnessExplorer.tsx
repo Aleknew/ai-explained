@@ -44,14 +44,14 @@ export function SharpnessExplorer() {
 
   return (
     <WidgetContainer
-      title="Sharp vs. Smooth"
-      description="Scaling all weights and bias together controls how sharp the transition is."
+      title="Резкость и плавность"
+      description="Совместное масштабирование всех весов и смещения управляет резкостью перехода."
       onReset={reset}
     >
       <div className="flex flex-col gap-4">
         {/* Sharpness slider */}
         <div className="flex items-center gap-3">
-          <span className="text-[11px] font-bold text-foreground shrink-0">Sharpness</span>
+          <span className="text-[11px] font-bold text-foreground shrink-0">Резкость</span>
           <input
             type="range"
             min={0.2}
@@ -68,7 +68,7 @@ export function SharpnessExplorer() {
         <div className="flex justify-center">
           <div className="w-full" style={{ maxWidth: CURVE_W + 2 }}>
             <div className="text-[11px] font-medium text-muted mb-1">
-              sigmoid(input) &mdash; weight={w1d.toFixed(1)}, bias={b1d.toFixed(1)}
+              sigmoid(вход) &mdash; вес={w1d.toFixed(1)}, смещение={b1d.toFixed(1)}
             </div>
             {/* Border on a wrapper (2px wider, above), so the SVG's own width is
                 exactly its drawing width and its text-size scaling comes out right. */}
@@ -88,7 +88,7 @@ export function SharpnessExplorer() {
                 <text x={padX} y={xTickY} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">0</text>
                 <text x={padX + plotW * 0.5} y={xTickY} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">0.5</text>
                 <text x={padX + plotW} y={xTickY} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">1</text>
-                <text x={padX + plotW / 2} y={CURVE_H - 2} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">input</text>
+                <text x={padX + plotW / 2} y={CURVE_H - 2} textAnchor="middle" fontSize={fontSize(9)} className="fill-muted">вход</text>
                 {/* Curve */}
                 <polyline
                   points={curvePoints.join(" ")}

@@ -40,142 +40,142 @@ export interface MemoryScenario {
 
 const memorySkill: MemoryTurn = {
   role: "system",
-  text: `If the human tells you something that will matter in later conversations, save it with save_memory(note). Before answering anything that might depend on what they have told you before, check with search_memory(query).
+  text: `Если человек сообщает что-то, что пригодится в будущих диалогах, сохрани это с помощью save_memory(note). Прежде чем отвечать на то, что может зависеть от сказанного ранее, проверь через search_memory(query).
 
-  save_memory(note)     keep a short note
-  search_memory(query)  look for notes saved earlier
+  save_memory(note)     сохранить короткую заметку
+  search_memory(query)  найти заметки, сохранённые ранее
 
-  [the other tools and skills, left out here]
+  [остальные инструменты и навыки здесь опущены]
 `,
 };
 
 export const memoryScenarios: MemoryScenario[] = [
   {
     id: "preference",
-    label: "Something you mentioned once",
+    label: "То, что вы упомянули однажды",
     conversations: [
       {
-        when: "Tuesday",
+        when: "Вторник",
         turns: [
           memorySkill,
           {
             role: "user",
-            text: "Can you help me sort out the Lisbon trip? One thing: I'm useless before nine, so nothing that leaves early.",
+            text: "Поможешь спланировать поездку в Лиссабон? Только учти: до девяти утра я никакой, так что никаких ранних вылетов.",
           },
           {
             role: "memory-search",
-            text: 'search_memory("travel, flights, preferences")',
+            text: 'search_memory("поездки, перелёты, предпочтения")',
           },
-          { role: "memory-result", text: "Nothing saved matching that." },
+          { role: "memory-result", text: "Подходящих записей не найдено." },
           {
             role: "memory-write",
-            text: 'save_memory("Does not want flights departing before 09:00.")',
+            text: 'save_memory("Не хочет вылетать раньше 09:00.")',
           },
-          { role: "memory-result", text: "Saved." },
+          { role: "memory-result", text: "Сохранено." },
           {
             role: "tool-call",
-            tool: "Flight search",
-            text: 'search_flights(from="Bristol", to="Lisbon", when="Thursday")',
+            tool: "Поиск авиабилетов",
+            text: 'search_flights(from="Бристоль", to="Лиссабон", when="четверг")',
           },
           {
             role: "tool-result",
-            tool: "Flight search",
+            tool: "Поиск авиабилетов",
             text: "07:05, 13:20, 16:05",
           },
           {
             role: "assistant",
-            text: "Noted, nothing before nine. That rules out the 07:05, which leaves 13:20 and 16:05 on the Thursday. Shall I look at what they cost?",
+            text: "Запомнил — не раньше девяти. Значит, рейс на 07:05 отпадает, на четверг остаются 13:20 и 16:05. Посмотреть цены?",
           },
         ],
       },
       {
-        when: "Three weeks later, in a new conversation",
+        when: "Три недели спустя, в новом диалоге",
         turns: [
           memorySkill,
-          { role: "user", text: "Get me on something to Berlin next Friday." },
+          { role: "user", text: "Подбери мне рейс в Берлин на следующую пятницу." },
           {
             role: "memory-search",
-            text: 'search_memory("flights, travel preferences")',
+            text: 'search_memory("перелёты, предпочтения в поездках")',
           },
           {
             role: "memory-result",
-            text: "Does not want flights departing before 09:00.  (saved 3 weeks ago)",
+            text: "Не хочет вылетать раньше 09:00.  (сохранено 3 недели назад)",
           },
           {
             role: "tool-call",
-            tool: "Flight search",
-            text: 'search_flights(from="Bristol", to="Berlin", when="Friday")',
+            tool: "Поиск авиабилетов",
+            text: 'search_flights(from="Бристоль", to="Берлин", when="пятница")',
           },
           {
             role: "tool-result",
-            tool: "Flight search",
+            tool: "Поиск авиабилетов",
             text: "07:15, 11:40, 18:25",
           },
           {
             role: "assistant",
-            text: "Three on Friday: 07:15, 11:40 and 18:25. You've mentioned before that you'd rather not fly before nine, so I've gone with the 11:40 unless you say otherwise.",
+            text: "В пятницу есть три рейса: 07:15, 11:40 и 18:25. Вы раньше упоминали, что предпочитаете не летать до девяти, поэтому я выбрал 11:40, если вы не против.",
           },
         ],
       },
     ],
     takeaway:
-      "The second conversation is a fresh transcript. The model has no recollection of the first, and no part of it changed in the three weeks between. The flights it quotes came from a search it ran just now. The only thing that crossed the gap is one line of text, written by one tool call and fetched back by another.",
+      "Второй диалог — это совершенно новая стенограмма. Модель ничего не помнит о первом, и за три недели между ними в ней ничего не изменилось. Рейсы, которые она называет, взяты из поиска, выполненного прямо сейчас. Единственное, что пересекло этот промежуток времени, — одна строка текста, записанная одним вызовом инструмента и прочитанная другим.",
   },
   {
     id: "mistake",
-    label: "Getting it wrong once",
+    label: "Ошибка в первый раз",
     conversations: [
       {
-        when: "Monday",
+        when: "Понедельник",
         turns: [
           memorySkill,
           {
             role: "user",
-            text: "Draft a quick note to Siobhan thanking her for covering last week.",
+            text: "Набросай короткое сообщение Артёму — поблагодари за то, что подменил на прошлой неделе.",
           },
-          { role: "memory-search", text: 'search_memory("Siobhan")' },
-          { role: "memory-result", text: "Nothing saved matching that." },
+          { role: "memory-search", text: 'search_memory("Артём")' },
+          { role: "memory-result", text: "Подходящих записей не найдено." },
           {
             role: "assistant",
-            text: "Here you go:\n\n“Hi Siobhan, thank you for covering last week, it was a real help. I owe you one.”",
+            text: "Вот вариант:\n\n«Привет, Артем! Спасибо, что подменил на прошлой неделе, очень выручил. С меня должок».",
           },
           {
             role: "user",
-            text: "It's Siobhán, with the fada over the a. She does notice.",
+            text: "Он Артём, именно через «ё». Он правда это замечает.",
           },
           {
             role: "memory-write",
-            text: 'save_memory("Colleague is Siobhán, with the fada. Always spell it that way, even if I type it without.")',
+            text: 'save_memory("Коллегу зовут Артём, через «ё». Всегда писать с «ё», даже если в запросе написано через «е».")',
           },
-          { role: "memory-result", text: "Saved." },
+          { role: "memory-result", text: "Сохранено." },
           {
             role: "assistant",
-            text: "Sorry, fixed:\n\n“Hi Siobhán, thank you for covering last week, it was a real help. I owe you one.”",
+            text: "Прошу прощения, поправил:\n\n«Привет, Артём! Спасибо, что подменил на прошлой неделе, очень выручил. С меня должок».",
           },
         ],
       },
       {
-        when: "A month later",
+        when: "Месяц спустя",
         turns: [
           memorySkill,
           {
             role: "user",
-            text: "Ask Siobhan whether she can swap Thursday with me.",
+            text: "Спроси Артема, не сможет ли он поменяться со мной сменами в четверг.",
           },
-          { role: "memory-search", text: 'search_memory("Siobhan")' },
+          { role: "memory-search", text: 'search_memory("Артем")' },
           {
             role: "memory-result",
-            text: "Colleague is Siobhán, with the fada. Always spell it that way, even if I type it without.  (saved a month ago)",
+            text: "Коллегу зовут Артём, через «ё». Всегда писать с «ё», даже если в запросе написано через «е».  (сохранено месяц назад)",
           },
           {
             role: "assistant",
-            text: "“Hi Siobhán, any chance you could swap Thursday with me? Happy to take one of yours in return.”",
+            text: "«Привет, Артём! Не получится поменяться со мной в четверг? Могу взамен взять любой твой день».",
           },
         ],
       },
     ],
     takeaway:
-      "It looked both times, because it had no way of knowing whether a note existed. The first time there was nothing, so it got the name wrong, was corrected, and wrote the correction down. A month later it typed the name correctly even though the request spelled it without the fada, because the note said to.",
+      "Модель искала в памяти оба раза, потому что заранее не знала, есть ли там заметка. В первый раз ничего не было, поэтому она ошиблась в букве, получила поправку и записала её. Месяц спустя она написала имя правильно, даже когда в запросе оно было через «е», потому что так было сказано в заметке.",
   },
 ];
 
@@ -186,18 +186,18 @@ export function getMemoryScenario(id: string): MemoryScenario {
 export function senderLabel(turn: MemoryTurn): string {
   switch (turn.role) {
     case "system":
-      return "System prompt";
+      return "Системный промпт";
     case "user":
-      return "Human";
+      return "Человек";
     case "assistant":
     case "memory-write":
     case "memory-search":
     case "tool-call":
-      return "Model";
+      return "Модель";
     case "memory-result":
-      return "Memory store";
+      return "Хранилище памяти";
     case "tool-result":
-      return turn.tool ?? "Tool";
+      return turn.tool ?? "Инструмент";
   }
 }
 

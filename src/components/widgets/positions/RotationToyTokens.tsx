@@ -21,15 +21,15 @@ interface Token {
 const S = 3;
 
 const DOG: Token = {
-  label: "dog", key: [S], query: [0],
+  label: "пёс", key: [S], query: [0],
   color: "text-blue-600 dark:text-blue-400",
 };
 const CAT: Token = {
-  label: "cat", key: [S], query: [0],
+  label: "кота", key: [S], query: [0],
   color: "text-amber-600 dark:text-amber-400",
 };
 const IT: Token = {
-  label: "it", key: [0], query: [S],
+  label: "его", key: [0], query: [S],
   color: "text-purple-600 dark:text-purple-400",
 };
 
@@ -41,7 +41,7 @@ const filler = (label: string): Token => ({
 
 // "it" refers to the cat (the one that got bitten). The cat sits 3 positions
 // back and the dog 6, so faster rotation tips attention toward the cat.
-const TOKENS: Token[] = [filler("The"), DOG, filler("chased"), filler("the"), CAT, filler("and"), filler("bit"), IT];
+const TOKENS: Token[] = [filler("Наш"), DOG, filler("догнал"), filler("там"), CAT, filler("и"), filler("цапнул"), IT];
 
 /* ------------------------------------------------------------------ */
 /*  Math                                                              */
@@ -226,7 +226,7 @@ function RotationCircle({
         <circle cx={cx} cy={cy} r={2} fill="currentColor" opacity={0.3} />
       </svg>
       <div className="text-center">
-        <span className="text-[10px] text-muted">dot product = </span>
+        <span className="text-[10px] text-muted">скал. произв. = </span>
         <span className="font-mono text-sm font-bold text-accent">{dotProduct.toFixed(2)}</span>
       </div>
     </div>
@@ -252,7 +252,7 @@ export function RotationToyTokens() {
 
   // Find the default selected token (first noun) when sentence changes
   const firstNounIdx = useMemo(() => {
-    return tokens.findIndex((t) => t.label === "dog" || t.label === "cat");
+    return tokens.findIndex((t) => t.label === "пёс" || t.label === "кота");
   }, [tokens]);
 
   // Use explicit selection, or default to first noun
@@ -260,8 +260,8 @@ export function RotationToyTokens() {
     ? selectedToken
     : firstNounIdx;
 
-  const isNoun = (t: Token) => t.label === "cat" || t.label === "dog";
-  const isClickable = (t: Token) => t.label !== "it";
+  const isNoun = (t: Token) => t.label === "кота" || t.label === "пёс";
+  const isClickable = (t: Token) => t.label !== "его";
 
   const handleReset = useCallback(() => {
     setDegPerPos(15);
@@ -336,24 +336,24 @@ export function RotationToyTokens() {
   // Colors for the detail view
   const itColor = "#9333ea"; // purple
   const selectedColor = activeSelection >= 0
-    ? tokens[activeSelection].label === "dog"
+    ? tokens[activeSelection].label === "пёс"
       ? "#2563eb" // blue
-      : tokens[activeSelection].label === "cat"
+      : tokens[activeSelection].label === "кота"
       ? "#d97706" // amber
       : "#6b7280" // gray for bla
     : "#6b7280";
 
   return (
     <WidgetContainer
-      title="Rotation Applied to a Dimension"
-      description="One dimension gets split into x/y and rotated by position. Tap a noun to inspect its rotated vector."
+      title="Вращение, применённое к измерению"
+      description="Одно измерение разбивается на x/y и поворачивается по позиции. Нажмите на существительное, чтобы изучить его повёрнутый вектор."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
         {/* Rotation speed slider */}
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/30">
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-            Rotation speed (degrees per position)
+            Скорость вращения (градусов на позицию)
           </div>
           <SliderControl
             label=""
@@ -366,8 +366,8 @@ export function RotationToyTokens() {
           />
           <div className="mt-1 text-[11px] text-amber-700/70 dark:text-amber-400/70">
             {degPerPos === 0
-              ? "No rotation — attention is position-blind. Both nouns get equal scores."
-              : `Each position rotates by ${degPerPos}°. Nearby keys stay more aligned with the query.`}
+              ? "Нет вращения — внимание не видит позиций. Оба существительных получают одинаковые оценки."
+              : `Каждая позиция поворачивается на ${degPerPos}°. Ближние ключи остаются лучше сонаправленными с запросом.`}
           </div>
         </div>
 
@@ -459,11 +459,11 @@ export function RotationToyTokens() {
                   {/* Compact info below the token */}
                   <div className="mt-1 flex flex-col items-center gap-0.5">
                     {isIt ? (
-                      <span className="text-[10px] font-bold text-accent uppercase sm:text-[9px]">query</span>
+                      <span className="text-[10px] font-bold text-accent uppercase sm:text-[9px]">запрос</span>
                     ) : (
                       <>
                         <span className="text-[10px] text-muted sm:text-[9px]">
-                          rot {(i * degPerPos)}°
+                          пов. {(i * degPerPos)}°
                         </span>
                         {degPerPos > 0 && isNoun(tok) && (
                           <span className="text-[10px] text-amber-600 sm:text-[9px] dark:text-amber-400">
@@ -497,16 +497,16 @@ export function RotationToyTokens() {
         {activeSelection >= 0 && selectedRotated && (
           <div className="rounded-lg border border-border bg-surface/50 p-4">
             <div className="mb-3 text-[10px] font-bold uppercase tracking-wider text-muted">
-              Rotated vectors — &ldquo;{tokens[activeSelection].label}&rdquo; key vs &ldquo;it&rdquo; query
+              Повёрнутые векторы — ключ «{tokens[activeSelection].label}» против запроса «его»
             </div>
             <div className="flex flex-wrap items-start justify-center gap-4">
               <VectorCard
-                name={`"${tokens[activeSelection].label}" at pos ${activeSelection}`}
+                name={`«${tokens[activeSelection].label}» на поз. ${activeSelection}`}
                 emoji=""
-                properties={["noun-x", "noun-y"]}
+                properties={["сущ.-x", "сущ.-y"]}
                 values={[selectedRotated[0], selectedRotated[1]]}
                 barColor={selectedColor}
-                label="key"
+                label="ключ"
                 labelColor={selectedColor}
                 signed
                 signedMax={S}
@@ -521,16 +521,16 @@ export function RotationToyTokens() {
                 colorA={selectedColor}
                 colorB={itColor}
                 labelA={tokens[activeSelection].label}
-                labelB="it"
+                labelB="его"
               />
 
               <VectorCard
-                name={`"it" at pos ${itIdx}`}
+                name={`«его» на поз. ${itIdx}`}
                 emoji=""
-                properties={["noun-x", "noun-y"]}
+                properties={["сущ.-x", "сущ.-y"]}
                 values={[itRotated[0], itRotated[1]]}
                 barColor={itColor}
-                label="query"
+                label="запрос"
                 labelColor={itColor}
                 signed
                 signedMax={S}

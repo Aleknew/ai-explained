@@ -1,18 +1,18 @@
 ---
-term: temperature
-aliases: [temperatures]
+term: температура
+aliases: [температуры, температуре, температуру, температурой, температур, температура генерации, temperature]
 firstAppearance: next-word-prediction
 ---
 
-A **temperature** is a number that controls how random a language model's next-word predictions are.
+**Температура** — это число, которое управляет тем, насколько случайными будут предсказания следующего слова у языковой модели.
 
-At low temperature, the model almost always picks the single most likely word — its output becomes safe, predictable, and often repetitive. At high temperature, the model picks more evenly from its options — its output becomes more varied and creative, but also more error-prone. Temperature is the dial you turn to trade reliability for creativity.
+При низкой температуре модель почти всегда выбирает одно самое вероятное слово — её вывод становится безопасным, предсказуемым и нередко однообразным. При высокой температуре модель выбирает из вариантов более равномерно — её вывод становится разнообразнее и креативнее, но и ошибок допускает больше. Температура — это регулятор, которым вы обмениваете надёжность на креативность.
 
-Some examples:
+Несколько примеров:
 
-- **Temperature 0** — always pick the top prediction. The model becomes deterministic: same prompt → same output. Useful when you want consistent, factual answers.
-- **Temperature 0.7** — a common default. The model usually picks one of the top few options, with mild randomness for variety.
-- **Temperature 1** — pick from options in proportion to their probabilities, with no extra sharpening or smoothing.
-- **Temperature 2** — heavily flattened distribution; even low-probability words get a real chance. Used for highly creative or wild generations.
+- **Температура 0** — всегда выбирать самый вероятный вариант. Модель становится детерминированной: одинаковый промпт → одинаковый результат. Полезно, когда нужны стабильные фактические ответы.
+- **Температура 0,7** — распространённое значение по умолчанию. Модель обычно выбирает один из нескольких верхних вариантов с лёгкой случайностью для разнообразия.
+- **Температура 1** — выбор вариантов пропорционально их вероятностям, без дополнительного заострения или сглаживания.
+- **Температура 2** — сильно сглаженное распределение; реальный шанс получают даже маловероятные слова. Используется для крайне креативной или причудливой генерации.
 
-Generating the same prompt twice at high temperature gives you different outputs each time — that's the temperature dial at work.
+Если запустить один и тот же промпт дважды при высокой температуре, вы каждый раз получите разный результат — это и есть работа регулятора температуры.

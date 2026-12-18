@@ -34,7 +34,7 @@ function WidgetSlot({
     <Suspense
       fallback={
         <div className="my-8 flex items-center justify-center rounded-xl border border-dashed border-border p-12 text-sm text-muted">
-          Loading widget...
+          Загрузка виджета...
         </div>
       }
     >
@@ -47,7 +47,7 @@ function WidgetSlot({
 
 export function ToolLoopWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <ToolLoop />
     </WidgetSlot>
   );
@@ -55,7 +55,7 @@ export function ToolLoopWidget({ children }: { children?: React.ReactNode }) {
 
 export function SkillLoopWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <SkillLoop />
     </WidgetSlot>
   );
@@ -63,7 +63,7 @@ export function SkillLoopWidget({ children }: { children?: React.ReactNode }) {
 
 export function MemoryLoopWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <MemoryLoop />
     </WidgetSlot>
   );

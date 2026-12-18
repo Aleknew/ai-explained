@@ -78,19 +78,19 @@ export function VelocityExplorer() {
 
   // Direction label
   const dirLabel = (() => {
-    if (speed < 0.05) return "Stationary";
+    if (speed < 0.05) return "На месте";
     const parts: string[] = [];
-    if (vy > 0.15) parts.push("North");
-    else if (vy < -0.15) parts.push("South");
-    if (vx > 0.15) parts.push("East");
-    else if (vx < -0.15) parts.push("West");
-    return parts.join("-") || "Stationary";
+    if (vy > 0.15) parts.push("Север");
+    else if (vy < -0.15) parts.push("Юг");
+    if (vx > 0.15) parts.push("Восток");
+    else if (vx < -0.15) parts.push("Запад");
+    return parts.join("-") || "На месте";
   })();
 
   return (
     <WidgetContainer
-      title="Velocity as a Vector"
-      description="Drag the arrow to change speed and direction"
+      title="Скорость как вектор"
+      description="Перетаскивайте стрелку, чтобы изменить величину и направление скорости"
       onReset={handleReset}
     >
       <div className="grid gap-4 sm:grid-cols-[auto_auto] justify-start items-start">
@@ -103,10 +103,10 @@ export function VelocityExplorer() {
           onPointerUp={handlePointerUp}
         >
           {/* Compass labels */}
-          <text x={CX} y={18} textAnchor="middle" fontSize={11} fill="currentColor" opacity={0.3} fontWeight={600}>N</text>
-          <text x={CX} y={SVG_SIZE - 8} textAnchor="middle" fontSize={11} fill="currentColor" opacity={0.3} fontWeight={600}>S</text>
-          <text x={SVG_SIZE - 10} y={CY + 4} textAnchor="end" fontSize={11} fill="currentColor" opacity={0.3} fontWeight={600}>E</text>
-          <text x={12} y={CY + 4} textAnchor="start" fontSize={11} fill="currentColor" opacity={0.3} fontWeight={600}>W</text>
+          <text x={CX} y={18} textAnchor="middle" fontSize={11} fill="currentColor" opacity={0.3} fontWeight={600}>С</text>
+          <text x={CX} y={SVG_SIZE - 8} textAnchor="middle" fontSize={11} fill="currentColor" opacity={0.3} fontWeight={600}>Ю</text>
+          <text x={SVG_SIZE - 10} y={CY + 4} textAnchor="end" fontSize={11} fill="currentColor" opacity={0.3} fontWeight={600}>В</text>
+          <text x={12} y={CY + 4} textAnchor="start" fontSize={11} fill="currentColor" opacity={0.3} fontWeight={600}>З</text>
 
           {/* Faint axes */}
           <line x1={CX} y1={25} x2={CX} y2={SVG_SIZE - 25} stroke="currentColor" strokeOpacity={0.08} />
@@ -128,9 +128,9 @@ export function VelocityExplorer() {
 
         <div className="w-72">
           <VectorCard
-            name="Velocity"
+            name="Скорость"
             emoji=""
-            properties={["East / West", "North / South"]}
+            properties={["Восток / Запад", "Север / Юг"]}
             values={[vx, vy]}
             signed
             animate={false}
@@ -139,10 +139,10 @@ export function VelocityExplorer() {
 
           <div className="mt-3 rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
             <div className="font-mono text-xs">
-              velocity = ({vx.toFixed(2)}, {vy.toFixed(2)})
+              скорость = ({vx.toFixed(2)}, {vy.toFixed(2)})
             </div>
             <div className="text-sm text-muted">
-              Heading <span className="font-semibold text-foreground">{dirLabel}</span> at speed{" "}
+              Направление: <span className="font-semibold text-foreground">{dirLabel}</span>, величина:{" "}
               <span className="font-semibold text-foreground">{speed.toFixed(2)}</span>
             </div>
           </div>

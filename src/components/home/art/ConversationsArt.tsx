@@ -1,19 +1,19 @@
 import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 
 // A chat appears bubble by bubble, then rearranges itself into what the
-// model really sees: one long document with "User:" and "AI:" labels.
+// model really sees: one long document with "Вы:" and "ИИ:" labels.
 
 const PERIOD_MS = 9000;
 const MESSAGES = [
-  { role: "user", text: "Can you help me?" },
-  { role: "ai", text: "Sure! With what?" },
-  { role: "user", text: "Name a fruit." },
-  { role: "ai", text: "Banana!" },
+  { role: "user", text: "Поможешь мне?" },
+  { role: "ai", text: "Конечно! С чем?" },
+  { role: "user", text: "Назови фрукт." },
+  { role: "ai", text: "Банан!" },
 ] as const;
 const CHAR_W = 6.4;
 const BUBBLE_PAD = 9;
 const BUBBLE_H = 24;
-const LABEL_W = 42;
+const LABEL_W = 36;
 const DOC = { x: 44, y: 22, w: 232, h: 140 };
 const DOC_TEXT_X = DOC.x + 14 + LABEL_W;
 
@@ -76,7 +76,7 @@ export function ConversationsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="cv"
       css={css}
-      label="Chat bubbles rearranging into a single document with User and AI labels"
+      label="Пузыри чата перестраиваются в единый документ с метками «Вы:» и «ИИ:»"
     >
       <g className="cv-doc">
         <rect x={DOC.x} y={DOC.y} width={DOC.w} height={DOC.h} rx={6} fill="white" stroke="#cbd5e1" />
@@ -104,7 +104,7 @@ export function ConversationsArt({ accent }: { accent: string }) {
               fontWeight={700}
               fontFamily="var(--font-geist-mono)"
             >
-              {isUser ? "User:" : "AI:"}
+              {isUser ? "Вы:" : "ИИ:"}
             </text>
             <text y={0} fontSize={11} fill="#1e293b" fontFamily="var(--font-geist-mono)">
               {m.text}

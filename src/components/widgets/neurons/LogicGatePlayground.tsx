@@ -21,10 +21,10 @@ function computeGate(gate: GateType, a: number, b: number): number {
 }
 
 const GATE_DESCRIPTIONS: Record<GateType, string> = {
-  AND: "Both inputs must be 1",
-  OR: "At least one input must be 1",
-  XOR: "Exactly one input must be 1: one or the other, but not both",
-  NOT: "Flips Input A (Input B is ignored)",
+  AND: "Оба входа должны быть равны 1",
+  OR: "Хотя бы один вход должен быть равен 1",
+  XOR: "Ровно один вход должен быть равен 1: либо один, либо другой, но не оба",
+  NOT: "Инвертирует Вход A (Вход B игнорируется)",
 };
 
 // Layout constants — mirrors the neuron diagram layout
@@ -81,8 +81,8 @@ export function LogicGatePlayground() {
 
   return (
     <WidgetContainer
-      title="Logic Gates"
-      description="Tap the inputs to toggle them. Switch between gates with the tabs."
+      title="Логические вентили"
+      description="Нажимайте на входы, чтобы переключать их. Переключайтесь между вентилями с помощью вкладок."
       onReset={reset}
     >
       <WidgetTabs tabs={GATE_TABS} activeTab={gate} onTabChange={setGate} />
@@ -96,7 +96,7 @@ export function LogicGatePlayground() {
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full max-w-lg mx-auto"
-        aria-label="Logic gate diagram"
+        aria-label="Диаграмма логического вентиля"
       >
         <defs>
           <marker
@@ -120,7 +120,7 @@ export function LogicGatePlayground() {
           fontSize={fontSize(12)}
           className="fill-foreground font-bold pointer-events-none select-none"
         >
-          Input A
+          Вход A
         </text>
         <g
           className="cursor-pointer"
@@ -152,9 +152,9 @@ export function LogicGatePlayground() {
               y={IN_B_Y - NODE_R - 8}
               textAnchor="middle"
               fontSize={fontSize(12)}
-          className="fill-foreground font-bold pointer-events-none select-none"
+              className="fill-foreground font-bold pointer-events-none select-none"
             >
-              Input B
+              Вход B
             </text>
             <g
               className="cursor-pointer"
@@ -241,7 +241,7 @@ export function LogicGatePlayground() {
           fontSize={fontSize(12)}
           className="fill-foreground font-bold pointer-events-none select-none"
         >
-          Output
+          Выход
         </text>
         <circle
           cx={OUT_X}
@@ -267,7 +267,7 @@ export function LogicGatePlayground() {
       <div className="mt-4 flex justify-center">
         <div className="min-w-[200px]">
           <div className="text-xs font-semibold text-foreground mb-2">
-            Truth Table
+            Таблица истинности
           </div>
           <table className="w-full text-xs">
             <thead>

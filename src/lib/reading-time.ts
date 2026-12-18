@@ -12,7 +12,7 @@ export function countProseWords(mdx: string): number {
     .replace(/^(import|export) .*$/gm, "")
     .replace(/<[^>]*>/g, " ")
     .replace(/[#*_`>|$\\[\]()]/g, " ");
-  return prose.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+  return prose.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 }
 
 /**

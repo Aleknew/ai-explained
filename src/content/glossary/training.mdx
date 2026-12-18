@@ -1,15 +1,15 @@
 ---
-term: training
-aliases: [train, trains, trained]
+term: обучение
+aliases: [обучения, обучению, обучением, обучении, обучать, обучает, обученный, тренировка, тренировать, training]
 firstAppearance: optimization
 ---
 
-**Training** is the process of adjusting a model's parameters so it makes the smallest error on the data we give it.
+**Обучение** — это процесс подстройки параметров модели так, чтобы она делала наименьшую ошибку на данных, которые мы ей даём.
 
-Some examples, the same recipe at different scales:
+Несколько примеров — один и тот же рецепт в разных масштабах:
 
-- **Finding the best stride for a runner** — try a stride length, time the race. A shorter time means a better stride. Adjust the stride toward whatever made the time go down. Repeat until you find the stride that gives the best time.
-- **Fitting `curveY(x) = a + b·x + c·x² + d·x³` to a set of points** — pick values for `a, b, c, d`, measure how far the curve is from each point. A smaller total distance means a better fit. Adjust the parameters toward whatever shrinks the distance. Repeat until the curve is as close as possible.
-- **Training a next-word predictor** — show it real sentences. For each one, see how unlikely the model thought the actual next word was. A model is good if it gives the right words high probability. Nudge the parameters until the right words become less surprising. Repeat over billions of sentences.
+- **Поиск лучшей длины шага для бегуна** — попробовать длину шага, засечь время забега. Меньшее время означает лучший шаг. Сдвинуть длину шага в сторону того, что уменьшило время. Повторять, пока не найдётся шаг с лучшим временем.
+- **Подгонка `curveY(x) = a + b·x + c·x² + d·x³` к набору точек** — выбрать значения `a, b, c, d`, измерить, как далеко кривая проходит от каждой точки. Меньшее суммарное расстояние означает лучшее совпадение. Подстроить параметры в сторону уменьшения расстояния. Повторять, пока кривая не приблизится к точкам максимально.
+- **Обучение предсказателя следующего слова** — показывать ему настоящие предложения. Для каждого проверять, насколько маловероятным модель считала реальное следующее слово. Модель хороша, если даёт правильным словам высокую вероятность. Подталкивать параметры, пока правильные слова не станут менее неожиданными. Повторять на миллиардах предложений.
 
-In practice, training uses gradient descent: instead of guessing which parameter to nudge, it calculates which direction shrinks the error fastest, then takes a small step that way. This works only because the model is built to be **smooth** — small parameter changes give small, predictable changes in the error. Training is optimization applied to a model's parameters.
+На практике обучение использует градиентный спуск: вместо того чтобы угадывать, какой параметр сдвинуть, оно вычисляет, какое направление быстрее всего уменьшает ошибку, и делает небольшой шаг туда. Это работает лишь потому, что модель строится **гладкой** — небольшие изменения параметров дают небольшие, предсказуемые изменения ошибки. Обучение — это оптимизация, применённая к параметрам модели.

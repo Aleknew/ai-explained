@@ -1,106 +1,106 @@
-The meaning of a sentence often depends on the *order* of its words, not just on which words are there. The basic attention mechanism is blind to word order, so we need to extend it a bit if we want our AI model to take word order into account.
+Смысл предложения часто зависит от *порядка* слов, а не только от того, какие слова в нём присутствуют. Базовый механизм внимания слеп к порядку слов, поэтому нам нужно немного его доработать, если мы хотим, чтобы модель ИИ учитывала этот порядок.
 
-## Word Order Matters
+## Порядок слов имеет значение
 
-Think about "The dog bit the man" versus "The man bit the dog." Same words, completely different meaning, just from changing the order. Who's biting whom flips entirely.
+Сравните «Собака укусила человека» и «Человек укусил собаку». Одни и те же слова, совершенно разный смысл — просто из-за перестановки порядка. Кто кого кусает, меняется на противоположное.
 
-This isn't a weird edge case. Word order is how language works. Moving a single word can flip a sentence's meaning.
+И это не какой-то редкий крайний случай. Порядок слов — основа того, как устроен язык. Перемещение одного-единственного слова может перевернуть смысл предложения.
 
 <WordOrderMattersWidget>
-Try each example. Every rearrangement changes the meaning, sometimes subtly, sometimes dramatically. A system that can't tell word order apart would think all these versions mean the same thing.
+Попробуйте каждый пример. Любая перестановка меняет смысл — иногда тонко, иногда кардинально. Система, не различающая порядок слов, сочла бы, что все эти варианты означают одно и то же.
 </WordOrderMattersWidget>
 
-## Attention Is Position-Blind
+## Внимание слепо к позиции
 
-The attention system we built in <Ch slug="attention" /> *can't tell any of these apart*.
+Система внимания, которую мы построили в <Ch slug="attention" />, *не способна различить ничего из этого*.
 
-Remember how attention works. Each word gets an embedding (a list of numbers representing its meaning), and then we compute how much each word should pay attention to every other word using dot products. But the word "cat" gets the *same* embedding whether it's the first word or the last word. Nothing about position goes into the calculation.
+Вспомните, как работает внимание. Каждое слово получает эмбеддинг (список чисел, отражающий его смысл), а затем мы вычисляем с помощью скалярных произведений, сколько внимания каждое слово должно уделить любому другому слову. Но слово «кошка» получает *один и тот же* эмбеддинг, стоит ли оно первым словом или последним. В вычисления не попадает ничего, связанного с позицией.
 
-That means "The dog chased the cat" and "The cat chased the dog" produce exactly the same attention pattern. The model literally cannot tell them apart. It's like reading a sentence where all the words are floating in a bag with no order. You can see which words are present, but you have no idea which came first.
+Это значит, что «Собака погналась за кошкой» и «Кошка погналась за собакой» дадут абсолютно одинаковую картину внимания. Модель буквально не может их различить. Это как читать предложение, в котором все слова просто плавают в мешке без всякого порядка. Вы видите, какие слова присутствуют, но понятия не имеете, какое шло первым.
 
-We need to give the model a sense of position. There are two main approaches used in practice, and the difference between them turns out to be important.
+Нам нужно дать модели чувство позиции. На практике используются два основных подхода, и разница между ними оказывается весьма существенной.
 
-## The Simplest Fix: Distance Penalties
+## Простейшее решение: штрафы за расстояние
 
-The most obvious idea: just subtract a penalty from the attention score based on how far apart two tokens are. If tokens are 3 positions apart, subtract 3 times some slope *m*. If they're 10 apart, subtract 10 × *m*:
+Самая очевидная идея — просто вычитать из оценки внимания штраф в зависимости от того, как далеко друг от друга находятся два токена. Если токены отстоят на 3 позиции, вычитаем $3 \times m$ (где $m$ — некоторый наклон). Если на 10 позиций — вычитаем $10 \times m$:
 
-> **score = (query · key) − m × distance**
+> **оценка = (query · key) − m × расстояние**
 
-This is called **ALiBi** (Attention with Linear Biases), and it's used by models like BLOOM and MPT. It's simple and works: nearby tokens automatically get higher attention scores than distant ones.
+Этот метод называется **ALiBi** (Attention with Linear Biases — внимание с линейными смещениями), и его используют такие модели, как BLOOM и MPT. Он прост и работает: близкие токены автоматически получают более высокие оценки внимания, чем далёкие.
 
 <ALiBiToyTokensWidget>
-Drag the slope around. At slope 0, both nouns get identical attention, so the model is position-blind. Higher slopes make the closer noun ("cat") win more decisively over the farther one ("dog").
+Подвигайте ползунок наклона (slope). При наклоне 0 оба существительных получают одинаковое внимание, то есть модель слепа к позиции. Больший наклон заставляет более близкое существительное («cat») увереннее побеждать более далёкое («dog»).
 </ALiBiToyTokensWidget>
 
-Different attention heads get different slopes *m*. Some heads have steep slopes and attend very locally (just the nearest few words), while others have gentle slopes and attend broadly across the whole context. This gives the model a range of distance sensitivities.
+Разным головам внимания задаются разные наклоны *m*. У одних голов наклон крутой, и они смотрят очень локально (только на несколько ближайших слов), а у других наклон пологий, и они охватывают весь контекст целиком. Это даёт модели целый спектр чувствительности к расстоянию.
 
-## The Limits of Linear Distance Penalties
+## Ограничения линейных штрафов за расстояние
 
-ALiBi has a limitation: **the distance penalty is per-head, not per-query**. Every query in a given head gets the same distance falloff. The model can't decide "this particular word needs to look far back in the text". The slope is baked into the head.
+У ALiBi есть ограничение: **штраф за расстояние задаётся на всю голову, а не на отдельный запрос**. Каждый запрос внутри одной головы получает одинаковое затухание с расстоянием. Модель не может решить: «вот этому конкретному слову нужно заглянуть далеко назад по тексту». Наклон жёстко зашит в голову.
 
-Consider: *"The president visited France. He said the treaty would be honored."* The pronoun "He" needs to look at words very close by to see what person "he" is referring to. But "treaty" might need to look many pages back in order to find the details of the treaty. If both happen to land in the same attention head, then they are forced to have the same distance penalty.
+Рассмотрим пример: *«Президент посетил Францию. Он сказал, что договор будет соблюдён».* Местоимению «Он» нужно посмотреть на самые близкие слова, чтобы понять, о ком идёт речь. А вот слову «договор», возможно, придётся заглянуть на много страниц назад, чтобы найти подробности этого договора. Если оба слова случайно попадут в одну и ту же голову внимания, они будут вынуждены иметь одинаковый штраф за расстояние.
 
-ALiBi also limits the distance penalty to being a *linear slope* — the amount of attention each word gets always falls off in a straight line as words get farther away. But that's not the only useful shape. Different jobs want very different falloff patterns:
+Кроме того, ALiBi ограничивает штраф за расстояние *линейным наклоном* — количество внимания, которое получает слово, всегда убывает по прямой линии по мере удаления. Но это далеко не единственная полезная форма. Разным задачам нужны совершенно разные кривые затухания:
 
 <DistancePenaltyShapesWidget>
-ALiBi can only produce the first shape — a straight line. The other three are useful for very different jobs, but ALiBi can't make any of them.
+ALiBi может создавать только первую форму — прямую линию. Остальные три полезны для совершенно разных задач, но ALiBi не способен построить ни одну из них.
 </DistancePenaltyShapesWidget>
 
-It turns out there is a different model, **RoPE**, that overcomes all of these limits. Nearly every frontier model today (Llama, Mistral, Gemma, Qwen, DeepSeek) uses RoPE. Let's see why.
+Оказывается, существует другая модель — **RoPE**, которая преодолевает все эти ограничения. Почти все передовые модели сегодня (Llama, Mistral, Gemma, Qwen, DeepSeek) используют RoPE. Давайте разберёмся почему.
 
-## Rotation Encodes Distance
+## Поворот кодирует расстояние
 
-There's a neater way to give the model a sense of distance, leaning on a fact about dot products: **the dot product of two unit vectors only depends on the angle between them.** Picture two clock hands — if you rotate the whole clock by 30°, both hands turn together and the angle between them is unchanged, so the dot product is unchanged too. But if the two hands rotate by *different* amounts, the dot product changes by an amount that depends only on the gap.
+Есть более изящный способ дать модели ощущение расстояния, опирающийся на одно свойство скалярного произведения: **скалярное произведение двух единичных векторов зависит только от угла между ними**. Представьте две стрелки часов: если повернуть весь циферблат на 30°, обе стрелки повернутся вместе, угол между ними не изменится, а значит, не изменится и скалярное произведение. Но если две стрелки поворачиваются на *разные* углы, скалярное произведение меняется на величину, зависящую только от разницы между ними.
 
 <RotationDotProductWidget>
-Try dragging the base angle slider. Both vectors spin around the circle together, their x and y values change completely, but the dot product doesn't budge. Now change the angle between them and watch the dot product respond. It only cares about the gap.
+Попробуйте подвигать ползунок базового угла. Оба вектора вращаются по кругу вместе, их координаты x и y полностью меняются, но скалярное произведение не сдвигается с места. Теперь измените угол между ними и посмотрите, как откликнется скалярное произведение — его волнует только разница углов.
 </RotationDotProductWidget>
 
-Now imagine giving each token a position around a circle, like the numbers around a clock. Tokens close together have a small angle between them, so their dot product is high. Tokens far apart have a larger angle between them, so their dot product is low. The dot product depends only on the distance between the two token positions, not on where in the sequence either token is.
+Теперь представьте, что каждому токену задаётся позиция по кругу, как числа на циферблате. Близкие токены имеют между собой маленький угол, поэтому их скалярное произведение велико. Далёкие токены имеют больший угол между собой, поэтому их скалярное произведение мало. Скалярное произведение зависит только от расстояния между позициями двух токенов, а не от того, в каком именно месте последовательности стоит каждый из них.
 
 <RotationPositionWidget>
-Slide token A's position around while keeping the gap fixed. The x and y components change, but the dot product stays the same. Now change the gap and watch the dot product change.
+Сдвигайте позицию токена A, сохраняя расстояние между токенами неизменным. Компоненты x и y меняются, но скалярное произведение остаётся прежним. Теперь измените расстояние и посмотрите, как изменится скалярное произведение.
 </RotationPositionWidget>
 
-How quickly we rotate per position is called the **speed**. A higher speed means the pointers spread apart faster, so even a small gap produces a big angle difference and a low dot product. A lower speed means tokens have to be farther apart before their dot product drops significantly. Try adjusting the speed slider in the playground above to see this tradeoff.
+То, насколько быстро мы поворачиваем вектор с каждой следующей позицией, называется **скоростью (speed)**. Высокая скорость означает, что стрелки расходятся быстрее, так что даже небольшой сдвиг даёт большую разницу углов и низкое скалярное произведение. Низкая скорость означает, что токены должны отстоять намного дальше друг от друга, прежде чем их скалярное произведение заметно упадёт. Попробуйте подвигать ползунок скорости выше, чтобы увидеть этот компромисс.
 
-## Applying Rotation to a Dimension
+## Применение поворота к измерению
 
-How do we connect this geometric idea to actual attention? Take one dimension of our token vectors (say "nouniness") and split it into two coordinates: noun-x and noun-y. Now rotate that 2D point by position × speed. The dot product between a rotated query and a rotated key automatically favors nearby tokens, just like the circle demo above.
+Как связать эту геометрическую идею с настоящим механизмом внимания? Возьмём одно измерение наших векторов токенов (скажем, «существительность») и разделим его на две координаты: noun-x и noun-y. Теперь повернём эту двумерную точку на угол, равный `позиция × скорость`. Скалярное произведение между повёрнутым запросом и повёрнутым ключом автоматически отдаёт предпочтение близким токенам — точно так же, как в примере с окружностью выше.
 
 <RotationToyTokensWidget>
-Start with rotation speed at 0°. Both nouns get identical attention, just like in <Ch slug="attention" />. Now drag it up. The closer noun ("cat") starts winning because its key is rotated to a more similar angle to "it"'s query. This achieves the same distance preference as ALiBi, but through geometry rather than an explicit penalty.
+Начните со скорости поворота 0°. Оба существительных получают одинаковое внимание, прямо как в <Ch slug="attention" />. Теперь потяните ползунок вверх. Более близкое существительное («cat») начинает побеждать, потому что его ключ повёрнут на угол, более близкий к запросу «it». Это даёт то же предпочтение близких слов, что и ALiBi, но через геометрию, а не через явный штраф.
 </RotationToyTokensWidget>
 
-This is the core of **RoPE** (Rotary Position Embeddings). Instead of *adding* a distance penalty after computing the dot product, we **rotate** each word's query and key vectors by an angle that depends on position. The dot product naturally encodes distance.
+В этом и заключается суть **RoPE** (Rotary Position Embeddings — поворотных позиционных эмбеддингов). Вместо того чтобы *добавлять* штраф за расстояние после вычисления скалярного произведения, мы **поворачиваем** векторы запроса и ключа каждого слова на угол, зависящий от позиции. Скалярное произведение естественным образом кодирует расстояние.
 
-## Multiple Rotation Speeds
+## Несколько скоростей вращения
 
-In practice, RoPE always uses **multiple dimension pairs rotating at different speeds**. A 128-dimensional vector becomes 64 pairs, each rotating at its own rate. The first pair rotates fast (maybe 30° per position) while later pairs rotate progressively slower, down to fractions of a degree per position.
+На практике RoPE всегда использует **множество пар измерений, вращающихся с разными скоростями**. 128-мерный вектор превращается в 64 пары, каждая из которых вращается со своей скоростью. Первая пара вращается быстро (например, на 30° за позицию), а последующие пары — всё медленнее, вплоть до долей градуса за позицию.
 
-The power of RoPE is that each token can specify an arbitrary distance penalty curve by choosing how much weight to put in dimension pairs that rotate at different speeds:
+Сила RoPE в том, что каждый токен может задавать произвольную кривую затухания по расстоянию, выбирая, какой вес вложить в пары измерений, вращающиеся с разными скоростями:
 
 <RoPEMultiSpeedWidget>
-The first three tabs show how zeroing out fast pairs widens the attention window, from a sharp spike to a broad spread. "Sharper medium" shows you can change the *shape* of the curve without changing its range. "Two-stage dropoff" combines fast and slow pairs for a quick initial drop followed by a long steady floor. Try adjusting the sliders yourself to create new shapes.
+Первые три вкладки показывают, как обнуление быстрых пар расширяет окно внимания — от резкого пика до широкого охвата. «Sharper medium» показывает, что можно менять *форму* кривой, не меняя её дальность. «Two-stage dropoff» сочетает быстрые и медленные пары для быстрого начального спада, за которым следует длинное ровное плато. Попробуйте сами подвигать ползунки, чтобы получить новые формы.
 </RoPEMultiSpeedWidget>
 
-## You Don't Need to Double the Dimensions
+## Не нужно удваивать число измерений
 
-You might worry: splitting each dimension into x/y means we need *twice* as many dimensions. But in practice, models don't add new dimensions. They **pair up adjacent existing dimensions**. A 128-dimensional head vector becomes 64 pairs: dimensions 1 and 2 form the first pair, 3 and 4 the second, and so on. Each pair is treated as the x and y coordinates of a 2D point and rotated together.
+Вы могли забеспокоиться: разбиение каждого измерения на x и y означает, что нам нужно *вдвое больше* измерений. Но на практике модели не добавляют новых измерений. Они **объединяют в пары соседние существующие измерения**. 128-мерный вектор головы становится 64 парами: измерения 1 и 2 образуют первую пару, 3 и 4 — вторую и так далее. Каждая пара рассматривается как координаты x и y двумерной точки и поворачивается вместе.
 
-This works because rotation preserves the *length* of each pair (√(x² + y²) stays the same) while changing its *direction*. No information is destroyed; it's just rearranged. There is a subtle cost, though: a content vector at one position could, after rotation, look like a completely different content vector at another position. The model has to learn representations that avoid these collisions, but with 64 dimension pairs all rotating at different speeds, two unrelated vectors would have to match across *all* pairs simultaneously, which is extremely unlikely. In practice, training finds good representations without difficulty.
+Это работает, потому что поворот сохраняет *длину* каждой пары ($\sqrt{x^2 + y^2}$ остаётся прежней), меняя только её *направление*. Информация не уничтожается — она просто переупорядочивается. Правда, есть тонкий нюанс: вектор содержания в одной позиции после поворота теоретически может оказаться похожим на совсем другой вектор содержания в другой позиции. Модели приходится выучивать представления, избегающие таких столкновений, но с 64 парами измерений, вращающимися с разными скоростями, два несвязанных вектора должны были бы совпасть сразу по *всем* парам одновременно, что крайне маловероятно. На практике обучение находит хорошие представления без труда.
 
-## Causal Masking: Only Look Backward
+## Каузальная маска: смотреть только назад
 
-The dot product between two rotated vectors is the same whether the other word is 3 positions before *or* 3 positions after — RoPE encodes *distance* but not *direction*. The simple fix most models use is **causal masking**: each token is only allowed to attend to tokens that came before it. Future tokens are blocked out entirely, so the question of direction never comes up.
+Скалярное произведение двух повёрнутых векторов одинаково, стоит ли второе слово на 3 позиции раньше *или* на 3 позиции позже — RoPE кодирует *расстояние*, но не *направление*. Простое решение, которое используют большинство моделей, — **каузальная маска (causal masking)**: каждому токену разрешено обращать внимание только на те токены, которые шли до него. Будущие токены полностью блокируются, так что вопрос о направлении даже не возникает.
 
 
-## Words in Order
+## Слова по порядку
 
-We started with a problem: attention couldn't tell "The dog bit the man" from "The man bit the dog." The words were floating in a bag with no order. Now, by rotating each word's vector based on its position, the model can tell how far apart two words are, and each word gets to decide for itself whether to focus on its close neighbors, scan the whole sentence, or anything in between.
+Мы начали с проблемы: внимание не могло отличить «Собака укусила человека» от «Человек укусил собаку». Слова плавали в мешке без всякого порядка. Теперь, поворачивая вектор каждого слова в зависимости от его позиции, модель может определять, как далеко друг от друга стоят два слова, а каждое слово само решает, сосредоточиться ли ему на ближайших соседях, охватить всё предложение или выбрать что-то среднее.
 
-Attention now knows three things: what each word *means* (from embeddings), which other words *matter* (from attention scores), and where each word *is* (from rotation). In <Ch slug="transformers" />, we'll put all of these pieces together to build the **transformer**, the architecture behind ChatGPT, Claude, and most modern language models.
+Теперь внимание знает три вещи: что каждое слово *означает* (из эмбеддингов), какие другие слова *важны* (из оценок внимания) и где каждое слово *находится* (из поворота). В <Ch slug="transformers" /> мы соберём все эти части воедино и построим **трансформер** — архитектуру, лежащую в основе ChatGPT, Claude и большинства современных языковых моделей.
 
 <TryItInPyTorch notebook="positions">
-Demonstrate that toy attention is position-blind, build ALiBi from a linear distance penalty, derive RoPE from the rotation-invariance of the dot product, combine multiple rotation speeds for different attention-distance shapes, and apply causal masking with `torch.triu`.
+Убедитесь, что простое внимание слепо к позициям, постройте ALiBi на основе линейного штрафа за расстояние, выведите RoPE из инвариантности скалярного произведения к повороту, объедините несколько скоростей вращения для получения разных профилей внимания по расстоянию и примените каузальную маску с помощью `torch.triu`.
 </TryItInPyTorch>

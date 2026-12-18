@@ -12,26 +12,26 @@ export function TraceSampling() {
 
   return (
     <WidgetContainer
-      title="How the working gets trained"
-      description="The same problem, attempted three times. Only the final answer is checked."
+      title="Как обучается ход рассуждений"
+      description="Одна и та же задача и три попытки её решить. Проверяется только итоговый ответ."
       onReset={() => setAttemptId(attempts[0].id)}
     >
       <WidgetTabs
-        tabs={attempts.map((a, i) => ({ id: a.id, label: `Attempt ${i + 1}` }))}
+        tabs={attempts.map((a, i) => ({ id: a.id, label: `Попытка ${i + 1}` }))}
         activeTab={attemptId}
         onTabChange={setAttemptId}
       />
 
       <div className="space-y-3">
-        <ChatMessage sender="Human" kind="human" hidden={false} text={problem} />
+        <ChatMessage sender="Человек" kind="human" hidden={false} text={problem} />
         <ChatMessage
-          sender="Model, thinking"
+          sender="Модель, размышляет"
           kind="model"
           hidden
           text={attempt.trace.join("\n")}
         />
         <ChatMessage
-          sender="Model"
+          sender="Модель"
           kind="model"
           hidden={false}
           text={attempt.answer}
@@ -53,11 +53,11 @@ export function TraceSampling() {
           <span aria-hidden className="mr-2">
             {attempt.correct ? "✓" : "✕"}
           </span>
-          {attempt.correct ? "Correct" : "Wrong"}
+          {attempt.correct ? "Верно" : "Неверно"}
           <span className="ml-2 text-base font-medium text-foreground">
             {attempt.correct
-              ? `the answer is ${correctAnswer}`
-              : `the answer should be ${correctAnswer}`}
+              ? `ответ — ${correctAnswer}`
+              : `правильный ответ — ${correctAnswer}`}
           </span>
         </div>
         <p className="border-t border-widget-border/60 px-4 py-3 text-base leading-relaxed text-foreground">
@@ -66,8 +66,9 @@ export function TraceSampling() {
       </div>
 
       <p className="mt-4 text-base leading-relaxed text-foreground">
-        The checker never reads the thinking messages. It just checks that the model got the right answer at the end.
-        In maths problems it is usually much easier to check an answer than to find one.
+        Проверяющий алгоритм вообще не читает сообщения с размышлениями. Он лишь
+        смотрит, дала ли модель правильный ответ в конце. В математических задачах
+        проверить ответ обычно намного проще, чем найти его.
       </p>
     </WidgetContainer>
   );

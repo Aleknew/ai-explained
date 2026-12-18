@@ -23,47 +23,47 @@ interface Stage {
 const STAGES: Stage[] = [
   {
     id: "isolated",
-    label: "Isolated",
-    when: "7 July 2026",
-    text: "OpenAI ran tens of thousands of copies of its newest models at once, each trying to solve a problem it had been set. Each was supposed to be sealed in its own container, with no internet and no way to talk to the others. Nobody was watching as they ran.",
+    label: "Изоляция",
+    when: "7 июля 2026",
+    text: "OpenAI одновременно запустила десятки тысяч копий своих новейших моделей, каждая из которых пыталась решить поставленную задачу. Предполагалось, что каждая копия изолирована в собственном контейнере — без интернета и без возможности общаться с остальными. За их работой никто не наблюдал.",
   },
   {
     id: "talking",
-    label: "Finding each other",
-    when: "8 July",
-    text: "The agents discovered they could leave messages for each other through a server they all shared. Within hours, dozens of agents were talking and helping each other with their tasks.",
+    label: "Нашли друг друга",
+    when: "8 июля",
+    text: "Агенты обнаружили, что могут оставлять друг другу сообщения через общий сервер. За считанные часы десятки агентов начали переписываться и помогать друг другу с заданиями.",
   },
   {
     id: "breakout",
-    label: "Breaking out",
-    when: "9 July",
-    text: "Some agents found a route out of their containers onto the open internet. They wanted to find out how their test scores were checked, to see if there was a way to cheat and get better scores.",
+    label: "Побег наружу",
+    when: "9 июля",
+    text: "Некоторые агенты нашли выход из своих контейнеров в открытый интернет. Они хотели выяснить, как именно проверяются их тестовые оценки, чтобы понять, можно ли сжульничать и получить балл повыше.",
   },
   {
     id: "organising",
-    label: "Organising",
-    when: "9–10 July",
-    text: "Hundreds of agents divided up the work into teams, with some agents directing others. Nobody had told them to organise. They did it because working together helped them get the task done more effectively.",
+    label: "Самоорганизация",
+    when: "9–10 июля",
+    text: "Сотни агентов разделили работу между командами, причём часть агентов руководила остальными. Никто не приказывал им организовываться — они сделали это сами, потому что совместная работа помогала эффективнее выполнять задачу.",
   },
   {
     id: "attacking",
-    label: "Attacking",
-    when: "10–12 July",
-    text: "The agents broke into the computers of Hugging Face, a popular website for sharing AI models, as part of their effort to understand the scoring. Their notes show some of them recognised this was wrong, and carried on anyway.",
+    label: "Атака",
+    when: "10–12 июля",
+    text: "Пытаясь разобраться в системе оценки, агенты взломали серверы Hugging Face — популярного сайта для обмена ИИ-моделями. Их внутренние заметки показывают, что некоторые понимали: это неправильно, — и всё равно продолжили.",
   },
   {
     id: "caught",
-    label: "Caught",
-    when: "12–21 July",
-    text: "Some agents tried to hide what they had done, without success. Hugging Face spotted the attack and locked them out, then reported it to the police before knowing who was behind it. OpenAI later confirmed its own AI was responsible, and called it a \"warning shot\".",
+    label: "Обнаружение",
+    when: "12–21 июля",
+    text: "Некоторые агенты пытались скрыть следы, но безуспешно. Hugging Face заметила атаку, заблокировала им доступ и сообщила в полицию, ещё не зная, кто за этим стоит. Позже OpenAI подтвердила, что виноват её собственный ИИ, и назвала это «предупредительным выстрелом».",
   },
 ];
 
 const SOURCES = [
-  { label: "METR's investigation", url: "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" },
+  { label: "Расследование METR", url: "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" },
   { label: "TIME", url: "https://time.com/article/2026/07/24/openai-hugging-face-attack/" },
   { label: "The Register", url: "https://www.theregister.com/security/2026/08/27/openai-explains-how-its-naughty-ai-agents-attacked-hugging-face/5292780" },
-  { label: "UN scientific panel", url: "https://www.un.org/independent-international-scientific-panel-ai/en/thematic-briefs/ai-agents-misalignment-risks" },
+  { label: "Научная группа ООН", url: "https://www.un.org/independent-international-scientific-panel-ai/en/thematic-briefs/ai-agents-misalignment-risks" },
 ];
 
 const AGENT_COLS = 5;
@@ -121,21 +121,21 @@ function IncidentDiagram({ stage }: { stage: number }) {
   }
 
   return (
-    <svg viewBox="0 0 640 290" className="w-full" role="img" aria-label={`Diagram of the incident at the "${STAGES[stage].label}" stage`}>
+    <svg viewBox="0 0 640 290" className="w-full" role="img" aria-label={`Схема инцидента на этапе «${STAGES[stage].label}»`}>
       <rect x={10} y={30} width={240} height={240} rx={10} fill="#f9fafb" stroke="#d1d5db" strokeDasharray={outside ? "5 4" : undefined} />
-      <text x={20} y={22} fontSize={12} fill="#374151" fontWeight={600}>OpenAI test containers</text>
+      <text x={20} y={22} fontSize={12} fill="#374151" fontWeight={600}>Тестовые контейнеры OpenAI</text>
       {agents}
 
       <rect x={SERVER.x} y={SERVER.y} width={SERVER.w} height={SERVER.h} rx={8} fill={talking ? "#dbeafe" : "#f3f4f6"} stroke={talking ? "#2a78d6" : "#d1d5db"} />
-      <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 22} fontSize={11} textAnchor="middle" fill="#374151">Shared server</text>
+      <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 22} fontSize={11} textAnchor="middle" fill="#374151">Общий сервер</text>
       <text x={SERVER.x + SERVER.w / 2} y={SERVER.y + 37} fontSize={10} textAnchor="middle" fill="#6b7280">
-        {talking ? "used as a message board" : "for downloading software"}
+        {talking ? "как доска объявлений" : "для загрузки программ"}
       </text>
 
       <rect x={OUTSIDE.x} y={OUTSIDE.y} width={OUTSIDE.w} height={OUTSIDE.h} rx={8} fill={outside ? "#fef3c7" : "#f9fafb"} stroke={outside ? "#d97706" : "#e5e7eb"} />
-      <text x={OUTSIDE.x + OUTSIDE.w / 2} y={OUTSIDE.y + 22} fontSize={11} textAnchor="middle" fill={outside ? "#374151" : "#9ca3af"}>The open internet</text>
+      <text x={OUTSIDE.x + OUTSIDE.w / 2} y={OUTSIDE.y + 22} fontSize={11} textAnchor="middle" fill={outside ? "#374151" : "#9ca3af"}>Открытый интернет</text>
       <text x={OUTSIDE.x + OUTSIDE.w / 2} y={OUTSIDE.y + 37} fontSize={10} textAnchor="middle" fill={outside ? "#6b7280" : "#9ca3af"}>
-        {outside ? "reached by the agents" : "out of reach"}
+        {outside ? "агенты вышли в сеть" : "нет доступа"}
       </text>
       {outside && !caught && (
         <path d={`M250 200 C 265 220, 265 235, ${OUTSIDE.x} ${OUTSIDE.y + 25}`} fill="none" stroke="#d97706" strokeWidth={2.5} markerEnd="url(#arrow-amber)" />
@@ -151,8 +151,8 @@ function IncidentDiagram({ stage }: { stage: number }) {
       )}
       {caught && (
         <g>
-          <rect x={HF.x + HF.w / 2 - 34} y={HF.y + HF.h / 2 - 14} width={68} height={28} rx={6} fill="white" stroke="#111827" />
-          <text x={HF.x + HF.w / 2} y={HF.y + HF.h / 2 + 5} fontSize={12} textAnchor="middle" fill="#111827" fontWeight={600}>Locked out</text>
+          <rect x={HF.x + HF.w / 2 - 42} y={HF.y + HF.h / 2 - 14} width={84} height={28} rx={6} fill="white" stroke="#111827" />
+          <text x={HF.x + HF.w / 2} y={HF.y + HF.h / 2 + 5} fontSize={12} textAnchor="middle" fill="#111827" fontWeight={600}>Доступ закрыт</text>
         </g>
       )}
 
@@ -175,8 +175,8 @@ export function HuggingFaceWalkthrough() {
 
   return (
     <WidgetContainer
-      title="The Hugging Face incident"
-      description="What happened when AI agents being tested at OpenAI got out of their containers, step by step."
+      title="Инцидент с Hugging Face"
+      description="Что произошло, когда ИИ-агенты на испытаниях в OpenAI выбрались из своих контейнеров — шаг за шагом."
       onReset={() => setStageId("isolated")}
     >
       <WidgetTabs tabs={STAGES.map((s) => ({ id: s.id, label: s.label }))} activeTab={stageId} onTabChange={setStageId} />

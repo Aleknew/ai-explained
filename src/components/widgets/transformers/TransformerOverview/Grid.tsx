@@ -79,7 +79,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
       viewBox={`0 0 ${viewWidth} ${VIEW_HEIGHT}`}
       className="block w-full max-w-[960px] mx-auto"
       role="img"
-      aria-label="Stacked transformer layers showing attention and residual edges across the sentence."
+      aria-label="Слои трансформера со связями внимания и остаточными связями по всему предложению."
     >
       <defs>
         <marker id="ov-res" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
@@ -90,7 +90,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
       {/* Layer labels in the left gutter */}
       {LAYER_ORDER.slice().reverse().filter((layer) => presentLayerIds.has(layer)).map((layer) => {
         const layerDef = simpleOverviewExample.layers.find((l) => l.id === layer);
-        const label = layerDef ? layerDef.label : "Tokens";
+        const label = layerDef ? layerDef.label : "Токены";
         const lines = compact ? splitLabel(label) : [label];
         const labelLineH = compact ? 16 : 14;
         // Center the label block (lines + layer-id row) vertically against the cell row.
@@ -110,7 +110,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
               onKeyDown={activateOnKey(onLayerLabelClick, layer)}
               role="button"
               tabIndex={0}
-              aria-label={`${label} — click to see what this layer does`}
+              aria-label={`${label} — нажмите, чтобы узнать, что делает этот слой`}
             />
             <text
               x={labelGutterX}
@@ -205,7 +205,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
                 }}
                 role="button"
                 tabIndex={0}
-                aria-label={`${tok.token} at ${layer}`}
+                aria-label={`${tok.token} на слое ${layer}`}
               />
               <text
                 x={columnX(i, firstColX)}
@@ -251,7 +251,7 @@ export function Grid({ compact, selectedCell, selectedLayer, sourceCells, onCell
         }}
         role="button"
         tabIndex={0}
-        aria-label={`Predict next word: ${simpleOverviewExample.predictions[0]?.token ?? "?"}`}
+        aria-label={`Предсказать следующее слово: ${simpleOverviewExample.predictions[0]?.token ?? "?"}`}
       />
       <text
         x={columnX(lastIdx, firstColX)}

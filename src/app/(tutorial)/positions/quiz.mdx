@@ -1,46 +1,46 @@
 <Quiz slug="positions">
 
 <Question>
-Why does attention need position information added to it?
+Почему к механизму внимания нужно добавлять информацию о позиции?
 
-<Choice>Because faster compute requires it</Choice>
-<Choice>Because attention scores are too small</Choice>
-<Choice>Because the embedding layer can't handle long text</Choice>
-<Choice correct>Because word order changes meaning</Choice>
+<Choice>Потому что этого требуют более быстрые вычисления</Choice>
+<Choice>Потому что оценки внимания слишком малы</Choice>
+<Choice>Потому что слой эмбеддингов не справляется с длинным текстом</Choice>
+<Choice correct>Потому что порядок слов меняет смысл</Choice>
 
 <Feedback>
-"The dog bit the man" vs "the man bit the dog" have the same words in different orders, and the meaning flips entirely. Attention as built so far can't tell these apart — the embedding for "cat" is the same whether it's the first word or the last.
+«Собака укусила человека» и «Человек укусил собаку» состоят из одних и тех же слов в разном порядке, и смысл меняется на противоположный. Внимание в том виде, в каком мы его построили ранее, не может их различить — эмбеддинг слова «кошка» одинаков, стоит ли оно первым словом или последним.
 </Feedback>
 </Question>
 
 <Question>
-What is *ALiBi* (Attention with Linear Biases)?
+Что такое *ALiBi* (Attention with Linear Biases)?
 
-<Choice correct>A distance penalty applied to attention scores</Choice>
-<Choice>A method that rotates token vectors by position</Choice>
-<Choice>A model with no attention mechanism</Choice>
-<Choice>A way to make embeddings larger</Choice>
+<Choice correct>Штраф за расстояние, применяемый к оценкам внимания</Choice>
+<Choice>Метод, поворачивающий векторы токенов в зависимости от позиции</Choice>
+<Choice>Модель без механизма внимания</Choice>
+<Choice>Способ увеличить размер эмбеддингов</Choice>
 
 <Feedback>
-ALiBi subtracts a penalty from each attention score equal to slope × distance. Nearby tokens are barely affected; distant tokens are heavily penalized. Different heads use different slopes, giving the model a range of distance sensitivities — but each head's slope applies uniformly to every query in that head.
+ALiBi вычитает из каждой оценки внимания штраф, равный `наклон × расстояние`. Близкие токены почти не затрагиваются, а далёкие сильно штрафуются. Разные головы используют разные наклоны, что даёт модели спектр чувствительности к расстоянию, — но наклон каждой головы одинаково применяется ко всем запросам в этой голове.
 </Feedback>
 </Question>
 
 <Question>
-How does rotating each token's vector by its position help the model understand distance between words?
+Как поворот вектора каждого токена на угол, зависящий от его позиции, помогает модели понимать расстояние между словами?
 
-<Choice>Far-apart tokens end up pointing in opposite directions</Choice>
-<Choice>Rotation makes the math simpler than ALiBi</Choice>
-<Choice correct>Their dot product depends on their position gap</Choice>
-<Choice>Rotating shrinks vectors so they're easier to compare</Choice>
+<Choice>Далёкие токены в итоге указывают в противоположные стороны</Choice>
+<Choice>Поворот делает вычисления проще, чем в ALiBi</Choice>
+<Choice correct>Их скалярное произведение зависит от разницы их позиций</Choice>
+<Choice>Поворот сжимает векторы, чтобы их было легче сравнивать</Choice>
 
 <Feedback>
-The dot product of unit vectors only depends on the angle between them. If you rotate each token's vector by its position, the angle between two tokens reflects the gap between their positions. So the dot product between two rotated tokens naturally tells you how far apart they are — near words get a high dot product, far words get a low one. Position is baked into the attention math, no extra penalty needed.
+Скалярное произведение единичных векторов зависит только от угла между ними. Если поворачивать вектор каждого токена согласно его позиции, угол между двумя токенами отражает разницу между их позициями. Поэтому скалярное произведение двух повёрнутых токенов естественным образом говорит, как далеко они друг от друга: близкие слова получают высокое скалярное произведение, далёкие — низкое. Позиция встроена прямо в математику внимания, без всяких дополнительных штрафов.
 </Feedback>
 </Question>
 
 <Question>
-Two tokens have a dot product of 5. They're 3 positions apart, and ALiBi's slope *m* is 0.5. What's their ALiBi-adjusted attention score?
+У двух токенов скалярное произведение равно 5. Они находятся на расстоянии 3 позиций друг от друга, а наклон *m* в ALiBi равен 0.5. Какова их итоговая оценка внимания с учётом ALiBi?
 
 <Choice>5</Choice>
 <Choice correct>3.5</Choice>
@@ -48,46 +48,46 @@ Two tokens have a dot product of 5. They're 3 positions apart, and ALiBi's slope
 <Choice>2</Choice>
 
 <Feedback>
-ALiBi subtracts a penalty equal to slope × distance: 5 − 0.5 × 3 = 3.5. The slope *m* controls how steeply attention falls off with distance.
+ALiBi вычитает штраф, равный `наклон × расстояние`: 5 − 0.5 × 3 = 3.5. Наклон *m* задаёт, насколько резко внимание затухает с расстоянием.
 </Feedback>
 </Question>
 
 <Question>
-What's a limitation of ALiBi that RoPE fixes?
+Какое ограничение ALiBi исправляет RoPE?
 
-<Choice>ALiBi can't run on modern GPUs</Choice>
-<Choice>ALiBi requires more memory</Choice>
-<Choice>ALiBi can only handle short sentences</Choice>
-<Choice correct>ALiBi only produces linear distance falloffs</Choice>
+<Choice>ALiBi не может работать на современных GPU</Choice>
+<Choice>ALiBi требует больше памяти</Choice>
+<Choice>ALiBi может обрабатывать только короткие предложения</Choice>
+<Choice correct>ALiBi даёт только линейное затухание с расстоянием</Choice>
 
 <Feedback>
-ALiBi subtracts a fixed slope × distance from each score, so the attention penalty always falls off as a straight line. But the right shape isn't always linear — sometimes you want a sharp drop at very short distance, sometimes a long flat tail, sometimes a two-stage falloff. RoPE produces any of these shapes by combining many rotation speeds; ALiBi is stuck with one straight line per head.
+ALiBi вычитает фиксированное произведение `наклон × расстояние` из каждой оценки, поэтому штраф за внимание всегда убывает по прямой линии. Но правильная форма не всегда линейна — иногда нужен резкий спад на очень короткой дистанции, иногда длинный плоский хвост, а иногда двухступенчатое затухание. RoPE создаёт любую из этих форм, комбинируя множество скоростей вращения; ALiBi же прикован к одной прямой линии на голову.
 </Feedback>
 </Question>
 
 <Question>
-What goes wrong if a RoPE model uses *only* fast-rotating dimension pairs and no slow ones?
+Что пойдёт не так, если модель RoPE будет использовать *только* быстро вращающиеся пары измерений и не будет использовать медленные?
 
-<Choice correct>Distant tokens look identical to nearby ones</Choice>
-<Choice>Attention would always equal zero</Choice>
-<Choice>The model would lose all ability to focus locally</Choice>
-<Choice>The model could only handle very short sentences</Choice>
+<Choice correct>Далёкие токены будут выглядеть так же, как близкие</Choice>
+<Choice>Внимание всегда будет равно нулю</Choice>
+<Choice>Модель полностью потеряет способность фокусироваться локально</Choice>
+<Choice>Модель сможет обрабатывать только очень короткие предложения</Choice>
 
 <Feedback>
-Fast-rotating pairs make small position gaps create big angle differences — great for distinguishing nearby tokens. But rotation is periodic: after 360°, you're back where you started. With only fast pairs, far-apart tokens can end up at the same angle as nearby tokens and become indistinguishable. The slow-rotating pairs (whose periods are longer than any expected sequence) are what give the model a unique long-range signal and prevent that wrap-around. Real RoPE combines fast pairs (for sharp local distinctions) with slow pairs (to avoid wrap).
+Быстро вращающиеся пары делают так, что даже небольшая разница позиций даёт большую разницу углов — это отлично для различения соседних токенов. Но вращение периодично: после 360° вы возвращаетесь туда, откуда начали. Если использовать только быстрые пары, далёкие токены могут оказаться под тем же углом, что и близкие, и стать неразличимыми. Медленно вращающиеся пары (чьи периоды длиннее любой ожидаемой последовательности) дают модели уникальный сигнал на больших дистанциях и предотвращают это «заворачивание» по кругу. Настоящий RoPE сочетает быстрые пары (для чёткого локального различения) с медленными (чтобы избежать повторения угла).
 </Feedback>
 </Question>
 
 <Question>
-In RoPE, what does *zeroing out the FAST-rotating dimension pairs* (keeping only slow ones) produce?
+Что даёт *обнуление БЫСТРО вращающихся пар измерений* в RoPE (если оставить только медленные)?
 
-<Choice>A sharp, narrow focus on the nearest token</Choice>
-<Choice correct>A broad, gradual spread across many tokens</Choice>
-<Choice>Attention that ignores distance entirely</Choice>
-<Choice>Periodic attention that repeats every few tokens</Choice>
+<Choice>Острый, узкий фокус на ближайшем токене</Choice>
+<Choice correct>Широкое, плавное распределение внимания по многим токенам</Choice>
+<Choice>Внимание, полностью игнорирующее расстояние</Choice>
+<Choice>Периодическое внимание, повторяющееся каждые несколько токенов</Choice>
 
 <Feedback>
-Slow-rotating pairs barely change angle as distance grows, so the dot product stays high even across long distances. Zeroing out the fast pairs removes the sharp-cutoff signal — what's left is broad, gradual attention that reaches far. Combined with the previous question: only fast → wrap-around, only slow → no local sharpness. That's why real RoPE combines both, and why even sharp local focus needs weight on slow pairs too (to prevent the wrap-around from happening).
+Медленно вращающиеся пары почти не меняют угол при росте расстояния, поэтому скалярное произведение остаётся высоким даже на больших дистанциях. Обнуление быстрых пар убирает сигнал резкого обрыва — остаётся широкое, плавное внимание, которое тянется далеко. Вместе с предыдущим вопросом: только быстрые → повторение угла по кругу, только медленные → нет локальной чёткости. Именно поэтому настоящий RoPE сочетает оба типа, и даже для острого локального фокуса всё равно нужен вес на медленных парах (чтобы не возникало повторения угла).
 </Feedback>
 </Question>
 

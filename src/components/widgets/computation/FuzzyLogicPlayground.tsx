@@ -94,14 +94,14 @@ export function FuzzyLogicPlayground() {
 
   return (
     <WidgetContainer
-      title="Fuzzy Logic Playground"
-      description="Continuous inputs (0.0–1.0): AND = min, OR = max, NOT = 1-x. This is what a neuron will turn out to be."
+      title="Песочница нечёткой логики"
+      description="Непрерывные входы (0.0–1.0): AND = min, OR = max, NOT = 1-x. Именно так устроен нейрон."
       onReset={handleReset}
     >
       <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-4">
           <SliderControl
-            label="Input A"
+            label="Вход A"
             value={a}
             min={0}
             max={1}
@@ -109,7 +109,7 @@ export function FuzzyLogicPlayground() {
             onChange={setA}
           />
           <SliderControl
-            label="Input B"
+            label="Вход B"
             value={b}
             min={0}
             max={1}
@@ -118,7 +118,7 @@ export function FuzzyLogicPlayground() {
           />
 
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-muted">Operations:</p>
+            <p className="text-xs font-medium text-muted">Операции:</p>
             <div className="flex flex-wrap gap-2">
               {(["AND", "OR", "NOT", "NAND", "custom"] as FuzzyOp[]).map(
                 (op) => (
@@ -205,16 +205,16 @@ export function FuzzyLogicPlayground() {
 
         <div className="space-y-3">
           <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">
-            Challenges
+            Задания
           </h4>
           <ChallengeCard
-            title="Both inputs high"
-            description="Set both A and B above 0.8 and check AND"
+            title="Оба входа высокие"
+            description="Установите A и B больше 0.8 и проверьте AND"
             solved={a > 0.8 && b > 0.8 && selectedOps.includes("AND")}
           />
           <ChallengeCard
-            title="One high, one low"
-            description="Set A > 0.8, B < 0.2. Compare AND vs OR"
+            title="Один высокий, другой низкий"
+            description="Установите A > 0.8, B < 0.2. Сравните AND и OR"
             solved={
               a > 0.8 &&
               b < 0.2 &&
@@ -223,24 +223,24 @@ export function FuzzyLogicPlayground() {
             }
           />
           <ChallengeCard
-            title="The 'maybe' zone"
-            description="Set both inputs to ~0.5. Notice how fuzzy logic handles uncertainty"
+            title="Зона «может быть»"
+            description="Установите оба входа примерно на 0.5. Обратите внимание, как нечёткая логика работает с неопределённостью"
             solved={a > 0.4 && a < 0.6 && b > 0.4 && b < 0.6}
           />
           <ChallengeCard
-            title="Compare AND vs A×B"
-            description="Enable both AND and A×B. They're similar but not identical!"
+            title="Сравните AND и A×B"
+            description="Включите AND и A×B одновременно. Они похожи, но не одинаковы!"
             solved={selectedOps.includes("AND") && selectedOps.includes("custom")}
           />
 
           <div className="mt-4 rounded-lg bg-accent/5 p-3">
             <p className="text-xs leading-relaxed text-foreground/70">
-              <strong>The connection to neurons:</strong> A neuron computes a
-              weighted sum of inputs, then applies a smooth threshold (activation
-              function). Fuzzy AND/OR are doing something very similar — combining
-              inputs in a nonlinear way. The difference? A neuron{" "}
-              <em>learns its own combination rule</em> instead of using a
-              hand-coded min/max.
+              <strong>Связь с нейронами:</strong> Нейрон вычисляет взвешенную
+              сумму входов, а затем применяет плавный порог (функцию активации).
+              Нечёткие AND/OR делают нечто очень похожее — нелинейно комбинируют
+              входы. В чём разница? Нейрон{" "}
+              <em>сам обучается правилу комбинирования</em> вместо жёстко
+              заданных min/max.
             </p>
           </div>
         </div>

@@ -270,13 +270,13 @@ export function Quiz({ slug, children }: QuizProps) {
   return (
     <section
       id="quiz"
-      data-nav-title="Quiz"
+      data-nav-title="Тест"
       className="widget-container my-8 scroll-mt-20"
-      aria-label="Chapter quiz"
+      aria-label="Тест по главе"
     >
       <header className="border-b border-widget-border bg-surface px-5 py-3">
         <h3 className="text-sm font-semibold text-foreground">
-          Quiz: Check Your Understanding
+          Тест: проверьте своё понимание
         </h3>
       </header>
       <div className="space-y-3 p-5">
@@ -312,7 +312,7 @@ export function Quiz({ slug, children }: QuizProps) {
               onClick={handleNext}
               className="rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-dark"
             >
-              {isLast ? "Finish quiz" : "Next question →"}
+              {isLast ? "Завершить тест" : "Следующий вопрос →"}
             </button>
           </div>
         )}
@@ -339,17 +339,17 @@ function QuizSummaryFooter({
 }) {
   const message =
     numCorrect === total
-      ? "Perfect score."
+      ? "Идеальный результат."
       : numCorrect >= total - 1
-      ? "Almost perfect."
+      ? "Почти идеально."
       : numCorrect >= total / 2
-      ? "Solid — worth a re-read of the parts you missed."
-      : "Worth another pass through the chapter.";
+      ? "Неплохо — стоит перечитать моменты, где были ошибки."
+      : "Стоит пройти главу ещё раз.";
 
   return (
     <div className="mt-2 flex flex-col items-center gap-3 rounded-lg border border-widget-border bg-surface p-6 text-center">
       <p className="text-xs font-bold uppercase tracking-widest text-muted">
-        Quiz complete
+        Тест завершён
       </p>
       <p className="text-3xl font-semibold text-foreground">
         {numCorrect} <span className="text-muted">/</span> {total}
@@ -360,7 +360,7 @@ function QuizSummaryFooter({
         onClick={onRetake}
         className="mt-1 rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-dark"
       >
-        Retake quiz
+        Пройти тест заново
       </button>
     </div>
   );
@@ -407,7 +407,7 @@ export function Question({ children }: QuestionProps) {
 
   const isAnswered = selectedIndex !== null;
   const isCorrect = isAnswered && selectedIndex === correctIndex;
-  const statusLabel = isCorrect ? "✓ Correct" : "✗ Not quite";
+  const statusLabel = isCorrect ? "✓ Верно" : "✗ Не совсем";
   const statusColor = isCorrect ? "text-success" : "text-warning";
 
   // Past + collapsed → single-row clickable summary.
@@ -422,7 +422,7 @@ export function Question({ children }: QuestionProps) {
         <span className="flex items-center gap-3">
           <span className="text-xs text-muted">▶</span>
           <span className="text-sm font-medium text-foreground">
-            Question {questionNumber}
+            Вопрос {questionNumber}
           </span>
         </span>
         <span className={`text-xs font-semibold ${statusColor}`}>
@@ -495,7 +495,7 @@ export function Question({ children }: QuestionProps) {
           }`}
         >
           <p className="mb-2 text-xs font-bold uppercase tracking-widest">
-            <span className={statusColor}>{isCorrect ? "Correct" : "Not quite"}</span>
+            <span className={statusColor}>{isCorrect ? "Верно" : "Не совсем"}</span>
           </p>
           <div className="prose max-w-none [&>p]:my-2 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0">
             {(feedback.props as FeedbackProps).children}
@@ -518,7 +518,7 @@ export function Question({ children }: QuestionProps) {
           <span className="flex items-center gap-3">
             <span className="text-xs text-muted">▼</span>
             <span className="text-sm font-medium text-foreground">
-              Question {questionNumber}
+              Вопрос {questionNumber}
             </span>
           </span>
           <span className={`text-xs font-semibold ${statusColor}`}>
@@ -534,7 +534,7 @@ export function Question({ children }: QuestionProps) {
   return (
     <div>
       <p className="mb-3 text-xs font-bold uppercase tracking-widest text-muted">
-        Question {questionNumber}
+        Вопрос {questionNumber}
       </p>
       {body}
     </div>

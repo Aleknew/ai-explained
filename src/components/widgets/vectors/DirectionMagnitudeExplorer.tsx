@@ -71,8 +71,8 @@ function SvgGrid() {
 type Tab = "vector" | "unit-mag";
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "vector", label: "Vector" },
-  { id: "unit-mag", label: "Unit Vector × Magnitude" },
+  { id: "vector", label: "Вектор" },
+  { id: "unit-mag", label: "Единичный вектор × Длина" },
 ];
 
 export function DirectionMagnitudeExplorer() {
@@ -119,8 +119,8 @@ export function DirectionMagnitudeExplorer() {
 
   return (
     <WidgetContainer
-      title="2D Vectors"
-      description="When a vector has two dimensions, we can draw it as an arrow"
+      title="2D-векторы"
+      description="Когда у вектора два измерения, его можно нарисовать как стрелку"
       onReset={handleReset}
     >
       <WidgetTabs tabs={TABS} activeTab={tab} onTabChange={setTab} />
@@ -147,7 +147,7 @@ export function DirectionMagnitudeExplorer() {
 
           {/* Unit vector (only in unit-mag tab) */}
           {tab === "unit-mag" && (
-            <Arrow x={unitX} y={unitY} color="#3b82f6" width={2} label="unit" />
+            <Arrow x={unitX} y={unitY} color="#3b82f6" width={2} label="ед." />
           )}
 
           {/* Full vector */}
@@ -171,7 +171,7 @@ export function DirectionMagnitudeExplorer() {
                 animate={false}
               />
               <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1">
-                <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Magnitude</div>
+                <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Длина (модуль)</div>
                 <div className="font-mono text-xs">
                   √({vecX.toFixed(2)}² + {vecY.toFixed(2)}²)
                 </div>
@@ -189,11 +189,11 @@ export function DirectionMagnitudeExplorer() {
             <>
               <div className="flex gap-2">
                 <VectorCard
-                  name="unit" emoji=""
+                  name="ед. вектор" emoji=""
                   properties={["x", "y"]}
                   values={[unitX, unitY]}
                   barColor="#3b82f6"
-                  label="unit vector" labelColor="#3b82f6"
+                  label="единичный вектор" labelColor="#3b82f6"
                   className="flex-1 min-w-0"
                   signed signedMax={1}
                   animate={false}
@@ -201,7 +201,7 @@ export function DirectionMagnitudeExplorer() {
               </div>
 
               <SliderControl
-                label="magnitude"
+                label="длина"
                 value={magnitude}
                 min={0}
                 max={MAX_MAG}
@@ -210,7 +210,7 @@ export function DirectionMagnitudeExplorer() {
               />
 
               <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1">
-                <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Unit vector × magnitude</div>
+                <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Единичный вектор × длина</div>
                 {["x", "y"].map((dim, i) => {
                   const uv = i === 0 ? unitX : unitY;
                   const fv = i === 0 ? vecX : vecY;

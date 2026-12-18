@@ -14,9 +14,9 @@ const MODEL_BASE =
   "https://pub-0f0bc2e5708e4f6b87d02e38956b7b72.r2.dev/data/transformer-models";
 
 const MODEL_CONFIGS = [
-  { name: "1 layer", path: `${MODEL_BASE}/depth-1`, layers: 1, color: "#f59e0b" },
-  { name: "2 layers", path: `${MODEL_BASE}/depth-2`, layers: 2, color: "#60a5fa" },
-  { name: "4 layers", path: `${MODEL_BASE}/depth-4`, layers: 4, color: "#4ade80" },
+  { name: "1 слой", path: `${MODEL_BASE}/depth-1`, layers: 1, color: "#f59e0b" },
+  { name: "2 слоя", path: `${MODEL_BASE}/depth-2`, layers: 2, color: "#60a5fa" },
+  { name: "4 слоя", path: `${MODEL_BASE}/depth-4`, layers: 4, color: "#4ade80" },
 ];
 
 const PROMPTS = [
@@ -116,8 +116,8 @@ export function DepthComparison() {
   if (loading) {
     return (
       <WidgetContainer
-        title="Depth Comparison"
-        description="Compare transformers with 1, 2, and 4 layers"
+        title="Сравнение глубины"
+        description="Сравнение трансформеров с 1, 2 и 4 слоями"
       >
         <div className="flex items-center justify-center py-12">
           <div className="flex items-center gap-3 text-sm text-muted">
@@ -141,7 +141,7 @@ export function DepthComparison() {
                 strokeLinecap="round"
               />
             </svg>
-            Loading models…
+            Загрузка моделей…
           </div>
         </div>
       </WidgetContainer>
@@ -152,8 +152,8 @@ export function DepthComparison() {
 
   return (
     <WidgetContainer
-      title="Depth Comparison"
-      description="Same prompt, different depths — see how more layers = better understanding"
+      title="Сравнение глубины"
+      description="Один и тот же запрос, разная глубина — больше слоёв = лучшее понимание"
       onReset={handleReset}
     >
       {/* Prompt selector */}
@@ -181,9 +181,8 @@ export function DepthComparison() {
 
       {!anyLoaded ? (
         <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-700 dark:text-amber-400">
-          Models haven&apos;t been trained and uploaded yet. This widget will show
-          side-by-side predictions from 1-layer, 2-layer, and 4-layer
-          transformers once the model weights are available.
+          Модели ещё не обучены и не загружены. Когда веса появятся, этот виджет покажет
+          сравнение предсказаний трансформеров с 1, 2 и 4 слоями.
         </div>
       ) : (
         /* Side-by-side results */
@@ -207,9 +206,9 @@ export function DepthComparison() {
               </div>
 
               {r.error ? (
-                <div className="text-xs text-red-400">Error running model</div>
+                <div className="text-xs text-red-400">Ошибка запуска модели</div>
               ) : !r.loaded ? (
-                <div className="text-xs text-muted">Not loaded</div>
+                <div className="text-xs text-muted">Не загружено</div>
               ) : (
                 <div className="flex flex-col gap-1">
                   {r.predictions.map((pred, i) => {
@@ -243,9 +242,9 @@ export function DepthComparison() {
       )}
 
       <div className="mt-3 text-[10px] text-muted">
-        Same architecture, same training data — the only difference is the
-        number of layers. More layers = more rounds of &ldquo;gather context,
-        think about it&rdquo; = better predictions.
+        Одинаковая архитектура, одинаковые обучающие данные — разница лишь в
+        количестве слоёв. Больше слоёв = больше раундов «собрать контекст,
+        обдумать» = точнее предсказания.
       </div>
     </WidgetContainer>
   );

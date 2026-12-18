@@ -1,17 +1,17 @@
 ---
-term: causal masking
-aliases: [causal mask, causal masks, causal-mask]
+term: каузальное маскирование
+aliases: [каузального маскирования, каузальному маскированию, каузальным маскированием, каузальном маскировании, каузальная маска, каузальные маски, causal masking]
 firstAppearance: positions
 ---
 
-**Causal masking** is the rule that each token in a language model is only allowed to attend to tokens *before* it in the sequence — never to future tokens.
+**Каузальное маскирование** — это правило, согласно которому каждый токен в языковой модели может обращать внимание только на токены, стоящие *до* него в последовательности, и никогда — на будущие токены.
 
-This serves two purposes. First, it matches the training task: a next-word predictor is supposed to predict the next word without seeing it, so it can't be allowed to peek ahead. Second, it removes any ambiguity about direction — positional encoding tells the model about distance, and causal masking handles the question of which side.
+Это служит двум целям. Во-первых, это соответствует задаче обучения: предсказатель следующего слова должен предсказывать следующее слово, не видя его, поэтому подглядывать вперёд нельзя. Во-вторых, это устраняет любую неоднозначность направления — позиционное кодирование сообщает модели о расстоянии, а каузальное маскирование решает вопрос о том, в какую сторону смотреть.
 
-Some examples:
+Несколько примеров:
 
-- **The first token** — has nothing to attend to except itself; its representation can only be based on what it inherently is.
-- **The fifth token** — can attend to tokens 1 through 4, plus itself. Cannot see tokens 6 onward.
-- **Generating text** — when the model predicts the next word, causal masking guarantees the prediction depends only on what came before, not on what's about to come.
+- **Первый токен** — ему не на что обращать внимание, кроме самого себя; его представление может опираться только на то, чем он является сам по себе.
+- **Пятый токен** — может обращать внимание на токены с 1-го по 4-й, плюс на самого себя. Не видит токены начиная с 6-го.
+- **Генерация текста** — когда модель предсказывает следующее слово, каузальное маскирование гарантирует, что прогноз зависит только от того, что было раньше, а не от того, что появится потом.
 
-Causal masking is what makes a transformer a *causal* (left-to-right) language model. Other transformer variants — used for translation, classification, or filling in masked words — don't apply causal masking because they're allowed to see the whole input at once.
+Именно каузальное маскирование делает трансформер *каузальной* (идущей слева направо) языковой моделью. Другие варианты трансформеров — используемые для перевода, классификации или заполнения пропущенных слов — не применяют каузальное маскирование, потому что им разрешено видеть весь вход целиком.

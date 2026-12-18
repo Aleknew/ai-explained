@@ -1,49 +1,49 @@
-A model completes text. It does not take turns, remember what you said, or know that a conversation is happening. Yet talking to one feels like talking to someone who does all three. This chapter is about the plumbing that produces that illusion.
+Модель просто дописывает текст. Она не обменивается репликами, не помнит, что вы сказали, и не знает, что идёт разговор. И всё же общение с ней ощущается так, будто вы говорите с собеседником, который делает всё три. Эта глава о «водопроводе», создающем такую иллюзию.
 
-## Making It a Conversation
+## Превращаем текст в диалог
 
-Underneath every chat interface there is a single stream of text. What makes it a conversation is markers in the text saying who is speaking.
+Под капотом любого чат-интерфейса находится один сплошной поток текста. Разговором его делают маркеры в тексте, указывающие, кто именно сейчас говорит.
 
 <TranscriptViewsWidget>
-The same exchange twice. As text, it is a <NoG>prompt</NoG> and a <NoG>completion</NoG>. As messages, it is what you would see on screen.
+Один и тот же обмен репликами в двух видах. Как текст — это <NoG>промпт</NoG> и <NoG>продолжение</NoG>. Как сообщения — то, что вы видите на экране.
 </TranscriptViewsWidget>
 
-The format is called a *chat template*. Every turn is opened and closed, and the markers are real tokens the tokeniser knows about.
+Такой формат называется *шаблоном чата* (chat template). Каждая реплика открывается и закрывается, а маркеры — это настоящие токены, известные токенизатору.
 
-The program that runs the model is called a *harness*. The harness turns the user's initial message into a prompt, and turns the model's completion into a message the user can see.
+Программа, которая запускает модель, называется *обвязкой* (harness). Обвязка превращает исходное сообщение пользователя в промпт, а продолжение, выданное моделью, — в сообщение, которое видит пользователь.
 
-## Repeated Turns
+## Повторяющиеся реплики
 
-A real conversation is several turns. The way we handle that is simple. Each time you send a message, we pass the model every message so far, including the ones it wrote itself.
+Настоящий разговор состоит из нескольких реплик. Справляемся мы с этим просто: каждый раз, когда вы отправляете сообщение, мы передаём модели все сообщения с самого начала, включая те, что написала она сама.
 
 <RepeatedTurnsWidget>
-Step through the three replies and watch the prompt grow. Everything the model said earlier is in there too, sent again. Switch to **As messages** to see the same thing as the conversation you would see on screen.
+Пройдите три ответа и посмотрите, как растёт промпт. Всё, что модель сказала раньше, тоже находится там и отправляется заново. Переключитесь на **As messages**, чтобы увидеть то же самое в виде обычного диалога на экране.
 </RepeatedTurnsWidget>
 
-The model is run fresh every time. Its only knowledge of its past self is the messages we tell it it wrote.
+Модель запускается каждый раз заново. Её единственное знание о собственном прошлом — это сообщения, о которых мы ей говорим, что она их написала.
 
-It might seem wasteful to make the model re-read the whole conversation before every reply. As <Ch slug="context" /> shows, it can be made efficient by caching the attention vectors for prefixes the model has already seen, so the re-reading is mostly free.
+Может показаться расточительным заставлять модель перечитывать весь разговор перед каждым ответом. Как показывает <Ch slug="context" />, это можно сделать эффективным, кэшируя векторы внимания для префиксов, которые модель уже видела, так что повторное чтение почти ничего не стоит.
 
-## The System Prompt
+## Системный промпт
 
-There is one more message in a real conversation, and you never see it. Before your first message, the harness puts a *system prompt* at the top: text telling the model any local customizations to the model's behavior. This can include things like how you want it to behave, today's date, where you are located, or what tools it can use (<Ch slug="agents"/>).
+В настоящем диалоге есть ещё одно сообщение, которого вы никогда не видите. Перед вашим первым сообщением обвязка ставит в самое начало *системный промпт* (system prompt) — текст, задающий локальные настройки поведения модели. Сюда могут входить указания о том, как ей себя вести, сегодняшняя дата, ваше местоположение или список доступных ей инструментов (<Ch slug="agents"/>).
 
 <SystemPromptViewWidget>
-Switch between the two views. It is the same stream of tokens as before, with one more message at the front, and that message is the one you are not shown.
+Переключайтесь между двумя видами. Это тот же поток токенов, что и раньше, только с ещё одним сообщением в начале — и именно это сообщение вам не показывают.
 </SystemPromptViewWidget>
 
-The system prompt is nothing more special than text at the top of the prompt. That is why it works at all, and also why it is not a hard guarantee: it is not a rule the model is forced to obey, only text it is completing a document after.
+Системный промпт — не более чем текст в самом начале промпта. Именно поэтому он вообще работает, и именно поэтому не даёт жёстких гарантий: это не правило, которому модель обязана подчиняться, а просто текст, после которого она дописывает документ.
 
-From here on, this tutorial draws conversations as messages rather than as raw tokens, because they are easier to follow. A message drawn with a dashed outline, like the system prompt above, is one the human is never shown.
+Дальше в этом курсе мы будем рисовать диалоги в виде сообщений, а не сырых токенов, потому что так за ними легче следить. Сообщение с пунктирной рамкой, как системный промпт выше, — это сообщение, которое человеку никогда не показывается.
 
-## Putting It Together
+## Собираем всё воедино
 
-A chat is a prompt and a completion, like everything else. The prompt is the whole conversation so far, with markers saying who said what and a hidden message at the top. The completion is the next reply.
+Чат — это промпт и продолжение, как и всё остальное. Промпт — это весь разговор к текущему моменту, с маркерами, говорящими, кто что сказал, и скрытым сообщением в самом начале. Продолжение — это следующий ответ.
 
-<Ch slug="post-training" /> made the helpful completion with conversation markers the likely one. This chapter was the plumbing around it.
+<Ch slug="post-training" /> сделало полезное продолжение с маркерами диалога самым вероятным. Эта глава описала обвязку вокруг него.
 
-<Ch slug="reasoning" /> and <Ch slug="agents" /> are both built out of the same two pieces: more hidden messages, and more text in the prompt.
+И <Ch slug="reasoning" />, и <Ch slug="agents" /> строятся из тех же двух деталей: больше скрытых сообщений и больше текста в промпте.
 
 <TryItInPyTorch notebook="conversations">
-Print the chat template a real model is handed, check that the markers are single tokens, and watch the prompt grow as a conversation goes on.
+Выведите шаблон чата, который передаётся реальной модели, проверьте, что маркеры являются отдельными токенами, и посмотрите, как растёт промпт по мере развития диалога.
 </TryItInPyTorch>

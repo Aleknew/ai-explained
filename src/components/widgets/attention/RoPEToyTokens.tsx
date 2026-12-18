@@ -18,25 +18,25 @@ interface Token {
 }
 
 const CAT: Token = {
-  label: "cat",
+  label: "кот",
   key: [S, 0],
   query: [S, 0],
   color: "#d97706", // amber-600
 };
 const DOG: Token = {
-  label: "dog",
+  label: "пёс",
   key: [S, 0],
   query: [S, 0],
   color: "#2563eb", // blue-600
 };
 const BLA: Token = {
-  label: "blah",
+  label: "бла",
   key: [0, S],
   query: [0, S],
   color: "#9ca3af", // gray-400
 };
 const IT: Token = {
-  label: "it",
+  label: "он",
   key: [0, 0],
   query: [S, 0],
   color: "#9333ea", // purple-600
@@ -48,10 +48,10 @@ interface Sentence {
 }
 
 const SENTENCES: Sentence[] = [
-  { label: "dog blah cat it", tokens: [DOG, BLA, CAT, IT] },
-  { label: "cat blah dog it", tokens: [CAT, BLA, DOG, IT] },
-  { label: "dog cat blah it", tokens: [DOG, CAT, BLA, IT] },
-  { label: "blah dog cat it", tokens: [BLA, DOG, CAT, IT] },
+  { label: "пёс бла кот он", tokens: [DOG, BLA, CAT, IT] },
+  { label: "кот бла пёс он", tokens: [CAT, BLA, DOG, IT] },
+  { label: "пёс кот бла он", tokens: [DOG, CAT, BLA, IT] },
+  { label: "бла пёс кот он", tokens: [BLA, DOG, CAT, IT] },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -178,7 +178,7 @@ export function RoPEToyTokens() {
         label: tok.label,
         idx: i,
         distance: itIdx - i,
-        isNoun: tok.label === "cat" || tok.label === "dog",
+        isNoun: tok.label === "кот" || tok.label === "пёс",
       }))
       .filter((t) => t.isNoun);
   }, [sentence, itIdx]);
@@ -189,8 +189,8 @@ export function RoPEToyTokens() {
 
   return (
     <WidgetContainer
-      title="RoPE with Our Toy Tokens"
-      description="Drag the rotation speed from 0° to see how RoPE makes closer nouns win"
+      title="RoPE на игрушечных токенах"
+      description="Увеличьте скорость вращения от 0°, чтобы увидеть, как RoPE помогает ближайшему существительному победить"
       onReset={handleReset}
     >
       <div className="flex flex-col gap-4">
@@ -214,7 +214,7 @@ export function RoPEToyTokens() {
         {/* Rotation speed slider — the key control */}
         <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 dark:border-amber-900 dark:bg-amber-950/30">
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-            Rotation speed (degrees per position)
+            Скорость вращения (градусов на позицию)
           </div>
           <SliderControl
             label=""
@@ -227,8 +227,8 @@ export function RoPEToyTokens() {
           />
           <div className="mt-1 text-[11px] text-amber-700/70 dark:text-amber-400/70">
             {degPerPos === 0
-              ? "No rotation — attention is position-blind. Both nouns get equal scores."
-              : `Each position rotates by ${degPerPos}°. Closer words have smaller angle difference → higher dot product.`}
+              ? "Нет вращения — внимание не видит позиций. Оба существительных получают одинаковые оценки."
+              : `Каждая позиция поворачивается на ${degPerPos}°. У более близких слов меньше разница углов → выше скалярное произведение.`}
           </div>
         </div>
 
@@ -236,16 +236,16 @@ export function RoPEToyTokens() {
         <div className="flex items-center justify-center gap-1">
           {sentence.tokens.map((tok, i) => (
             <div key={i} className="flex flex-col items-center gap-0.5">
-              <span className="text-[10px] text-muted">pos {i}</span>
+              <span className="text-[10px] text-muted">поз. {i}</span>
               <span
                 className="rounded-md px-2.5 py-1 text-sm font-bold"
                 style={{
                   backgroundColor:
-                    tok.label === "it"
+                    tok.label === "он"
                       ? "#f3e8ff"
-                      : tok.label === "cat"
+                      : tok.label === "кот"
                         ? "#fef3c7"
-                        : tok.label === "dog"
+                        : tok.label === "пёс"
                           ? "#dbeafe"
                           : "#f3f4f6",
                   color: tok.color,
@@ -254,7 +254,7 @@ export function RoPEToyTokens() {
                 {tok.label}
               </span>
               <span className="text-[10px] text-muted">
-                rot {i * degPerPos}°
+                пов. {i * degPerPos}°
               </span>
             </div>
           ))}
@@ -265,11 +265,11 @@ export function RoPEToyTokens() {
           <table className="w-full text-center font-mono text-xs">
             <thead>
               <tr className="text-[10px] uppercase tracking-wider text-muted">
-                <th className="pb-1.5 text-left font-medium">Token</th>
-                <th className="pb-1.5 font-medium">Distance</th>
-                <th className="pb-1.5 font-medium">Angle diff</th>
-                <th className="pb-1.5 font-medium">Dot product</th>
-                <th className="pb-1.5 font-medium">Attention</th>
+                <th className="pb-1.5 text-left font-medium">Токен</th>
+                <th className="pb-1.5 font-medium">Дистанция</th>
+                <th className="pb-1.5 font-medium">Разница углов</th>
+                <th className="pb-1.5 font-medium">Скал. произв.</th>
+                <th className="pb-1.5 font-medium">Внимание</th>
               </tr>
             </thead>
             <tbody>
@@ -278,7 +278,7 @@ export function RoPEToyTokens() {
                 const angleDiff = Math.abs(dist * degPerPos);
                 const pct = (weights[i] * 100).toFixed(1);
                 const isNoun =
-                  tok.label === "cat" || tok.label === "dog";
+                  tok.label === "кот" || tok.label === "пёс";
                 return (
                   <tr
                     key={i}
@@ -326,7 +326,7 @@ export function RoPEToyTokens() {
                 }
               />
               <span className="text-[10px] text-muted">
-                <span style={{ color: IT.color }}>it</span>
+                <span style={{ color: IT.color }}>он</span>
                 {" → "}
                 <span
                   style={{
@@ -336,7 +336,7 @@ export function RoPEToyTokens() {
                   {noun.label}
                 </span>
                 {" ("}
-                {noun.distance} apart{")"}
+                расст. {noun.distance}{")"}
               </span>
             </div>
           ))}
@@ -346,19 +346,18 @@ export function RoPEToyTokens() {
         <div className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground">
           {degPerPos === 0 ? (
             <>
-              With no rotation, both nouns get <strong>identical</strong>{" "}
-              attention scores — the model can&apos;t tell which is closer.
-              Drag the rotation speed up to see RoPE break the tie.
+              Без вращения оба существительных получают <strong>одинаковые</strong>{" "}
+              оценки внимания — модель не различает, какое из них ближе.
+              Увеличьте скорость вращения, чтобы RoPE разрешил ничью.
             </>
           ) : (
             <>
               <strong style={{ color: sentence.tokens[closerNoun.idx].color }}>
                 {closerNoun.label}
               </strong>{" "}
-              is closer ({closerNoun.distance} position
-              {closerNoun.distance !== 1 ? "s" : ""} away) so its key is rotated
-              closer to <strong>it</strong>&apos;s query → higher dot product →
-              more attention. The further noun loses out.
+              ближе (на расстоянии {closerNoun.distance}) — его ключ повёрнут
+              ближе к запросу токена <strong>он</strong> → выше скалярное произведение →
+              больше внимания. Дальнее существительное проигрывает.
             </>
           )}
         </div>

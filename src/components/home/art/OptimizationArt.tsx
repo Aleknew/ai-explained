@@ -76,7 +76,7 @@ export function OptimizationArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="oa"
       css={css}
-      label="A ball stepping down an error curve, taking smaller steps as it nears the bottom"
+      label="Шарик спускается по кривой ошибки, делая всё меньшие шаги по мере приближения к минимуму"
     >
       <path d={curve} fill="none" stroke="#cbd5e1" strokeWidth={3} strokeLinecap="round" />
       {steps.slice(0, -1).map((p, i) => (
@@ -87,10 +87,10 @@ export function OptimizationArt({ accent }: { accent: string }) {
         <circle r={BALL_R / 3} cx={-2.5} cy={-2.5} fill="white" opacity={0.5} />
       </g>
       <text x={14} y={22} fontSize={11} fill="#94a3b8" fontFamily="var(--font-geist-mono)">
-        error
+        ошибка
       </text>
       <text x={306} y={172} fontSize={11} fill="#94a3b8" textAnchor="end" fontFamily="var(--font-geist-mono)">
-        knob setting →
+        настройка →
       </text>
     </ArtFrame>
   );

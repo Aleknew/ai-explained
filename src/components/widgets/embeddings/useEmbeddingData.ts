@@ -16,7 +16,7 @@ function fetchData(): Promise<EmbeddingData> {
 
   fetchPromise = fetch("https://pub-0f0bc2e5708e4f6b87d02e38956b7b72.r2.dev/data/embeddings/embeddings.json")
     .then((res) => {
-      if (!res.ok) throw new Error(`Failed to load embedding data: ${res.status}`);
+      if (!res.ok) throw new Error(`Не удалось загрузить данные эмбеддингов: ${res.status}`);
       return res.json();
     })
     .then((data: EmbeddingData) => {

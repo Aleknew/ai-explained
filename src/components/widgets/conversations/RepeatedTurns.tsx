@@ -16,7 +16,7 @@ import {
 
 type View = "raw" | "bubbles";
 
-const ordinals = ["First reply", "Second reply", "Third reply", "Fourth reply"];
+const ordinals = ["Первый ответ", "Второй ответ", "Третий ответ", "Четвёртый ответ"];
 
 export function RepeatedTurns() {
   const [index, setIndex] = useState(0);
@@ -25,8 +25,8 @@ export function RepeatedTurns() {
 
   return (
     <WidgetContainer
-      title="The conversation goes back every time"
-      description="Step through the replies, and watch the prompt grow."
+      title="Диалог отправляется обратно каждый раз"
+      description="Пролистайте ответы и посмотрите, как растёт промпт."
       onReset={() => {
         setIndex(0);
         setView("raw");
@@ -49,7 +49,7 @@ export function RepeatedTurns() {
                 : "border-border text-muted hover:bg-foreground/5"
             }`}
           >
-            {v === "raw" ? "As text" : "As messages"}
+            {v === "raw" ? "Как текст" : "Как сообщения"}
           </button>
         ))}
       </div>
@@ -59,7 +59,7 @@ export function RepeatedTurns() {
           <div className="mt-5 overflow-hidden rounded-lg border border-widget-border">
             <div className="border-b border-widget-border bg-surface px-4 py-2">
               <span className="text-xs font-bold uppercase tracking-widest text-muted">
-                The prompt
+                Промпт
               </span>
             </div>
             <div className="whitespace-pre-wrap bg-surface px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
@@ -72,7 +72,7 @@ export function RepeatedTurns() {
           <div className="mt-4 overflow-hidden rounded-lg border border-accent/40">
             <div className="border-b border-accent/30 bg-accent/10 px-4 py-2">
               <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                The completion
+                Дополнение
               </span>
             </div>
             <div className="whitespace-pre-wrap bg-accent/5 px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
@@ -96,8 +96,8 @@ export function RepeatedTurns() {
 
       <p className="mt-4 text-base leading-relaxed text-foreground">
         {index === 0
-          ? "The first reply in a conversation. Nothing has been sent before, so the whole prompt is new."
-          : "The model kept nothing from last time. Its own earlier replies are in the prompt because the harness put them there, along with everything else that has been said."}
+          ? "Первый ответ в диалоге. До этого ничего не отправлялось, поэтому весь промпт — новый."
+          : "Модель ничего не запоминала с прошлого раза. Её собственные предыдущие ответы оказались в промпте только потому, что обвязка (harness) подставила их туда вместе со всем, что было сказано раньше."}
       </p>
     </WidgetContainer>
   );

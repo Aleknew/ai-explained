@@ -15,31 +15,31 @@ interface Example {
 const EXAMPLES: Example[] = [
   {
     id: "runner",
-    label: "Running coach",
-    errorOnly: "\"Your time was 14.2 seconds.\"",
-    withGradient: "\"Your time was 14.2 seconds — try lengthening your stride.\"",
-    why: "The time tells you how far off you are. The coaching tip tells you which direction to change. You don't have to guess what to try next.",
+    label: "Тренер по бегу",
+    errorOnly: "«Ваше время — 14.2 секунды.»",
+    withGradient: "«Ваше время — 14.2 секунды — попробуйте делать шаг чуть длиннее.»",
+    why: "Время показывает, насколько вы отстаёте. Совет тренера подсказывает, в какую сторону меняться. Вам не нужно угадывать, что попробовать дальше.",
   },
   {
     id: "writer",
-    label: "Story feedback",
-    errorOnly: "\"I'd give it 3 out of 5 stars.\"",
-    withGradient: "\"I'd give it 3 out of 5 — the middle section was confusing and I lost track of who was speaking.\"",
-    why: "The rating tells you the error. The specific feedback tells you exactly what to fix. You can go straight to the problem instead of changing things at random.",
+    label: "Отзыв на рассказ",
+    errorOnly: "«Я бы поставил 3 звезды из 5.»",
+    withGradient: "«Я бы поставил 3 из 5 — середина запутана, и я потерял нить, кто именно говорит.»",
+    why: "Оценка показывает величину ошибки. Конкретный отзыв точно указывает, что именно исправить. Вы можете сразу заняться проблемой, а не менять всё наугад.",
   },
   {
     id: "chef",
-    label: "Restaurant review",
-    errorOnly: "\"The food was okay, not great.\"",
-    withGradient: "\"The food was okay — I'd like it spicier, and the sauce was too thick.\"",
-    why: "\"Okay, not great\" gives you a score but no direction. \"Spicier and thinner sauce\" tells you exactly which knobs to turn and which way.",
+    label: "Отзыв о ресторане",
+    errorOnly: "«Еда нормальная, но не вау.»",
+    withGradient: "«Еда нормальная — хотелось бы острее, а соус слишком густой.»",
+    why: "«Нормально, но не вау» даёт оценку, но не направление. «Острее и жиже соус» точно говорит, какие регуляторы и в какую сторону крутить.",
   },
   {
     id: "teacher",
-    label: "Exam results",
-    errorOnly: "\"You scored 72%.\"",
-    withGradient: "\"You scored 72% — you lost most of your marks on the algebra questions.\"",
-    why: "The score tells you the size of the error. Knowing where you lost marks tells you where to focus your studying.",
+    label: "Результаты экзамена",
+    errorOnly: "«Вы набрали 72%.»",
+    withGradient: "«Вы набрали 72% — больше всего баллов потеряно на задачах по алгебре.»",
+    why: "Балл показывает размер ошибки. Понимание, где именно потеряны баллы, подсказывает, на чём сосредоточиться при подготовке.",
   },
 ];
 
@@ -64,8 +64,8 @@ export function GradientRealWorld() {
 
   return (
     <WidgetContainer
-      title="Gradients in Real Life"
-      description="Knowing the error is good — knowing which direction to change is much better"
+      title="Градиенты в реальной жизни"
+      description="Знать ошибку — хорошо, но знать, в какую сторону меняться, — намного лучше"
       onReset={reset}
     >
       <WidgetTabs tabs={GRADIENT_TABS} activeTab={selectedId} onTabChange={setSelectedId} />
@@ -74,7 +74,7 @@ export function GradientRealWorld() {
         {/* Error only */}
         <div className="rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm">
           <div className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: ERROR_COLOR }}>
-            Error only
+            Только ошибка
           </div>
           <div className="text-muted italic">{ex.errorOnly}</div>
         </div>
@@ -82,7 +82,7 @@ export function GradientRealWorld() {
         {/* With gradient */}
         <div className="rounded-lg border border-border bg-surface/50 px-4 py-3 text-sm">
           <div className="mb-1.5 text-xs font-bold uppercase tracking-wide" style={{ color: GRADIENT_COLOR }}>
-            Error + gradient
+            Ошибка + градиент
           </div>
           <div className="text-muted italic">{ex.withGradient}</div>
         </div>

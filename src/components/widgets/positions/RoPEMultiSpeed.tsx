@@ -49,31 +49,31 @@ const PRESETS: Preset[] = [
   // --- First three: same shape, different distances ---
   {
     id: "close",
-    label: "Close focus",
+    label: "Ближний фокус",
     description:
-      "All 16 pairs at equal weight. The many overlapping frequencies cancel each other's oscillations, leaving a sharp spike that drops to zero within 3–4 positions. Zeroing the fastest pairs (next tabs) widens this window.",
+      "Все 16 пар с равным весом. Множество наложенных частот гасят колебания друг друга, оставляя резкий пик, падающий до нуля за 3–4 позиции. Обнуление самых быстрых пар (следующие вкладки) расширяет это окно.",
     weights: SPEEDS.map(() => 1.0),
   },
   {
     id: "medium",
-    label: "Medium focus",
+    label: "Средний фокус",
     description:
-      "The eight fastest pairs are zeroed out. Without their rapid oscillation, the combined peak is wider — attention stays significant for about 20 positions. Same shape as \"Close focus,\" just stretched out. The model controls its attention range simply by choosing which speed pairs to use.",
+      "Восемь самых быстрых пар обнулены. Без их частых колебаний общий пик шире — внимание остаётся заметным примерно на 20 позициях. Та же форма, что и в «Ближнем фокусе», только растянутая. Модель управляет радиусом внимания, просто выбирая, какие скоростные пары использовать.",
     weights: SPEEDS.map((_, i) => (i >= 8 ? 1.0 : 0.0)),
   },
   {
     id: "wide",
-    label: "Wide focus",
+    label: "Широкий фокус",
     description:
-      "Only the two slowest pairs are active. These rotate so slowly that attention is spread nearly evenly across 40+ positions. Compare all three tabs: same idea, but zeroing out more fast pairs widens the window from 4 to 15 to 40+ positions.",
+      "Активны только две самые медленные пары. Они вращаются так медленно, что внимание распределяется почти равномерно на 40+ позиций. Сравните все три вкладки: идея одна, но отключение быстрых пар расширяет окно с 4 до 15 и 40+ позиций.",
     weights: SPEEDS.map((_, i) => (i >= 14 ? 1.0 : 0.0)),
   },
   // --- Different shapes at similar range ---
   {
     id: "fast-medium",
-    label: "Sharper medium",
+    label: "Резкий средний",
     description:
-      "Roughly the same attention window as \"Medium focus,\" but with a steeper dropoff. A fast pair and a couple of medium pairs are mixed in with the slow ones, adding a sharper initial peak without changing where attention fades to zero. Compare the two: same range, different shape.",
+      "Примерно то же окно внимания, что в «Среднем фокусе», но с более крутым спадом. К медленным парам добавлены одна быстрая и пара средних, что даёт более острый начальный пик, не меняя точку затухания до нуля.",
     weights: SPEEDS.map((_, i) => {
       if (i === 0) return 0.5;
       if (i === 5 || i === 7) return 0.5;
@@ -83,9 +83,9 @@ const PRESETS: Preset[] = [
   },
   {
     id: "two-stage",
-    label: "Two-stage dropoff",
+    label: "Двухступенчатый спад",
     description:
-      "A mix of medium-speed and very slow pairs. The medium pairs create an initial fast drop over the first 10 positions, then the two slowest pairs hold attention at a steady floor for the next 30+ positions before it finally fades. This \"fast then flat then slow\" shape lets a token pay close attention nearby while still keeping a broad awareness of the wider context — useful for words that need both local grammar and long-range meaning.",
+      "Смесь среднескоростных и очень медленных пар. Средние пары создают быстрый начальный спад на первых 10 позициях, а две самые медленные удерживают ровный уровень ещё на 30+ позиций до окончательного затухания. Такая форма позволяет токену внимательно следить за ближайшим окружением, сохраняя обзор широкого контекста.",
     weights: SPEEDS.map((_, i) => {
       if (i === 4) return 0.3;
       if (i === 5) return 0.3;
@@ -237,13 +237,13 @@ export function RoPEMultiSpeed() {
   // Description
   const activePreset = PRESETS.find((p) => p.id === activeTab);
   const description = isCustom
-    ? "Custom configuration — adjust the sliders to explore different attention shapes."
+    ? "Пользовательская настройка — двигайте ползунки, чтобы исследовать разные формы внимания."
     : activePreset?.description ?? "";
 
   return (
     <WidgetContainer
-      title="Mixing Rotation Speeds"
-      description="Combine fast and slow rotation pairs to shape how attention falls off with distance"
+      title="Смешивание скоростей вращения"
+      description="Комбинируйте быстрые и медленные пары вращения, чтобы задать профиль затухания внимания с расстоянием"
       onReset={handleReset}
     >
       <WidgetTabs tabs={TABS} activeTab={activeTab} onTabChange={handleTabChange} />
@@ -272,9 +272,9 @@ export function RoPEMultiSpeed() {
                 <SliderControl
                   label={
                     <span className="text-[10px]">
-                      Pair {i + 1}{" "}
+                      Пара {i + 1}{" "}
                       <span className="text-muted">
-                        ({spd.toFixed(1)}°/pos)
+                        ({spd.toFixed(1)}°/поз.)
                       </span>
                     </span>
                   }
@@ -295,7 +295,7 @@ export function RoPEMultiSpeed() {
         <div className="order-1 flex flex-col gap-5 sm:order-none lg:flex-row lg:items-start lg:gap-4">
         <div className="flex-1 min-w-0">
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted">
-            Raw dot-product score vs distance
+            Исходное скалярное произведение от расстояния
           </div>
           <div className="flex justify-center">
             <svg
@@ -359,7 +359,7 @@ export function RoPEMultiSpeed() {
               {/* X-axis */}
               <line x1={pad.left} y1={pad.top + plotH} x2={pad.left + plotW} y2={pad.top + plotH} stroke="currentColor" strokeWidth={1} opacity={0.15} />
               <text x={pad.left + plotW / 2} y={chartHeight - 4} textAnchor="middle" fontSize={axisTitleSize} fill="currentColor" opacity={0.4}>
-                Distance (positions apart)
+                Расстояние (в позициях)
               </text>
               {Array.from({ length: 6 }, (_, i) => {
                 const d = Math.round((WINDOW_SIZE / 5) * i);
@@ -375,7 +375,7 @@ export function RoPEMultiSpeed() {
         {/* Discrete attention bars */}
         <div className="flex-1 min-w-0">
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted">
-            Attention weight after softmax (per position)
+            Вес внимания после Softmax (по позициям)
           </div>
           <div className="flex justify-center">
             <svg

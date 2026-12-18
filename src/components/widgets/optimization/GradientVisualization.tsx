@@ -232,8 +232,8 @@ export function GradientVisualization() {
 
   return (
     <WidgetContainer
-      title="Gradient Descent vs. Random Walk"
-      description="Click to set a starting point, then compare random walk vs. gradient descent"
+      title="Градиентный спуск и случайное блуждание"
+      description="Нажмите, чтобы задать стартовую точку, затем сравните случайное блуждание и градиентный спуск"
       onReset={reset}
     >
       {/* Stats */}
@@ -241,10 +241,10 @@ export function GradientVisualization() {
         <div className="flex items-center gap-2 text-xs">
           <span className="inline-block h-2 w-2 rounded-full bg-orange-400"></span>
           <span className="text-muted">
-            Random: {randomSteps} steps
+            Случайно: {randomSteps} шагов
             {randomLoss !== null && (
               <span className="ml-1 font-mono font-bold text-foreground">
-                (loss: {randomLoss.toFixed(4)})
+                (потери: {randomLoss.toFixed(4)})
               </span>
             )}
           </span>
@@ -252,10 +252,10 @@ export function GradientVisualization() {
         <div className="flex items-center gap-2 text-xs">
           <span className="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
           <span className="text-muted">
-            Gradient: {gradientSteps} steps
+            Градиент: {gradientSteps} шагов
             {gradientLoss !== null && (
               <span className="ml-1 font-mono font-bold text-foreground">
-                (loss: {gradientLoss.toFixed(4)})
+                (потери: {gradientLoss.toFixed(4)})
               </span>
             )}
           </span>
@@ -375,7 +375,7 @@ export function GradientVisualization() {
       </svg>
 
       {!startPoint && (
-        <p className="mb-3 text-xs text-muted">Click anywhere on the landscape to set a starting point.</p>
+        <p className="mb-3 text-xs text-muted">Нажмите в любом месте ландшафта, чтобы задать стартовую точку.</p>
       )}
 
       {/* Buttons */}
@@ -385,14 +385,14 @@ export function GradientVisualization() {
           disabled={!startPoint || randomRunning || gradientRunning}
           className="rounded-md bg-orange-400/10 px-3 py-1.5 text-xs font-medium text-orange-600 transition-colors hover:bg-orange-400/20 disabled:opacity-40"
         >
-          {randomRunning ? "Running..." : "Random walk"}
+          {randomRunning ? "Выполняется..." : "Случайное блуждание"}
         </button>
         <button
           onClick={runGradientDescent}
           disabled={!startPoint || randomRunning || gradientRunning}
           className="rounded-md bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-600 transition-colors hover:bg-emerald-500/20 disabled:opacity-40"
         >
-          {gradientRunning ? "Running..." : "Gradient descent"}
+          {gradientRunning ? "Выполняется..." : "Градиентный спуск"}
         </button>
       </div>
     </WidgetContainer>

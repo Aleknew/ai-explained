@@ -1,18 +1,18 @@
 ---
-term: embedding
-aliases: [embeddings]
+term: эмбеддинг
+aliases: [эмбеддинги, эмбеддинга, эмбеддингов, эмбеддингу, эмбеддингам, эмбеддингом, эмбеддингами, эмбеддинге, эмбеддингах, векторное представление, embedding]
 firstAppearance: embeddings
 ---
 
-An **embedding** is a vector of numbers that represents the meaning of an item (e.g. a word), where similar items have similar vectors.
+**Эмбеддинг** — это вектор чисел, представляющий смысл элемента (например, слова), где похожие элементы имеют похожие векторы.
 
-Embeddings are how AI models turn things — words, tokens, images, sounds — into the kind of numerical data they can do math on. 
+Эмбеддинги — это способ, которым модели ИИ превращают объекты — слова, токены, изображения, звуки — в числовые данные, с которыми можно выполнять математические операции.
 
-Some examples:
+Несколько примеров:
 
-- **A hand-picked animal vector** — properties chosen by humans: big, scary, hairy, etc. The same shape as an embedding, but with axes humans decided rather than learned.
-- **A 300-dimensional GloVe word embedding** — learned from huge amounts of text so that "king" and "queen" end up close, and "king − man + woman ≈ queen" works as vector arithmetic.
-- **A 768-dimensional GPT-2 token embedding** — each token gets a vector that captures both its meaning and how it's being used.
-- **A 12 288-dimensional GPT-3 token embedding** — much more room to encode subtle distinctions.
+- **Подобранный вручную вектор животного** — свойства выбраны людьми: большой, страшный, волосатый и т. д. По форме то же самое, что эмбеддинг, но оси заданы человеком, а не выучены.
+- **300-мерный эмбеддинг слов GloVe** — выученный по огромным объёмам текста так, что «король» и «королева» оказываются рядом, а векторная арифметика «король − мужчина + женщина ≈ королева» действительно работает.
+- **768-мерный эмбеддинг токена в GPT-2** — каждый токен получает вектор, отражающий и его смысл, и то, как он используется.
+- **12 288-мерный эмбеддинг токена в GPT-3** — гораздо больше места для кодирования тонких оттенков.
 
-Once items live in the same vector space, the dot product between two embeddings measures how related they are — and sometimes arithmetic on embeddings ("king − man + woman") corresponds to meaningful operations on the underlying meanings.
+Когда объекты живут в одном векторном пространстве, скалярное произведение между двумя эмбеддингами измеряет, насколько они связаны — и порой арифметика над эмбеддингами («король − мужчина + женщина») соответствует осмысленным операциям над самими понятиями.

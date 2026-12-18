@@ -65,7 +65,7 @@ function WidgetSlot({ children, tryIt, label }: { children: React.ReactNode; try
     <Suspense
       fallback={
         <div className="my-8 flex items-center justify-center rounded-xl border border-dashed border-border p-12 text-sm text-muted">
-          Loading widget...
+          Загрузка виджета...
         </div>
       }
     >
@@ -131,4 +131,3 @@ export function Gradient2DCurveWidget({ children }: { children?: React.ReactNode
     </WidgetSlot>
   );
 }
-

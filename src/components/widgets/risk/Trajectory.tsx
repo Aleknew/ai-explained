@@ -14,12 +14,12 @@ import type { Source } from "@/components/widgets/shared/caseTypes";
 
 // Clockwise from the top, roughly in the order AI reaches each one.
 const REACH = [
-  "Running code",
-  "Computer use",
-  "Critical systems",
-  "Autonomous factories",
-  "Robots",
-  "Weapons",
+  "Запуск кода",
+  "Управление ПК",
+  "Важные системы",
+  "Автозаводы",
+  "Роботы",
+  "Оружие",
 ] as const;
 
 type Reach = (typeof REACH)[number];
@@ -27,7 +27,7 @@ type Reach = (typeof REACH)[number];
 /** How far AI has got into an area: growing, or widespread. */
 type Level = 1 | 2;
 
-const LEVEL_NAMES: Record<Level, string> = { 1: "Growing", 2: "Widespread" };
+const LEVEL_NAMES: Record<Level, string> = { 1: "Растёт", 2: "Широко" };
 const LINE_WIDTH: Record<Level, number> = { 1: 2.5, 2: 4.5 };
 /** Growing reach is dotted; widespread reach is solid. */
 const LINE_DASH: Record<Level, string | undefined> = { 1: "1 5", 2: undefined };
@@ -54,29 +54,29 @@ const STEPS: Step[] = [
     label: "2022",
     when: "2022",
     imagined: false,
-    could: "The original ChatGPT answered questions and wrote essays and short programs well enough to become the fastest-growing app ever, but it was still a chatbot in a window.",
+    could: "Первый ChatGPT отвечал на вопросы, писал эссе и короткие программы достаточно хорошо, чтобы стать самым быстрорастущим приложением в истории, но всё ещё оставался чат-ботом в окне браузера.",
     reach: {},
-    sources: [{ label: "Wikipedia, ChatGPT", url: "https://en.wikipedia.org/wiki/ChatGPT" }],
+    sources: [{ label: "Википедия, ChatGPT", url: "https://en.wikipedia.org/wiki/ChatGPT" }],
   },
   {
     id: "2023",
     label: "2023",
     when: "2023",
     imagined: false,
-    could: "GPT-4 passed the US bar exam, scoring around the top 10% of human test-takers by OpenAI's measure. Chatbots began searching the web for answers and running small programs.",
-    reach: { "Running code": 1 },
-    sources: [{ label: "Wikipedia, GPT-4", url: "https://en.wikipedia.org/wiki/GPT-4" }],
+    could: "GPT-4 сдал экзамен на адвоката в США, войдя примерно в верхние 10% среди людей по оценке OpenAI. Чат-боты начали искать ответы в интернете и запускать небольшие программы.",
+    reach: { "Запуск кода": 1 },
+    sources: [{ label: "Википедия, GPT-4", url: "https://en.wikipedia.org/wiki/GPT-4" }],
   },
   {
     id: "2024",
     label: "2024",
     when: "2024",
     imagined: false,
-    could: "Models began operating computers for people, clicking and typing like a person would, and drones in Ukraine increasingly steered themselves to their targets.",
-    reach: { "Running code": 1, "Computer use": 1, "Weapons": 1 },
+    could: "Модели начали управлять компьютером вместо человека — нажимать на кнопки и печатать как пользователь, — а дроны в Украине всё чаще самостоятельно наводились на цели.",
+    reach: { "Запуск кода": 1, "Управление ПК": 1, "Оружие": 1 },
     sources: [
-      { label: "Wikipedia, Claude", url: "https://en.wikipedia.org/wiki/Claude_(language_model)" },
-      { label: "Wikipedia, lethal autonomous weapons", url: "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon" },
+      { label: "Википедия, Claude", url: "https://en.wikipedia.org/wiki/Claude_(language_model)" },
+      { label: "Википедия, смертоносное автономное оружие", url: "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon" },
     ],
   },
   {
@@ -84,37 +84,37 @@ const STEPS: Step[] = [
     label: "2025",
     when: "2025",
     imagined: false,
-    could: "AI reached gold-medal standard at the International Mathematical Olympiad. Agents began doing tasks on their own on real computers, and the length of task they could complete was doubling about every seven months. Driverless taxis gave hundreds of thousands of rides a week, and humanoid robots began rolling off production lines.",
-    reach: { "Running code": 2, "Computer use": 1, "Weapons": 1 },
+    could: "ИИ достиг уровня золотой медали на Международной математической олимпиаде. Агенты начали самостоятельно выполнять задачи на реальных компьютерах, а длительность задач, с которыми они справляются, удваивалась примерно каждые семь месяцев. Беспилотные такси совершали сотни тысяч поездок в неделю, а человекоподобные роботы начали сходить с конвейеров.",
+    reach: { "Запуск кода": 2, "Управление ПК": 1, "Оружие": 1 },
     sources: [
       { label: "Google DeepMind", url: "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" },
       { label: "METR", url: "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/" },
-      { label: "Wikipedia, Waymo", url: "https://en.wikipedia.org/wiki/Waymo" },
-      { label: "Wikipedia, humanoid robots", url: "https://en.wikipedia.org/wiki/Humanoid_robot" },
+      { label: "Википедия, Waymo", url: "https://en.wikipedia.org/wiki/Waymo" },
+      { label: "Википедия, человекоподобные роботы", url: "https://en.wikipedia.org/wiki/Humanoid_robot" },
     ],
   },
   {
     id: "2026",
     label: "2026",
-    when: "2026: today",
+    when: "2026: сегодня",
     imagined: false,
-    could: "Agents work on their own for hours at a time and are trusted with company systems. AI is starting to help run power grids, factories, robots and weapons.",
-    reach: { "Running code": 2, "Computer use": 1, "Critical systems": 1, "Autonomous factories": 1, "Robots": 1, "Weapons": 1 },
+    could: "Агенты работают самостоятельно по нескольку часов подряд и получают доступ к корпоративным системам. ИИ начинает участвовать в управлении энергосетями, заводами, роботами и вооружениями.",
+    reach: { "Запуск кода": 2, "Управление ПК": 1, "Важные системы": 1, "Автозаводы": 1, "Роботы": 1, "Оружие": 1 },
     sources: [
-      { label: "Wikipedia, METR", url: "https://en.wikipedia.org/wiki/METR" },
-      { label: "Wikipedia, Waymo", url: "https://en.wikipedia.org/wiki/Waymo" },
-      { label: "Wikipedia, humanoid robots", url: "https://en.wikipedia.org/wiki/Humanoid_robot" },
-      { label: "Wikipedia, lethal autonomous weapons", url: "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon" },
-      { label: "Wikipedia, lights-out factories", url: "https://en.wikipedia.org/wiki/Lights_out_(manufacturing)" },
-      { label: "PNNL on AI in power systems", url: "https://www.pnnl.gov/publications/artificial-intelligence-and-machine-learning-applications-modern-power-systems" },
+      { label: "Википедия, METR", url: "https://en.wikipedia.org/wiki/METR" },
+      { label: "Википедия, Waymo", url: "https://en.wikipedia.org/wiki/Waymo" },
+      { label: "Википедия, человекоподобные роботы", url: "https://en.wikipedia.org/wiki/Humanoid_robot" },
+      { label: "Википедия, смертоносное автономное оружие", url: "https://en.wikipedia.org/wiki/Lethal_autonomous_weapon" },
+      { label: "Википедия, безлюдные заводы", url: "https://en.wikipedia.org/wiki/Lights_out_(manufacturing)" },
+      { label: "PNNL об ИИ в энергосистемах", url: "https://www.pnnl.gov/publications/artificial-intelligence-and-machine-learning-applications-modern-power-systems" },
     ],
   },
   {
     id: "future",
-    label: "Imagine",
-    when: "An imagined future",
+    label: "Воображаемое будущее",
+    when: "Воображаемое будущее",
     imagined: true,
-    could: "If progress continues, AI could do most office work, and most of the work of building the next AI. Because it does these jobs well, people hand it the power grid, supply chains and factories with no people in them, guarded by robots and building more robots. Militaries rely on AI that reacts faster than any person, and many people do whatever their trusted AI advisers persuade them to. An AI in this world that wanted something we didn't would not be a chatbot in a window.",
+    could: "Если прогресс продолжится, ИИ сможет выполнять большую часть офисной работы и большую часть работы по созданию следующего ИИ. Поскольку он справляется с этим хорошо, люди доверяют ему энергосети, цепочки поставок и безлюдные заводы, охраняемые роботами и производящие новых роботов. Армии полагаются на ИИ, который реагирует быстрее любого человека, а многие люди поступают так, как советуют их доверенные ИИ-консультанты. ИИ в таком мире, захотевший чего-то вопреки нам, уже не будет безобидным чат-ботом в окне.",
     reach: everywhereAt(2),
     sources: [{ label: "AI 2027", url: "https://ai-2027.com/" }],
   },
@@ -147,7 +147,7 @@ function ReachDiagram({ step, growth }: { step: Step; growth: number }) {
   const horizon = 0.3 + 0.75 * growth;
   const coreR = 20 + 18 * growth;
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`What the AI of ${step.when} could act on: ${reached.join(", ") || "nothing beyond its chat window"}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`На что мог влиять ИИ (${step.when}): ${reached.join(", ") || "ни на что за пределами окна чата"}`}>
       {/* The shaded horizon and the AI itself both grow with each step. */}
       <ellipse cx={CX} cy={CY} rx={RX * horizon} ry={RY * horizon} fill={COLOR} fillOpacity={0.08} />
       {REACH.map((name, i) => {
@@ -200,7 +200,7 @@ function ReachDiagram({ step, growth }: { step: Step; growth: number }) {
       })}
       <circle cx={CX} cy={CY} r={coreR} fill={COLOR} />
       <text x={CX} y={CY + 5} fontSize={15} textAnchor="middle" fill="white" fontWeight={700}>
-        AI
+        ИИ
       </text>
     </svg>
   );
@@ -227,15 +227,15 @@ export function Trajectory() {
 
   return (
     <WidgetContainer
-      title="Where AI is heading"
-      description="How fast AI has improved, how much of the world it can act on, and where that could lead."
+      title="Куда движется ИИ"
+      description="Как быстро развивался ИИ, на какую часть мира он способен влиять и к чему это может привести."
       onReset={() => setStepId(STEPS[0].id)}
     >
       <WidgetTabs tabs={STEPS.map((s) => ({ id: s.id, label: s.label }))} activeTab={step.id} onTabChange={setStepId} />
       <div className="not-prose mb-2 flex flex-wrap items-center gap-2">
         <span className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">{step.when}</span>
         {step.imagined && (
-          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Imagined, not a prediction</span>
+          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Воображаемый сценарий, не прогноз</span>
         )}
       </div>
       <p className="not-prose mb-3 text-base leading-relaxed text-foreground">{step.could}</p>

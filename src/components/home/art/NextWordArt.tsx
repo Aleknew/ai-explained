@@ -1,14 +1,14 @@
 import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 
-// The model weighs candidate next words for "Once upon a ___", then fills in
+// The model weighs candidate next words for "Однажды в ___", then fills in
 // the winner.
 
 const PERIOD_MS = 7000;
 const CANDIDATES = [
-  { word: "time", p: 0.74 },
-  { word: "hill", p: 0.09 },
-  { word: "dragon", p: 0.06 },
-  { word: "star", p: 0.04 },
+  { word: "лесу", p: 0.74 },
+  { word: "доме", p: 0.09 },
+  { word: "сказке", p: 0.06 },
+  { word: "городе", p: 0.04 },
 ];
 const BAR_X = 96;
 const BAR_MAX = 170;
@@ -66,15 +66,15 @@ export function NextWordArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="nw"
       css={`.nw{--nw-accent:${accent}}\n${css}`}
-      label='Probability bars for the next word after "Once upon a", with "time" winning'
+      label="Шкалы вероятностей следующего слова после «Однажды в», где побеждает «лесу»"
     >
       <text x={150} y={46} fontSize={20} textAnchor="end" fill="#334155" fontFamily="var(--font-serif)">
-        Once upon a
+        Однажды в
       </text>
       <rect x={158} y={26} width={70} height={28} rx={5} fill="none" stroke="#cbd5e1" strokeDasharray="4 3" />
       <rect className="nw-cursor" x={163} y={31} width={2} height={18} fill="#94a3b8" />
       <text className="nw-word" x={193} y={46} fontSize={20} textAnchor="middle" fill={accent} fontFamily="var(--font-serif)" fontStyle="italic">
-        time
+        лесу
       </text>
       {CANDIDATES.map(({ word, p }, i) => {
         const y = ROW_Y0 + i * ROW_DY;

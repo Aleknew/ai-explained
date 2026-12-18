@@ -39,44 +39,44 @@ type SentenceExample = ReorderExample | AttentionExample;
 
 const EXAMPLES: SentenceExample[] = [
   {
-    label: "What does \"it\" mean?",
+    label: "Что значит «он»?",
     kind: "attention",
-    sentenceA: ["The", "truck", "towed", "the", "car", ".", "It", "had", "broken", "down", "."],
-    sentenceB: ["The", "car", "towed", "the", "truck", ".", "It", "had", "broken", "down", "."],
-    focusWord: "It",
-    attentionA: { focusIdx: 6, targets: { 4: 0.95 } },
-    attentionB: { focusIdx: 6, targets: { 4: 0.95 } },
-    explanationA: "\"It\" refers to the car — the thing being towed is the one that broke down.",
-    explanationB: "Now \"it\" refers to the truck — swapping \"truck\" and \"car\" changes which one broke down.",
+    sentenceA: ["Тягач", "тащил", "фургон", ".", "Он", "сломался", "."],
+    sentenceB: ["Фургон", "тащил", "тягач", ".", "Он", "сломался", "."],
+    focusWord: "Он",
+    attentionA: { focusIdx: 4, targets: { 2: 0.95 } },
+    attentionB: { focusIdx: 4, targets: { 2: 0.95 } },
+    explanationA: "«Он» относится к фургону — сломался именно тот, кого буксировали.",
+    explanationB: "Теперь «он» относится к тягачу — перестановка слов меняет, кто именно сломался.",
   },
   {
-    label: "Moving one word",
+    label: "Перестановка одного слова",
     kind: "reorder",
-    sentenceA: ["I", "only", "love", "you"],
-    sentenceB: ["Only", "I", "love", "you"],
-    meaningA: "You're the only person I love.",
-    meaningB: "Nobody else loves you — just me.",
+    sentenceA: ["Я", "люблю", "только", "тебя"],
+    sentenceB: ["Только", "я", "люблю", "тебя"],
+    meaningA: "Ты — единственный человек, которого я люблю.",
+    meaningB: "Никто больше тебя не любит — только я.",
     explanation:
-      "Moving \"only\" one position changes the entire meaning. Word order isn't just decoration — it's how language carries meaning.",
+      "Перемещение слова «только» полностью меняет смысл. Порядок слов — не просто украшение, а способ передачи значения.",
   },
   {
-    label: "Who bit whom?",
+    label: "Кто кого укусил?",
     kind: "reorder",
-    sentenceA: ["The", "dog", "bit", "the", "man"],
-    sentenceB: ["The", "man", "bit", "the", "dog"],
-    meaningA: "A dog attacked a person.",
-    meaningB: "A person attacked a dog!",
+    sentenceA: ["Собака", "укусила", "человека"],
+    sentenceB: ["Человек", "укусил", "собаку"],
+    meaningA: "Собака напала на человека.",
+    meaningB: "Человек напал на собаку!",
     explanation:
-      "Same five words, but who's biting whom is completely different. Position determines who does what to whom.",
+      "Те же слова, но смысл полностью противоположный. Позиция определяет, кто совершает действие.",
   },
   {
-    label: "Question or statement?",
+    label: "Вопрос или утверждение?",
     kind: "reorder",
-    sentenceA: ["You", "are", "happy"],
-    sentenceB: ["Are", "you", "happy"],
-    meaningA: "A statement — I'm telling you how you feel.",
-    meaningB: "A question — I'm asking how you feel.",
-    explanation: "Swapping just the first two words turns a statement into a question.",
+    sentenceA: ["Вы", "дома", "сейчас"],
+    sentenceB: ["Дома", "ли", "вы"],
+    meaningA: "Утверждение — я констатирую, что вы дома.",
+    meaningB: "Вопрос — я спрашиваю, дома ли вы.",
+    explanation: "Изменение порядка слов превращает утверждение в вопрос.",
   },
 ];
 
@@ -280,8 +280,8 @@ export function WordOrderMatters() {
 
   return (
     <WidgetContainer
-      title="Word Order Changes Meaning"
-      description="Pick an example to see how rearranging words changes what a sentence means."
+      title="Порядок слов меняет смысл"
+      description="Выберите пример, чтобы увидеть, как перестановка слов меняет смысл предложения."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
@@ -308,14 +308,14 @@ export function WordOrderMatters() {
             <>
               <SentenceDisplay
                 words={example.sentenceA}
-                label="Original"
+                label="Оригинал"
                 meaning={example.explanationA}
                 attention={example.attentionA}
                 arrowIdPrefix={`${exampleIdx}-a`}
               />
               <SentenceDisplay
                 words={example.sentenceB}
-                label="Words swapped"
+                label="Слова переставлены"
                 meaning={example.explanationB}
                 attention={example.attentionB}
                 arrowIdPrefix={`${exampleIdx}-b`}
@@ -325,13 +325,13 @@ export function WordOrderMatters() {
             <>
               <SentenceDisplay
                 words={example.sentenceA}
-                label="Version A"
+                label="Вариант A"
                 meaning={example.meaningA}
                 arrowIdPrefix={`${exampleIdx}-a`}
               />
               <SentenceDisplay
                 words={example.sentenceB}
-                label="Version B"
+                label="Вариант B"
                 meaning={example.meaningB}
                 arrowIdPrefix={`${exampleIdx}-b`}
               />
@@ -342,7 +342,7 @@ export function WordOrderMatters() {
         {/* Explanation */}
         <div className="rounded-lg border border-accent/30 bg-accent/5 px-4 py-3 text-sm text-foreground">
           {example.kind === "attention"
-            ? "Swapping \"truck\" and \"car\" makes \"it\" refer to a completely different vehicle. A model that ignores word order can't tell these apart."
+            ? "Перестановка слов «тягач» и «фургон» заставляет «он» указывать на совершенно другой автомобиль. Модель, игнорирующая порядок слов, не сможет их различить."
             : example.explanation}
         </div>
       </div>

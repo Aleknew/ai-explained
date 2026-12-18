@@ -24,17 +24,17 @@ interface Recipe {
 
 const RECIPES: Recipe[] = [
   {
-    label: "Paddington",
+    label: "Паддингтон",
     baseIdx: 0, // Bear
     modifiers: [/* big */ -0.3, /* scary */ -0.4, /* hairy */ 0, /* cuddly */ 0.4, /* fast */ 0, /* fat */ 0],
   },
   {
-    label: "Direwolf",
+    label: "Лютоволк",
     baseIdx: 8, // Dog
     modifiers: [/* big */ 0.4, /* scary */ 0.4, /* hairy */ 0.1, /* cuddly */ -0.3, /* fast */ 0.1, /* fat */ 0],
   },
   {
-    label: "Tiny Eagle",
+    label: "Мини-орёл",
     baseIdx: 4, // Eagle
     modifiers: [/* big */ -0.3, /* scary */ -0.3, /* hairy */ 0.2, /* cuddly */ 0.3, /* fast */ 0, /* fat */ 0],
   },
@@ -62,7 +62,7 @@ function SimilarityRanking({ unitVec }: { unitVec: number[] }) {
   return (
     <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] overflow-hidden">
       <div className="py-2 px-3 text-[10px] font-bold uppercase tracking-widest text-muted border-b border-foreground/10 bg-foreground/[0.02]">
-        Closest match
+        Ближайшее совпадение
       </div>
       {ranked.slice(0, 5).map(({ animal, similarity }, i) => {
         const { color } = itemSimilarityLabel(similarity);
@@ -137,11 +137,11 @@ function BlendTab() {
   return (
     <div>
       <p className="text-sm text-muted mb-3">
-        Pick two animals and blend their vectors. The result is normalized back to a unit vector. Check the similarity ranking to see which animal the blend is closest to.
+        Выберите двух животных и смешайте их векторы. Результат нормализуется обратно к единичному вектору. Посмотрите рейтинг сходства, чтобы узнать, к какому животному смесь ближе всего.
       </p>
       <div className="space-y-2 mb-3">
-        <AnimalSelector label="Animal A" selectedIdx={idxA} onSelect={setIdxA} color="#3b82f6" />
-        <AnimalSelector label="Animal B" selectedIdx={idxB} onSelect={setIdxB} color="#f59e0b" />
+        <AnimalSelector label="Животное А" selectedIdx={idxA} onSelect={setIdxA} color="#3b82f6" />
+        <AnimalSelector label="Животное Б" selectedIdx={idxB} onSelect={setIdxB} color="#f59e0b" />
       </div>
       <SliderControl
         label={
@@ -149,7 +149,7 @@ function BlendTab() {
             <span style={{ color: "#3b82f6" }}>{animalA.emoji}</span>
             {" / "}
             <span style={{ color: "#f59e0b" }}>{animalB.emoji}</span>
-            {" blend"}
+            {" смесь"}
           </span>
         }
         value={blend}
@@ -168,7 +168,7 @@ function BlendTab() {
           properties={PROPS}
           values={animalA.values}
           barColor="#3b82f6"
-          label="A"
+          label="А"
           labelColor="#3b82f6"
         />
         <VectorCard
@@ -178,19 +178,19 @@ function BlendTab() {
           properties={PROPS}
           values={animalB.values}
           barColor="#f59e0b"
-          label="B"
+          label="Б"
           labelColor="#f59e0b"
         />
         <VectorCard
           mobileHideBar
-          name="Blend"
+          name="Смесь"
           emoji="?"
           properties={PROPS}
           values={blendedUnit}
           barColor="#8b5cf6"
-          label="result"
+          label="итог"
           labelColor="#8b5cf6"
-          footer={`magnitude before normalizing: ${mag.toFixed(2)}`}
+          footer={`длина до нормализации: ${mag.toFixed(2)}`}
         />
       </div>
       <div className="mt-2">
@@ -228,13 +228,13 @@ function RecipeTab() {
   return (
     <div>
       <p className="text-sm text-muted mb-3">
-        Pick a base animal, then use the sliders to add or subtract properties. The result is clamped to positive values and normalized. Try a preset recipe, or invent your own creature.
+        Выберите базовое животное, а затем ползунками добавьте или убавьте свойства. Результат ограничивается положительными значениями и нормализуется. Попробуйте готовый рецепт или придумайте своё существо.
       </p>
       <div className="mb-3">
-        <AnimalSelector label="Base animal" selectedIdx={baseIdx} onSelect={(i) => { setBaseIdx(i); setRecipeName(""); }} color="#3b82f6" />
+        <AnimalSelector label="Базовое животное" selectedIdx={baseIdx} onSelect={(i) => { setBaseIdx(i); setRecipeName(""); }} color="#3b82f6" />
       </div>
       <div className="flex flex-wrap gap-1 mb-3">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted self-center mr-1">Presets:</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-muted self-center mr-1">Примеры:</span>
         {RECIPES.map((recipe) => (
           <button
             key={recipe.label}
@@ -252,10 +252,10 @@ function RecipeTab() {
           onClick={handleReset}
           className="rounded-md px-2 py-0.5 text-[11px] font-medium bg-foreground/5 text-muted hover:bg-foreground/10 transition-colors"
         >
-          Clear
+          Сбросить
         </button>
       </div>
-      <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-2">Modifications to add</div>
+      <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-2">Изменения</div>
       <div className="space-y-1 mb-3">
         {PROPS.map((prop, i) => (
           <SliderControl
@@ -286,28 +286,28 @@ function RecipeTab() {
           properties={PROPS}
           values={base.values}
           barColor="#3b82f6"
-          label="base"
+          label="база"
           labelColor="#3b82f6"
         />
         <VectorCard
           mobileHideBar
-          name="Modifier"
+          name="Добавка"
           emoji="+"
           properties={PROPS}
           values={modifiers}
           signed
           signedMax={0.5}
-          label="add"
+          label="плюс"
           labelColor="#f59e0b"
         />
         <VectorCard
           mobileHideBar
-          name={recipeName || "Result"}
+          name={recipeName || "Итог"}
           emoji="?"
           properties={PROPS}
           values={allZero ? PROPS.map(() => 0) : result}
           barColor="#8b5cf6"
-          label="result"
+          label="итог"
           labelColor="#8b5cf6"
         />
       </div>
@@ -325,8 +325,8 @@ function RecipeTab() {
 type Tab = "blend" | "recipe";
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "blend", label: "Blend" },
-  { id: "recipe", label: "Modify" },
+  { id: "blend", label: "Смесь" },
+  { id: "recipe", label: "Изменение" },
 ];
 
 export function VectorMixer() {
@@ -338,8 +338,8 @@ export function VectorMixer() {
 
   return (
     <WidgetContainer
-      title="Combining Vectors"
-      description="Add vectors together to create new ones"
+      title="Комбинирование векторов"
+      description="Складывайте векторы, чтобы создавать новые"
       onReset={handleReset}
     >
       <WidgetTabs tabs={TABS} activeTab={tab} onTabChange={setTab} />

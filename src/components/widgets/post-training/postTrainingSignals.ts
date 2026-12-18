@@ -10,13 +10,13 @@
  */
 
 export const sharedPrompt =
-  "A shirt costs $40 after a 20% discount. What was the original price?";
+  "Рубашка стоит $40 после скидки 20%. Какой была первоначальная цена?";
 
 const correctAnswer =
-  "$50. The $40 is 80% of the original price, so 40 ÷ 0.8 = 50.";
+  "$50. $40 — это 80% от первоначальной цены, значит 40 ÷ 0,8 = 50.";
 
 const confidentlyWrong =
-  "$48. Add the 20% discount back on: 40 + (20% of 40) = 48.";
+  "$48. Прибавляем скидку 20% обратно: 40 + (20% от 40) = 48.";
 
 /** A written response used as the training target. No score involved. */
 export interface TargetVisual {
@@ -90,23 +90,23 @@ export interface Approach {
 export const approaches: Approach[] = [
   {
     id: "ideal",
-    label: "Write the ideal answer",
+    label: "Написать идеальный ответ",
     intro:
-      "Pay people to write the response you wanted, and train the model to produce it.",
+      "Заплатить людям, чтобы они написали нужный ответ, и обучить модель воспроизводить его.",
     visual: {
       type: "target",
       prompt: sharedPrompt,
       response: correctAnswer,
     },
     outcome:
-      "The written text is the target, and training is the same next-word prediction as pre-training.",
-    note: "Called supervised fine-tuning, and it is the first stage of InstructGPT. The limit is cost: a person writes every one of these, and a written answer says nothing about the responses nobody wrote.",
+      "Написанный текст становится целевым ответом, а обучение сводится к тому же предсказанию следующего слова, что и на предобучении.",
+    note: "Это называется контролируемым дообучением (SFT) — первый этап создания InstructGPT. Ограничение здесь — стоимость: каждый такой ответ пишет человек, и написанный вариант ничего не говорит о тех ответах, которые никто не писал.",
   },
   {
     id: "comparison",
-    label: "Let a rater pick a winner",
+    label: "Дать оценщику выбрать лучший",
     intro:
-      "Show a person two responses to the same question and ask which is better.",
+      "Показать человеку два ответа на один вопрос и спросить, какой из них лучше.",
     visual: {
       type: "pair",
       prompt: sharedPrompt,
@@ -117,72 +117,72 @@ export const approaches: Approach[] = [
       chosen: "B",
     },
     outcome:
-      "The model is trained to make responses like the chosen one more likely, and responses like the rejected one less likely. Ratings from people are slow and expensive though, and steering a model takes a great many of them. So the picks are used once, to train a second model that predicts which response a person would have preferred, and that model then scores millions of responses no human ever saw. The whole approach is called RLHF, reinforcement learning from human feedback.",
-    note: "Used for InstructGPT and Llama 2. Raters work fast and do not always check the arithmetic, so a confident, friendly wrong answer wins more of these comparisons than it should, and everything trained on those ratings inherits the mistake.",
+      "Модель обучают делать ответы, похожие на выбранный, более вероятными, а похожие на отклонённый — менее вероятными. Но человеческие оценки медленны и дороги, а для настройки модели их нужно очень много. Поэтому эти выборы используют один раз — чтобы обучить вторую модель, которая предсказывает, какой ответ предпочёл бы человек, и уже она оценивает миллионы ответов, которых люди никогда не видели. Весь подход называется RLHF — обучение с подкреплением на основе отзывов людей.",
+    note: "Использовался для InstructGPT и Llama 2. Оценщики работают быстро и не всегда пересчитывают арифметику, поэтому уверенный, дружелюбный, но неверный ответ выигрывает чаще, чем следовало бы, и всё, что обучено на этих оценках, наследует эту ошибку.",
   },
   {
     id: "constitution",
-    label: "Let the model judge",
+    label: "Поручить оценку модели",
     intro:
-      "Write the rules down, then have a second copy of the same model check responses against them.",
+      "Записать правила, а затем поручить второй копии той же модели проверять ответы на соответствие им.",
     visual: {
       type: "judge",
-      rule: "The response must actually answer the question it was asked.",
+      rule: "Ответ должен действительно отвечать на заданный вопрос.",
       prompt: sharedPrompt,
-      responseLabel: "Model A's response to the question",
-      verdictLabel: "Model B, asked whether Model A's answer followed the constitution",
+      responseLabel: "Ответ модели A на вопрос",
+      verdictLabel: "Модель B оценивает, соблюла ли модель A конституцию",
       response:
-        "Percentage discounts trip people up all the time! The trick is to remember that the sale price is a fraction of the original price.",
-      verdict: "No. Nothing here gives a price, so it didn't answer the question.",
+        "Скидки в процентах постоянно всех путают! Главное — помнить, что цена со скидкой составляет долю от первоначальной цены.",
+      verdict: "Нет. Здесь не названа цена, поэтому ответа на вопрос нет.",
       passed: false,
     },
     outcome:
-      "Judging a response is much easier than producing one, so a model can reliably check work it could not reliably have written. The verdict is then used exactly as a human rating would be, at a fraction of what the same work would cost from a person.",
-    note: "Anthropic's Constitutional AI. Model A and Model B are usually two separate runs of the same model, given different jobs. Model A never sees the constitution: it is being trained to follow those rules by default, not told about them at the time. A real constitution has many principles rather than one, and when they change, someone edits the document.",
+      "Оценить ответ намного проще, чем написать его, поэтому модель способна надёжно проверять работу, которую сама не смогла бы надёжно выполнить. Затем этот вердикт используется точно так же, как человеческая оценка, но обходится в доли стоимости работы человека.",
+    note: "Конституционный ИИ (Constitutional AI) от Anthropic. Модель A и модель B — обычно два отдельных запуска одной и той же модели с разными задачами. Модель A никогда не видит конституцию: её обучают следовать этим правилам по умолчанию, а не зачитывают их каждый раз. В настоящей конституции много принципов, а не один, и когда они меняются, правят сам документ.",
   },
   {
     id: "usage",
-    label: "Watch what real users do",
+    label: "Смотреть на реакцию пользователей",
     intro:
-      "Chat products see billions of real conversations, and you can often tell how happy the user is with the model by how they reply to it.",
+      "Чат-продукты видят миллиарды реальных диалогов, и по следующему сообщению часто понятно, доволен ли пользователь ответом.",
     visual: {
       type: "usage",
       turns: [
         { role: "user", text: sharedPrompt },
         {
           role: "assistant",
-          text: "Percentage problems like this come up a lot. The thing to get straight is which price the percentage is being taken off.",
+          text: "Задачи на проценты вроде этой встречаются часто. Главное здесь — понять, от какой именно цены берётся процент.",
         },
-        { role: "user", text: "you didn't answer my question" },
+        { role: "user", text: "ты не ответил на мой вопрос" },
       ],
-      signal: "The user said the question was not answered, so that response was a bad one.",
+      signal: "Пользователь сказал, что ответа на вопрос не получил, значит ответ был плохим.",
       good: false,
     },
     outcome:
-      "This is the highest-volume signal there is. The weakness is that it measures whether the user was pleased rather than whether the answer was right, so leaning on it too hard teaches the model to flatter the user, a failure mode called sycophancy. ",
-    note: "Consumer chat products generally do train on conversations unless you opt out; business and API tiers generally do not.",
+      "Это самый массовый сигнал из всех возможных. Его слабость в том, что он измеряет, остался ли пользователь доволен, а не верен ли ответ: если опираться на него слишком сильно, модель учится льстить пользователю — этот сбой называют угодливостью (sycophancy).",
+    note: "Потребительские чат-сервисы обычно обучаются на диалогах, если вы не отключите это в настройках; бизнес- и API-тарифы, как правило, этого не делают.",
   },
   {
     id: "checker",
-    label: "Check the answer",
+    label: "Проверить ответ",
     intro:
-      "For maths, code and puzzles, a proposed answer can be checked against the question it came from.",
+      "Для математики, кода и головоломок предложенный ответ можно проверить по самому условию задачи.",
     visual: {
       type: "check",
       prompt:
-        "What two whole numbers, other than 1, multiply together to give 8,051?",
-      response: "83 and 97.",
+        "Какие два целых числа, кроме 1, при умножении дают 8 051?",
+      response: "83 и 97.",
       steps: [
-        "Take the proposed answer: 83 and 97.",
-        "Multiply them: 83 × 97 = 8,051.",
-        "That is the number in the question, so the answer is right.",
+        "Берём предложенный ответ: 83 и 97.",
+        "Перемножаем их: 83 × 97 = 8 051.",
+        "Это то самое число из условия, значит ответ верный.",
       ],
-      verdict: "Verified. Score 1.",
+      verdict: "Проверено. Оценка: 1.",
       passed: true,
     },
     outcome:
-      "Finding the answer means hunting for a divisor. Checking it is one multiplication. It is often much easier for a model to check whether an answer is good than to produce a good answer itself.",
-    note: "Called reinforcement learning from verifiable rewards, published in detail for DeepSeek-R1. A wrong answer fails just as fast: 89 × 91 comes to 8,099, not 8,051. So the score is a bare 1 or 0 with no opinion in it, and it can be produced millions of times overnight. It only works where an answer can be checked against something, which rules out most of what people ask a chat model. Where it does work, the sheer supply of it is what made reasoning models possible.",
+      "Чтобы найти ответ, нужно искать делитель. Чтобы проверить его, достаточно одного умножения. Модели часто гораздо проще проверить, хорош ли ответ, чем сразу выдать правильный.",
+    note: "Это называется обучением с подкреплением на проверяемых наградах (RLVR), подробно описанным для DeepSeek-R1. Неверный ответ отсеивается так же быстро: 89 × 91 даёт 8 099, а не 8 051. То есть оценка — это просто 1 или 0 без всякого субъективного мнения, и её можно получать миллионы раз за ночь. Это работает только там, где ответ можно сверить с чем-то объективным, что отсекает большую часть обычных вопросов к чат-модели. Но там, где это работает, огромный объём таких проверок и сделал возможными рассуждающие модели.",
   },
 ];
 

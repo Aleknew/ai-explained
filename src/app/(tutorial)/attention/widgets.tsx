@@ -29,7 +29,7 @@ function WidgetSlot({ children, tryIt, label }: { children: React.ReactNode; try
     <Suspense
       fallback={
         <div className="my-8 flex items-center justify-center rounded-xl border border-dashed border-border p-12 text-sm text-muted">
-          Loading widget...
+          Загрузка виджета...
         </div>
       }
     >
@@ -42,7 +42,7 @@ function WidgetSlot({ children, tryIt, label }: { children: React.ReactNode; try
 
 export function WhyAttentionMattersWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <WhyAttentionMatters />
     </WidgetSlot>
   );
@@ -50,7 +50,7 @@ export function WhyAttentionMattersWidget({ children }: { children?: React.React
 
 export function AnsweringQuestionsWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <WhyAttentionMatters mode="answering" />
     </WidgetSlot>
   );
@@ -58,7 +58,7 @@ export function AnsweringQuestionsWidget({ children }: { children?: React.ReactN
 
 export function MatchingQuestionsWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <WhyAttentionMatters mode="qkv" />
     </WidgetSlot>
   );
@@ -66,7 +66,7 @@ export function MatchingQuestionsWidget({ children }: { children?: React.ReactNo
 
 export function SoftmaxExplorerWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <SoftmaxExplorer />
     </WidgetSlot>
   );
@@ -74,7 +74,7 @@ export function SoftmaxExplorerWidget({ children }: { children?: React.ReactNode
 
 export function AttentionSinkWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <AttentionSink />
     </WidgetSlot>
   );
@@ -82,7 +82,7 @@ export function AttentionSinkWidget({ children }: { children?: React.ReactNode }
 
 export function AttentionValuesWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <AttentionValues />
     </WidgetSlot>
   );

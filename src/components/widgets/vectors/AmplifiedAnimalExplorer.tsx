@@ -19,12 +19,12 @@ export function AmplifiedAnimalExplorer() {
 
   return (
     <WidgetContainer
-      title="What and How Much"
-      description="A unit vector says what kind of thing; magnitude says how much"
+      title="Что и сколько"
+      description="Единичный вектор говорит, что это; длина (модуль) — сколько этого"
       onReset={handleReset}
     >
       <p className="text-sm text-muted mb-3">
-        Pick an animal to see its unit vector. The magnitude slider scales every dimension by the same amount — the proportions stay the same, but the vector gets bigger. We&apos;ll find this useful later, when we use vectors to <em>detect</em> animals and use the magnitude to control how sensitive our detector is.
+        Выберите животное, чтобы увидеть его единичный вектор. Ползунок длины масштабирует все измерения одинаково — пропорции остаются прежними, но вектор становится больше. Это пригодится нам позже, когда мы будем использовать векторы для <em>распознавания</em> животных и управлять чувствительностью нашего детектора с помощью длины.
       </p>
       <div className="flex flex-wrap gap-1 mb-3">
         {ANIMAL_DOMAIN.items.map((item, i) => (
@@ -42,7 +42,7 @@ export function AmplifiedAnimalExplorer() {
         ))}
       </div>
 
-      <SliderControl label="magnitude" value={magnitude} min={0.1} max={5} step={0.1} onChange={setMagnitude} />
+      <SliderControl label="длина" value={magnitude} min={0.1} max={5} step={0.1} onChange={setMagnitude} />
 
       <div className="grid grid-cols-2 gap-2 items-start mt-3 md:grid-cols-[1fr_1fr_auto]">
         <VectorCard
@@ -51,7 +51,7 @@ export function AmplifiedAnimalExplorer() {
           properties={ANIMAL_DOMAIN.properties}
           values={animal.values}
           barColor="#3b82f6"
-          label="unit vector" labelColor="#3b82f6"
+          label="единичный вектор" labelColor="#3b82f6"
         />
         <VectorCard
           name={animal.name}

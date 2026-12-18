@@ -1,19 +1,19 @@
 ---
-term: magnitude
-aliases: [magnitudes]
+term: длина вектора
+aliases: [длины вектора, длину вектора, длиной вектора, длине вектора, модуль вектора, норма вектора, величина вектора, magnitude]
 firstAppearance: vectors
 ---
 
-A **magnitude** is the size (or length) of a vector. If you pictured the vector as an arrow, the magnitude is how long that arrow is — a vector twice as big in every direction has twice the magnitude.
+**Длина вектора** (или его **модуль**) — это размер вектора. Если представить вектор как стрелку, то его модуль — это то, насколько длинная эта стрелка: вектор, увеличенный вдвое по каждому направлению, имеет вдвое большую длину.
 
-You calculate it by squaring each number in the vector, adding them up, and taking the square root — the Pythagorean rule extended to any number of dimensions. For a 2D vector `(a, b)`, the magnitude is `√(a² + b²)`. For more dimensions, just keep adding the squared terms before taking the root.
+Она вычисляется так: возводим каждое число вектора в квадрат, складываем их и извлекаем квадратный корень — теорема Пифагора, расширенная на любое число измерений. Для 2D-вектора `(a, b)` длина равна `√(a² + b²)`. Для большего числа измерений просто продолжайте добавлять квадраты слагаемых перед извлечением корня.
 
-Some examples:
+Несколько примеров:
 
-- **A regular number (1-dimensional vector)** — the same formula applied to one number. Magnitude of `5` = √(5²) = √25 = 5. Magnitude of `−5` = √((−5)²) = √25 = 5. Squaring removes the sign, so the magnitude of a single number is just its absolute value.
-- **`(3, 4)`** — magnitude = √(9 + 16) = √25 = 5. The classic 3-4-5 right triangle.
-- **`(1, 0, 0)`** — magnitude = √1 = 1. A unit vector along one axis.
-- **`(1, 1, 1, 1)`** — magnitude = √4 = 2. Four equal components in 4D.
-- **A neuron's weight vector** — its magnitude says how *sensitive* the neuron is. Two neurons can look for the same pattern (same direction); the one with larger magnitude reacts more strongly to matching inputs.
+- **Обычное число (1-мерный вектор)** — та же формула, применённая к одному числу. Длина `5` = √(5²) = √25 = 5. Длина `−5` = √((−5)²) = √25 = 5. Возведение в квадрат убирает знак, поэтому длина одного числа — это просто его модуль.
+- **`(3, 4)`** — длина = √(9 + 16) = √25 = 5. Классический прямоугольный треугольник 3–4–5.
+- **`(1, 0, 0)`** — длина = √1 = 1. Единичный вектор вдоль одной оси.
+- **`(1, 1, 1, 1)`** — длина = √4 = 2. Четыре равные компоненты в 4D.
+- **Вектор весов нейрона** — его длина показывает, насколько *чувствителен* нейрон. Два нейрона могут искать один и тот же шаблон (одно направление); тот, у которого длина больше, сильнее реагирует на совпадающие входы.
 
-Splitting a vector into a unit vector (its direction) plus a magnitude (its size) separates *what* a vector represents from *how much* of it there is — one of the most useful tricks in the vectors chapter.
+Разделение вектора на единичный вектор (его направление) и длину (его размер) отделяет то, *что* вектор представляет, от того, *насколько много* этого в нём — один из самых полезных приёмов в главе о векторах.

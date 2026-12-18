@@ -1,19 +1,19 @@
 ---
-term: token
-aliases: [tokens]
+term: токен
+aliases: [токены, токена, токенов, токену, токенам, токеном, токенами, токене, токенах, токенизация, токенизации, token]
 firstAppearance: embeddings
 ---
 
-A **token** is the smallest unit of text a language model works with — usually a whole word, a piece of a word, or a piece of punctuation.
+**Токен** — это наименьшая единица текста, с которой работает языковая модель: обычно целое слово, часть слова или знак препинания.
 
-Language models don't process text one character at a time, or one full word at a time. They split text into tokens of an in-between size that strikes a good balance: common words become their own token, while rare or invented words are assembled from smaller known pieces. That way the model can handle "treeishness" (split into `tree`, `-ish`, `-ness`) without ever having seen it before.
+Языковые модели не обрабатывают текст по одному символу за раз и не обрабатывают целиком по словам. Они разбивают текст на токены промежуточного размера, находя удачный баланс: частые слова становятся отдельными токенами, а редкие или выдуманные собираются из более мелких известных кусочков. Благодаря этому модель справляется, например, со словом «деревянистость», даже если никогда его раньше не видела.
 
-Some examples:
+Несколько примеров:
 
-- **A whole word** — `cat`, `the`, `running`. Common words usually get their own token.
-- **A word fragment** — `-ing`, `super-`, `-ness`. Less common words are built from pieces.
-- **Punctuation and symbols** — `!`, `,`, `?`, even spaces are each tokens.
-- **An invented word** — "qwertyflorp" gets broken into known subword pieces; the model can still process it.
-- **Inside GPT-3** — each token is represented by a 12 288-dimensional embedding; the model sees only the tokens, never the original characters.
+- **Целое слово** — `кот`, `дом`, `бежит`. Обычные слова чаще всего получают собственный токен.
+- **Фрагмент слова** — `-ость`, `пере-`, `-ing`. Менее частые слова собираются из частей.
+- **Знаки препинания и символы** — `!`, `,`, `?` и даже пробелы являются отдельными токенами.
+- **Выдуманное слово** — «квертифлорп» разбивается на известные подсловные кусочки; модель всё равно может с ним работать.
+- **Внутри GPT-3** — каждый токен представлен 12 288-мерным эмбеддингом; модель видит только токены, но никогда не видит исходные символы.
 
-Splitting text into tokens (a process called *tokenisation*) is the first thing any language model does to its input, and the last thing it un-does to produce its output.
+Разбиение текста на токены (процесс, называемый *токенизацией*) — это первое, что любая языковая модель делает со своим входом, и последнее, что она обращает вспять при выдаче ответа.

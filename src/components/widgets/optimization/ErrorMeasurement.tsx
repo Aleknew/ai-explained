@@ -35,9 +35,9 @@ const MUTED_COLOR = "#6b7280"; // grey for labels/markers
 const EXAMPLES: Example[] = [
   {
     id: "exam",
-    label: "Exam score",
-    thing: "Your score",
-    unit: "points",
+    label: "Балл за экзамен",
+    thing: "Ваш балл",
+    unit: "баллов",
     current: 72,
     perfect: 100,
     higherIsBetter: true,
@@ -45,29 +45,29 @@ const EXAMPLES: Example[] = [
     sliderMax: 100,
     step: 1,
     format: (v) => `${v}`,
-    errorLabel: "points from perfect",
+    errorLabel: "баллов до идеала",
     barStyle: "green-red",
   },
   {
     id: "race",
-    label: "100m sprint",
-    thing: "Your time",
-    unit: "seconds",
+    label: "Бег на 100 м",
+    thing: "Ваше время",
+    unit: "секунд",
     current: 14.2,
     perfect: 0,
     higherIsBetter: false,
     sliderMin: 0,
     sliderMax: 20,
     step: 0.1,
-    format: (v) => `${v.toFixed(1)}s`,
-    errorLabel: "seconds (your whole time is the error!)",
+    format: (v) => `${v.toFixed(1)}с`,
+    errorLabel: "секунд (всё ваше время — это ошибка!)",
     barStyle: "red-only",
   },
   {
     id: "restaurant",
-    label: "Restaurant rating",
-    thing: "Your rating",
-    unit: "stars",
+    label: "Оценка ресторана",
+    thing: "Ваша оценка",
+    unit: "звёзд",
     current: 3.2,
     perfect: 5.0,
     higherIsBetter: true,
@@ -75,7 +75,7 @@ const EXAMPLES: Example[] = [
     sliderMax: 5,
     step: 0.1,
     format: (v) => `${v.toFixed(1)} ★`,
-    errorLabel: "(the gap to a perfect 5 ★)",
+    errorLabel: "(недостаёт до идеальных 5 ★)",
     barStyle: "green-red",
     showStars: true,
     starCount: 5,
@@ -192,8 +192,8 @@ export function ErrorMeasurement() {
 
   return (
     <WidgetContainer
-      title="Measuring the Error"
-      description="To improve something, you first need a number that says how far off it is"
+      title="Измерение ошибки"
+      description="Чтобы что-то улучшить, сначала нужно число, показывающее, насколько далеко вы от цели"
       onReset={reset}
     >
       {/* Example tabs */}
@@ -289,7 +289,7 @@ export function ErrorMeasurement() {
           textAnchor={perfectBarX < 80 ? "start" : perfectBarX > SVG_WIDTH - 80 ? "end" : "middle"}
           fontSize={markerFontSize} fontWeight="600" fill={MUTED_COLOR}
         >
-          perfect ({ex.format(ex.perfect)})
+          идеал ({ex.format(ex.perfect)})
         </text>
 
         {/* Current value marker */}
@@ -324,7 +324,7 @@ export function ErrorMeasurement() {
             textAnchor={errorAnchor} fontSize={11 * scale} fontWeight="700" fill={ERROR_COLOR}
           >
             <tspan x={errorLabelX} dy="0">
-              error: {Math.abs(error).toFixed(ex.step < 1 ? 1 : 0)}
+              ошибка: {Math.abs(error).toFixed(ex.step < 1 ? 1 : 0)}
             </tspan>
             <tspan x={errorLabelX} dy={11 * scale + 2}>
               {ex.errorLabel}

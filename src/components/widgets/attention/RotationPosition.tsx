@@ -12,10 +12,10 @@ function rotateVector(position: number, degPerPos: number): [number, number] {
 
 // 24 words of a sample sentence — placed one word per position around the circle.
 const SENTENCE = [
-  "The", "dog", "ran", "fast", "and", "the",
-  "small", "girl", "saw", "it", "dash", "past",
-  "her", "on", "the", "road", "near", "the",
-  "old", "red", "barn", "at", "dawn", "today",
+  "Тот", "пёс", "бежал", "быстро", "и", "та",
+  "малая", "девочка", "видела", "его", "стрелой", "мимо",
+  "неё", "по", "той", "дороге", "возле", "того",
+  "старого", "красного", "амбара", "на", "рассвете", "утром",
 ];
 
 export function RotationPosition() {
@@ -178,8 +178,8 @@ export function RotationPosition() {
 
   return (
     <WidgetContainer
-      title="Rotation and Dot Product"
-      description="Two pointers on a circle, each rotated by their position — the dot product depends only on the gap"
+      title="Вращение и скалярное произведение"
+      description="Две стрелки на окружности, каждая повёрнута на свою позицию — скалярное произведение зависит только от расстояния между ними"
       onReset={handleReset}
     >
       <div className="flex flex-col gap-4">
@@ -190,7 +190,7 @@ export function RotationPosition() {
             {/* Sliders */}
             <div className="flex flex-col gap-2">
               <SliderControl
-                label="Token A position"
+                label="Позиция токена A"
                 value={posA}
                 min={0}
                 max={maxPosA}
@@ -206,7 +206,7 @@ export function RotationPosition() {
                 formatValue={(v) => SENTENCE[v] ?? String(v)}
               />
               <SliderControl
-                label="Gap"
+                label="Расстояние"
                 value={gap}
                 min={0}
                 max={currentMaxGap}
@@ -226,13 +226,13 @@ export function RotationPosition() {
                 formatValue={(v) => String(v)}
               />
               <SliderControl
-                label="Speed"
+                label="Скорость"
                 value={degPerPos}
                 min={5}
                 max={30}
                 step={1}
                 onChange={handleSpeedChange}
-                formatValue={(v) => `${v}°/pos`}
+                formatValue={(v) => `${v}°/поз.`}
               />
             </div>
 
@@ -242,7 +242,7 @@ export function RotationPosition() {
               <span className="font-mono text-3xl font-bold text-accent">
                 {dotViaComponents.toFixed(4)}
               </span>
-              <span className="text-sm text-muted">(gap = {gap})</span>
+              <span className="text-sm text-muted">(расст. = {gap})</span>
             </div>
 
             {/* Circle visualization */}
@@ -488,17 +488,17 @@ export function RotationPosition() {
           <div ref={tableContainerRef} className="rounded-lg border border-border bg-surface shrink-0 max-h-[400px] overflow-y-auto min-w-[240px]">
             <div className="px-3 py-2 border-b border-border sticky top-0 bg-surface z-10">
               <span className="text-[10px] font-bold uppercase tracking-wider text-muted">
-                Dot product for each gap
+                Скалярное произведение для каждого шага
               </span>
               <div className="text-[10px] text-muted mt-0.5 normal-case">
-                from <span className="font-bold text-blue-500">{SENTENCE[posA]}</span> at position {posA}
+                от <span className="font-bold text-blue-500">{SENTENCE[posA]}</span> на позиции {posA}
               </div>
             </div>
             <table className="w-full text-xs font-mono">
               <thead>
                 <tr className="text-[10px] uppercase text-muted">
-                  <th className="px-3 py-1.5 text-left font-medium">Gap</th>
-                  <th className="px-3 py-1.5 text-left font-medium">Word</th>
+                  <th className="px-3 py-1.5 text-left font-medium">Шаг</th>
+                  <th className="px-3 py-1.5 text-left font-medium">Слово</th>
                   <th className="px-3 py-1.5 text-right font-medium">A · B</th>
                 </tr>
               </thead>
@@ -534,7 +534,7 @@ export function RotationPosition() {
         {/* Vector cards + dot product computation */}
         <div className="flex flex-wrap items-start justify-center gap-3">
           <VectorCard
-            name={`"${SENTENCE[posA]}" (pos ${posA})`}
+            name={`«${SENTENCE[posA]}» (поз. ${posA})`}
             emoji=""
             properties={["x", "y"]}
             values={[vecA[0], vecA[1]]}
@@ -547,7 +547,7 @@ export function RotationPosition() {
             labelWidth="w-6"
           />
           <VectorCard
-            name={`"${SENTENCE[posB]}" (pos ${posB})`}
+            name={`«${SENTENCE[posB]}» (поз. ${posB})`}
             emoji=""
             properties={["x", "y"]}
             values={[vecB[0], vecB[1]]}
@@ -564,10 +564,10 @@ export function RotationPosition() {
           <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] text-xs w-48">
             <div className="py-2 px-3 font-medium border-b border-foreground/10 bg-foreground/[0.02]">
               <span className="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
-                Dot product
+                Скалярное произв.
               </span>
               <br />
-              multiply &amp; add
+              умножить и сложить
             </div>
             {["x", "y"].map((dim, i) => (
               <div key={dim} className="flex items-center py-1.5 px-3 border-b border-foreground/5 last:border-b-0 font-mono text-[11px]">

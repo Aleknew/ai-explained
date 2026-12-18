@@ -20,7 +20,7 @@ interface PresetGroup {
 
 const PRESET_GROUPS: PresetGroup[] = [
   {
-    name: "Bigger animal",
+    name: "Животное крупнее",
     presets: [
       { a: "elephant", b: "mouse", c: "rabbit", label: "elephant \u2212 mouse + rabbit" },
       { a: "elephant", b: "mouse", c: "cat", label: "elephant \u2212 mouse + cat" },
@@ -29,7 +29,7 @@ const PRESET_GROUPS: PresetGroup[] = [
     ],
   },
   {
-    name: "Gender",
+    name: "Род / пол",
     presets: [
       { a: "king", b: "man", c: "woman", label: "king \u2212 man + woman" },
       { a: "actor", b: "man", c: "woman", label: "actor \u2212 man + woman" },
@@ -37,7 +37,7 @@ const PRESET_GROUPS: PresetGroup[] = [
     ],
   },
   {
-    name: "Capitals",
+    name: "Столицы",
     presets: [
       { a: "paris", b: "france", c: "germany", label: "paris \u2212 france + germany" },
       { a: "paris", b: "france", c: "japan", label: "paris \u2212 france + japan" },
@@ -45,7 +45,7 @@ const PRESET_GROUPS: PresetGroup[] = [
     ],
   },
   {
-    name: "Verb tense",
+    name: "Время глагола",
     presets: [
       { a: "walking", b: "walk", c: "swim", label: "walking \u2212 walk + swim" },
       { a: "walked", b: "walk", c: "fly", label: "walked \u2212 walk + fly" },
@@ -53,7 +53,7 @@ const PRESET_GROUPS: PresetGroup[] = [
     ],
   },
   {
-    name: "Comparative",
+    name: "Сравнительная степень",
     presets: [
       { a: "bigger", b: "big", c: "fast", label: "bigger \u2212 big + fast" },
       { a: "bigger", b: "big", c: "slow", label: "bigger \u2212 big + slow" },
@@ -61,7 +61,7 @@ const PRESET_GROUPS: PresetGroup[] = [
     ],
   },
   {
-    name: "Workplace",
+    name: "Место работы",
     presets: [
       { a: "surgeon", b: "hospital", c: "restaurant", label: "surgeon \u2212 hospital + restaurant" },
       { a: "farmer", b: "farm", c: "school", label: "farmer \u2212 farm + school" },
@@ -175,9 +175,9 @@ export function EmbeddingArithmetic() {
 
   if (loading) {
     return (
-      <WidgetContainer title="Embedding Arithmetic" description="Loading...">
+      <WidgetContainer title="Арифметика эмбеддингов" description="Загрузка...">
         <div className="flex items-center justify-center p-8 text-sm text-muted">
-          Loading word vectors...
+          Загрузка векторов слов...
         </div>
       </WidgetContainer>
     );
@@ -185,23 +185,23 @@ export function EmbeddingArithmetic() {
 
   if (error || !data) {
     return (
-      <WidgetContainer title="Embedding Arithmetic">
-        <div className="p-4 text-sm text-error">Failed to load embedding data.</div>
+      <WidgetContainer title="Арифметика эмбеддингов">
+        <div className="p-4 text-sm text-error">Не удалось загрузить данные эмбеддингов.</div>
       </WidgetContainer>
     );
   }
 
   return (
     <WidgetContainer
-      title="Embedding Arithmetic"
-      description="Subtract one word's embedding from another, add a third, and see what word lands nearest the result."
+      title="Арифметика эмбеддингов"
+      description="Вычтите эмбеддинг одного слова из другого, прибавьте третье — и посмотрите, какое слово окажется ближе всего к результату (слова на английском из словаря модели)."
       onReset={resetState}
     >
       {/* Phones: presets in one grouped dropdown (the native picker), so the
           equation and results aren't pushed a screen and a half down. */}
       {compact ? (
       <label className="mb-4 flex items-center gap-2">
-        <span className="shrink-0 text-xs font-medium text-muted">Try:</span>
+        <span className="shrink-0 text-xs font-medium text-muted">Примеры:</span>
         <select
           value={
             PRESET_GROUPS.flatMap((g) => g.presets).find(
@@ -218,7 +218,7 @@ export function EmbeddingArithmetic() {
           className="min-w-0 flex-1 rounded-lg border border-border bg-white px-2 py-2"
         >
           <option value="" disabled>
-            Pick an example…
+            Выберите пример…
           </option>
           {PRESET_GROUPS.map((group) => (
             <optgroup key={group.name} label={group.name}>
@@ -268,7 +268,7 @@ export function EmbeddingArithmetic() {
       <div className="mb-4 flex flex-wrap items-start gap-2">
         <div className="flex-1 min-w-[100px]">
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Word A
+            Слово A
           </label>
           <Autocomplete
             words={data.words}
@@ -280,7 +280,7 @@ export function EmbeddingArithmetic() {
         <span className="mt-7 text-lg font-bold text-muted select-none">&minus;</span>
         <div className="flex-1 min-w-[100px]">
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Word B
+            Слово B
           </label>
           <Autocomplete
             words={data.words}
@@ -292,7 +292,7 @@ export function EmbeddingArithmetic() {
         <span className="mt-7 text-lg font-bold text-muted select-none">+</span>
         <div className="flex-1 min-w-[100px]">
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Word C
+            Слово C
           </label>
           <Autocomplete
             words={data.words}
@@ -304,14 +304,14 @@ export function EmbeddingArithmetic() {
         <span className="mt-7 text-lg font-bold text-muted select-none">=</span>
         <div className="flex-1 min-w-[100px]">
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Result
+            Результат
           </label>
           <div className="rounded-md border border-dashed border-accent bg-accent/5 px-2.5 py-1.5 text-xs text-muted">
-            nearest match
+            ближайшее слово
           </div>
           <div className="mt-1 text-sm font-semibold text-accent">
             {missingWord
-              ? `"${missingWord}" not in vocabulary`
+              ? `«${missingWord}» нет в словаре`
               : results.length > 0
                 ? data.words[results[0].index]
                 : "\u2014"}
@@ -322,12 +322,12 @@ export function EmbeddingArithmetic() {
       {/* Results */}
       {missingWord ? (
         <div className="rounded-lg bg-surface p-4 text-xs text-muted">
-          &ldquo;{missingWord}&rdquo; is not in the vocabulary. Try another word.
+          Слова &laquo;{missingWord}&raquo; нет в словаре. Попробуйте другое английское слово.
         </div>
       ) : results.length > 0 ? (
         <div>
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Top 5 nearest words to the result
+            Топ-5 ближайших слов к результату
           </label>
           <div className="space-y-0.5">
             {results.map((r, i) => {

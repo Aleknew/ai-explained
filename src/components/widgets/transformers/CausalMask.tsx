@@ -6,16 +6,16 @@ import { ToggleControl } from "../shared/ToggleControl";
 
 const SENTENCES = [
   {
-    label: "Story opening",
-    words: ["Once", "upon", "a", "time", "there", "was", "a", "cat"],
+    label: "Начало сказки",
+    words: ["Давным", "давно", "в", "одном", "лесу", "жил", "рыжий", "кот"],
   },
   {
-    label: "Simple sentence",
-    words: ["The", "dog", "chased", "the", "cat", "up", "the", "tree"],
+    label: "Простое предложение",
+    words: ["Большой", "пёс", "загнал", "этого", "кота", "высоко", "на", "дерево"],
   },
   {
-    label: "With pronoun",
-    words: ["The", "cat", "sat", "because", "it", "was", "very", "tired"],
+    label: "С местоимением",
+    words: ["Этот", "кот", "сел", "потому", "что", "он", "сильно", "устал"],
   },
 ];
 
@@ -69,8 +69,8 @@ export function CausalMask() {
 
   return (
     <WidgetContainer
-      title="Causal Mask"
-      description="See which words each position can attend to"
+      title="Каузальная маска"
+      description="Посмотрите, на какие слова может смотреть каждая позиция"
       onReset={handleReset}
     >
       {/* Sentence selector */}
@@ -96,7 +96,7 @@ export function CausalMask() {
       {/* Mask toggle */}
       <div className="mb-4">
         <ToggleControl
-          label="Causal mask (no peeking forward)"
+          label="Каузальная маска (без подглядывания вперёд)"
           checked={maskEnabled}
           onChange={setMaskEnabled}
         />
@@ -105,7 +105,7 @@ export function CausalMask() {
       {/* Word selector */}
       <div className="mb-4">
         <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-          Click a word to see what it can attend to
+          Нажмите на слово, чтобы увидеть, на что оно может смотреть
         </div>
         <div className="flex flex-wrap gap-2">
           {words.map((word, i) => {
@@ -142,18 +142,17 @@ export function CausalMask() {
             <span className="font-semibold text-accent">
               &ldquo;{words[selectedWord]}&rdquo;
             </span>{" "}
-            (position {selectedWord + 1}) can see{" "}
+            (позиция {selectedWord + 1}) может видеть{" "}
             {maskEnabled ? (
               <>
-                positions 1–{selectedWord + 1} (
-                {selectedWord + 1} word{selectedWord > 0 ? "s" : ""})
+                позиции 1–{selectedWord + 1} (слов: {selectedWord + 1})
               </>
             ) : (
-              <>all {n} words (no mask)</>
+              <>все {n} слов (без маски)</>
             )}
             {!maskEnabled && (
               <span className="ml-1 text-red-400">
-                — it can see the future!
+                — оно видит будущее!
               </span>
             )}
           </div>
@@ -162,7 +161,7 @@ export function CausalMask() {
 
       {/* Attention matrix */}
       <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-        Attention matrix {maskEnabled ? "(triangle — no future access)" : "(full — cheating!)"}
+        Матрица внимания {maskEnabled ? "(треугольник — нет доступа к будущему)" : "(полная — подглядывание!)"}
       </div>
       <div className="overflow-x-auto">
         <div className="inline-block">
@@ -240,17 +239,17 @@ export function CausalMask() {
       <div className="mt-3 rounded-md border border-border bg-surface/50 px-3 py-2 text-xs text-muted">
         {maskEnabled ? (
           <>
-            The causal mask creates a <strong>triangle</strong> — each word can
-            only attend to itself and earlier words. The upper-right is blocked.
-            This is what makes text generation possible: the model learns to
-            predict without peeking.
+            Каузальная маска образует <strong>треугольник</strong> — каждое слово может
+            смотреть только на себя и предыдущие слова. Правый верхний угол заблокирован.
+            Именно это делает возможной генерацию текста: модель учится
+            предсказывать, не подглядывая.
           </>
         ) : (
           <>
-            With the mask off, every word can see every other word — including{" "}
-            <strong>future words</strong>. During training, this would mean the
-            model just copies the answer instead of learning patterns. Try
-            turning the mask back on!
+            Когда маска выключена, каждое слово видит все остальные слова — включая{" "}
+            <strong>будущие слова</strong>. При обучении это означало бы, что
+            модель просто списывает ответ вместо поиска закономерностей. Попробуйте
+            включить маску обратно!
           </>
         )}
       </div>

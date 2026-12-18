@@ -43,7 +43,7 @@ export function ChatMessage({
       >
         {sender}
         {hidden && (
-          <span className="font-medium normal-case text-muted"> (hidden)</span>
+          <span className="font-medium normal-case text-muted"> (скрыто)</span>
         )}
       </div>
       <div
@@ -58,7 +58,7 @@ export function ChatMessage({
         {collapsed ? (
           <details>
             <summary className="cursor-pointer text-sm text-muted marker:text-muted">
-              Same as above
+              То же, что и выше
             </summary>
             <div
               className={`mt-2 whitespace-pre-wrap leading-relaxed text-foreground ${

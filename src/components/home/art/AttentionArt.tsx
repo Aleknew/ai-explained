@@ -1,10 +1,10 @@
 import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 
-// The word "it" looks back at the earlier words, and attends most strongly
-// to "cat": attention resolving what a pronoun refers to.
+// The word "он" looks back at the earlier words, and attends most strongly
+// to "кот": attention resolving what a pronoun refers to.
 
 const PERIOD_MS = 7000;
-const WORDS = ["The", "cat", "ate", "because", "it", "was", "hungry"];
+const WORDS = ["Наш", "кот", "ел,", "пока", "он", "хотел", "есть"];
 const QUERY = 4;
 const WEIGHTS = [0.04, 0.72, 0.08, 0.16];
 const CHAR_W = 7.6;
@@ -65,7 +65,7 @@ export function AttentionArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="aa"
       css={css}
-      label='In "The cat ate because it was hungry", the word "it" attends most strongly to "cat"'
+      label='Во фразе «Наш кот ел, пока он хотел есть» слово «он» сильнее всего обращает внимание на слово «кот»'
     >
       {arcs.map((a, i) => (
         <path

@@ -1,95 +1,95 @@
 <Quiz slug="transformers">
 
 <Question>
-A *transformer* is:
+Что такое *трансформер*?
 
-<Choice>An embedding layer mapping words to vectors of numbers</Choice>
-<Choice correct>Stacked layers using attention to share info across tokens</Choice>
-<Choice>A specialized model trained only on translation tasks</Choice>
-<Choice>A neural network with no attention, just feedforward layers</Choice>
+<Choice>Слой эмбеддингов, отображающий слова в векторы чисел</Choice>
+<Choice correct>Стопка слоёв, использующих внимание для обмена информацией между токенами</Choice>
+<Choice>Специализированная модель, обученная только на задачах перевода</Choice>
+<Choice>Нейросеть без механизма внимания, только с полносвязными слоями</Choice>
 
 <Feedback>
-A transformer is a stack of layers. Each layer uses attention to let each token gather information from other tokens, then refines its representation. Stack many of these, and the representations get richer and richer until the model can predict the next word from the final representation. It's the architecture behind every major LLM (ChatGPT, Claude, Gemini, Llama).
+Трансформер — это стопка слоёв. Каждый слой использует внимание, чтобы каждый токен мог собрать информацию от других токенов, а затем уточняет его представление. Если сложить много таких слоёв, представления становятся всё богаче, пока модель не сможет предсказать следующее слово по финальному представлению. Это архитектура, лежащая в основе всех крупных LLM (ChatGPT, Claude, Gemini, Llama).
 </Feedback>
 </Question>
 
 <Question>
-What's inside a single transformer layer?
+Что находится внутри одного слоя трансформера?
 
-<Choice>A single attention head only</Choice>
-<Choice>A complete copy of the entire model</Choice>
-<Choice correct>Attention plus a small neural network</Choice>
-<Choice>Just the embedding lookup</Choice>
+<Choice>Только одна голова внимания</Choice>
+<Choice>Полная копия всей модели</Choice>
+<Choice correct>Механизм внимания и небольшая нейронная сеть</Choice>
+<Choice>Только поиск по таблице эмбеддингов</Choice>
 
 <Feedback>
-Each transformer layer combines attention (to gather context from other tokens) with a small neural network that processes each token's representation. Stack many of these layers, and the model builds up increasingly sophisticated representations layer by layer. GPT-3 stacks 96 of them.
+Каждый слой трансформера сочетает внимание (для сбора контекста от других токенов) с небольшой нейронной сетью, которая обрабатывает представление каждого токена. Сложите много таких слоёв — и модель шаг за шагом выстроит всё более сложные представления. У GPT-3 таких слоёв 96.
 </Feedback>
 </Question>
 
 <Question>
-How does a transformer's wiring differ from a regular neural network's?
+Чем «проводка» (связи) в трансформере отличается от обычной нейронной сети?
 
-<Choice>Transformers use no weights of any kind</Choice>
-<Choice>Transformers run fewer layers than NNs</Choice>
-<Choice>Transformers process one token at a time</Choice>
-<Choice correct>Attention picks which info flows where</Choice>
+<Choice>Трансформеры вообще не используют никаких весов</Choice>
+<Choice>Трансформеры прогоняют меньше слоёв, чем нейросети</Choice>
+<Choice>Трансформеры обрабатывают по одному токену за раз</Choice>
+<Choice correct>Внимание само выбирает, какая информация и куда течёт</Choice>
 
 <Feedback>
-In a regular neural network, the connections between neurons are fixed during training — the wiring is decided once. In a transformer, attention dynamically chooses which other tokens to listen to for each input. The same model can route information very differently for different inputs, which is what makes transformers so flexible.
+В обычной нейронной сети связи между нейронами фиксируются во время обучения — «проводка» задаётся один раз. В трансформере внимание динамически выбирает, каких других токенов слушать для каждого входного текста. Одна и та же модель может направлять информацию совершенно по-разному для разных входов — именно это делает трансформеры такими гибкими.
 </Feedback>
 </Question>
 
 <Question>
-In the chapter's example, the model predicts "Earth" from the surrounding description, even though the word "Earth" never appears in the input. How?
+В примере из главы модель предсказывает «Earth» (Земля) по окружающему описанию, хотя самого слова «Earth» нет во входном тексте. Как?
 
-<Choice correct>Layers build a representation matching Earth's embedding</Choice>
-<Choice>The model looks up "Earth" in a fixed dictionary</Choice>
-<Choice>The model memorized common children's stories</Choice>
-<Choice>Attention rotates the input vectors into the answer</Choice>
+<Choice correct>Слои строят представление, совпадающее с эмбеддингом слова Earth</Choice>
+<Choice>Модель ищет слово «Earth» в фиксированном словаре</Choice>
+<Choice>Модель зазубрила популярные детские рассказы</Choice>
+<Choice>Внимание поворачивает входные векторы прямо в ответ</Choice>
 
 <Feedback>
-Each transformer layer refines the representation of each token using attention to pull in context. By the final layer, the last token's representation encodes "a blue thing belonging to the astronaut, seen in the Martian sky" — which lines up geometrically with the embedding for "Earth". The model never had to see "Earth" spelled out; it just had to assemble a representation pointing at the same spot in embedding space.
+Каждый слой трансформера уточняет представление каждого токена, используя внимание для подтягивания контекста. К финальному слою представление последнего токена кодирует «нечто голубое, принадлежащее астронавту, видимое на марсианском небе» — что геометрически совпадает с эмбеддингом слова «Earth». Модели не нужно было видеть написанное слово «Earth» — достаточно было собрать представление, указывающее в ту же точку пространства эмбеддингов.
 </Feedback>
 </Question>
 
 <Question>
-GPT-3 has 96 layers with 96 attention heads on each layer. About how many attention heads run per token, per forward pass?
+У GPT-3 96 слоёв и по 96 голов внимания в каждом слое. Примерно сколько голов внимания срабатывает на один токен за один прямой проход?
 
-<Choice>About 96</Choice>
-<Choice>About 192</Choice>
-<Choice correct>About 9,000</Choice>
-<Choice>About a million</Choice>
+<Choice>Около 96</Choice>
+<Choice>Около 192</Choice>
+<Choice correct>Около 9 000</Choice>
+<Choice>Около миллиона</Choice>
 
 <Feedback>
-96 layers × 96 heads per layer ≈ 9,200 attention heads per token, per forward pass. Modern frontier models are significantly larger still. The same simple building block — one transformer layer — repeated many thousands of times is what gives modern LLMs their capability.
+96 слоёв × 96 голов на слой ≈ 9 200 голов внимания на каждый токен за один прямой проход. Современные передовые модели ещё значительно крупнее. Один и тот же простой строительный блок — один слой трансформера, — повторённый много тысяч раз, даёт современным LLM их возможности.
 </Feedback>
 </Question>
 
 <Question>
-A reader claims: "For each transformer layer, we can read what its attention heads are doing — like 'this head finds pronouns, that head finds verbs.'" What's wrong?
+Читатель утверждает: «Для каждого слоя трансформера мы можем прочитать, что делают его головы внимания — например, "эта голова ищет местоимения, а та — глаголы"». Что здесь не так?
 
-<Choice>Heads are too small to inspect</Choice>
-<Choice>There's only one head per layer in real models</Choice>
-<Choice>Heads only ever compute predictions</Choice>
-<Choice correct>Heads' internal patterns are usually opaque</Choice>
+<Choice>Головы слишком малы, чтобы их изучать</Choice>
+<Choice>В реальных моделях на слой приходится только одна голова</Choice>
+<Choice>Головы всегда вычисляют только сами предсказания</Choice>
+<Choice correct>Внутренние паттерны голов обычно непрозрачны для человека</Choice>
 
 <Feedback>
-When a transformer is trained, it isn't aiming to produce layers, heads, or representations that make sense to humans. It's just trying to come up with whatever helps it do its training task. The result is internal workings that aren't directly human-readable, even though they consistently produce useful behavior. Understanding what individual heads do is the focus of an active research area called *interpretability*.
+Когда трансформер обучается, он не стремится создавать слои, головы или представления, понятные людям. Он просто пытается выработать всё, что поможет ему решить учебную задачу. В результате внутренние механизмы не читаются человеком напрямую, хотя и стабильно порождают полезное поведение. Понимание того, что делают отдельные головы, — предмет активной области исследований под названием *интерпретируемость (interpretability)*.
 </Feedback>
 </Question>
 
 <Question>
-In a transformer layer, the output of attention is *added back to* the original token representation (a "residual connection"), rather than replacing it. Why?
+В слое трансформера выход механизма внимания *прибавляется обратно* к исходному представлению токена («остаточная связь» / residual connection), а не заменяет его. Зачем?
 
-<Choice correct>To add new info without losing the old</Choice>
-<Choice>To save memory during the forward pass</Choice>
-<Choice>To make the model run somewhat faster</Choice>
-<Choice>To compress the token representations down</Choice>
+<Choice correct>Чтобы добавить новую информацию, не теряя старую</Choice>
+<Choice>Чтобы экономить память во время прямого прохода</Choice>
+<Choice>Чтобы модель работала немного быстрее</Choice>
+<Choice>Чтобы сжать представления токенов</Choice>
 
 <Feedback>
-Without the residual connection, the new attention output would replace the previous representation — and earlier information could be lost. By *adding* the new info to the existing representation, each layer accumulates knowledge across layers rather than overwriting it. Every layer's job is to refine and extend, not start from scratch.
+Без остаточной связи новый выход внимания заменил бы предыдущее представление — и прежняя информация могла бы потеряться. *Прибавляя* новую информацию к существующему представлению, каждый слой накапливает знания поверх предыдущих, а не перезаписывает их. Задача каждого слоя — уточнить и дополнить, а не начинать с нуля.
 
-Residual connections also make training easier. Because the residual path lets each layer's contribution flow more directly to the final answer, every layer has a clearer effect on whether the model gets the prediction right — which makes it easier for gradient descent to figure out how each layer should change. (The same additive pattern repeats after the feedforward block, so every sub-step inside a transformer layer is an additive update.)
+Остаточные связи также облегчают обучение. Поскольку путь остаточной связи позволяет вкладу каждого слоя более напрямую доходить до итогового ответа, каждый слой оказывает более явное влияние на то, угадала ли модель ответ, — и градиентному спуску проще понять, как должен измениться каждый слой. (Тот же аддитивный паттерн повторяется после полносвязного блока, так что каждый подшаг внутри слоя трансформера — это добавочное обновление.)
 </Feedback>
 </Question>
 

@@ -181,8 +181,8 @@ export function DecisionBoundaryExplorer() {
 
   return (
     <WidgetContainer
-      title="A Neuron Draws a Line"
-      description="Drag the weight and input vectors. The heatmap shows the neuron's output for every possible input."
+      title="Нейрон проводит прямую"
+      description="Перетаскивайте векторы весов и входов. Тепловая карта показывает выход нейрона для каждого возможного входа."
       onReset={reset}
     >
       <div className="flex flex-col gap-4 lg:flex-row">
@@ -290,14 +290,14 @@ export function DecisionBoundaryExplorer() {
 
           {/* Bias slider below viz */}
           <div className="mt-2 max-w-[350px]">
-            <SliderControl label="bias" value={bias} min={-3} max={3} step={0.1} onChange={setBias} />
+            <SliderControl label="смещение" value={bias} min={-3} max={3} step={0.1} onChange={setBias} />
           </div>
         </div>
 
         {/* Side panel */}
         <div className="lg:w-52 space-y-4">
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5" style={{ fontVariantNumeric: "tabular-nums" }}>
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Output</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Выход</div>
             <div className="font-mono text-xs">
               <span className="text-amber-500">w</span> · <span className="text-blue-500">x</span> + bias = {dot.toFixed(2)} + ({bias.toFixed(1)}) = {preActivation.toFixed(2)}
             </div>
@@ -308,7 +308,7 @@ export function DecisionBoundaryExplorer() {
 
           {/* Gate presets */}
           <div>
-            <div className="text-xs font-semibold text-foreground mb-2">Logic Gates</div>
+            <div className="text-xs font-semibold text-foreground mb-2">Логические вентили</div>
             <div className="flex flex-col gap-1.5">
               {(Object.keys(GATE_TARGETS) as GateName[]).map((gate) => {
                 const status = gatesSolved[gate];
@@ -327,14 +327,14 @@ export function DecisionBoundaryExplorer() {
                   >
                     {isXor ? "✗" : status ? "✓" : "○"} {gate}
                     {isXor && (
-                      <span className="ml-auto text-[10px]">impossible</span>
+                      <span className="ml-auto text-[10px]">невозможно</span>
                     )}
                   </button>
                 );
               })}
             </div>
             <div className="mt-3 text-[10px] text-muted leading-relaxed">
-              Click a gate to set the weights. The dashed white line is the <strong>decision boundary</strong> — where the output is exactly 0.5. Drag <strong className="text-amber-500">w</strong> and adjust the bias to explore.
+              Нажмите на вентиль, чтобы задать веса. Белая пунктирная линия — это <strong>граница решения</strong>, где выход равен ровно 0.5. Перетаскивайте <strong className="text-amber-500">w</strong> и меняйте смещение, чтобы исследовать.
             </div>
           </div>
         </div>

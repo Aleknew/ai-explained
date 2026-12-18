@@ -27,12 +27,12 @@ const SENTENCES: SentenceData[] = [
   {
     words: ["The","dog","chased","the","cat","because","it","was","angry"],
     defaultSelected: 6,
-    guide: 'Click "it" — the pronoun head splits attention between "dog" (34%) and "cat" (30%), trying to figure out which noun the pronoun refers to.',
+    guide: 'Нажмите на "it" — местоименная голова делит внимание между "dog" (34%) и "cat" (30%), пытаясь определить, к какому существительному относится местоимение.',
     headGuides: {
-      "Next word": "Every word attends almost 100% to the word that follows it — a simple forward chain.",
-      "Previous word": "The mirror image — each word looks back at the one before it.",
-      "Self / pronoun": 'Most words attend to themselves. But click "it" — it splits between "dog" (34%) and "cat" (30%), trying to resolve the pronoun.',
-      "Broad context": 'Click "it" — it attends to "because" (98%), connecting the pronoun to the causal structure.',
+      "Next word": "Каждое слово почти на 100% обращает внимание на следующее за ним — простая цепочка вперёд.",
+      "Previous word": "Зеркальная картина — каждое слово смотрит назад на предыдущее.",
+      "Self / pronoun": 'Большинство слов смотрят на себя. Но нажмите на "it" — оно делится между "dog" (34%) и "cat" (30%), пытаясь разрешить местоимение.',
+      "Broad context": 'Нажмите на "it" — оно обращает внимание на "because" (98%), связывая местоимение с причинной конструкцией.',
     },
     heads: [
       {label:"Next word",attention:[[0,1,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,1],[0,0,0,0,.008,0,.796,.137,.057]]},
@@ -44,12 +44,12 @@ const SENTENCES: SentenceData[] = [
   {
     words: ["The","movie","was","not","great","but","I","loved","it","anyway"],
     defaultSelected: 8,
-    guide: 'Click "it" — it attends to "movie" (55%) across seven words. The model learned to link a pronoun back to the thing being talked about.',
+    guide: 'Нажмите на "it" — оно обращает внимание на "movie" (55%) через семь слов. Модель научилась связывать местоимение с предметом обсуждения.',
     headGuides: {
-      "Next word": "The standard forward chain. \"anyway\" (last word) attends mostly to itself — there's nothing after it.",
-      "Previous word": '"loved" attends to "I" (79%) — gathering its subject. "not" attends to "was" (98%).',
-      "Self / pronoun": '"it" attends to "movie" (55%) and "The" (15%) — pronoun resolution spanning 7 words.',
-      "Broad context": '"but" attends to "great" (76%) — connecting the contrast word to what\'s being contrasted.',
+      "Next word": "Стандартная цепочка вперёд. «anyway» (последнее слово) в основном смотрит на себя — после него ничего нет.",
+      "Previous word": '«loved» обращает внимание на "I" (79%), собирая подлежащее. «not» смотрит на "was" (98%).',
+      "Self / pronoun": '«it» обращает внимание на "movie" (55%) и "The" (15%) — разрешение местоимения через 7 слов.',
+      "Broad context": '«but» обращает внимание на "great" (76%), связывая противопоставление с тем, что противопоставляется.',
     },
     heads: [
       {label:"Next word",attention:[[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,.998,.001,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,.003,0,.002,.001,.994]]},
@@ -61,12 +61,12 @@ const SENTENCES: SentenceData[] = [
   {
     words: ["The","teacher","praised","the","student","because","she","was","proud"],
     defaultSelected: 6,
-    guide: 'Click "she" — it attends to "teacher" (37%) and "student" (11%), weighing which person the pronoun refers to.',
+    guide: 'Нажмите на "she" — оно обращает внимание на "teacher" (37%) и "student" (11%), взвешивая, о ком из двоих идёт речь.',
     headGuides: {
-      "Next word": "The standard forward chain — each word passes information to its neighbor.",
-      "Previous word": '"she" attends to "because" (97%) — the word right before it.',
-      "Self / pronoun": '"she" splits between "teacher" (37%) and "student" (11%) — pronoun resolution with two candidates. Who was proud?',
-      "Broad context": '"she" attends to "because" (97%) — connecting to the causal structure.',
+      "Next word": "Стандартная цепочка вперёд — каждое слово передаёт информацию соседу.",
+      "Previous word": '«she» обращает внимание на "because" (97%) — слово прямо перед ним.',
+      "Self / pronoun": '«she» делится между "teacher" (37%) и "student" (11%) — разрешение местоимения с двумя кандидатами. Кто именно гордился?',
+      "Broad context": '«she» обращает внимание на "because" (97%), связываясь с причинной конструкцией.',
     },
     heads: [
       {label:"Next word",attention:[[0,1,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,1],[.003,0,0,.009,.017,.001,.635,.102,.234]]},
@@ -78,12 +78,12 @@ const SENTENCES: SentenceData[] = [
   {
     words: ["The","ball","hit","the","window","and","it","broke"],
     defaultSelected: 6,
-    guide: 'Click "it" — it attends to "ball" (55%) and "window" (14%), weighing which object broke.',
+    guide: 'Нажмите на "it" — оно обращает внимание на "ball" (55%) и "window" (14%), взвешивая, какой предмет разбился.',
     headGuides: {
-      "Next word": "The forward chain — \"it\" attends to \"broke\" (100%).",
-      "Previous word": '"it" attends to "and" (97%) — the word right before it.',
-      "Self / pronoun": '"it" attends to "ball" (55%) and "window" (14%) — trying to figure out which object shattered.',
-      "Broad context": '"it" attends to "and" (85%) — connecting to the sentence structure.',
+      "Next word": "Цепочка вперёд — «it» обращает внимание на «broke» (100%).",
+      "Previous word": '«it» обращает внимание на "and" (97%) — слово прямо перед ним.',
+      "Self / pronoun": '«it» обращает внимание на "ball" (55%) и "window" (14%), пытаясь определить, какой объект разбился.',
+      "Broad context": '«it» обращает внимание на "and" (85%), связываясь со структурой предложения.',
     },
     heads: [
       {label:"Next word",attention:[[0,1,0,0,0,0,0,0],[0,0,.999,0,0,0,0,0],[0,0,0,1,0,0,0,0],[0,0,0,0,1,0,0,0],[0,0,0,0,0,1,0,0],[0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,1],[0,0,.001,.058,0,.002,.043,.896]]},
@@ -95,12 +95,12 @@ const SENTENCES: SentenceData[] = [
   {
     words: ["The","cat","knocked","the","vase","off","the","table","and","it","shattered"],
     defaultSelected: 9,
-    guide: 'Click "it" — it attends to "cat" (53%) and "vase" (13%). The model weighs which object shattered (a tricky pronoun — it\'s actually the vase!).',
+    guide: 'Нажмите на "it" — оно обращает внимание на "cat" (53%) и "vase" (13%). Модель взвешивает, какой предмет разбился (коварное местоимение — на самом деле это ваза!).',
     headGuides: {
-      "Next word": "The forward chain — \"it\" attends to \"shattered\" (100%).",
-      "Previous word": '"it" attends to "and" (98%) — the word right before it.',
-      "Self / pronoun": '"it" splits between "cat" (53%), "the" (18%), and "vase" (13%). The model is weighing multiple nouns to resolve the pronoun.',
-      "Broad context": '"it" attends to "and" (93%) — the structural connector.',
+      "Next word": "Цепочка вперёд — «it» обращает внимание на «shattered» (100%).",
+      "Previous word": '«it» обращает внимание на "and" (98%) — слово прямо перед ним.',
+      "Self / pronoun": '«it» делится между "cat" (53%), "the" (18%) и "vase" (13%). Модель взвешивает несколько существительных для разрешения местоимения.',
+      "Broad context": '«it» обращает внимание на "and" (93%) — структурную связку.',
     },
     heads: [
       {label:"Next word",attention:[[0,1,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,0,1],[.004,.001,0,0,0,0,.005,0,.049,.014,.927]]},
@@ -112,12 +112,12 @@ const SENTENCES: SentenceData[] = [
   {
     words: ["The","boy","gave","the","girl","a","book","because","she","wanted","it"],
     defaultSelected: 8,
-    guide: 'Two pronouns: click "she" — it attends to "girl" (45%) and "boy" (7%). Click "it" — it splits between "book" (37%) and itself (39%).',
+    guide: 'Два местоимения: нажмите "she" — оно смотрит на "girl" (45%) и "boy" (7%). Нажмите "it" — оно делится между "book" (37%) и самим собой (39%).',
     headGuides: {
-      "Next word": "The forward chain. \"it\" at the end mostly attends to itself (98%).",
-      "Previous word": '"she" attends to "because" (99%). "it" attends to "wanted" (98%).',
-      "Self / pronoun": '"she" attends to "girl" (45%) and itself (42%) — finding the female referent. "it" splits between "book" (37%) and itself (39%).',
-      "Broad context": '"she" attends to "because" (95%). "it" attends to "wanted" (66%).',
+      "Next word": "Цепочка вперёд. «it» в конце в основном смотрит на само себя (98%).",
+      "Previous word": '«she» обращает внимание на "because" (99%). «it» обращает внимание на "wanted" (98%).',
+      "Self / pronoun": '«she» обращает внимание на "girl" (45%) и на себя (42%), находя референта женского рода. «it» делится между "book" (37%) и собой (39%).',
+      "Broad context": '«she» обращает внимание на "because" (95%). «it» обращает внимание на "wanted" (66%).',
     },
     heads: [
       {label:"Next word",attention:[[0,1,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,0,1],[.001,0,0,0,0,0,.001,.001,.003,.01,.983]]},
@@ -129,12 +129,12 @@ const SENTENCES: SentenceData[] = [
   {
     words: ["The","chef","who","won","the","competition","opened","a","restaurant"],
     defaultSelected: 2,
-    guide: 'Click "who" on the pronoun head — it links back to "chef" (implicit). Click "opened" — it attends to itself (97%). Try the position heads to see structural patterns.',
+    guide: 'Нажмите "who" в местоименной голове — оно неявно связывается с "chef". Нажмите "opened" — оно смотрит на себя (97%). Попробуйте позиционные головы, чтобы увидеть структурные паттерны.',
     headGuides: {
-      "Next word": "The familiar forward chain. Every word passes its information to the next.",
-      "Previous word": '"who" attends to "chef" (98%). "opened" attends to "competition" (93%) — linking across the relative clause.',
-      "Self / pronoun": '"chef" attends to itself (82%) and "restaurant" (16%) — connecting subject to object. "who" connects to its antecedent.',
-      "Broad context": '"who" attends to "chef" (93%). "opened" splits across the sentence — gathering structural context.',
+      "Next word": "Знакомая цепочка вперёд. Каждое слово передаёт свою информацию следующему.",
+      "Previous word": '«who» смотрит на "chef" (98%). «opened» смотрит на "competition" (93%) — связь через придаточное предложение.',
+      "Self / pronoun": '«chef» смотрит на себя (82%) и на "restaurant" (16%), связывая подлежащее с дополнением. «who» связывается со своим антецедентом.',
+      "Broad context": '«who» смотрит на "chef" (93%). «opened» распределяется по предложению, собирая структурный контекст.',
     },
     heads: [
       {label:"Next word",attention:[[0,1,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0],[0,0,0,.999,0,0,0,0,0],[0,0,0,0,1,0,0,0,0],[0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,1],[.001,0,0,.002,.017,.001,.055,.018,.906]]},
@@ -146,12 +146,12 @@ const SENTENCES: SentenceData[] = [
   {
     words: ["The","old","cat","sat","on","the","warm","mat","and","slept"],
     defaultSelected: 9,
-    guide: 'Click "slept" — it attends to "sat" (10%) and itself (77%), connecting the two actions of the same subject. Try "mat" — it connects back to "cat" (8%).',
+    guide: 'Нажмите "slept" — оно обращает внимание на "sat" (10%) и на себя (77%), связывая два действия одного субъекта. Попробуйте "mat" — оно связывается с "cat" (8%).',
     headGuides: {
-      "Next word": "The standard chain. \"slept\" (last word) mostly attends to itself (91%).",
-      "Previous word": '"cat" attends to "old" (65%) — gathering its modifier. "slept" attends to "and" (99%).',
-      "Self / pronoun": '"mat" attends to itself (87%) and "cat" (8%) — linking object to subject. "slept" attends to "sat" (10%) — connecting the two verbs.',
-      "Broad context": '"sat" attends to "cat" (91%) — connecting verb to subject. "warm" attends to "the" (87%).',
+      "Next word": "Стандартная цепочка. «slept» (последнее слово) в основном смотрит на себя (91%).",
+      "Previous word": '«cat» смотрит на "old" (65%), собирая определение. «slept» смотрит на "and" (99%).',
+      "Self / pronoun": '«mat» смотрит на себя (87%) и "cat" (8%), связывая объект с субъектом. «slept» смотрит на "sat" (10%), соединяя два глагола.',
+      "Broad context": '«sat» смотрит на "cat" (91%), связывая глагол с подлежащим. «warm» смотрит на "the" (87%).',
     },
     heads: [
       {label:"Next word",attention:[[0,1,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0],[0,0,0,.999,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,1],[0,.001,0,0,.007,.043,0,.002,.034,.913]]},
@@ -175,6 +175,13 @@ function weightToBg(w: number): React.CSSProperties {
     borderRadius: 4,
   };
 }
+
+const HEAD_LABELS: Record<string, string> = {
+  "Next word": "Следующее слово",
+  "Previous word": "Предыдущее слово",
+  "Self / pronoun": "На себя / местоимение",
+  "Broad context": "Широкий контекст",
+};
 
 const selectedStyle: React.CSSProperties = {
   borderRadius: 4,
@@ -208,8 +215,8 @@ export function BertAttention({ excludeHeads, onlySentencesWithWord }: { exclude
 
   return (
     <WidgetContainer
-      title="Real Attention Heads (BERT)"
-      description="Attention weights from a real language model. Different heads learn to look for different things."
+      title="Настоящие головы внимания (BERT)"
+      description="Веса внимания из реальной языковой модели. Разные головы учатся искать разные связи."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-4">
@@ -243,7 +250,7 @@ export function BertAttention({ excludeHeads, onlySentencesWithWord }: { exclude
                     : "border-border text-muted hover:border-foreground/20 hover:text-foreground"
                 }`}
               >
-                {h.label}
+                {HEAD_LABELS[h.label] ?? h.label}
               </button>
             ))}
           </div>
@@ -291,7 +298,7 @@ export function BertAttention({ excludeHeads, onlySentencesWithWord }: { exclude
 
         {/* Per-sentence guide */}
         <div className="rounded-lg border border-accent/20 bg-accent/5 px-4 py-3 text-xs text-muted">
-          <strong className="text-foreground">Try this:</strong> {sentence.guide}
+          <strong className="text-foreground">Попробуйте:</strong> {sentence.guide}
         </div>
       </div>
     </WidgetContainer>

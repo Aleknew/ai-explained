@@ -1,168 +1,165 @@
-An AI has to represent the meaning of each word as a list of numbers, a vector. The obvious approach is to decide in advance what each dimension of the vector measures (e.g. size, aliveness, scariness), but that falls apart fast. A word can refer to absolutely anything, and no fixed set of properties describes colours, emotions and countries at the same time. The trick is to abandon the idea that the dimensions of a vector should have fixed meanings, and instead just put similar things close to each other and allow the same direction to mean different things in different places.
+ИИ должен представлять смысл каждого слова в виде списка чисел — вектора. Очевидный подход — заранее решить, что именно измеряет каждое измерение вектора (например, размер, одушевлённость, пугаемость), но он быстро разваливается. Слово может обозначать абсолютно что угодно, и никакой фиксированный набор свойств не опишет одновременно цвета, эмоции и страны. Хитрость в том, чтобы отказаться от идеи фиксированных значений у измерений вектора, а вместо этого просто располагать похожие вещи рядом друг с другом и позволить одному и тому же направлению означать разное в разных местах.
 
-## The Problem with Hand-Picked Dimensions
+## Проблема с измерениями, выбранными вручную
 
-When we represented animals as vectors, we chose dimensions that made sense for animals: size, speed, danger. But what dimensions would you use for *all words*? "How big is the color blue?" doesn't make sense. "How fast is democracy?" There's no <nog>universal</nog> set of labeled dimensions that works for everything.
+Когда мы представляли животных в виде векторов, мы выбирали измерения, имевшие смысл для животных: размер, скорость, опасность. Но какие измерения вы выбрали бы для *всех слов*? «Насколько велик синий цвет?» — бессмысленный вопрос. «Насколько быстра демократия?» Не существует <nog>универсального</nog> набора подписанных измерений, который подходил бы ко всему.
 
-AI solves this by giving up on <nog>universal</nog> dimensions entirely. Instead of asking "what properties describe everything?", it places words with similar meanings close together, and lets the dimensions mean different things in different parts of the space. Near "dog," the dimensions might capture size and domestication; near "cake," the same dimensions might capture sweetness and saltiness.
+ИИ решает эту проблему, полностью отказываясь от <nog>универсальных</nog> измерений. Вместо того чтобы спрашивать «какие свойства описывают всё подряд?», он размещает слова с похожим смыслом рядом и позволяет измерениям означать разные вещи в разных частях пространства. Рядом со словом «dog» (собака) измерения могут отражать размер и одомашненность; рядом со словом «cake» (торт) те же самые измерения могут отражать сладость и солёность.
 
-This is a somewhat tricky idea, so we'll build up to it starting with just a single dimension. What if we use different *regions* of the number line for different categories, and order items *within* each region by a different property?
+Эта идея немного хитрая, поэтому мы подойдём к ней постепенно, начав всего с одного измерения. Что, если использовать разные *участки* числовой прямой для разных категорий, а элементы *внутри* каждого участка упорядочивать по своему свойству?
 
 <CombinedNumberLineWidget>
-Try each preset. In "Animals + Foods", animals are on the left ordered by size, while foods are on the right ordered by sweetness. One number encodes the category AND a property within it. Try "Animals + Foods + Instruments" too. There's no two-category limit; you can keep carving the line into more regions.
+Попробуйте каждый пресет. В «Animals + Foods» животные находятся слева и упорядочены по размеру, а еда — справа и упорядочена по сладости. Одно число кодирует и категорию, И свойство внутри неё. Попробуйте также «Animals + Foods + Instruments». Ограничения на две категории нет — прямую можно нарезать на сколько угодно участков.
 </CombinedNumberLineWidget>
 
-This is surprisingly expressive. One number tells you both *what category* something belongs to (which region it's in) and *something about it* (its position within that region). And nothing stops us from adding more regions. Three, four, or more categories share the same line just fine.
+Это удивительно выразительно. Одно число сообщает вам и *к какой категории* относится объект (в каком он участке), и *кое-что о нём самом* (его положение внутри участка). И ничто не мешает добавлять новые участки. Три, четыре или больше категорий спокойно уживаются на одной прямой.
 
-But a single dimension has two hard limits. First, each region can only order its words by *one* property. Animals vary by size, but also by cuddliness, intelligence, and danger, and one number within a region can't express all of those at once. Second, a line can't show any structure *between* categories. Some items belong to more than one at once (chicken is both an animal and a food), but a single line forces every item into exactly one region. And just as we want item positions *within* a category to carry meaning, we'd want the positions of categories *themselves* to carry meaning: animals and people are both living things; instruments and <NoG>tools</NoG> are both objects people use. On a single line there's no way to express any of that. Every category is just its own chunk.
+Но у одного измерения есть два жёстких ограничения. Во-первых, каждый участок может упорядочивать слова только по *одному* свойству. Животные различаются по размеру, но также по миловидности, уму и опасности, и одно число внутри участка не может выразить всё это сразу. Во-вторых, прямая не может показать структуру *между* категориями. Некоторые объекты относятся к нескольким категориям сразу (курица — это и животное, и еда), но прямая вынуждает каждый объект лежать ровно в одном участке. И точно так же, как мы хотим, чтобы позиции объектов *внутри* категории несли смысл, мы хотели бы, чтобы позиции *самих категорий* тоже несли смысл: животные и люди — живые существа; музыкальные инструменты и <NoG>инструменты (орудия)</NoG> — предметы, которыми пользуются люди. На одной прямой всё это выразить невозможно. Каждая категория — просто отдельный отрезок.
 
-## Adding a Second Dimension
+## Добавляем второе измерение
 
-What if we use *two* numbers? Now each word is a point on a 2D plane instead of a point on a line. This is more expressive, but still not enough.
+А что, если использовать *два* числа? Теперь каждое слово — это точка на 2D-плоскости, а не точка на прямой. Это выразительнее, но всё ещё недостаточно.
 
 <Simple2DScatterWidget>
-In "Animal or Food?", chicken, salmon, and lamb appear in the overlap because they belong to both categories. Try "Four Distinct Categories". Animals, buildings, planets, and instruments sit in clean separate quadrants. Then try "Four Overlapping Categories". Wild, water, land, and domestic animals overlap in every direction, and two dimensions can't untangle them.
+В «Animal or Food?» chicken (курица), salmon (лосось) и lamb (ягнёнок) оказываются в области пересечения, потому что принадлежат обеим категориям. Попробуйте «Four Distinct Categories» — животные, здания, планеты и инструменты аккуратно расходятся по четырём квадрантам. Затем попробуйте «Four Overlapping Categories» — дикие, водные, сухопутные и домашние животные пересекаются во все стороны, и два измерения не способны их распутать.
 </Simple2DScatterWidget>
 
-With just two numbers, we can represent overlapping categories like a Venn diagram, or separate four distinct groups into quadrants. But we can't distinguish everything. When categories overlap in complex ways, two dimensions aren't enough. We'd need more: "is it a pet?", "does it have strings?", "is it edible?"
+С двумя числами мы можем представлять пересекающиеся категории как на диаграмме Венна или развести четыре отдельные группы по квадрантам. Но мы не можем различить всё. Когда категории переплетаются сложным образом, двух измерений не хватает. Нам понадобилось бы больше: «это питомец?», «у него есть струны?», «это съедобно?»
 
-## Beyond Two Dimensions
+## За пределами двух измерений
 
-Going from one dimension to two gave us much more expressive power: more types of things, more ways they can differ, more ways categories can overlap. Adding more dimensions keeps making this better. With 50 or 100 dimensions, you can capture very fine-grained distinctions.
+Переход от одного измерения к двум дал нам гораздо больше выразительности: больше типов объектов, больше способов их различать, больше способов пересечения категорий. Добавление новых измерений делает всё ещё лучше. При 50 или 100 измерениях можно улавливать очень тонкие различия.
 
-This is the idea we introduced earlier: don't worry about labeling dimensions. Just put similar things close together, and let directions mean different things in different parts of the space. With enough dimensions, this works very well.
+Именно эту идею мы ввели в начале: не беспокойтесь о том, чтобы подписывать измерения. Просто поместите похожие вещи рядом и позвольте направлениям означать разное в разных частях пространства. При достаточном числе измерений это работает превосходно.
 
-Representing something as a vector like this is called an **embedding**.
+Такое представление объекта в виде вектора называется **эмбеддингом (вложением, embedding)**.
 
 <KeyInsight>
-The dimensions don't need labels. What matters is that similar things are nearby and that directions encode meaningful relationships, even if the same direction means different things in different regions of the space.
+Измерениям не нужны названия. Важно то, что похожие вещи оказываются рядом, а направления кодируют осмысленные отношения — даже если одно и то же направление означает разное в разных областях пространства.
 </KeyInsight>
 
-## Exploring a Real Embedding
+## Исследуем настоящий эмбеддинг
 
-A real embedding: GloVe, created by Stanford. Each word is a point in 300-dimensional space. The full embedding contains 400,000 words, which is too many to fit in the browser, so we're showing a subset of common nouns. We can't visualize 300 dimensions, but we *can* use cosine similarity (from <Ch slug="vectors" />) to ask: what's nearby?
+Перед нами настоящий эмбеддинг: GloVe, созданный в Стэнфорде. Каждое слово здесь — точка в 300-мерном пространстве. Полный эмбеддинг содержит 400 000 слов, что слишком много для браузера, поэтому мы показываем подмножество обычных существительных. Мы не можем визуализировать 300 измерений, но *можем* использовать косинусное сходство (из <Ch slug="vectors" />), чтобы спросить: кто рядом?
 
 <EmbeddingPlaygroundWidget>
-Start with "dog". Its neighbors are other animals and pets. Tap a neighbor to jump to it and browse around the space. Try "guitar" and you get other instruments. Try "queen" and it sits near royalty words. Type your own words and see what clusters together.
+Начните со слова «dog». Его соседи — другие животные и питомцы. Нажмите на соседа, чтобы перейти к нему и побродить по пространству. Попробуйте «guitar» — получите другие инструменты. Попробуйте «queen» — оно сидит рядом со словами о королевской власти. Вводите свои слова и смотрите, что группируется вместе.
 </EmbeddingPlaygroundWidget>
 
-The embedding groups words by meaning without being told what any word means. "Dog" is near "cat" and "puppy". "Guitar" is near "piano" and "bass". Similar words end up nearby, exactly the idea we described earlier.
+Эмбеддинг группирует слова по смыслу, хотя ему никто не объяснял, что означает какое-либо слово. «Dog» (собака) рядом с «cat» (кошка) и «puppy» (щенок). «Guitar» (гитара) рядом с «piano» (пианино) и «bass» (бас). Похожие слова оказываются поблизости — в точности по той идее, которую мы описали выше.
 
-## Directions Have Meaning
+## Направления имеют смысл
 
-*Directions* in the space carry meaning too. The direction from "tiny" to "huge" captures size as a spectrum of adjectives. The direction from "rabbit" to "elephant" captures the same concept of size, this time through mammals. The direction from "salad" to "cake" captures a different axis: savory to sweet. Within regions where the embedding has organized words along a clear axis, the line between two words defines a meaningful spectrum.
+*Направления* в этом пространстве тоже несут смысл. Направление от «tiny» (крошечный) к «huge» (огромный) передаёт размер как шкалу прилагательных. Направление от «rabbit» (кролик) к «elephant» (слон) передаёт то же понятие размера, но через млекопитающих. Направление от «salad» (салат) к «cake» (торт) передаёт другую ось: от несладкого к сладкому. В областях, где эмбеддинг выстроил слова вдоль чёткой оси, прямая между двумя словами задаёт осмысленный спектр.
 
-The widget below tries to find words that genuinely lie on each direction: not just words similar to one endpoint, but words whose embedding sits close to the *line* connecting both. Pairs that vary along a meaningful axis produce a cleanly-ordered spectrum. Pairs the embedding never had a reason to organize together produce nothing meaningful in between.
+Виджет ниже пытается найти слова, которые действительно лежат на каждом направлении: не просто слова, похожие на один из концов, а слова, чей эмбеддинг лежит близко к *прямой*, соединяющей оба конца. Пары, различающиеся вдоль осмысленной оси, дают аккуратно упорядоченный спектр. Пары, которые эмбеддингу никогда не было причины связывать, не дают посередине ничего осмысленного.
 
 <WordPairSpectrumWidget>
-Try "tiny ↔ huge". Both are size adjectives, so the direction is pure and the line fills with size words. Try "rabbit ↔ elephant" for a size gradient through mammals: mouse, rat, pig, goat, cat, dog, deer, monkey, lion, rhino. Try "salad ↔ cake" for a clean savory-to-sweet food spectrum. Then try "man ↔ sausage". Words pile up near each endpoint with empty space in the middle, because there's no learned direction connecting people and sausages. The widget shows whatever the embedding learned, no padding.
+Попробуйте «tiny ↔ huge». Оба слова — прилагательные размера, так что направление чистое, и линия заполняется словами про размер. Попробуйте «rabbit ↔ elephant» — получите градиент размера среди млекопитающих: mouse, rat, pig, goat, cat, dog, deer, monkey, lion, rhino. Попробуйте «salad ↔ cake» — чистый спектр от несладкой еды к сладкой. Затем попробуйте «man ↔ sausage»: слова кучкуются у концов с пустотой посередине, потому что нет выученного направления, связывающего людей и сосиски. Виджет показывает ровно то, что выучил эмбеддинг, без прикрас.
 </WordPairSpectrumWidget>
 
-This is why unlabeled dimensions are powerful: concepts like size and sweetness exist as directions in the space even though no dimension is labeled. But directions only exist where the training has given the model a reason to organize words along them. Pick two words that vary along a meaningful axis, and the embedding has a line for you. Pick two words that don't, and you get empty space. The structure is real, but it's shaped by what the model was trained on, not by some idealized geometry of meaning.
+Вот почему неподписанные измерения так сильны: понятия вроде размера и сладости существуют как направления в пространстве, хотя ни одно измерение так не подписано. Но направления возникают только там, где обучение дало модели причину выстроить слова вдоль них. Выберите два слова, меняющихся вдоль осмысленной оси, — и в эмбеддинге найдётся прямая для вас. Выберите два несвязанных слова — и получите пустое пространство. Структура реальна, но она сформирована тем, на чём обучалась модель, а не какой-то идеальной геометрией смыслов.
 
 <KeyInsight>
-In a well-trained embedding, directions carry meaning. Concepts like size and sweetness exist as paths through the space, even though no dimension is labeled. But a direction only exists between two words if the training has given the model a reason to organize them along a shared axis.
+В хорошо обученном эмбеддинге направления несут смысл. Понятия вроде размера и сладости существуют как пути через пространство, хотя ни одно измерение не подписано. Но направление между двумя словами существует лишь тогда, когда обучение дало модели повод выстроить их вдоль общей оси.
 </KeyInsight>
 
+## Сложение смыслов
 
-## Adding Meaning
-
-If directions in embedding space carry meaning, then adding a vector to a word moves its meaning along that direction. Subtracting two words gives us the vector for the change between them: `elephant − mouse` is a "bigger animal" vector; add it to "rabbit" and you land near lion, giraffe, rhino. Other transformations work the same way: `paris − france` is "capital of," `woman − man` is "swap male for female," `walking − walk` is "present participle." Each is extracted by subtraction and applied by addition.
+Если направления в пространстве эмбеддингов несут смысл, то прибавление вектора к слову сдвигает его смысл вдоль этого направления. Вычитание двух слов даёт вектор изменения между ними: `elephant − mouse` (слон − мышь) — это вектор «животное побольше»; прибавьте его к «rabbit» (кролик), и вы окажетесь рядом со словами lion (лев), giraffe (жираф), rhino (носорог). Другие преобразования работают так же: `paris − france` — это «столица страны», `woman − man` — «сменить мужской род на женский», `walking − walk` — «причастие настоящего времени». Каждое извлекается вычитанием и применяется сложением.
 
 <EmbeddingArithmeticWidget>
-Try each preset. Combine your own. Try nonsense like cat − dog + piano to see what happens when there's no learned transformation to extract.
+Попробуйте каждый пресет. Скомбинируйте свои собственные. Попробуйте бессмыслицу вроде `cat − dog + piano`, чтобы увидеть, что происходит, когда извлекать нечего — никакого выученного преобразования нет.
 </EmbeddingArithmeticWidget>
 
-Like directions, these transformations only exist where the embedding has learned them. Our small GloVe embedding knows a few dozen clean ones; a frontier model like Claude encodes vastly more. And subtraction is just a detective's trick. We extract transformations this way so we can *see* them, but real neural networks learn transformation vectors directly as weights during training.
+Как и направления, эти преобразования существуют лишь там, где эмбеддинг их выучил. Наш небольшой эмбеддинг GloVe знает пару десятков чистых преобразований; передовая модель вроде Claude кодирует несравненно больше. И вычитание — это лишь детективный приём. Мы извлекаем преобразования так, чтобы их *увидеть*, но настоящие нейронные сети выучивают векторы преобразований напрямую в виде весов во время обучения.
 
-This is how modern AI builds up complex meaning. In <Ch slug="transformers" />, we'll see that each layer of a transformer model adds vectors to deepen the model's understanding of what each word in a text is about.
+Именно так современный ИИ выстраивает сложные смыслы. В <Ch slug="transformers" /> мы увидим, что каждый слой модели Transformer прибавляет векторы, углубляя понимание моделью того, о чём идёт речь в каждом слове текста.
 
 <KeyInsight>
-You can apply transformations like "capital of" or "bigger animal" by adding a vector that encodes that transformation.
+Вы можете применять преобразования вроде «столица страны» или «животное побольше», прибавляя вектор, кодирующий это преобразование.
 </KeyInsight>
 
-## From Words to Tokens (Subwords)
+## От слов к токенам (подсловам)
 
-Real language models do **not** treat each full word as one unit.
-Instead, they break text into **tokens**.
+Настоящие языковые модели **не** рассматривают каждое целое слово как одну единицу.
+Вместо этого они разбивают текст на **токены**.
 
-A token can be:
-- a whole word (`cat`)
-- part of a word (`-ing`)
-- punctuation and other symbols (`!`)
+Токеном может быть:
+- целое слово (`cat`)
+- часть слова (`-ing`)
+- пунктуация и другие символы (`!`)
 
-Why break words into parts?
+Зачем разбивать слова на части?
 
-Because language has way too many possible words.
-People invent new words, spell things differently, and use rare words all the time. If we tried to create an embedding for every possible word then the data set would get impractically large, and rare words wouldn't have been seen enough times for the embedding to know what they meant.
+Потому что в языке слишком много возможных слов.
+Люди придумывают новые слова, пишут с опечатками и постоянно используют редкие слова. Если бы мы попытались создать эмбеддинг для каждого возможного слова, набор данных стал бы непрактично огромным, а редкие слова встречались бы слишком редко, чтобы эмбеддинг успел понять их смысл.
 
-Take for example the word `treeishness`. You've probably never seen that word before, but you have a pretty good idea what it means because you can break it down into `tree`, `-ish`, and `-ness`.
+Возьмите, к примеру, слово `treeishness`. Вы наверняка никогда раньше его не видели, но вполне догадываетесь, что оно значит, потому что можете разбить его на `tree`, `-ish` и `-ness`.
 
-Modern language models solve the problem the same way. The most common words get their own token, but others get assembled out of smaller parts. Try it out below.
+Современные языковые модели решают задачу точно так же. Самые частые слова получают собственный токен, а остальные собираются из более мелких кусочков. Попробуйте сами ниже.
 
 <TokenizationPlaygroundWidget>
-Tap "superman, superb, superlative" and look for repeated chunks.
-Then try a made-up word like "qwertyflorp" and see how it still gets broken into smaller known parts.
-Try punctuation too (`!`, `,`, `?`); those are tokens as well.
+Нажмите «superman, superb, superlative» и поищите повторяющиеся фрагменты.
+Затем попробуйте выдуманное слово вроде «qwertyflorp» и посмотрите, как оно всё равно разбивается на известные мелкие части.
+Попробуйте и знаки препинания (`!`, `,`, `?`) — они тоже являются токенами.
 </TokenizationPlaygroundWidget>
 
+## Откуда берутся эмбеддинги?
 
+Никто не пишет эмбеддинг вручную. Мы используем оптимизацию, чтобы найти эмбеддинги, полезные для той задачи, которую решаем. Вот небольшой пример того, как это может работать.
 
-## Where Do Embeddings Come From?
+Возьмём горстку начал предложений вроде «I like to pet my ___» («Я люблю гладить своего ___») вместе с тем, как часто каждое слово идёт дальше в обычной речи. Каждое слово получает эмбеддинг, и каждое начало предложения тоже получает эмбеддинг. Эмбеддинг начала предложения обозначает, какое слово должно идти дальше. Слово хорошо подходит к началу, когда их два эмбеддинга похожи, что мы измеряем скалярным произведением. (Чтобы превратить эти оценки в проценты, используется функция **softmax**, с которой мы познакомимся в <Ch slug="attention" />.)
 
-Nobody writes an embedding by hand. We use optimization to find embeddings which are useful for whatever we want to do with them. Here is a small example of how that can work.
-
-We take a handful of sentence prefixes, like "I like to pet my ___", along with how often each word comes next in ordinary writing. Each word gets an embedding, and each sentence prefix gets an embedding too. A prefix's embedding stands for what word comes next. A word is a good fit for a prefix when their two embeddings are similar, which we measure with the dot product. (Turning those fits into percentages uses a function called **softmax**, which we'll meet in <Ch slug="attention" />.)
-
-Everything starts out random. Training then nudges both the word embeddings and the prefix embeddings, a little at a time, until the model's guesses match how often each word really comes next.
+Всё начинается со случайных значений. Затем обучение понемногу подталкивает и эмбеддинги слов, и эмбеддинги начал предложений, пока догадки модели не совпадут с тем, как часто каждое слово действительно идёт следующим.
 
 <EmbeddingTrainerWidget>
-Press **Train** and watch the map. Circles are words and diamonds are prefixes; each prefix chases the words that fill its blank, and each word chases the prefixes it follows. Pick a prefix from the dropdown to compare how often each word really fills its blank with the model's current guess. Press **Scramble** to start again from new random positions: the map comes out rotated or flipped, but the same words end up together.
+Нажмите **Train** и следите за картой. Кружки — это слова, ромбы — начала предложений; каждое начало тянется к словам, которые заполняют его пропуск, а каждое слово тянется к началам, за которыми следует. Выберите начало из выпадающего списка, чтобы сравнить, как часто каждое слово на самом деле заполняет пропуск и что сейчас угадывает модель. Нажмите **Scramble**, чтобы начать заново со случайных позиций: карта выйдет повёрнутой или отражённой, но те же самые слова снова окажутся вместе.
 </EmbeddingTrainerWidget>
 
-Nobody told the model that cats and dogs are both pets, or that cars and buses are both vehicles. Those words ended up close together because they fill the same blanks. A word that lives two lives lands in between: "chicken" is both something you eat for dinner and something a farmer feeds, so it sits between the foods and the animals.
+Никто не говорил модели, что кошки и собаки — домашние питомцы, а машины и автобусы — транспорт. Эти слова оказались рядом, потому что заполняют одни и те же пропуски. Слово, живущее на два дома, попадает посередине: «chicken» (курица) — это и то, что едят на ужин, и то, что кормит фермер, поэтому оно садится между едой и животными.
 
 <KeyInsight>
-A word's embedding is shaped by the prefixes it follows. Words that are used in similar ways are pulled toward the same prefixes, so they end up with similar vectors.
+Эмбеддинг слова формируется началами фраз, после которых оно встречается. Слова, которые употребляются схожим образом, притягиваются к одним и тем же контекстам и в итоге получают похожие векторы.
 </KeyInsight>
 
-A real language model learns its embeddings in much the same way, by getting better at predicting what comes next. The difference is that it can't keep a ready-made embedding for every prefix, so it has to work one out from the words in the prefix. We'll see how it does that when we get to <Ch slug="transformers" />.
+Настоящая языковая модель учит свои эмбеддинги во многом так же — учась лучше предсказывать, что пойдёт дальше. Разница в том, что она не может хранить готовый эмбеддинг для каждого возможного начала фразы, поэтому ей приходится вычислять его из слов этого начала. Как именно она это делает, мы увидим, когда дойдём до <Ch slug="transformers" />.
 
-## Where Embeddings Live in the Network
+## Где эмбеддинги живут в сети
 
-In a modern AI, the word vectors are not kept in a separate table. They are the weights of the first layer of the neural network.
+В современном ИИ векторы слов не хранятся в отдельной таблице. Они являются весами первого слоя нейронной сети.
 
-That layer has one input for every possible token. When a token comes in, its input is set to 1 and every other input is set to 0, like raising your hand in a crowd when someone calls your name. This is called **one-hot encoding**.
+У этого слоя по одному входу на каждый возможный токен. Когда приходит токен, его вход становится равен 1, а все остальные входы — 0, как если бы вы подняли руку в толпе, когда назвали ваше имя. Это называется **one-hot кодированием (унитарным кодированием)**.
 
-Each connection carries a weight. Since only one input is "on," the output of the first layer is just the weights for that one token. Those weights *are* the embedding, and they are trained along with every other weight in the network. Unlike the neurons we saw in <Ch slug="neurons" />, the embedding layer has no bias and no activation function.
+Каждая связь несёт вес. Поскольку «включён» только один вход, выход первого слоя — это просто веса для этого единственного токена. Эти веса и *есть* эмбеддинг, и они обучаются вместе со всеми остальными весами сети. В отличие от нейронов, которые мы видели в <Ch slug="neurons" />, у слоя эмбеддингов нет смещения и нет функции активации.
 
 <EmbeddingLayerDiagramWidget>
-Select different tokens from the dropdown. The selected token's input lights up with a 1, and all the others show 0: that's one-hot encoding. The bright lines show the weights connecting that token to the embedding layer, and those weights become the embedding values on the right. The embedding then feeds into more layers of neurons, the rest of the network. Try selecting "dog" then "cat", and their embedding values look more similar to each other than to "car".
+Выбирайте разные токены из выпадающего списка. Вход выбранного токена загорается единицей, а все остальные показывают 0 — это one-hot кодирование. Яркие линии показывают веса, соединяющие этот токен со слоем эмбеддингов, и именно эти веса становятся значениями эмбеддинга справа. Затем эмбеддинг поступает в следующие слои нейронов — в остальную часть сети. Попробуйте выбрать «dog», а затем «cat»: их значения эмбеддинга выглядят более похожими друг на друга, чем на «car».
 </EmbeddingLayerDiagramWidget>
 
-Modern language models use even bigger embeddings than our 300-dimensional GloVe example: GPT-2 uses 768 dimensions, GPT-3 uses 12,288 dimensions.
+Современные языковые модели используют ещё более крупные эмбеддинги, чем наш 300-мерный пример GloVe: GPT-2 использует 768 измерений, GPT-3 — 12 288 измерений.
 
-## Beyond Words
+## Не только слова
 
-Embeddings are one of the most powerful ideas in modern AI. The pattern (take something discrete, map it to a point in continuous space, let training shape the geometry) applies far beyond words and tokens:
+Эмбеддинги — одна из самых мощных идей современного ИИ. Этот принцип (взять нечто дискретное, отобразить его в точку непрерывного пространства, позволить обучению сформировать геометрию) применяется далеко за пределами слов и токенов:
 
-- **Image patches** in vision models
-- **Audio frames** in speech recognition
-- **Users and products** in recommendation systems
-- **Molecules** in drug discovery
+- **Фрагменты изображений** в моделях компьютерного зрения
+- **Отрезки аудио** в распознавании речи
+- **Пользователи и товары** в рекомендательных системах
+- **Молекулы** в разработке лекарств
 
-In every case, the same principle holds: similar things end up nearby, and the geometry of the space encodes meaningful relationships.
+В каждом случае действует один и тот же принцип: похожие объекты оказываются рядом, а геометрия пространства кодирует осмысленные отношения.
 
 <KeyInsight>
-An embedding is a learned mapping from discrete symbols to continuous geometry. The network discovers what dimensions to use and what structure to create, driven entirely by the need to perform its task well. This idea extends far beyond words to images, audio, molecules, and more.
+Эмбеддинг — это обученное отображение дискретных символов в непрерывную геометрию. Сеть сама открывает, какие измерения использовать и какую структуру создать, руководствуясь исключительно задачей хорошо выполнять свою работу. Эта идея простирается далеко за пределы слов — на изображения, звук, молекулы и многое другое.
 </KeyInsight>
 
-## What's Next
+## Что дальше
 
-We've seen that embeddings turn words into lists of numbers: points in a high-dimensional space where proximity means similarity and directions encode relationships.
+Мы увидели, что эмбеддинги превращают слова в списки чисел: точки в многомерном пространстве, где близость означает сходство, а направления кодируют отношения.
 
-Now we have all the pieces we need to build a real language model. In <Ch slug="next-word-prediction" />, we'll see that one surprisingly simple task, *predicting the next word in a sentence*, turns out to require everything an AI needs to know: grammar, facts, common sense, even emotions. We'll build up from naive word-counting to a neural network that uses embeddings to generalize, and discover why this single task is the foundation of every modern AI you've heard of.
+Теперь у нас есть все детали, чтобы собрать настоящую языковую модель. В <Ch slug="next-word-prediction" /> мы увидим, что одна удивительно простая задача — *предсказание следующего слова в предложении* — на деле требует всего, что нужно знать ИИ: грамматики, фактов, здравого смысла и даже эмоций. Мы пройдём путь от наивного подсчёта слов до нейронной сети, использующей эмбеддинги для обобщения, и узнаем, почему эта единственная задача лежит в основе каждого современного ИИ, о котором вы слышали.
 
 <TryItInPyTorch notebook="embeddings">
-Build one-hot vectors, train your own word embeddings, explore real word analogies (king − man + woman = queen) with GloVe, and see how GPT-4 splits text into tokens.
+Создайте one-hot векторы, обучите собственные эмбеддинги слов, исследуйте настоящие аналогии слов (king − man + woman = queen) с помощью GloVe и посмотрите, как GPT-4 разбивает текст на токены.
 </TryItInPyTorch>

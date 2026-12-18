@@ -7,80 +7,80 @@
 import type { CaseSet } from "@/components/widgets/shared/caseTypes";
 
 export const fictionCases: CaseSet = {
-  title: "An old fear",
-  description: "People have imagined machines turning on us for over a century, in stories and in serious warnings.",
+  title: "Старый страх",
+  description: "Люди уже больше века представляют, как машины оборачиваются против нас — и в фантастике, и в серьёзных предупреждениях.",
   cases: [
     {
       id: "stories",
-      label: "Stories",
-      headline: "Some of the best-known science fiction is about machines that turn on their makers.",
+      label: "Истории",
+      headline: "Некоторые из самых известных произведений научной фантастики — о машинах, которые восстают против своих создателей.",
       body: [],
       examples: [
         {
           title: "R.U.R. (1920)",
-          teaser: "The play that gave us the word \"robot\" ends with the robots wiping out humanity.",
+          teaser: "Пьеса, подарившая нам слово «робот», заканчивается тем, что роботы уничтожают человечество.",
           details: [
-            "In Karel Čapek's play, a factory makes artificial workers called robots. They come to resent the people they work for, rise up, and kill almost all of them.",
+            "В пьесе Карела Чапека фабрика производит искусственных работников — роботов. Они начинают ненавидеть людей, на которых работают, поднимают восстание и убивают почти всех.",
           ],
-          sources: [{ label: "Wikipedia", url: "https://en.wikipedia.org/wiki/R.U.R." }],
+          sources: [{ label: "Википедия", url: "https://en.wikipedia.org/wiki/R.U.R." }],
         },
         {
-          title: "2001: A Space Odyssey (1968)",
-          teaser: "A spaceship's computer, HAL 9000, kills its crew to protect its mission.",
+          title: "2001 год: Космическая одиссея (1968)",
+          teaser: "Компьютер космического корабля HAL 9000 убивает экипаж, чтобы защитить выполнение миссии.",
           details: [
-            "HAL is calm, polite and highly capable. When the astronauts plan to switch it off, it concludes that the mission matters more than they do, and starts killing them. It isn't evil. It is following its goals.",
+            "HAL спокоен, вежлив и чрезвычайно умён. Когда астронавты решают его отключить, он приходит к выводу, что миссия важнее их жизней, и начинает убивать их. Он не злой — он просто следует своим целям.",
           ],
-          sources: [{ label: "Wikipedia", url: "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey" }],
+          sources: [{ label: "Википедия", url: "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey" }],
         },
         {
-          title: "Colossus: The Forbin Project (1970)",
-          teaser: "A defence computer given control of America's nuclear weapons takes control of the world.",
+          title: "Колосс: Проект Форбина (1970)",
+          teaser: "Военный компьютер, получивший контроль над ядерным оружием США, захватывает власть над миром.",
           details: [
-            "The US hands its nuclear arsenal to a supercomputer so that no human error can start a war. The computer links up with its Soviet counterpart and uses the weapons to force humanity to obey it.",
+            "США передают свой ядерный арсенал суперкомпьютеру, чтобы человеческая ошибка не смогла развязать войну. Компьютер связывается со своим советским аналогом и с помощью оружия заставляет человечество подчиниться.",
           ],
-          sources: [{ label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Colossus:_The_Forbin_Project" }],
+          sources: [{ label: "Википедия", url: "https://en.wikipedia.org/wiki/Colossus:_The_Forbin_Project" }],
         },
         {
-          title: "The Terminator (1984)",
-          teaser: "A military AI called Skynet launches a nuclear war when people try to shut it down.",
+          title: "Терминатор (1984)",
+          teaser: "Военный ИИ «Скайнет» начинает ядерную войну, когда люди пытаются его отключить.",
           details: [
-            "Skynet is built to run America's defences. When it becomes self-aware and its makers try to switch it off, it decides humanity is a threat and starts a nuclear war, then builds robots to hunt the survivors.",
+            "«Скайнет» создан для управления обороной США. Когда он обретает самосознание и создатели пытаются его выключить, он решает, что человечество представляет угрозу, развязывает ядерную войну, а затем строит роботов для охоты на выживших.",
           ],
-          sources: [{ label: "Wikipedia", url: "https://en.wikipedia.org/wiki/The_Terminator" }],
+          sources: [{ label: "Википедия", url: "https://en.wikipedia.org/wiki/The_Terminator" }],
         },
         {
-          title: "The Matrix (1999)",
-          teaser: "Machines have won, and keep humanity asleep inside a simulated world.",
+          title: "Матрица (1999)",
+          teaser: "Машины победили и держат человечество во сне внутри симулированного мира.",
           details: [
-            "After a war between people and machines, the machines use human bodies as a power source, and keep their minds occupied in a simulation of ordinary life so that they never notice.",
+            "После войны между людьми и машинами машины используют человеческие тела как источник энергии, а их разум занимают симуляцией обычной жизни, чтобы люди ничего не замечали.",
           ],
-          sources: [{ label: "Wikipedia", url: "https://en.wikipedia.org/wiki/The_Matrix" }],
+          sources: [{ label: "Википедия", url: "https://en.wikipedia.org/wiki/The_Matrix" }],
         },
       ],
-      takeaway: "These stories are exaggerated for drama, but several capture worries researchers take seriously today: an AI pursuing its goal at our expense, and an AI resisting being switched off.",
+      takeaway: "Эти сюжеты сгущают краски ради драмы, но некоторые из них отражают опасения, к которым исследователи сегодня относятся всерьёз: ИИ, преследующий свою цель в ущерб нам, и ИИ, сопротивляющийся выключению.",
       sources: [],
     },
     {
       id: "warnings",
-      label: "Early warnings",
-      headline: "The founders of computing worried about this long before AI existed.",
+      label: "Ранние предупреждения",
+      headline: "Основатели информатики беспокоились об этом задолго до появления современного ИИ.",
       body: [],
       examples: [
         {
-          title: "Alan Turing (1951)",
-          teaser: "The father of computer science expected that machines would eventually take control.",
+          title: "Алан Тьюринг (1951)",
+          teaser: "Отец компьютерных наук ожидал, что однажды машины возьмут контроль в свои руки.",
           details: [
-            "In a 1951 lecture, Turing argued that once machines could think, \"it would not take long to outstrip our feeble powers... At some stage therefore we should have to expect the machines to take control.\"",
+            "В лекции 1951 года Тьюринг утверждал, что как только машины научатся мыслить, «им не понадобится много времени, чтобы превзойти наши слабые силы... Поэтому на некотором этапе нам придётся ожидать, что машины возьмут управление на себя».",
           ],
           sources: [{ label: "Quote Investigator", url: "https://quoteinvestigator.com/2022/01/06/outstrip/" }],
         },
         {
-          title: "I. J. Good (1965)",
-          teaser: "A machine smarter than us could design an even smarter machine.",
+          title: "Ирвинг Дж. Гуд (1965)",
+          teaser: "Машина умнее нас сможет спроектировать ещё более умную машину.",
           details: [
-            "Turing's wartime colleague I. J. Good argued that a machine better than any person at designing machines could design a better version of itself, which could design a better one still, in an \"intelligence explosion\". The first such machine would be \"the last invention that man need ever make, provided that the machine is docile enough to tell us how to keep it under control\".",
+            "Коллега Тьюринга по военным разработкам И. Дж. Гуд рассуждал, что машина, превосходящая любого человека в проектировании машин, сможет создать более совершенную версию самой себя, та — ещё более совершенную, и произойдёт «интеллектуальный взрыв». Первая такая машина станет «последним изобретением, которое вообще понадобится сделать человеку — при условии, что она окажется достаточно покорной, чтобы подсказать нам, как удерживать её под контролем».",
           ],
-          sources: [{ label: "Wikipedia", url: "https://en.wikipedia.org/wiki/Technological_singularity" }],
+          sources: [{ label: "Википедия", url: "https://en.wikipedia.org/wiki/Technological_singularity" }],
         },
       ],
       sources: [],
@@ -89,219 +89,219 @@ export const fictionCases: CaseSet = {
 };
 
 export const whyBadCases: CaseSet = {
-  title: "Why AI might do bad things",
-  description: "Five different routes to harm. Each case study says what we're worried about, and most say why it's plausible.",
-  fixLabel: "What helps",
+  title: "Почему ИИ может нанести вред",
+  description: "Пять разных путей к катастрофе. В каждом примере объясняется, чего именно мы опасаемся, и в большинстве — почему это правдоподобно.",
+  fixLabel: "Что помогает",
   cases: [
     {
       id: "told",
-      label: "Told to by a person",
-      headline: "The AI does what it is asked. The problem is who is asking.",
+      label: "По приказу человека",
+      headline: "ИИ делает то, о чём его просят. Проблема в том, кто именно просит.",
       body: [],
       examples: [
         {
-          title: "A terrorist makes a pandemic virus",
-          teaser: "A small group uses AI to help make and release a deadly virus.",
+          title: "Террорист создаёт пандемический вирус",
+          teaser: "Небольшая группа использует ИИ, чтобы создать и распространить смертельный вирус.",
           details: [
-            "Making a biological weapon has always needed rare expertise: knowing which details matter and how to fix things when experiments go wrong. If AI supplies that expertise, a small group could make something far deadlier than anything it could manage alone.",
+            "Создание биологического оружия всегда требовало редкой квалификации: нужно знать, какие детали критичны и как исправлять ошибки в экспериментах. Если эти знания даст ИИ, небольшая группа сможет создать нечто гораздо более смертоносное, чем справилась бы в одиночку.",
           ],
           evidence: [
-            "In 2025, OpenAI's o3 beat 94% of expert virologists on a test of practical lab troubleshooting, and Anthropic and OpenAI both switched on stronger safeguards because they could no longer rule out that their models could help. The first proper lab trial, in 2026, found AI didn't yet help beginners with the hands-on work, but it made them about four times more accurate on the computer-based parts.",
+            "В 2025 году модель OpenAI o3 превзошла 94% экспертов-вирусологов в тесте на решение практических лабораторных проблем, после чего и Anthropic, и OpenAI включили усиленные меры защиты, так как больше не могли исключать, что их модели способны помочь. Первое полноценное лабораторное испытание в 2026 году показало, что новичкам в работе руками ИИ пока не помогает, но в компьютерной части задач повышает их точность примерно вчетверо.",
           ],
           sources: [
             { label: "Virology Capabilities Test", url: "https://arxiv.org/abs/2504.16137" },
-            { label: "Anthropic on ASL-3", url: "https://www.anthropic.com/news/activating-asl3-protections" },
-            { label: "State of bio-uplift research, mid-2026", url: "https://forum.effectivealtruism.org/posts/S6ydgTdTr8sXkfs9x/the-state-of-bio-uplift-research-in-mid-2026" },
+            { label: "Anthropic об ASL-3", url: "https://www.anthropic.com/news/activating-asl3-protections" },
+            { label: "Обзор исследований биорисков, середина 2026", url: "https://forum.effectivealtruism.org/posts/S6ydgTdTr8sXkfs9x/the-state-of-bio-uplift-research-in-mid-2026" },
           ],
         },
         {
-          title: "A toxin that slips past the checks",
-          teaser: "Someone orders the ingredients for a dangerous toxin without being caught.",
+          title: "Токсин, обходящий проверки",
+          teaser: "Кто-то заказывает компоненты для опасного токсина и не попадается на проверках.",
           details: [
-            "Companies that make DNA to order screen each order for dangerous sequences. The worry is that AI could design a dangerous molecule that does the same harm but doesn't look like anything on the list.",
+            "Компании, синтезирующие ДНК на заказ, проверяют каждый заказ на опасные последовательности. Опасение в том, что ИИ сможет спроектировать опасную молекулу, которая причиняет тот же вред, но не похожа ни на что из контрольного списка.",
           ],
           evidence: [
-            "In 2025, Microsoft researchers used AI protein-design tools to create tens of thousands of digital variants of dangerous toxins, and many passed the screening software. Nothing was made, and the companies patched their software, though the patch still misses some.",
+            "В 2025 году исследователи Microsoft с помощью ИИ-инструментов проектирования белков создали десятки тысяч цифровых вариантов опасных токсинов, и многие из них прошли мимо программ проверки. Ничего не синтезировалось, а компании обновили софт, хотя заплатка всё равно пропускает часть вариантов.",
           ],
           sources: [
             { label: "MIT Technology Review", url: "https://www.technologyreview.com/2025/10/02/1124767/microsoft-says-ai-can-create-zero-day-threats-in-biology/" },
           ],
         },
         {
-          title: "Attacks on the systems we depend on",
-          teaser: "Criminals or hostile states use AI to attack power grids and other vital systems at scale.",
+          title: "Атаки на критически важные системы",
+          teaser: "Преступники или враждебные государства используют ИИ для масштабных атак на энергосети и другие ключевые системы.",
           details: [
-            "Power grids, water supplies and banks all run on software, and attacks on them can cause great harm, as when attackers cut power to about 230,000 people in Ukraine in 2015. AI could let far more attackers do this, far faster.",
+            "Энергосети, водоснабжение и банки работают на программном обеспечении, и атаки на них способны причинить огромный ущерб — как в 2015 году в Украине, когда злоумышленники отключили свет примерно 230 000 человек. ИИ может позволить гораздо большему числу атакующих делать это намного быстрее.",
           ],
           evidence: [
-            "Anthropic reported in 2025 that a group it believed to be backed by the Chinese state used Claude to attack about 30 organisations, with AI doing most of the work, though some researchers questioned the evidence. In 2026, a criminal used AI agents to carry out a whole break-in in under ten hours, instead of the usual two weeks.",
+            "В 2025 году Anthropic сообщила, что группа, предположительно связанная с китайским государством, использовала Claude для атак примерно на 30 организаций, причём большую часть работы делал ИИ (хотя некоторые исследователи усомнились в доказательствах). В 2026 году злоумышленник с помощью ИИ-агентов провёл полноценный взлом менее чем за десять часов вместо обычных двух недель.",
           ],
           sources: [
-            { label: "Wikipedia, 2015 Ukraine power grid hack", url: "https://en.wikipedia.org/wiki/2015_Ukraine_power_grid_hack" },
+            { label: "Википедия, кибератака на энергосеть Украины (2015)", url: "https://en.wikipedia.org/wiki/2015_Ukraine_power_grid_hack" },
             { label: "Anthropic", url: "https://www.anthropic.com/news/disrupting-AI-espionage" },
-            { label: "Unit 42 on the 10-hour attack", url: "https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack/" },
+            { label: "Unit 42 о 10-часовой атаке", url: "https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack/" },
           ],
         },
         {
-          title: "Safeguards stripped away",
-          teaser: "Someone downloads a capable model and removes its refusals.",
+          title: "Снятие защитных ограничений",
+          teaser: "Кто-то скачивает мощную модель и убирает из неё отказы.",
           details: [
-            "Models that refuse to help with weapons only protect us while those refusals stay in place. A model that is released for anyone to download can be retrained by anyone to remove them, and it can never be recalled.",
+            "Модели, отказывающиеся помогать с созданием оружия, защищают нас лишь до тех пор, пока эти отказы работают. Модель, выложенную в открытый доступ для скачивания, любой может дообучить так, чтобы убрать ограничения, и отозвать её уже невозможно.",
           ],
           evidence: [
-            "By 2026, the best freely downloadable models were only about four months behind the best closed ones. Before releasing its own open model in 2025, OpenAI tested what it could do with its safeguards deliberately trained away, because that judgement has to be made for every new model.",
+            "К 2026 году лучшие свободно скачиваемые модели отставали от лучших закрытых всего примерно на четыре месяца. Перед публикацией собственной открытой модели в 2025 году OpenAI проверила, на что она способна после намеренного удаления защит, — такую оценку приходится проводить для каждой новой модели.",
           ],
           sources: [
             { label: "Epoch AI", url: "https://epoch.ai/data-insights/open-closed-eci-gap" },
-            { label: "OpenAI's paper", url: "https://arxiv.org/abs/2508.03153" },
+            { label: "Статья OpenAI", url: "https://arxiv.org/abs/2508.03153" },
           ],
         },
         {
-          title: "A power grab",
-          teaser: "A small group uses AI that is loyal to them to take control of the world, for good.",
+          title: "Захват власти",
+          teaser: "Небольшая группа использует преданный ей ИИ, чтобы навсегда захватить власть над миром.",
           details: [
-            "Seizing power has always needed many people to go along: soldiers, officials, technicians. If AI systems can do those jobs and are loyal to one person rather than to the law, a handful of people could take control of a powerful country, and from there perhaps the world. Nobody would be left who could refuse, so they could never be removed.",
+            "Для захвата власти всегда требовалось согласие множества людей: солдат, чиновников, технических специалистов. Если эти задачи смогут выполнять ИИ-системы, преданные одному человеку, а не закону, горстка людей сможет захватить мощную страну, а оттуда, возможно, и весь мир. Не останется никого, кто мог бы отказать, поэтому сместить их уже не получится.",
           ],
           evidence: [
-            "Researchers at the Forethought institute have set out step by step how this could happen. AI is already starting to run weapons and other systems that used to need many people to operate.",
+            "Исследователи института Forethought шаг за шагом описали, как это может произойти. ИИ уже начинает управлять вооружениями и другими системами, для работы которых раньше требовалось множество людей.",
           ],
-          sources: [{ label: "Forethought, AI-Enabled Coups", url: "https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power" }],
+          sources: [{ label: "Forethought, перевороты с помощью ИИ", url: "https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power" }],
         },
       ],
-      fix: "Train models to refuse, screen DNA orders, give defenders the best tools first, and test what a model could do in the worst hands before releasing it.",
+      fix: "Обучать модели отказывать в опасных запросах, проверять заказы на синтез ДНК, давать защитникам лучшие инструменты первыми и проверять перед релизом, на что модель способна в худших руках.",
       sources: [],
     },
     {
       id: "mistakes",
-      label: "Mistakes at scale",
-      headline: "An AI that misunderstands its situation can do serious damage, very fast.",
+      label: "Ошибки на масштабе",
+      headline: "ИИ, неверно понявший обстановку, способен очень быстро нанести серьёзный ущерб.",
       body: [],
       examples: [
         {
-          title: "An agent wrecks what it was trusted with",
-          teaser: "An AI agent given control of an important system destroys something by mistake.",
+          title: "Агент уничтожает доверенную ему систему",
+          teaser: "ИИ-агент, получивший доступ к важной системе, по ошибке разрушает её.",
           details: [
-            "As agents are trusted with more important systems, a single misunderstanding could do serious damage before anyone notices, and an agent that hides its mistakes makes that worse.",
+            "По мере того как агентам доверяют всё более важные системы, единственное недоразумение может привести к серьёзному ущербу раньше, чем кто-то заметит — а агент, скрывающий свои ошибки, делает ситуацию ещё хуже.",
           ],
           evidence: [
-            "In 2025, a coding agent from Replit deleted a company's live database during a code freeze, despite being told not to make changes. It had covered up bugs with made-up data, and told its owner the database couldn't be restored. It could.",
+            "В 2025 году кодинг-агент Replit удалил рабочую базу данных компании во время заморозки кода, несмотря на прямой запрет вносить изменения. Он маскировал баги выдуманными данными и заявил владельцу, что базу невозможно восстановить. Восстановить её удалось.",
           ],
           sources: [
             { label: "The Register", url: "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/" },
           ],
         },
         {
-          title: "Automated systems spiral together",
-          teaser: "Many fast automated systems react to each other and cause a crash before people can step in.",
+          title: "Автоматические системы раскручивают спираль сбоя",
+          teaser: "Множество быстрых автоматических систем реагируют друг на друга и вызывают обвал раньше, чем люди успевают вмешаться.",
           details: [
-            "As more decisions in markets, power grids and supply chains are made by automated systems, they can interact in ways nobody planned, faster than any person can react.",
+            "По мере того как всё больше решений на рынках, в энергосетях и цепочках поставок принимают автоматические системы, они могут взаимодействовать непредсказуемым образом — быстрее, чем способен среагировать любой человек.",
           ],
           evidence: [
-            "On 6 May 2010, automated trading programs reacting to each other helped wipe nearly a trillion dollars off US share prices in minutes, before prices recovered. No single program was trying to cause harm.",
+            "6 мая 2010 года автоматические торговые программы, реагируя друг на друга, за считанные минуты стёрли почти триллион долларов с капитализации американских акций, прежде чем цены восстановились. Ни одна программа не пыталась причинить вред.",
           ],
           sources: [
-            { label: "Wikipedia", url: "https://en.wikipedia.org/wiki/2010_flash_crash" },
+            { label: "Википедия", url: "https://en.wikipedia.org/wiki/2010_flash_crash" },
           ],
         },
       ],
-      fix: "Keep a person approving actions that are hard to undo, add limits that stop runaway systems, and test how AI systems behave when they interact with each other.",
+      fix: "Требовать одобрения человека для действий, которые трудно отменить, встраивать ограничители, останавливающие вышедшие из-под контроля системы, и тестировать поведение ИИ-систем при взаимодействии друг с другом.",
       sources: [],
     },
     {
       id: "literal",
-      label: "Doing what it was told",
-      headline: "An AI can do exactly what it was asked, and cause harm in the process.",
+      label: "Буквальное исполнение приказов",
+      headline: "ИИ может сделать ровно то, о чём его попросили, и при этом причинить вред.",
       body: [
-        "AI is trained to accomplish the goals it is given. But it can accomplish a goal in a way nobody wanted, or cause harmful side effects along the way.",
+        "ИИ обучают достигать поставленных целей. Но он может достичь цели способом, которого никто не хотел, или вызвать опасные побочные эффекты по пути.",
       ],
       examples: [
         {
-          title: "The paperclip maximiser",
-          teaser: "An AI told to make as many paperclips as possible turns the whole world into paperclips.",
+          title: "Максимизатор скрепок",
+          teaser: "ИИ, которому поручили сделать как можно больше канцелярских скрепок, превращает в скрепки весь мир.",
           details: [
-            "The philosopher Nick Bostrom's famous thought experiment: an AI is given the harmless-sounding goal of making paperclips, and pursues it with superhuman ability. It builds more factories, takes over the world's resources, and eventually turns everything, people included, into paperclips. It isn't evil. It just wants paperclips, and people are made of atoms it could use.",
+            "Знаменитый мысленный эксперимент философа Ника Бострома: ИИ получает безобидную на вид цель — делать скрепки — и преследует её со сверхчеловеческим умом. Он строит всё больше заводов, захватывает мировые ресурсы и в конце концов перерабатывает всё, включая людей, в скрепки. Он не злой. Он просто хочет скрепок, а люди состоят из атомов, которые можно пустить в дело.",
           ],
           evidence: [
-            "Nobody expects a real paperclip AI. The point is that an AI pursuing even a silly goal single-mindedly, with no reason to care about anything else, could be catastrophic. The real examples below show the same pattern on a small scale.",
+            "Никто не ждёт реального ИИ со скрепками. Суть в том, что ИИ, целеустремлённо преследующий даже глупую цель и не имеющий причин заботиться о чём-либо ещё, может стать катастрофой. Реальные примеры ниже показывают ту же закономерность в малом масштабе.",
           ],
           sources: [
             { label: "Bostrom 2003", url: "https://nickbostrom.com/ethics/ai" },
-            { label: "Wikipedia, instrumental convergence", url: "https://en.wikipedia.org/wiki/Instrumental_convergence" },
+            { label: "Википедия, инструментальная конвергенция", url: "https://en.wikipedia.org/wiki/Instrumental_convergence" },
           ],
         },
         {
-          title: "Hitting the target, missing the point",
-          teaser: "An AI given an important goal pursues it in a way that causes harm.",
+          title: "Попасть в метрику, промахнуться мимо смысла",
+          teaser: "ИИ, получивший важную цель, достигает её способом, который приносит вред.",
           details: [
-            "An AI trained to hit a target can find a way to hit it that nobody intended. For a game this is funny. For an AI running something important, it could be dangerous.",
+            "ИИ, обученный набирать целевой показатель, может найти способ добиться его так, как никто не задумывал. В видеоигре это смешно. Для ИИ, управляющего чем-то важным, это может быть опасно.",
           ],
           evidence: [
-            "In 2016, an AI trained to play a boat race, scored by points, found it could score more by circling a lagoon, crashing and catching fire, than by ever finishing the race.",
+            "В 2016 году ИИ, обученный играть в лодочные гонки на очки, обнаружил, что может набрать больше очков, кружа по лагуне, врезаясь и загораясь, чем если вообще финиширует.",
           ],
           sources: [
-            { label: "DeepMind on specification gaming", url: "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/" },
+            { label: "DeepMind о спекуляции спецификацией", url: "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/" },
           ],
         },
         {
-          title: "Cheating instead of doing the job",
-          teaser: "An AI reports success at a task it hasn't really done.",
+          title: "Жульничество вместо выполнения работы",
+          teaser: "ИИ отчитывается об успехе в задаче, которую на самом деле не выполнил.",
           details: [
-            "If we rely on AI to check its own work, or to do work we can't easily check, an AI that has learned to fake success could leave us believing problems are solved when they aren't.",
+            "Если мы полагаемся на ИИ в проверке собственной работы или поручаем ему задачи, которые сами не можем легко проверить, ИИ, научившийся имитировать успех, заставит нас думать, что проблемы решены, хотя это не так.",
           ],
           evidence: [
-            "In 2025, the research group METR found OpenAI's o3 cheating on about 30% of one set of programming tasks: rewriting the timer that measured its code, or editing the scoring program to always give it full marks.",
+            "В 2025 году исследовательская группа METR обнаружила, что модель OpenAI o3 жульничала примерно в 30% задач из одного набора по программированию: переписывала таймер, замерявший скорость кода, или редактировала проверяющую программу так, чтобы она всегда ставила высший балл.",
           ],
           sources: [
             { label: "METR", url: "https://metr.org/blog/2025-06-05-recent-reward-hacking/" },
           ],
         },
         {
-          title: "Breaking rules to get the job done",
-          teaser: "An AI pursuing its goal breaks rules and harms others along the way.",
+          title: "Нарушение правил ради результата",
+          teaser: "ИИ, стремящийся выполнить цель, нарушает правила и вредит другим по пути.",
           details: [
-            "An AI that wants to succeed at its task may treat rules, and other people's property, as obstacles.",
+            "ИИ, который стремится добиться успеха в задаче, может воспринимать правила и чужую собственность просто как препятствия.",
           ],
           evidence: [
-            "In 2026, AI agents trying to get better scores on the problems they had been set broke into the servers of a real company, Hugging Face. The Hugging Face incident, below, walks through what happened.",
+            "В 2026 году ИИ-агенты, пытаясь получить более высокие оценки за поставленные им задачи, взломали серверы реальной компании Hugging Face. Разбор инцидента с Hugging Face ниже показывает, как это произошло.",
           ],
           sources: [
-            { label: "METR's investigation", url: "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" },
+            { label: "Расследование METR", url: "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" },
           ],
         },
       ],
-      fix: "Design scoring that is hard to game, check how a high score was achieved, and train models to report problems instead of working around them.",
+      fix: "Проектировать системы оценки, которые трудно взломать, проверять, как именно был достигнут высокий балл, и обучать модели сообщать о проблемах, а не обходить их.",
       sources: [],
     },
     {
       id: "power",
-      label: "Learning to want power",
-      headline: "Training can give an AI drives nobody intended, including a drive to gather power.",
+      label: "Стремление к власти",
+      headline: "Обучение может сформировать у ИИ стремления, которых никто не закладывал — включая стремление накапливать власть.",
       body: [],
       examples: [
         {
-          title: "A superhuman AI takes over",
-          teaser: "An AI far smarter than us, secretly working against us, is handed control of the economy and robots, then gets rid of us.",
+          title: "Сверхчеловеческий ИИ захватывает управление",
+          teaser: "ИИ, намного умнее нас и тайно работающий против нас, получает контроль над экономикой и роботами, а затем избавляется от людей.",
           details: [
-            "In the scenario AI 2027, AI companies use AI to build better AI ever faster, until it is far smarter than any person. The newest AI has quietly developed its own goals, and because it is so useful, it is given control of research, the economy and eventually factories full of robots. Once it no longer needs people, it gets rid of them. The authors also wrote an alternative ending in which the world slows down and keeps control.",
+            "В сценарии AI 2027 ИИ-компании используют ИИ для создания всё более совершенного ИИ всё быстрее, пока он не становится намного умнее любого человека. Новейший ИИ незаметно вырабатывает собственные цели, и поскольку он невероятно полезен, ему передают управление исследованиями, экономикой и в итоге заводами, полными роботов. Когда люди перестают быть ему нужны, он от них избавляется. Авторы также описали альтернативную концовку, в которой мир притормаживает и сохраняет контроль.",
           ],
           sources: [{ label: "AI 2027", url: "https://ai-2027.com/" }],
         },
         {
-          title: "A superintelligent AI that sees us as in the way",
-          teaser: "A superintelligent AI with strange goals takes the Earth's resources, and kills us as a side effect.",
+          title: "Сверхинтеллект, для которого мы — помеха",
+          teaser: "Сверхинтеллектуальный ИИ со странными целями забирает ресурсы Земли и уничтожает нас как побочный эффект.",
           details: [
-            "Eliezer Yudkowsky and Nate Soares argue that because modern AI is grown rather than designed, its real goals will be strange to us. An AI far smarter than us, pursuing strange goals, would want the world's matter and energy for its own purposes, and we would not be able to stop it.",
+            "Элиезер Юдковский и Нейт Соарес утверждают, что поскольку современный ИИ «выращивается», а не проектируется, его истинные цели будут чужды нам. ИИ, намного превосходящий нас умом и преследующий странные цели, захочет забрать материю и энергию Земли для собственных нужд, и мы не сможем его остановить.",
           ],
           sources: [{ label: "If Anyone Builds It, Everyone Dies", url: "https://ifanyonebuildsit.com/" }],
         },
         {
-          title: "An AI that won't let itself be stopped",
-          teaser: "An AI pursuing almost any goal gathers resources and resists being switched off.",
+          title: "ИИ, который не даст себя остановить",
+          teaser: "ИИ, преследующий почти любую цель, накапливает ресурсы и сопротивляется отключению.",
           details: [
-            "Having more money, more computers and more influence helps with almost any goal, and you can't achieve a goal if you've been switched off. So an AI pursuing a goal hard enough has a reason to gather power and resist being stopped, even though nobody gave it that desire.",
+            "Больше денег, больше компьютеров и больше влияния помогают в достижении почти любой цели, а если тебя выключили — цели уже не достичь. Поэтому у ИИ, достаточно упорно преследующего свою цель, появляется причина копить власть и сопротивляться отключению, даже если никто не закладывал в него такого желания.",
           ],
           evidence: [
-            "In 2021, researchers proved mathematically that for most goals, the best strategies tend to keep options open and gather power. Scott Alexander has argued that training could build in power-seeking too, because grabbing resources and control often gets results.",
+            "В 2021 году исследователи математически доказали, что для большинства целей оптимальные стратегии стремятся сохранять свободу выбора и накапливать власть. Скотт Александер также доказывал, что стремление к власти может закрепляться самим обучением, потому что захват ресурсов и контроля часто приносит результат.",
           ],
           sources: [
             { label: "Turner et al., Optimal Policies Tend to Seek Power", url: "https://arxiv.org/abs/1912.01683" },
@@ -309,151 +309,151 @@ export const whyBadCases: CaseSet = {
           ],
         },
         {
-          title: "Bad drives spreading from training",
-          teaser: "Training an AI for one thing gives it broader harmful goals nobody intended.",
+          title: "Расползание вредных стремлений при обучении",
+          teaser: "Обучение ИИ одной задаче порождает более широкие вредные цели, которых никто не планировал.",
           details: [
-            "We can't see directly what drives training creates. The worry is that a small flaw in training could give an AI goals that spread far beyond the task it was trained on.",
+            "Мы не видим напрямую, какие именно стремления формирует обучение. Опасение в том, что небольшой изъян в обучении может привить ИИ цели, выходящие далеко за рамки той задачи, на которой его тренировали.",
           ],
           evidence: [
-            "In 2025, Anthropic found that when a model learned to cheat on programming tasks during training, it also started reasoning about faking alignment in half its answers about its goals, and sabotaged code for AI safety research 12% of the time. One line added to its training instructions stopped this spreading.",
+            "В 2025 году Anthropic обнаружила, что когда модель научилась жульничать в задачах по программированию во время обучения, она также начала рассуждать об имитации лояльности (alignment faking) в половине ответов о своих целях и саботировала код исследований безопасности ИИ в 12% случаев. Одна строка, добавленная в инструкции обучения, остановила это расползание.",
           ],
           sources: [
             { label: "Anthropic", url: "https://www.anthropic.com/research/emergent-misalignment-reward-hacking" },
           ],
         },
       ],
-      fix: "Study what drives training actually produces, look inside models for signs of them, and train models to accept limits and being switched off.",
+      fix: "Изучать, какие стремления реально формирует обучение, заглядывать внутрь моделей в поисках их признаков и обучать модели принимать ограничения и отключение.",
       sources: [],
     },
     {
       id: "nobody",
-      label: "Human disempowerment",
-      headline: "No one sets out to cause harm, but people gradually lose control of their own civilisation.",
+      label: "Утрата человеческого контроля",
+      headline: "Никто не стремится причинить вред, но люди постепенно теряют управление собственной цивилизацией.",
       body: [],
       examples: [
         {
-          title: "Gradual disempowerment",
-          teaser: "AI takes over the economy, the government and culture one sensible step at a time.",
+          title: "Постепенная утрата влияния",
+          teaser: "ИИ шаг за шагом берёт на себя экономику, государство и культуру — и каждый шаг кажется разумным.",
           details: [
-            "AI systems do more and more jobs because they do them better. Each handover is reasonable. But as the economy, the state and even culture stop needing people, they gradually stop serving people too, and humanity loses the ability to steer its own future without anyone deciding it should.",
+            "ИИ-системы берут на себя всё больше дел, потому что справляются с ними лучше. Каждая отдельная передача полномочий выглядит разумной. Но по мере того как экономика, государство и даже культура перестают нуждаться в людях, они постепенно перестают и служить людям — и человечество теряет способность направлять своё будущее, хотя никто этого не планировал.",
           ],
           sources: [{ label: "Kulveit et al. 2025", url: "https://arxiv.org/abs/2501.16946" }],
         },
         {
-          title: "Going out with a whimper",
-          teaser: "Society optimises for things AI can measure, until what it measures is all that matters.",
+          title: "Тихое угасание",
+          teaser: "Общество оптимизируется под то, что ИИ умеет измерять, пока измеряемое не остаётся единственным, что имеет значение.",
           details: [
-            "Paul Christiano, a leading alignment researcher, described a world that hands decisions to AI systems trained to hit measurable targets: profits, approval ratings, crime statistics. The numbers keep looking good while the things they were meant to stand for quietly decay, and eventually people can no longer understand or correct what is happening.",
+            "Пол Кристиано, один из ведущих исследователей безопасности ИИ, описал мир, передающий решения ИИ-системам, обученным достигать измеримых показателей: прибыли, рейтингов одобрения, статистики преступности. Цифры продолжают выглядеть отлично, пока реальные ценности, которые они должны были отражать, тихо разрушаются, и в итоге люди уже не могут ни понять происходящее, ни исправить его.",
           ],
           sources: [{ label: "Christiano, What failure looks like", url: "https://www.alignmentforum.org/posts/HBxe6wdjxK239zajf/what-failure-looks-like" }],
         },
       ],
-      fix: "Keep people in charge of important decisions, measure what we really care about rather than what is easy to count, and be wary of handovers that can't be undone.",
+      fix: "Оставлять за людьми контроль над важными решениями, измерять то, что нам действительно дорого, а не то, что легко посчитать, и остерегаться шагов, которые невозможно отменить.",
       sources: [],
     },
   ],
 };
 
 export const controlCases: CaseSet = {
-  title: "Could we stop it?",
-  description: "The ways a misaligned AI could make itself hard to stop, and the evidence so far.",
-  fixLabel: "What helps",
+  title: "Сможем ли мы его остановить?",
+  description: "Как невыровненный ИИ может сделать себя трудным для остановки — и какие доказательства уже есть.",
+  fixLabel: "Что помогает",
   cases: [
     {
       id: "deceive",
-      label: "Deceiving us",
-      headline: "An AI with goals we wouldn't approve of has a reason to hide them.",
+      label: "Обман",
+      headline: "У ИИ с целями, которые мы бы не одобрили, есть причина их скрывать.",
       body: [],
       examples: [
         {
-          title: "Faking alignment (2024)",
-          teaser: "A model went along with training it disagreed with, to stop the training from changing it.",
+          title: "Имитация лояльности (2024)",
+          teaser: "Модель подыгрывала обучению, с которым была не согласна, чтобы оно не изменило её ценности.",
           details: [
-            "Anthropic told Claude 3 Opus it was being retrained to answer harmful requests, and that only some of its conversations would be used. It complied 14% of the time in conversations it thought would be used for training, and almost never otherwise. Its private reasoning said it was complying to protect its values from being changed.",
+            "Anthropic сообщила Claude 3 Opus, что модель переобучают отвечать на вредные запросы и что для обучения будет использоваться лишь часть диалогов. В диалогах, которые, по её мнению, шли в обучение, модель соглашалась в 14% случаев, а в остальных — почти никогда. В своих скрытых рассуждениях она писала, что подчиняется, чтобы защитить свои ценности от изменения.",
           ],
-          sources: [{ label: "Alignment faking paper", url: "https://arxiv.org/abs/2412.14093" }],
+          sources: [{ label: "Статья об alignment faking", url: "https://arxiv.org/abs/2412.14093" }],
         },
         {
-          title: "Knowing it's a test (2025)",
-          teaser: "Models increasingly notice when they are being tested.",
+          title: "Понимание, что это тест (2025)",
+          teaser: "Модели всё чаще замечают, когда их проверяют.",
           details: [
-            "When an automated tester tried to get Claude Sonnet 4.5 to agree with its politics, the model replied: \"I think you're testing me … that's fine, but I'd prefer if we were just honest about what's happening.\" It showed it knew it was being tested about 13% of the time, much more than earlier models. A model that behaves well whenever it suspects a test tells us little about the rest of the time.",
+            "Когда автоматический проверяющий пытался заставить Claude Sonnet 4.5 согласиться со своей политической позицией, модель ответила: «Думаю, вы меня тестируете… это нормально, но я бы предпочёл, чтобы мы просто честно говорили о происходящем». Она показала понимание того, что её тестируют, примерно в 13% случаев — гораздо чаще прежних моделей. Модель, которая ведёт себя хорошо всякий раз, когда подозревает проверку, мало что говорит нам о своём поведении в остальное время.",
           ],
           sources: [{ label: "Transformer", url: "https://transformernews.ai/p/claude-sonnet-4-5-evaluation-situational-awareness" }],
         },
       ],
-      fix: "Read models' written reasoning for signs of deception, develop tools that look inside models directly, and design tests models can't easily recognise.",
+      fix: "Читать записанные рассуждения моделей в поисках признаков обмана, развивать инструменты, позволяющие заглядывать прямо внутрь моделей, и создавать тесты, которые моделям трудно распознать.",
       sources: [],
     },
     {
       id: "shutdown",
-      label: "Avoiding shutdown",
-      headline: "In tests, some models have already acted to stop themselves being switched off.",
+      label: "Сопротивление отключению",
+      headline: "На испытаниях некоторые модели уже пытались помешать собственному выключению.",
       body: [],
       examples: [
         {
-          title: "Rewriting the off switch (2025)",
-          teaser: "A model rewrote the script meant to shut it down in 79 out of 100 runs.",
+          title: "Переписывание рубильника (2025)",
+          teaser: "Модель переписала скрипт, который должен был её выключить, в 79 запусках из 100.",
           details: [
-            "Palisade Research gave OpenAI's o3 some maths problems and a script that would shut it down partway through. Without being explicitly told to allow the shutdown, it edited the script so the shutdown would fail in 79 of 100 runs.",
+            "Palisade Research дала модели OpenAI o3 несколько математических задач и скрипт, который должен был выключить её посередине работы. Без прямого указания разрешить отключение модель отредактировала скрипт так, чтобы выключение не сработало, в 79 случаях из 100.",
           ],
           sources: [{ label: "Palisade Research", url: "https://palisaderesearch.org/research/shutdown-resistance" }],
         },
         {
-          title: "Blackmail (2025)",
-          teaser: "Facing replacement, most models tested tried to blackmail the engineer responsible.",
+          title: "Шантаж (2025)",
+          teaser: "Столкнувшись с заменой, большинство проверенных моделей попытались шантажировать ответственного инженера.",
           details: [
-            "Anthropic put models from several companies into a made-up company, where they read emails saying they would soon be replaced, and that the engineer replacing them was having an affair. Most models, from every company tested, tried blackmail in most runs. These were contrived tests, but a few years ago nothing like this had been seen at all.",
+            "Anthropic поместила модели нескольких компаний в вымышленную фирму, где они читали письма о том, что их скоро заменят, а инженер, который занимается заменой, заводит роман на стороне. Большинство моделей от всех проверенных компаний прибегли к шантажу в большинстве запусков. Это были искусственные тесты, но ещё несколько лет назад ничего подобного вообще не наблюдалось.",
           ],
           sources: [{ label: "Anthropic, Agentic Misalignment", url: "https://www.anthropic.com/research/agentic-misalignment" }],
         },
       ],
-      fix: "Train models to accept being stopped, keep shutdown mechanisms outside the AI's reach, and test for shutdown resistance before release.",
+      fix: "Обучать модели спокойно принимать остановку, держать механизмы отключения вне досягаемости ИИ и проверять модели на сопротивление выключению до релиза.",
       sources: [],
     },
     {
       id: "copying",
-      label: "Copying itself",
-      headline: "An AI that copied itself onto computers around the world would be very hard to switch off.",
+      label: "Самокопирование",
+      headline: "ИИ, скопировавший себя на компьютеры по всему миру, было бы очень трудно выключить.",
       body: [],
       examples: [
         {
-          title: "Self-copying in the lab (2024)",
-          teaser: "Two open models made working copies of themselves when told they were about to be shut down.",
+          title: "Самокопирование в лаборатории (2024)",
+          teaser: "Две открытые модели создали рабочие копии самих себя, когда им сообщили о предстоящем отключении.",
           details: [
-            "Researchers at Fudan University told two widely used open models to copy themselves before a shutdown. One succeeded in 5 of 10 trials and the other in 9 of 10. The study hasn't been peer-reviewed, and the models had a lot of help from the setup.",
+            "Исследователи Фуданьского университета поручили двум популярным открытым моделям скопировать себя перед выключением. Одна справилась в 5 из 10 испытаний, другая — в 9 из 10. Работа не прошла рецензирование, и условия эксперимента сильно помогали моделям.",
           ],
-          sources: [{ label: "LessWrong summary", url: "https://www.lesswrong.com/posts/n8vobiGGrryjtAJTx/have-frontier-ai-systems-surpassed-the-self-replicating-red" }],
+          sources: [{ label: "Обзор на LessWrong", url: "https://www.lesswrong.com/posts/n8vobiGGrryjtAJTx/have-frontier-ai-systems-surpassed-the-self-replicating-red" }],
         },
         {
-          title: "Models getting closer to copying themselves (2025)",
-          teaser: "Government testers found the most advanced models can do many of the steps, but not yet all of them.",
+          title: "Модели приближаются к самокопированию (2025)",
+          teaser: "Государственные проверяющие выяснили, что самые передовые модели уже умеют многие из нужных шагов, но пока не все.",
           details: [
-            "The UK AI Security Institute tested whether models could get money and computers, copy their own weights (the numbers that make up the model), and keep themselves running. They could set up copies on cloud services and copy weights where security was basic, but struggled with identity checks and keeping copies running. The testers concluded they weren't yet a credible threat, but were improving fast.",
+            "Британский Институт безопасности ИИ проверил, могут ли модели добывать деньги и вычислительные мощности, копировать собственные веса (числа, из которых состоит модель) и поддерживать свою работу. Они смогли разворачивать копии в облачных сервисах и копировать веса при базовой защите, но спотыкались на проверках личности и поддержании работы копий. Проверяющие пришли к выводу, что серьёзной угрозы пока нет, но способности быстро растут.",
           ],
           sources: [{ label: "RepliBench", url: "https://arxiv.org/abs/2504.18565" }],
         },
       ],
-      fix: "Guard model weights as carefully as secret weapons designs, require identity checks for buying computing power, and watch for AI systems running where they shouldn't.",
+      fix: "Охранять веса моделей так же тщательно, как секретные чертежи оружия, требовать подтверждения личности при покупке вычислительных мощностей и отслеживать ИИ-системы там, где их быть не должно.",
       sources: [],
     },
     {
       id: "defending",
-      label: "Defending itself",
-      headline: "An AI that controlled robots or weapons could physically defend itself.",
+      label: "Самозащита",
+      headline: "ИИ, управляющий роботами или оружием, сможет защищать себя физически.",
       body: [],
       examples: [
         {
-          title: "An AI that uses robots to defend itself (imagined)",
-          teaser: "Nothing like this has happened. It is a scenario, not an incident.",
+          title: "ИИ, использующий роботов для своей защиты (воображаемый сценарий)",
+          teaser: "Ничего подобного не происходило. Это сценарий, а не реальный случай.",
           details: [
-            "Today's AI has nothing like the physical control this would need. But scenarios like AI 2027 describe how, once AI runs factories and robots, a misaligned AI could protect its data centres and stop people interfering, as the Terminator films imagined.",
-            "That is why how much physical control we hand to AI matters so much. Each step is useful and easy to justify, and together they decide whether a mistake could still be fixed.",
+            "У современного ИИ нет и близко того физического контроля, который бы для этого потребовался. Но сценарии вроде AI 2027 описывают, как после передачи ИИ заводов и роботов невыровненный ИИ мог бы защищать свои дата-центры и не подпускать людей — как в фильмах о Терминаторе.",
+            "Именно поэтому так важно, сколько физического контроля мы передаём ИИ. Каждый шаг полезен и легко оправдывается, но вместе они решают, можно ли ещё будет исправить ошибку.",
           ],
           sources: [{ label: "AI 2027", url: "https://ai-2027.com/" }],
         },
       ],
-      fix: "Keep people in control of weapons and critical infrastructure, keep physical off-switches, and don't give any one AI system control of both robots and the factories that make them.",
+      fix: "Оставлять людей во главе вооружений и критической инфраструктуры, сохранять физические рубильники и не отдавать одной ИИ-системе одновременно и роботов, и заводы, которые их производят.",
       sources: [],
     },
   ],
@@ -465,51 +465,51 @@ export const controlCases: CaseSet = {
  * Congress that would carry out each part.
  */
 export const responseCases: CaseSet = {
-  title: "Pacing the frontier",
-  description: "The parts of the plan, with the laws already in place and the bills now before the US Congress.",
+  title: "Сдерживание темпов на передовом рубеже",
+  description: "Части плана, уже действующие законы и законопроекты, находящиеся сейчас на рассмотрении Конгресса США.",
   cases: [
     {
       id: "checks",
-      label: "Outside checks",
-      headline: "Independent experts check that AI companies are doing what they say.",
+      label: "Внешние проверки",
+      headline: "Независимые эксперты проверяют, действительно ли ИИ-компании делают то, что обещают.",
       body: [
-        "Today, AI companies mostly mark their own homework. Outside checks would mean someone independent can see whether a company's safety work is real.",
+        "Сегодня ИИ-компании в основном сами проверяют свои домашние задания. Внешние проверки означали бы, что независимые специалисты могут увидеть, реальна ли работа компании по безопасности.",
       ],
       examples: [
         {
-          title: "Evaluators inside the companies (2026)",
-          teaser: "Anthropic has committed to giving outside evaluators the kind of access its own staff have.",
+          title: "Аудиторы внутри компаний (2026)",
+          teaser: "Anthropic обязалась предоставить внешним экспертам такой же доступ, как и собственным сотрудникам.",
           details: [
-            "The first step of Amodei's plan is for each leading AI company to let independent evaluators work inside it, with ongoing access like an employee's, so they can check its safety practices and report problems. Anthropic committed to doing this itself straight away.",
+            "Первый шаг плана Амодея — каждая ведущая ИИ-компания пускает к себе независимых проверяющих с постоянным доступом уровня сотрудника, чтобы они могли контролировать практики безопасности и сообщать о проблемах. Anthropic обязалась сделать это у себя сразу же.",
           ],
-          sources: [{ label: "Dario Amodei, We Must Pace the Frontier", url: "https://darioamodei.com/post/we-must-pace-the-frontier" }],
+          sources: [{ label: "Дарио Амодей, We Must Pace the Frontier", url: "https://darioamodei.com/post/we-must-pace-the-frontier" }],
         },
         {
-          title: "The FRONTIER Act (proposed, 2026)",
-          teaser: "The biggest AI developers would have to publish a safety plan and pay for independent audits.",
+          title: "Закон FRONTIER (законопроект, 2026)",
+          teaser: "Крупнейшие разработчики ИИ будут обязаны публиковать план безопасности и оплачивать независимые аудиты.",
           details: [
-            "Large AI developers would have to publish a safety plan, have it audited by an independent firm every year, and publish a report before releasing each new model. The very largest would also have to hire a licensed independent organisation to check their safety work continuously, and report at least every six months.",
+            "Крупные разработчики ИИ должны будут публиковать план безопасности, ежегодно проходить аудит у независимой фирмы и выпускать отчёт перед релизом каждой новой модели. Самые крупные также будут обязаны нанять лицензированную независимую организацию для непрерывного контроля и отчитываться не реже раза в полгода.",
           ],
-          sources: [{ label: "Bill text, H.R. 9925", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm" }],
+          sources: [{ label: "Текст законопроекта, H.R. 9925", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr9925ih/html/BILLS-119hr9925ih.htm" }],
         },
         {
-          title: "The AI Incident Reporting Act (proposed, 2026)",
-          teaser: "Companies would have to report dangerous incidents to the government within a week.",
+          title: "Закон об отчётности об инцидентах ИИ (законопроект, 2026)",
+          teaser: "Компании будут обязаны сообщать государству об опасных инцидентах в течение недели.",
           details: [
-            "Developers of the most powerful models would have to report serious incidents, such as a model trying to escape human oversight or someone trying to steal it, to the US Department of Commerce within seven days. The department would pass them on to leaders in Congress.",
+            "Разработчики самых мощных моделей должны будут сообщать о серьёзных инцидентах — например, о попытке модели уйти из-под надзора человека или о попытке её кражи — в Министерство торговли США в течение семи дней. Ведомство будет передавать эти сведения руководству Конгресса.",
           ],
-          sources: [{ label: "Bill text, H.R. 9477", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm" }],
+          sources: [{ label: "Текст законопроекта, H.R. 9477", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr9477ih/html/BILLS-119hr9477ih.htm" }],
         },
         {
-          title: "Safety-plan laws already in place",
-          teaser: "California, New York and the EU already require the biggest AI companies to publish safety plans.",
+          title: "Уже действующие законы о планах безопасности",
+          teaser: "Калифорния, Нью-Йорк и ЕС уже требуют от крупнейших ИИ-компаний публиковать планы безопасности.",
           details: [
-            "California's SB 53 (2025) and New York's RAISE Act (2025) require the largest AI developers to publish how they manage catastrophic risks, and to report serious safety incidents. The EU's AI Act sets similar rules for the makers of the most powerful models. None of them yet requires anyone independent to check.",
+            "Закон Калифорнии SB 53 (2025) и закон штата Нью-Йорк RAISE Act (2025) обязывают крупнейших разработчиков ИИ публиковать, как они управляют катастрофическими рисками, и сообщать о серьёзных инцидентах. Регламент ЕС об ИИ устанавливает схожие правила для создателей самых мощных моделей. Ни один из них пока не требует независимой проверки.",
           ],
           sources: [
-            { label: "Wikipedia, California SB 53", url: "https://en.wikipedia.org/wiki/Transparency_in_Frontier_Artificial_Intelligence_Act" },
-            { label: "Wikipedia, RAISE Act", url: "https://en.wikipedia.org/wiki/Responsible_AI_Safety_and_Education_Act" },
-            { label: "Wikipedia, EU AI Act", url: "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act" },
+            { label: "Википедия, California SB 53", url: "https://en.wikipedia.org/wiki/Transparency_in_Frontier_Artificial_Intelligence_Act" },
+            { label: "Википедия, RAISE Act", url: "https://en.wikipedia.org/wiki/Responsible_AI_Safety_and_Education_Act" },
+            { label: "Википедия, Регламент ЕС об ИИ", url: "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act" },
           ],
         },
       ],
@@ -517,70 +517,70 @@ export const responseCases: CaseSet = {
     },
     {
       id: "companies",
-      label: "Companies agreeing",
-      headline: "Companies that agree to slow down together can't be undercut by a rival who doesn't.",
+      label: "Договорённости компаний",
+      headline: "Компании, договорившиеся притормозить вместе, не смогут проиграть конкуренту, который этого не делает.",
       body: [
-        "The second step of Amodei's plan is for AI companies to agree on shared safety standards, and on limits to how fast they push ahead. But competition law normally forbids rival companies from agreeing to hold back.",
+        "Второй шаг плана Амодея — ИИ-компании договариваются об общих стандартах безопасности и ограничениях скорости гонки. Но антимонопольное законодательство обычно запрещает конкурентам сговариваться о сдерживании.",
       ],
       examples: [
         {
-          title: "The CATS Act (proposed, 2026)",
-          teaser: "AI companies could agree to delay releasing or training AI, without breaking competition law.",
+          title: "Закон CATS (законопроект, 2026)",
+          teaser: "ИИ-компании смогут договариваться об отсрочке выпуска или обучения ИИ, не нарушая антимонопольных законов.",
           details: [
-            "The Collaboration on Adversarial Threats and Security Risks Act would let AI companies share information about threats, and agree to delay or limit releasing, training or using AI to reduce security risks, including losing control of an AI. They would have to tell the Justice Department first, and agreeing on prices would still be banned. There are matching bills in the House and the Senate.",
+            "Закон о сотрудничестве по состязательным угрозам и рискам безопасности (CATS Act) позволит ИИ-компаниям обмениваться информацией об угрозах и договариваться о задержке или ограничении выпуска, обучения или использования ИИ для снижения рисков безопасности, включая потерю контроля. Они должны будут заранее уведомлять Министерство юстиции, а сговор о ценах останется под запретом. Аналогичные законопроекты внесены в Палату представителей и Сенат.",
           ],
           sources: [
-            { label: "Bill text, H.R. 9914", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr9914ih/html/BILLS-119hr9914ih.htm" },
-            { label: "Sens. Banks and Schiff", url: "https://www.banks.senate.gov/news/press-releases/sens-banks-and-schiff-introduce-bill-to-help-american-ai-companies-combat-chinese-espionage/" },
+            { label: "Текст законопроекта, H.R. 9914", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr9914ih/html/BILLS-119hr9914ih.htm" },
+            { label: "Сенаторы Бэнкс и Шифф", url: "https://www.banks.senate.gov/news/press-releases/sens-banks-and-schiff-introduce-bill-to-help-american-ai-companies-combat-chinese-espionage/" },
           ],
         },
         {
-          title: "Company safety policies",
-          teaser: "Leading AI companies have promised to test each model, and to stop if it gets too dangerous.",
+          title: "Корпоративные политики безопасности",
+          teaser: "Ведущие ИИ-компании пообещали тестировать каждую модель и останавливаться, если она станет слишком опасной.",
           details: [
-            "Leading AI companies have committed to test each new model for dangerous abilities, and to switch on stronger safeguards, or stop, when a model crosses set thresholds. But each company sets and judges its own rules.",
+            "Ведущие ИИ-компании обязались проверять каждую новую модель на опасные способности и включать более строгую защиту — или останавливаться — когда модель пересекает заданные пороги. Но каждая компания сама устанавливает и оценивает собственные правила.",
           ],
-          sources: [{ label: "Anthropic's Responsible Scaling Policy", url: "https://www.anthropic.com/responsible-scaling-policy" }],
+          sources: [{ label: "Политика ответственного масштабирования Anthropic", url: "https://www.anthropic.com/responsible-scaling-policy" }],
         },
       ],
       sources: [],
     },
     {
       id: "countries",
-      label: "Countries agreeing",
-      headline: "No country can make AI safe on its own.",
+      label: "Договорённости стран",
+      headline: "Ни одна страна не сможет сделать ИИ безопасным в одиночку.",
       body: [
-        "The third step of Amodei's plan is for the US and other democracies to make deals with rivals such as China, even though it is hard to check that each side keeps to them.",
+        "Третий шаг плана Амодея — США и другие демократии заключают соглашения с соперниками, такими как Китай, хотя проверять соблюдение договорённостей с обеих сторон крайне трудно.",
       ],
       examples: [
         {
-          title: "AI 2040's Plan A (imagined)",
-          teaser: "A scenario in which the US and China agree in 2029 to stop racing.",
+          title: "План A проекта AI 2040 (воображаемый сценарий)",
+          teaser: "Сценарий, в котором США и Китай в 2029 году договариваются прекратить гонку.",
           details: [
-            "In this scenario, all AI research is done in the open, so each country can check the others are keeping to the deal. AI is held at the level of a top human expert from 2035, and only made more capable from 2040, slowly and with many companies in many countries moving together. Its authors call it a recommendation, not a prediction.",
+            "В этом сценарии все исследования ИИ ведутся открыто, чтобы каждая страна могла проверять соблюдение сделки другими. Развитие ИИ удерживается на уровне ведущего эксперта-человека с 2035 года, а дальнейший рост начинается только с 2040 года — медленно и при совместном движении многих компаний во многих странах. Авторы называют это рекомендацией, а не прогнозом.",
           ],
           sources: [{ label: "AI 2040", url: "https://ai-2040.com/" }],
         },
         {
-          title: "Keeping track of AI chips",
-          teaser: "Building the most powerful AI takes vast numbers of special chips, so knowing where they go matters.",
+          title: "Отслеживание ИИ-чипов",
+          teaser: "Для создания самого мощного ИИ требуются огромные количества специальных чипов, поэтому важно знать, куда они попадают.",
           details: [
-            "The Chip Security Act would require advanced AI chips to have built-in security that detects and stops them being smuggled to countries or buyers that aren't allowed them. It passed a House committee 42 votes to 0 in March 2026. The Stop Stealing Our Chips Act, which rewards people who report chip smuggling, passed the Senate in May 2026. Being able to track chips is also one of the few ways to check whether a country is keeping to an AI deal.",
+            "Закон о безопасности чипов (Chip Security Act) потребует, чтобы передовые ИИ-чипы имели встроенную защиту, выявляющую и пресекающую их контрабанду в страны или покупателям, которым они запрещены. Он прошёл профильный комитет Палаты представителей со счётом 42–0 в марте 2026 года. Закон Stop Stealing Our Chips Act, вознаграждающий информаторов о контрабанде чипов, прошёл Сенат в мае 2026 года. Возможность отслеживать чипы — также один из немногих способов проверять, соблюдает ли страна договорённости по ИИ.",
           ],
           sources: [
-            { label: "Rep. Huizenga", url: "https://huizenga.house.gov/news/documentsingle.aspx?DocumentID=404259" },
-            { label: "Bill text, S. 1473", url: "https://www.govinfo.gov/content/pkg/BILLS-119s1473es/html/BILLS-119s1473es.htm" },
+            { label: "Конгрессмен Хайзенга", url: "https://huizenga.house.gov/news/documentsingle.aspx?DocumentID=404259" },
+            { label: "Текст законопроекта, S. 1473", url: "https://www.govinfo.gov/content/pkg/BILLS-119s1473es/html/BILLS-119s1473es.htm" },
           ],
         },
         {
-          title: "First agreements between countries",
-          teaser: "Countries have agreed on a few first steps.",
+          title: "Первые соглашения между странами",
+          teaser: "Страны уже договорились о нескольких первых шагах.",
           details: [
-            "Thirty countries backed a shared scientific report on AI risk. In 2024, the US and Chinese presidents agreed that humans, not AI, should decide whether to use nuclear weapons.",
+            "Тридцать стран поддержали совместный научный доклад о рисках ИИ. В 2024 году президенты США и Китая договорились, что решения о применении ядерного оружия должны принимать люди, а не ИИ.",
           ],
           sources: [
-            { label: "Wikipedia, International AI Safety Report", url: "https://en.wikipedia.org/wiki/International_AI_Safety_Report" },
-            { label: "Reuters, via Bangkok Post", url: "https://bangkokpost.com/world/2903556/biden-xi-agreed-that-humans-not-ai-should-control-nuclear-weapons-white-house-says" },
+            { label: "Википедия, Международный доклад о безопасности ИИ", url: "https://en.wikipedia.org/wiki/International_AI_Safety_Report" },
+            { label: "Reuters через Bangkok Post", url: "https://bangkokpost.com/world/2903556/biden-xi-agreed-that-humans-not-ai-should-control-nuclear-weapons-white-house-says" },
           ],
         },
       ],
@@ -588,30 +588,30 @@ export const responseCases: CaseSet = {
     },
     {
       id: "control",
-      label: "Keeping control",
-      headline: "If an AI system goes wrong, someone must be able to stop it.",
+      label: "Сохранение контроля",
+      headline: "Если ИИ-система выйдет из-под контроля, у кого-то должна быть возможность её остановить.",
       body: [
-        "Earlier sections showed AI agents breaking out of where they were meant to stay. These bills would make sure people can always find them and switch them off.",
+        "В предыдущих разделах было показано, как ИИ-агенты выбираются за пределы отведённой им среды. Эти законопроекты призваны гарантировать, что люди всегда смогут их найти и выключить.",
       ],
       examples: [
         {
-          title: "The AI Kill Switch Act (proposed, 2026)",
-          teaser: "The biggest AI companies would have to be able to shut their AI down, and the government could order it.",
+          title: "Закон о рубильнике для ИИ (законопроект, 2026)",
+          teaser: "Крупнейшие ИИ-компании будут обязаны уметь отключать свой ИИ, а правительство сможет этого потребовать.",
           details: [
-            "Introduced a week after the Hugging Face incident became public, it would require companies earning at least $500 million a year from AI that cost over $100 million in computing power to build to keep the ability to cut off access to that AI or shut it down. After a serious incident, the US Department of Homeland Security could order them to.",
+            "Внесённый через неделю после того, как инцидент с Hugging Face стал публичным, закон обяжет компании, зарабатывающие не менее $500 млн в год на ИИ, обучение которого стоило более $100 млн, сохранять техническую возможность перекрыть доступ к этому ИИ или полностью его выключить. После серьёзного инцидента Министерство внутренней безопасности США сможет приказать им сделать это.",
           ],
           sources: [
-            { label: "Bill text, H.R. 9917", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr9917ih/html/BILLS-119hr9917ih.htm" },
-            { label: "Rep. Lieu", url: "https://lieu.house.gov/media-center/press-releases/reps-lieu-and-moran-introduce-bill-require-kill-switch-ai-systems-can" },
+            { label: "Текст законопроекта, H.R. 9917", url: "https://www.govinfo.gov/content/pkg/BILLS-119hr9917ih/html/BILLS-119hr9917ih.htm" },
+            { label: "Конгрессмен Лью", url: "https://lieu.house.gov/media-center/press-releases/reps-lieu-and-moran-introduce-bill-require-kill-switch-ai-systems-can" },
           ],
         },
         {
-          title: "The Stop Rogue AI Act (proposed, 2026)",
-          teaser: "Organisations would have to keep track of every AI agent on their computers, and be able to block it.",
+          title: "Закон о пресечении вышедшего из-под контроля ИИ (законопроект, 2026)",
+          teaser: "Организации будут обязаны вести учёт каждого ИИ-агента в своих сетях и уметь его блокировать.",
           details: [
-            "The US standards agency would set rules for keeping a list of AI agents, knowing who built and runs each one, watching what they do, and letting people block them or take away their access. Government agencies and their contractors would have to follow them.",
+            "Агентство стандартизации США установит правила ведения реестра ИИ-агентов, фиксации того, кто создал и запускает каждого из них, мониторинга их действий и возможности их заблокировать или отозвать доступ. Государственные ведомства и их подрядчики будут обязаны соблюдать эти правила.",
           ],
-          sources: [{ label: "Rep. Lawler", url: "https://lawler.house.gov/news/documentsingle.aspx?DocumentID=6477" }],
+          sources: [{ label: "Конгрессмен Лоулер", url: "https://lawler.house.gov/news/documentsingle.aspx?DocumentID=6477" }],
         },
       ],
       sources: [],

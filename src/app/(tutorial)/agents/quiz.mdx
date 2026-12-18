@@ -1,67 +1,67 @@
 <Quiz slug="agents">
 
 <Question>
-What is an *agent*, as distinct from a model?
+Что такое *агент* в отличие от просто модели?
 
-<Choice>A model that can run programs and open web pages all by itself</Choice>
-<Choice>A larger model with a lot more parameters</Choice>
-<Choice>A model that keeps running between conversations</Choice>
-<Choice correct>A model wrapped in a program that does what the model asks</Choice>
+<Choice>Модель, которая сама может запускать программы и открывать веб-страницы</Choice>
+<Choice>Более крупная модель с гораздо большим числом параметров</Choice>
+<Choice>Модель, которая продолжает работать в перерывах между разговорами</Choice>
+<Choice correct>Модель, обёрнутая в программу, которая выполняет то, о чём модель просит</Choice>
 
 <Feedback>
-The model in an agent is the same model, unchanged, and it still only writes text. What is added is the program around it, the harness, and the loop between them: the model writes a message that is not addressed to the user, the harness acts on it, and the reply lands back in the conversation. Post-training does teach a model to write good tool calls, but on its own that just leaves it writing requests nothing acts on. The model has not gained an ability to act. It has gained a correspondent.
+Модель внутри агента — это та же самая модель, без изменений, и она по-прежнему умеет только писать текст. Добавляется программа вокруг неё — обвязка — и цикл между ними: модель пишет сообщение, адресованное не пользователю, обвязка выполняет действие, а ответ возвращается в разговор. Постобучение действительно учит модель писать корректные вызовы инструментов, но само по себе это лишь оставляет её писать запросы, на которые никто не реагирует. Модель не приобрела способность действовать. Она приобрела собеседника.
 </Feedback>
 </Question>
 
 <Question>
-When a model "searches the web", what does the model itself do?
+Когда модель «ищет в интернете», что делает сама модель?
 
-<Choice correct>Writes a tool call, then reads the result it gets</Choice>
-<Choice>Opens a network connection and fetches the page itself</Choice>
-<Choice>Looks the answer up in weights from training</Choice>
-<Choice>Hands the conversation to a search model</Choice>
+<Choice correct>Пишет вызов инструмента, а затем читает полученный результат</Choice>
+<Choice>Открывает сетевое соединение и сама скачивает страницу</Choice>
+<Choice>Ищет ответ в весах, полученных при обучении</Choice>
+<Choice>Передаёт разговор специальной поисковой модели</Choice>
 
 <Feedback>
-The model can only write text. It writes a structured tool call, the program running it (the harness) stops generation, performs the search, and pastes the result into the transcript as a new turn. The model then carries on predicting from there. The loop repeats until the model writes an ordinary reply instead of another tool call.
+Модель умеет только писать текст. Она пишет структурированный вызов инструмента, управляющая ею программа (обвязка) останавливает генерацию, выполняет поиск и вставляет результат в стенограмму разговора как новую реплику. Затем модель продолжает предсказывать текст дальше. Этот цикл повторяется, пока модель не напишет обычный ответ вместо очередного вызова инструмента.
 </Feedback>
 </Question>
 
 <Question>
-How do a skill's instructions reach the model?
+Как инструкции навыка попадают к модели?
 
-<Choice>They are trained into the weights beforehand</Choice>
-<Choice>A separate model runs the skill and reports back</Choice>
-<Choice correct>They arrive as a hidden message when the model asks</Choice>
-<Choice>They are always in the context, along with every other skill</Choice>
+<Choice>Они заранее вшиваются в веса при обучении</Choice>
+<Choice>Отдельная модель выполняет навык и отчитывается о результате</Choice>
+<Choice correct>Они приходят в виде скрытого сообщения, когда модель их запрашивает</Choice>
+<Choice>Они всегда находятся в контексте вместе со всеми остальными навыками</Choice>
 
 <Feedback>
-The model cannot fetch anything itself, any more than it can run a tool itself. It writes a request for the skill, and the harness answers with a hidden message containing the instructions, exactly as it does with the result of a tool. What makes a skill a skill is only what comes back: a page of instructions rather than a search result or a number.
+Модель не может ничего загрузить сама — точно так же, как не может сама запустить инструмент. Она пишет запрос на навык, и обвязка отвечает скрытым сообщением с инструкциями, ровно так же, как отвечает результатом инструмента. Навык отличается от обычного инструмента только тем, что возвращается: страница с инструкциями вместо результата поиска или числа.
 </Feedback>
 </Question>
 
 <Question>
-What does a conversation change about the model itself?
+Что разговор меняет в самой модели?
 
-<Choice correct>Nothing. Only the text in its context changes</Choice>
-<Choice>Its weights shift a little as the conversation goes on</Choice>
-<Choice>It permanently learns any fact you tell it</Choice>
-<Choice>It rewrites its own system prompt as it goes</Choice>
+<Choice correct>Ничего. Меняется только текст в её контексте</Choice>
+<Choice>Её веса немного сдвигаются по ходу разговора</Choice>
+<Choice>Она навсегда запоминает любой факт, который вы ей сообщаете</Choice>
+<Choice>Она сама переписывает свой системный промпт по ходу дела</Choice>
 
 <Feedback>
-Training changes weights. Talking does not. Everything the model knows about what is going on is text sitting in its context, which is why a skill has to arrive as a fetched document, and why carrying something from one conversation to the next means writing a note down and fetching it back later. Take that machinery away and the next conversation starts blank, not because anything was discarded, but because nothing was ever kept.
+Обучение меняет веса. Разговор — нет. Всё, что модель знает о происходящем, — это текст, лежащий в её контексте; именно поэтому навык должен приходить как подгруженный документ, а перенос чего-то из одного разговора в другой означает запись заметки и её повторное извлечение позже. Уберите этот механизм, и следующий разговор начнётся с чистого листа — не потому, что что-то выбросили, а потому, что ничего и не сохранялось.
 </Feedback>
 </Question>
 
 <Question>
-When a chat product "remembers" something about you between conversations, what has happened?
+Когда чат-продукт «помнит» что-то о вас между разговорами, что произошло на самом деле?
 
-<Choice>The model was retrained on your conversation</Choice>
-<Choice correct>A note was saved, and fetched back in again later</Choice>
-<Choice>The earlier conversation is still open somewhere</Choice>
-<Choice>The model recognises you and recalls it</Choice>
+<Choice>Модель переобучили на вашем разговоре</Choice>
+<Choice correct>Была сохранена заметка, а позже её снова подгрузили в контекст</Choice>
+<Choice>Предыдущий разговор до сих пор где-то открыт</Choice>
+<Choice>Модель узнаёт вас и вспоминает прошлый разговор</Choice>
 
 <Feedback>
-The weights do not change while you talk, so nothing can be learned in the ordinary sense. A memory is text: the model (or the harness) writes a short note through a tool, and a later conversation searches for it and pastes what it finds into the context. That means a memory can be wrong or out of date, and stays that way until someone edits or deletes it.
+Веса не меняются во время беседы, поэтому ничего нельзя выучить в обычном смысле слова. Память — это текст: модель (или обвязка) записывает короткую заметку через инструмент, а в более позднем разговоре ищет её и вставляет найденное в контекст. Это значит, что воспоминание может быть ошибочным или устаревшим, и останется таким, пока кто-нибудь не отредактирует или не удалит его.
 </Feedback>
 </Question>
 

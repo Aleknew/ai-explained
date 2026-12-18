@@ -17,8 +17,8 @@ const pct = (value: number) => `${(Math.min(value, SCALE_MAX) / SCALE_MAX) * 100
 export function EstimatesList() {
   return (
     <WidgetContainer
-      title="What respected people estimate"
-      description="Each person's own estimate of the chance of AI catastrophe, in their own terms."
+      title="Что оценивают авторитетные специалисты"
+      description="Собственная оценка вероятности катастрофы из-за ИИ — в формулировках каждого из них."
     >
       <div className="not-prose mb-2 grid grid-cols-[1fr_minmax(8rem,14rem)] gap-4 px-4 text-xs text-muted">
         <span />
@@ -59,7 +59,7 @@ export function EstimatesList() {
                   title={e.label}
                 />
               ) : (
-                <span className="absolute inset-y-0 left-0 text-xs italic text-muted">no number given</span>
+                <span className="absolute inset-y-0 left-0 text-xs italic text-muted">число не названо</span>
               )}
             </div>
           </div>

@@ -107,9 +107,9 @@ export function EmbeddingLayerDiagram() {
 
   if (loading) {
     return (
-      <WidgetContainer title="Embedding as a Network Layer" description="Loading...">
+      <WidgetContainer title="Эмбеддинг как слой нейросети" description="Загрузка...">
         <div className="flex items-center justify-center p-8 text-sm text-muted">
-          Loading word vectors...
+          Загрузка векторов слов...
         </div>
       </WidgetContainer>
     );
@@ -117,21 +117,21 @@ export function EmbeddingLayerDiagram() {
 
   if (error || !data) {
     return (
-      <WidgetContainer title="Embedding as a Network Layer">
-        <div className="p-4 text-sm text-error">Failed to load embedding data.</div>
+      <WidgetContainer title="Эмбеддинг как слой нейросети">
+        <div className="p-4 text-sm text-error">Не удалось загрузить данные эмбеддингов.</div>
       </WidgetContainer>
     );
   }
 
   return (
     <WidgetContainer
-      title="Embedding as a Network Layer"
-      description="Select an input word to see how the network turns it into an embedding"
+      title="Эмбеддинг как слой нейросети"
+      description="Выберите входное слово (из английского словаря модели), чтобы увидеть, как сеть превращает его в эмбеддинг"
       onReset={resetState}
     >
       {/* Controls */}
       <div className="mb-4 flex items-center gap-2">
-        <label className="text-xs font-medium text-muted">Input word:</label>
+        <label className="text-xs font-medium text-muted">Входное слово:</label>
         <select
           value={selectedIdx}
           onChange={(e) => setSelectedIdx(Number(e.target.value))}
@@ -151,7 +151,7 @@ export function EmbeddingLayerDiagram() {
         viewBox={compact ? `${COMPACT_X} 0 ${COMPACT_W} ${H}` : `0 0 ${W} ${H}`}
         className="w-full max-w-[680px]"
         style={{ overflow: compact ? "hidden" : "visible" }}
-        aria-label="Embedding layer shown as the first layer of a neural network"
+        aria-label="Слой эмбеддингов как первый слой нейронной сети"
       >
         {/* ── Connection lines: input → embedding ── */}
         {inputNodes.map((inp) => {
@@ -234,7 +234,7 @@ export function EmbeddingLayerDiagram() {
           fontSize={fontSize(9)}
           className="fill-muted italic"
         >
-          more layers...
+          другие слои...
         </text>
 
         {/* ── Input nodes (circles) ── */}
@@ -379,7 +379,7 @@ export function EmbeddingLayerDiagram() {
                 fill={ACTIVE_COLOR}
                 opacity={0.7}
               >
-                weights for &ldquo;{wordData[selectedIdx].word}&rdquo;
+                веса для &laquo;{wordData[selectedIdx].word}&raquo;
               </text>
               {/* Box around embedding output nodes */}
               <rect
@@ -403,7 +403,7 @@ export function EmbeddingLayerDiagram() {
                 fill={EMBED_COLOR}
                 opacity={0.8}
               >
-                embedding of &ldquo;{wordData[selectedIdx].word}&rdquo;
+                эмбеддинг &laquo;{wordData[selectedIdx].word}&raquo;
               </text>
             </>
           );
@@ -411,28 +411,28 @@ export function EmbeddingLayerDiagram() {
 
         {/* ── Column labels ── */}
         <text x={INPUT_X} y={H - 6} textAnchor="middle" fontSize={fontSize(10)} className="fill-muted">
-          Input word
+          Входное слово
         </text>
 
         <text x={EMBED_X} y={H - 6} textAnchor="middle" fontSize={fontSize(10)} className="fill-muted">
-          Embedding layer
+          Слой эмбеддингов
         </text>
 
         <text x={NEXT_X} y={H - 6} textAnchor="middle" fontSize={fontSize(10)} className="fill-muted">
-          Next layer
+          Следующий слой
         </text>
       </svg>
 
       {/* Explanation panel */}
       <div className="mt-4 rounded-lg bg-surface p-3 text-xs text-muted leading-relaxed">
-        <strong className="text-foreground">How it works:</strong> The selected token
-        &ldquo;{wordData[selectedIdx].word}&rdquo; is set to{" "}
-        <strong className="text-accent">1</strong>, and every other token is set to{" "}
-        <strong>0</strong>. This is called{" "}
-        <strong className="text-foreground">one-hot encoding</strong>. Each blue connection
-        carries a weight. Since only one input is &ldquo;on,&rdquo; the embedding values are
-        just the weights from that input. The embedding then feeds forward into the rest of
-        the network — more layers of neurons, just like the ones in the previous chapter.
+        <strong className="text-foreground">Как это работает:</strong> выбранный токен
+        &laquo;{wordData[selectedIdx].word}&raquo; получает значение{" "}
+        <strong className="text-accent">1</strong>, а все остальные токены —{" "}
+        <strong>0</strong>. Это называется{" "}
+        <strong className="text-foreground">one-hot кодированием</strong>. Каждая синяя связь
+        имеет свой вес. Поскольку &laquo;включён&raquo; только один вход, значения эмбеддинга —
+        это просто веса, исходящие из этого входа. Затем эмбеддинг передаётся дальше в сеть —
+        в следующие слои нейронов, точно такие же, как в предыдущей главе.
       </div>
     </WidgetContainer>
   );

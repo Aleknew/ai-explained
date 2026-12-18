@@ -99,16 +99,16 @@ function computeTotalLoss(w1: number, w2: number, bias: number, targets: number[
 
 function interpretWeight(v: number): string {
   const a = Math.abs(v);
-  if (a < 1) return "ignored";
-  if (v > 0) return a >= 8 ? "strongly for" : "weakly for";
-  return a >= 8 ? "strongly against" : "weakly against";
+  if (a < 1) return "игнорируется";
+  if (v > 0) return a >= 8 ? "сильно за" : "слабо за";
+  return a >= 8 ? "сильно против" : "слабо против";
 }
 
 function interpretBias(v: number): string {
   const a = Math.abs(v);
-  if (a < 1) return "neutral";
-  if (v > 0) return a >= 10 ? "strongly on" : "leans on";
-  return a >= 10 ? "strongly off" : "leans off";
+  if (a < 1) return "нейтрально";
+  if (v > 0) return a >= 10 ? "сильно вкл." : "ближе к вкл.";
+  return a >= 10 ? "сильно выкл." : "ближе к выкл.";
 }
 
 // Compact MiniSlider for SVG
@@ -406,15 +406,15 @@ export function NeuronGeometry() {
 
   return (
     <WidgetContainer
-      title="Neurons as Geometry"
-      description="A single neuron divides 2D space with a straight line."
+      title="Геометрия нейрона"
+      description="Один нейрон разделяет двумерное пространство прямой линией."
       onReset={reset}
     >
       {/* Row 1: Neuron diagram — full width, matching NeuronPlayground layout */}
       <svg
         viewBox={`0 0 ${DW} ${DH}`}
         className="w-full"
-        aria-label="Interactive neuron diagram"
+        aria-label="Интерактивная схема нейрона"
       >
         <defs>
           <marker id="ng-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -424,7 +424,7 @@ export function NeuronGeometry() {
 
         {/* === INPUT A === */}
         <text x={INX} y={INA_Y - 26} textAnchor="middle" className="fill-foreground text-[12px] font-bold pointer-events-none select-none">
-          Input A
+          Вход A
         </text>
         <circle cx={INX} cy={INA_Y} r={20} fill="#f0f4ff" stroke="#3b82f6" strokeWidth="2" />
         <text x={INX} y={INA_Y + 5} textAnchor="middle" className="fill-accent text-[14px] font-bold font-mono pointer-events-none select-none">
@@ -433,7 +433,7 @@ export function NeuronGeometry() {
 
         {/* === INPUT B === */}
         <text x={INX} y={INB_Y - 26} textAnchor="middle" className="fill-foreground text-[12px] font-bold pointer-events-none select-none">
-          Input B
+          Вход B
         </text>
         <circle cx={INX} cy={INB_Y} r={20} fill="#f0f4ff" stroke="#3b82f6" strokeWidth="2" />
         <text x={INX} y={INB_Y + 5} textAnchor="middle" className="fill-accent text-[14px] font-bold font-mono pointer-events-none select-none">
@@ -443,7 +443,7 @@ export function NeuronGeometry() {
         {/* === ARROW A → SUM === */}
         <line x1={aStart.x} y1={aStart.y} x2={aEnd.x} y2={aEnd.y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
         <line x1={waX} y1={waY} x2={waX} y2={waY + 4} stroke="#9ca3af" strokeWidth="0.8" strokeDasharray="2,2" />
-        <MiniSlider x={waX} y={waY + 4} value={w1} min={-15} max={15} step={0.1} onChange={setW1} label="Weight" interpret={interpretWeight} width={90} />
+        <MiniSlider x={waX} y={waY + 4} value={w1} min={-15} max={15} step={0.1} onChange={setW1} label="Вес" interpret={interpretWeight} width={90} />
         <text x={230} y={aStart.y + 0.82 * (aEnd.y - aStart.y) - 8} textAnchor="middle" className="fill-muted text-[9px] font-mono pointer-events-none select-none">
           = {prodA.toFixed(1)}
         </text>
@@ -451,14 +451,14 @@ export function NeuronGeometry() {
         {/* === ARROW B → SUM === */}
         <line x1={bStart.x} y1={bStart.y} x2={bEnd.x} y2={bEnd.y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
         <line x1={wbX} y1={wbY} x2={wbX} y2={wbY + 4} stroke="#9ca3af" strokeWidth="0.8" strokeDasharray="2,2" />
-        <MiniSlider x={wbX} y={wbY + 4} value={w2} min={-15} max={15} step={0.1} onChange={setW2} label="Weight" interpret={interpretWeight} width={90} />
+        <MiniSlider x={wbX} y={wbY + 4} value={w2} min={-15} max={15} step={0.1} onChange={setW2} label="Вес" interpret={interpretWeight} width={90} />
         <text x={230} y={bStart.y + 0.82 * (bEnd.y - bStart.y) + 14} textAnchor="middle" className="fill-muted text-[9px] font-mono pointer-events-none select-none">
           = {prodB.toFixed(1)}
         </text>
 
         {/* === SUM NODE === */}
         <text x={SUMX} y={SUMY - 32} textAnchor="middle" className="fill-foreground text-[12px] font-bold pointer-events-none select-none">
-          Sum
+          Сумма
         </text>
         <circle cx={SUMX} cy={SUMY} r={26} fill="#fef9ee" stroke="#f59e0b" strokeWidth="2" />
         <text x={SUMX} y={SUMY + 5} textAnchor="middle" className="fill-warning text-[14px] font-bold font-mono pointer-events-none select-none">
@@ -467,7 +467,7 @@ export function NeuronGeometry() {
 
         {/* === BIAS === */}
         <line x1={SUMX} y1={SUMY + 40} x2={SUMX} y2={SUMY + 28} stroke="#9ca3af" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#ng-arrow)" />
-        <MiniSlider x={SUMX} y={SUMY + 40} value={bias} min={-20} max={20} step={0.1} onChange={setBias} label="Bias" interpret={interpretBias} width={90} />
+        <MiniSlider x={SUMX} y={SUMY + 40} value={bias} min={-20} max={20} step={0.1} onChange={setBias} label="Смещение" interpret={interpretBias} width={90} />
 
         {/* === SUM → ACTIVATION === */}
         <line x1={SUMX + 28} y1={SUMY} x2={ACTX - ACTW / 2 - 4} y2={ACTY} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ng-arrow)" />
@@ -475,7 +475,7 @@ export function NeuronGeometry() {
         {/* === ACTIVATION FUNCTION BOX === */}
         <rect x={ACTX - ACTW / 2} y={ACTY - ACTH / 2} width={ACTW} height={ACTH} rx={10} fill="#f0fdf4" stroke="#10b981" strokeWidth="2" />
         <text x={ACTX} y={ACTY - ACTH / 2 - 6} textAnchor="middle" className="fill-success text-[9px] font-semibold uppercase tracking-wider pointer-events-none select-none">
-          Activation
+          Активация
         </text>
         <path d={sigmoidPath} fill="none" stroke="#10b981" strokeWidth="2" />
         {/* Operating point crosshairs */}
@@ -488,14 +488,14 @@ export function NeuronGeometry() {
 
         {/* === OUTPUT NODE === */}
         <text x={OUTX} y={OUTY - 30} textAnchor="middle" className="fill-foreground text-[12px] font-bold pointer-events-none select-none">
-          Output
+          Выход
         </text>
         <circle cx={OUTX} cy={OUTY} r={24} fill={outputColor(output)} stroke={outputColor(output)} strokeWidth="2" />
         <text x={OUTX} y={OUTY + 5} textAnchor="middle" className="fill-white text-[14px] font-bold font-mono pointer-events-none select-none">
           {output.toFixed(2)}
         </text>
         <text x={OUTX} y={OUTY + 40} textAnchor="middle" className="fill-foreground text-[11px] font-medium pointer-events-none select-none">
-          {output >= 0.9 ? "Definitely true" : output >= 0.65 ? "Probably true" : output > 0.35 ? "Uncertain" : output > 0.1 ? "Probably false" : "Definitely false"}
+          {output >= 0.9 ? "Точно истина" : output >= 0.65 ? "Скорее истина" : output > 0.35 ? "Неопределённо" : output > 0.1 ? "Скорее ложь" : "Точно ложь"}
         </text>
       </svg>
 
@@ -504,7 +504,7 @@ export function NeuronGeometry() {
         {/* 2D Canvas */}
         <div className="flex-shrink-0">
           <div className="text-xs font-medium text-muted mb-1">
-            Output across input space (click to probe)
+            Выход по всему пространству входов (кликните для проверки)
           </div>
           <div
             className="relative rounded-lg overflow-hidden border border-border cursor-crosshair"
@@ -568,10 +568,10 @@ export function NeuronGeometry() {
               )}
               {/* Axis labels */}
               <text x={CANVAS_SIZE / 2} y={CANVAS_SIZE - 4} textAnchor="middle" fill="white" fontSize="11" fontWeight="bold" opacity={0.7}>
-                Input A →
+                Вход A →
               </text>
               <text x={8} y={CANVAS_SIZE / 2} textAnchor="middle" fill="white" fontSize="11" fontWeight="bold" opacity={0.7} transform={`rotate(-90, 8, ${CANVAS_SIZE / 2})`}>
-                Input B →
+                Вход B →
               </text>
             </svg>
           </div>
@@ -580,10 +580,10 @@ export function NeuronGeometry() {
         {/* Challenges panel */}
         <div className="flex-1 min-w-0">
           <div className="text-sm font-semibold text-foreground mb-2">
-            Challenges
+            Задания
           </div>
           <div className="text-xs text-muted mb-3">
-            Can you find weights that make the neuron compute each gate? Select one and adjust the sliders above, or hit Optimize.
+            Сможете подобрать веса, чтобы нейрон вычислял каждый вентиль? Выберите задание и двигайте ползунки выше или нажмите «Оптимизировать».
           </div>
           <div className="flex flex-col gap-2">
             {(["AND", "OR", "NOT (A)", "NAND"] as GateName[]).map((gate) => (
@@ -624,16 +624,16 @@ export function NeuronGeometry() {
                     : "bg-accent text-white hover:bg-accent/80"
                 }`}
               >
-                {isOptimizing ? "Stop Optimizing" : "Optimize"}
+                {isOptimizing ? "Остановить" : "Оптимизировать"}
               </button>
               {xorFailed && (
                 <div className="text-sm font-medium text-error text-center py-1">
-                  Can&apos;t solve it — the boundary is always a straight line!
+                  Решить невозможно — граница всегда остаётся прямой линией!
                 </div>
               )}
               {!xorFailed && activeChallenge !== "XOR" && gatesSolved[activeChallenge] && (
                 <div className="text-sm font-medium text-success text-center py-1">
-                  Solved!
+                  Решено!
                 </div>
               )}
             </div>

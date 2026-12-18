@@ -18,22 +18,22 @@ interface Region {
 
 const REGIONS: Region[] = [
   {
-    label: "Exponential growth",
-    description: "\"It's taking off!\"",
+    label: "Экспоненциальный рост",
+    description: "«Пошёл взлёт!»",
     color: "#f59e0b",
     xMin: -6,
     xMax: -1,
   },
   {
-    label: "Linear",
-    description: "\"Steady progress\"",
+    label: "Линейный участок",
+    description: "«Стабильный рост»",
     color: "#3b82f6",
     xMin: -1.5,
     xMax: 1.5,
   },
   {
-    label: "Diminishing returns",
-    description: "\"Hitting a ceiling\"",
+    label: "Убывающая отдача",
+    description: "«Упёрлись в потолок»",
     color: "#ef4444",
     xMin: 1,
     xMax: 6,
@@ -102,8 +102,8 @@ export function SigmoidZoom() {
   const fontSize = useSvgFontSize(svgRef, MW);
   return (
     <WidgetContainer
-      title="S-Curves Are Everywhere"
-      description="Zoom into three regions of the sigmoid to see three familiar patterns."
+      title="S-кривые повсюду"
+      description="Приблизьте три участка Sigmoid, чтобы увидеть три знакомых закономерности."
     >
       <div className="flex flex-col items-center gap-4">
         {/* Main sigmoid with highlighted regions */}

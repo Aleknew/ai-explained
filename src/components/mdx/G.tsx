@@ -134,7 +134,7 @@ function PopoverNavigator({ initialSlug }: NavigatorProps) {
           type="button"
           onClick={goBack}
           className="glossary-popover-back"
-          aria-label={`Back to ${glossaryBySlug[previousSlug].term}`}
+          aria-label={`Назад к «${glossaryBySlug[previousSlug].term}»`}
         >
           <span aria-hidden="true">←</span>
         </button>
@@ -146,7 +146,7 @@ function PopoverNavigator({ initialSlug }: NavigatorProps) {
           </GlossaryRenderProvider>
         </div>
         <p className="glossary-popover-outlink">
-          <Link href={`/glossary#${currentSlug}`}>Open in glossary →</Link>
+          <Link href={`/glossary#${currentSlug}`}>Открыть в глоссарии →</Link>
         </p>
       </div>
     </div>
@@ -192,7 +192,7 @@ export function G({ term, children }: GProps) {
         <button
           type="button"
           className="glossary-term"
-          aria-label={`Glossary: ${entry.term}`}
+          aria-label={`Глоссарий: ${entry.term}`}
         >
           {children}
         </button>

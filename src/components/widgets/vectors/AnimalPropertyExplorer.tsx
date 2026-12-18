@@ -16,17 +16,25 @@ interface Animal {
 
 const PROPERTIES = ["big", "scary", "hairy", "cuddly", "fast", "fat"] as const;
 type Property = (typeof PROPERTIES)[number];
+const PROPERTY_LABELS: Record<Property, string> = {
+  big: "большой",
+  scary: "страшный",
+  hairy: "пушистый",
+  cuddly: "милый",
+  fast: "быстрый",
+  fat: "упитанный",
+};
 
 const ANIMALS: Animal[] = [
-  { name: "Bear",     emoji: "🐻", big: 0.90, scary: 0.85, hairy: 0.80, cuddly: 0.50, fast: 0.40, fat: 0.75 },
-  { name: "Rabbit",   emoji: "🐰", big: 0.10, scary: 0.02, hairy: 0.60, cuddly: 0.95, fast: 0.70, fat: 0.15 },
-  { name: "Shark",    emoji: "🦈", big: 0.80, scary: 0.95, hairy: 0.00, cuddly: 0.00, fast: 0.75, fat: 0.20 },
-  { name: "Mouse",    emoji: "🐭", big: 0.02, scary: 0.05, hairy: 0.30, cuddly: 0.40, fast: 0.60, fat: 0.10 },
-  { name: "Eagle",    emoji: "🦅", big: 0.35, scary: 0.60, hairy: 0.05, cuddly: 0.02, fast: 0.95, fat: 0.05 },
-  { name: "Elephant", emoji: "🐘", big: 0.98, scary: 0.30, hairy: 0.05, cuddly: 0.40, fast: 0.15, fat: 0.95 },
-  { name: "Snake",    emoji: "🐍", big: 0.20, scary: 0.85, hairy: 0.00, cuddly: 0.02, fast: 0.50, fat: 0.05 },
-  { name: "Cat",      emoji: "🐱", big: 0.15, scary: 0.30, hairy: 0.75, cuddly: 0.85, fast: 0.70, fat: 0.25 },
-  { name: "Dog",      emoji: "🐕", big: 0.45, scary: 0.20, hairy: 0.70, cuddly: 0.90, fast: 0.55, fat: 0.45 },
+  { name: "Медведь", emoji: "🐻", big: 0.90, scary: 0.85, hairy: 0.80, cuddly: 0.50, fast: 0.40, fat: 0.75 },
+  { name: "Кролик",  emoji: "🐰", big: 0.10, scary: 0.02, hairy: 0.60, cuddly: 0.95, fast: 0.70, fat: 0.15 },
+  { name: "Акула",   emoji: "🦈", big: 0.80, scary: 0.95, hairy: 0.00, cuddly: 0.00, fast: 0.75, fat: 0.20 },
+  { name: "Мышь",    emoji: "🐭", big: 0.02, scary: 0.05, hairy: 0.30, cuddly: 0.40, fast: 0.60, fat: 0.10 },
+  { name: "Орёл",    emoji: "🦅", big: 0.35, scary: 0.60, hairy: 0.05, cuddly: 0.02, fast: 0.95, fat: 0.05 },
+  { name: "Слон",    emoji: "🐘", big: 0.98, scary: 0.30, hairy: 0.05, cuddly: 0.40, fast: 0.15, fat: 0.95 },
+  { name: "Змея",    emoji: "🐍", big: 0.20, scary: 0.85, hairy: 0.00, cuddly: 0.02, fast: 0.50, fat: 0.05 },
+  { name: "Кот",     emoji: "🐱", big: 0.15, scary: 0.30, hairy: 0.75, cuddly: 0.85, fast: 0.70, fat: 0.25 },
+  { name: "Собака",  emoji: "🐕", big: 0.45, scary: 0.20, hairy: 0.70, cuddly: 0.90, fast: 0.55, fat: 0.45 },
 ];
 
 const ANIM_MS = 300;
@@ -71,7 +79,7 @@ function AnimalCard({
       </div>
       {PROPERTIES.map((prop) => (
         <div key={prop} className="flex items-center gap-2 py-1.5 px-3 border-b border-foreground/5 last:border-b-0">
-          <span className="w-12 text-xs font-medium capitalize text-muted shrink-0">{prop}</span>
+          <span className="w-16 text-xs font-medium text-muted shrink-0">{PROPERTY_LABELS[prop]}</span>
           <PropBar
             value={animal[prop]}
             highlight={highlight ? highlight(prop) : "none"}
@@ -166,8 +174,8 @@ export function AnimalPropertyExplorer() {
 
   return (
     <WidgetContainer
-      title="Animals as Vectors"
-      description="Each animal is described by a list of numbers — a vector"
+      title="Животные как векторы"
+      description="Каждое животное описывается списком чисел — вектором"
       onReset={handleReset}
     >
       {/* Animal selector */}
@@ -193,8 +201,8 @@ export function AnimalPropertyExplorer() {
 
       <p className="mb-4 text-xs text-muted">
         {animalB
-          ? "Comparing two animals. Green bars are similar, red bars are different."
-          : "Click a second animal to compare their vectors."}
+          ? "Сравнение двух животных. Зелёные полосы — похожие признаки, красные — разные."
+          : "Нажмите на второе животное, чтобы сравнить их векторы."}
       </p>
 
       {/* Animal cards */}
@@ -235,9 +243,9 @@ export function AnimalPropertyExplorer() {
               </span>
             </div>
             <div className="rounded-lg bg-accent/10 p-3 text-xs">
-              <span className="font-medium text-accent">Distance: {dist!.toFixed(3)}</span>
+              <span className="font-medium text-accent">Расстояние: {dist!.toFixed(3)}</span>
               <span className="ml-2 text-muted">
-                ({dist! < 0.5 ? "very similar" : dist! < 1.0 ? "somewhat similar" : "quite different"})
+                ({dist! < 0.5 ? "очень похожи" : dist! < 1.0 ? "отчасти похожи" : "совсем разные"})
               </span>
             </div>
           </>

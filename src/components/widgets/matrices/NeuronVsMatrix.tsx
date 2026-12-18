@@ -126,8 +126,8 @@ export function NeuronVsMatrix() {
 
   return (
     <WidgetContainer
-      title="Neurons = Matrix Multiplication"
-      description="The same four numbers, two views: neural network and geometric transformation"
+      title="Нейроны = умножение матриц"
+      description="Одни и те же четыре числа в двух видах: нейросеть и геометрическое преобразование"
       onReset={handleReset}
     >
       {/* Top row: neuron diagram and matrix side by side */}
@@ -135,7 +135,7 @@ export function NeuronVsMatrix() {
         {/* Neuron diagram */}
         <div className="flex-shrink-0">
           <div className="mb-1 text-center text-xs font-medium text-muted">
-            Neuron View
+            Вид нейросети
           </div>
           <svg
             ref={neuronSvgRef}
@@ -159,7 +159,7 @@ export function NeuronVsMatrix() {
               fontSize={neuronFontSize(10)}
               fill="#1a1a2e"
             >
-              input
+              вход
             </text>
             <text
               x={60}
@@ -186,7 +186,7 @@ export function NeuronVsMatrix() {
               fontSize={neuronFontSize(10)}
               fill="#1a1a2e"
             >
-              input
+              вход
             </text>
             <text
               x={60}
@@ -214,7 +214,7 @@ export function NeuronVsMatrix() {
               fontSize={neuronFontSize(10)}
               fill="#1a1a2e"
             >
-              output
+              выход
             </text>
             <text
               x={280}
@@ -241,7 +241,7 @@ export function NeuronVsMatrix() {
               fontSize={neuronFontSize(10)}
               fill="#1a1a2e"
             >
-              output
+              выход
             </text>
             <text
               x={280}
@@ -334,7 +334,7 @@ export function NeuronVsMatrix() {
         {/* Matrix display with matching colors */}
         <div className="flex flex-col items-center justify-center self-center">
           <div className="mb-1 text-center text-xs font-medium text-muted">
-            Matrix View
+            Вид матрицы
           </div>
           <div className="rounded-lg border border-border bg-surface px-5 py-3 font-mono text-lg">
             <div className="flex items-center gap-1">
@@ -371,7 +371,7 @@ export function NeuronVsMatrix() {
             </div>
           </div>
           <div className="mt-2 text-center text-xs text-muted">
-            Same numbers!
+            Те же числа!
           </div>
         </div>
       </div>
@@ -533,14 +533,14 @@ export function NeuronVsMatrix() {
       {/* Preset configurations */}
       <div className="mt-4 flex flex-wrap gap-2">
         <span className="self-center text-xs font-medium text-muted">
-          Try:
+          Попробуйте:
         </span>
         {[
-          { label: "Identity", w: [1, 0, 0, 1] as const },
-          { label: "Rotate 90\u00b0", w: [0, -1, 1, 0] as const },
-          { label: "Scale 2\u00d7", w: [2, 0, 0, 2] as const },
-          { label: "Swap axes", w: [0, 1, 1, 0] as const },
-          { label: "Collapse to line", w: [1, 0, 0, 0] as const },
+          { label: "Тождественная", w: [1, 0, 0, 1] as const },
+          { label: "Поворот 90\u00b0", w: [0, -1, 1, 0] as const },
+          { label: "Масштаб 2\u00d7", w: [2, 0, 0, 2] as const },
+          { label: "Поменять оси", w: [0, 1, 1, 0] as const },
+          { label: "Схлопнуть в линию", w: [1, 0, 0, 0] as const },
         ].map((preset) => (
           <button
             key={preset.label}

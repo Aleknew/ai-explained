@@ -7,12 +7,12 @@ import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 const PERIOD_MS = 7600;
 const CENTER = { x: 160, y: 92 };
 const PEOPLE = [
-  { x: 46, y: 40, label: "homework" },
-  { x: 274, y: 40, label: "news" },
-  { x: 46, y: 92, label: "work" },
-  { x: 274, y: 92, label: "advice" },
-  { x: 46, y: 144, label: "art" },
-  { x: 274, y: 144, label: "code" },
+  { x: 46, y: 40, label: "учёба" },
+  { x: 274, y: 40, label: "новости" },
+  { x: 46, y: 92, label: "работа" },
+  { x: 274, y: 92, label: "советы" },
+  { x: 46, y: 144, label: "арт" },
+  { x: 274, y: 144, label: "код" },
 ];
 const TRAVEL_MS = 600;
 const sendMs = (i: number) => 400 + i * 700;
@@ -52,7 +52,7 @@ export function SocietyArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="so"
       css={buildCss(accent)}
-      label="One AI model at the centre reaching out to people using it for homework, news, work, advice, art and code"
+      label="Одна ИИ-модель в центре обращается к людям, использующим её для учёбы, новостей, работы, советов, искусства и кода"
     >
       <g>
         {PEOPLE.map((p) => (
@@ -96,7 +96,7 @@ export function SocietyArt({ accent }: { accent: string }) {
           fontWeight={700}
           fontFamily="var(--font-geist-mono)"
         >
-          AI
+          ИИ
         </text>
       </g>
     </ArtFrame>

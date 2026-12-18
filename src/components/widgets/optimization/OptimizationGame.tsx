@@ -57,8 +57,8 @@ function signalRadius(t: number, isLatest: boolean): number {
 }
 
 const GAME_TABS: { id: "blind" | "signal"; label: string }[] = [
-  { id: "blind", label: "Blind (no error signal)" },
-  { id: "signal", label: "With error signal" },
+  { id: "blind", label: "Вслепую (без сигнала ошибки)" },
+  { id: "signal", label: "С сигналом ошибки" },
 ];
 
 export function OptimizationGame() {
@@ -124,8 +124,8 @@ export function OptimizationGame() {
 
   return (
     <WidgetContainer
-      title="Search: Blind vs. Guided"
-      description="Search for a hidden target, with and without an error signal."
+      title="Поиск: вслепую и с подсказкой"
+      description="Найдите скрытую цель — с сигналом ошибки и без него."
       onReset={reset}
     >
       {/* Mode tabs */}
@@ -137,32 +137,32 @@ export function OptimizationGame() {
           onClick={() => setRevealed(true)}
           className="rounded-md bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent/20"
         >
-          Reveal target
+          Показать цель
         </button>
         <button
           onClick={reset}
           className="rounded-md bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
         >
-          New game
+          Новая игра
         </button>
       </div>
 
       {/* Stats bar */}
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2 rounded-lg bg-surface px-3 py-1.5">
-          <span className="text-xs font-medium text-muted">Guesses:</span>
+          <span className="text-xs font-medium text-muted">Попыток:</span>
           <span className="font-mono text-sm font-bold text-foreground">
             {guesses.length}
           </span>
         </div>
         {/* Blind mode: show latest feedback */}
         {isBlind && lastGuess && !found && (
-          <span className="text-sm font-medium text-muted">Not here.</span>
+          <span className="text-sm font-medium text-muted">Не здесь.</span>
         )}
         {/* Signal mode: show closeness */}
         {!isBlind && lastGuess && !found && (
           <div className="flex items-center gap-2 rounded-lg bg-surface px-3 py-1.5">
-            <span className="text-xs font-medium text-muted">Closeness:</span>
+            <span className="text-xs font-medium text-muted">Близость:</span>
             <span className="font-mono text-sm font-bold text-foreground">
               {Math.round(closeness(lastGuess.distance) * 100)}%
             </span>
@@ -170,21 +170,21 @@ export function OptimizationGame() {
         )}
         {!isBlind && bestGuess !== null && guesses.length > 1 && !found && (
           <div className="flex items-center gap-2 rounded-lg bg-surface px-3 py-1.5">
-            <span className="text-xs font-medium text-muted">Best:</span>
+            <span className="text-xs font-medium text-muted">Лучшая:</span>
             <span className="font-mono text-sm font-bold text-foreground">
               {Math.round(closeness(bestGuess) * 100)}%
             </span>
           </div>
         )}
         {found && (
-          <span className="text-sm font-bold text-success">Found it in {guesses.length} guesses!</span>
+          <span className="text-sm font-bold text-success">Найдено за {guesses.length} попыток!</span>
         )}
       </div>
 
       {/* Color spectrum legend — signal mode only */}
       {!isBlind && (
         <div className="mb-7 flex items-center gap-2">
-          <span className="text-[10px] font-medium text-muted whitespace-nowrap">Far</span>
+          <span className="text-[10px] font-medium text-muted whitespace-nowrap">Далеко</span>
           <div className="relative h-3 flex-1">
             <div
               className="h-full w-full rounded-full"
@@ -215,13 +215,13 @@ export function OptimizationGame() {
                     className="mt-0.5 text-[11px] font-bold"
                     style={{ color: signalColor(t) }}
                   >
-                    you
+                    вы
                   </span>
                 </div>
               );
             })()}
           </div>
-          <span className="text-[10px] font-medium text-muted whitespace-nowrap">Close</span>
+          <span className="text-[10px] font-medium text-muted whitespace-nowrap">Близко</span>
         </div>
       )}
 
@@ -409,7 +409,7 @@ export function OptimizationGame() {
             fontSize={13 * ts}
             opacity={0.45}
           >
-            Tap anywhere to start guessing
+            Нажмите куда угодно, чтобы начать поиск
           </text>
         )}
       </svg>
@@ -417,12 +417,12 @@ export function OptimizationGame() {
       {/* Mode explanation */}
       {isBlind && guesses.length === 0 && (
         <p className="mb-3 text-xs text-muted">
-          You only learn &ldquo;not here&rdquo; or &ldquo;you got it.&rdquo; No signal of progress. Can you find the target?
+          Вы узнаёте только &laquo;не здесь&raquo; или &laquo;попали&raquo;. Никакого сигнала о прогрессе. Сможете найти цель?
         </p>
       )}
       {!isBlind && guesses.length === 0 && (
         <p className="mb-3 text-xs text-muted">
-          Each guess shows how close you are — dots shift from blue to red and pulse faster as you get warmer. Steps are constrained near your last guess.
+          Каждая попытка показывает, насколько вы близки — точки меняют цвет с синего на красный и пульсируют быстрее по мере приближения. Шаги ограничены радиусом вокруг предыдущей точки.
         </p>
       )}
 

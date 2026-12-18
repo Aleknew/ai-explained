@@ -4,7 +4,7 @@ import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 // step on its own, while a gauge of what is at stake fills up.
 
 const PERIOD_MS = 7600;
-const JOBS = ["send email", "spend money", "deploy code", "fly drones"];
+const JOBS = ["отправка писем", "трата денег", "деплой кода", "полёт дронов"];
 const ROW_Y0 = 46;
 const ROW_DY = 32;
 const TRACK = { x: 34, w: 32, h: 18 };
@@ -62,10 +62,10 @@ export function RiskArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="rk"
       css={buildCss(accent)}
-      label="Jobs switched one by one from a human to the AI, sending email, spending money, deploying code and flying drones, while a gauge of what is at stake fills up"
+      label="Задачи по одной передаются от человека ИИ: отправка писем, трата денег, деплой кода и полёт дронов, пока шкала ставок заполняется"
     >
       <text x={TRACK.x} y={24} fontSize={10} fill="#64748b" fontFamily="var(--font-geist-mono)">
-        human → AI
+        человек → ИИ
       </text>
       {JOBS.map((job, i) => {
         const y = ROW_Y0 + i * ROW_DY;
@@ -96,7 +96,7 @@ export function RiskArt({ accent }: { accent: string }) {
         );
       })}
       <text x={GAUGE.x + GAUGE.w / 2} y={24} fontSize={10} textAnchor="middle" fill="#64748b" fontFamily="var(--font-geist-mono)">
-        at stake
+        на кону
       </text>
       <rect x={GAUGE.x} y={GAUGE.y} width={GAUGE.w} height={GAUGE.h} rx={6} fill="white" stroke="#cbd5e1" strokeWidth={1.5} />
       <rect className="rk-gauge" x={GAUGE.x + 3} y={GAUGE.y + 3} width={GAUGE.w - 6} height={GAUGE.h - 6} rx={4} fill={accent} />

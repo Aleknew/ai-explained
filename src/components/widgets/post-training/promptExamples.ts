@@ -18,42 +18,42 @@ export interface PromptExample {
 export const promptExamples: PromptExample[] = [
   {
     id: "fact",
-    kind: "A sentence stopping mid-way",
-    prompt: "The capital of France is",
+    kind: "Оборванная фраза",
+    prompt: "Столица Франции —",
     completion:
-      " Paris, which sits on the River Seine in the north of the country.",
+      " Париж, расположенный на реке Сене на севере страны.",
   },
   {
     id: "recipe",
-    kind: "A list",
-    prompt: "Ingredients: 200g plain flour, 2 eggs,",
-    completion: " 300ml milk, a pinch of salt, and butter for the pan.",
+    kind: "Список",
+    prompt: "Ингредиенты: 200 г пшеничной муки, 2 яйца,",
+    completion: " 300 мл молока, щепотка соли и сливочное масло для жарки.",
   },
   {
     id: "code",
-    kind: "Some code",
+    kind: "Код",
     prompt: "def add(a, b):",
     completion: "\n    return a + b",
   },
   {
     id: "letter",
-    kind: "A letter",
+    kind: "Письмо",
     prompt:
-      "Dear Ms Whitfield,\n\nThank you for your letter of 14 March. I am writing to",
+      "Уважаемая госпожа Уитфилд,\n\nБлагодарю за Ваше письмо от 14 марта. Пишу, чтобы",
     completion:
-      " confirm that the work will be finished by the end of the month.",
+      " подтвердить, что работа будет завершена до конца месяца.",
   },
   {
     id: "story",
-    kind: "A story",
-    prompt: "In a village at the foot of the mountain there lived a girl who",
-    completion: " was afraid of nothing at all, which worried her mother.",
+    kind: "История",
+    prompt: "В деревне у подножия горы жила девочка, которая",
+    completion: " ничего на свете не боялась, чем очень тревожила свою мать.",
   },
   {
     id: "question",
-    kind: "A question",
-    prompt: "How do I stop my sourdough starter from going mouldy?",
+    kind: "Вопрос",
+    prompt: "Как не дать закваске заплесневеть?",
     completion:
-      " Keep the jar clean, scrape the sides down after each feed, and throw the whole lot out if anything fuzzy appears.",
+      " Держите банку в чистоте, соскребайте стенки после каждой подкормки и выбрасывайте всё целиком, если заметите пушистый налёт.",
   },
 ];

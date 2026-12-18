@@ -1,18 +1,18 @@
 ---
-term: layer
-aliases: [layers]
+term: слой
+aliases: [слои, слоя, слоёв, слою, слоям, слоем, слоями, слое, слоях, layer]
 firstAppearance: neurons
 ---
 
-A **layer** is a group of neurons that all process the same inputs at the same time, whose outputs become the inputs of the next layer.
+**Слой** — это группа нейронов, которые одновременно обрабатывают одни и те же входы и чьи выходы становятся входами следующего слоя.
 
-Each layer combines the previous layer's outputs into something more complex. Early layers detect simple patterns (edges, colours); deeper layers combine those into parts (eyes, ears); the deepest layers combine those into whole concepts (cat, dog). Depth is what lets neural networks learn complex things.
+Каждый слой объединяет выходы предыдущего слоя во что-то более сложное. Ранние слои улавливают простые шаблоны (границы, цвета); более глубокие объединяют их в детали (глаза, уши); самые глубокие складывают из них целые понятия (кот, собака). Именно глубина позволяет нейросетям изучать сложные вещи.
 
-Some examples:
+Несколько примеров:
 
-- **One layer** — inputs → one row of neurons → output. Limited to simple problems; famously, a single layer can't solve XOR.
-- **Two layers** — the minimum needed to solve XOR. The first layer computes intermediate facts; the second combines them into the answer.
-- **Modern image classifiers** — typically 50 to 150 layers, each detecting progressively higher-level features.
-- **GPT-3** — 96 layers; frontier language models have even more.
+- **Один слой** — входы → один ряд нейронов → выход. Ограничен простыми задачами; как известно, один слой не может решить задачу XOR.
+- **Два слоя** — минимум, необходимый для решения XOR. Первый слой вычисляет промежуточные факты; второй объединяет их в ответ.
+- **Современные классификаторы изображений** — обычно от 50 до 150 слоёв, каждый из которых выделяет всё более высокоуровневые признаки.
+- **GPT-3** — 96 слоёв; у передовых языковых моделей их ещё больше.
 
-[Backpropagation](/glossary#backpropagation) is what makes training every layer practical — it flows the error signal backward through every layer so every weight gets a gradient.
+[Обратное распространение ошибки](/glossary#backpropagation) делает обучение каждого слоя практичным — оно передаёт сигнал ошибки назад через все слои, так что каждый вес получает свой градиент.

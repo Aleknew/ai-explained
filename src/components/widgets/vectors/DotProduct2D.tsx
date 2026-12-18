@@ -57,21 +57,21 @@ function describeArc(cx: number, cy: number, r: number, a1: number, a2: number):
 }
 
 function similarityWord(cosTheta: number): { text: string; color: string } {
-  if (cosTheta > 0.95) return { text: "Very similar direction", color: "#22c55e" };
-  if (cosTheta > 0.7) return { text: "Similar direction", color: "#22c55e" };
-  if (cosTheta > 0.3) return { text: "Somewhat similar direction", color: "#94a3b8" };
-  if (cosTheta > -0.3) return { text: "Perpendicular direction", color: "#94a3b8" };
-  if (cosTheta > -0.7) return { text: "Somewhat opposite direction", color: "#f97316" };
-  if (cosTheta > -0.95) return { text: "Mostly opposite direction", color: "#ef4444" };
-  return { text: "Opposite direction", color: "#ef4444" };
+  if (cosTheta > 0.95) return { text: "Очень похожее направление", color: "#22c55e" };
+  if (cosTheta > 0.7) return { text: "Похожее направление", color: "#22c55e" };
+  if (cosTheta > 0.3) return { text: "Отчасти похожее направление", color: "#94a3b8" };
+  if (cosTheta > -0.3) return { text: "Перпендикулярное направление", color: "#94a3b8" };
+  if (cosTheta > -0.7) return { text: "Отчасти противоположное направление", color: "#f97316" };
+  if (cosTheta > -0.95) return { text: "Почти противоположное направление", color: "#ef4444" };
+  return { text: "Противоположное направление", color: "#ef4444" };
 }
 
 function magnitudeWord(mag: number): string {
-  if (mag < 0.3) return "very short";
-  if (mag < 0.7) return "short";
-  if (mag < 1.1) return "medium length";
-  if (mag < 1.5) return "long";
-  return "very long";
+  if (mag < 0.3) return "очень короткий";
+  if (mag < 0.7) return "короткий";
+  if (mag < 1.1) return "средней длины";
+  if (mag < 1.5) return "длинный";
+  return "очень длинный";
 }
 
 export function DotProduct2D() {
@@ -139,8 +139,8 @@ export function DotProduct2D() {
 
   return (
     <WidgetContainer
-      title="The Dot Product"
-      description="Drag the two vectors and watch the dot product change"
+      title="Скалярное произведение"
+      description="Перетаскивайте два вектора и наблюдайте, как меняется скалярное произведение"
       onReset={handleReset}
     >
       <div className="grid gap-4 sm:grid-cols-[auto_1fr]">
@@ -221,7 +221,7 @@ export function DotProduct2D() {
 
           {/* Step-by-step math */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-2">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply matching parts</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Умножаем соответствующие компоненты</div>
             <div className="space-y-1">
               <div className="font-mono text-sm">
                 <span className="text-muted">x:</span>{" "}
@@ -241,7 +241,7 @@ export function DotProduct2D() {
               </div>
             </div>
             <div className="border-t border-foreground/10 pt-2">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Add them up</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Складываем результаты</div>
               <div className="font-mono text-sm">
                 {xProduct.toFixed(2)} + {yProduct.toFixed(2)} ={" "}
                 <span className="font-bold" style={{ color: dotColor }}>{dotProduct.toFixed(2)}</span>
@@ -252,14 +252,14 @@ export function DotProduct2D() {
           {/* Word descriptions */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
             <div className="text-sm">
-              <span className="font-semibold text-blue-500">a</span> is {magnitudeWord(magA)},{" "}
-              <span className="font-semibold text-amber-500">b</span> is {magnitudeWord(magB)}
+              <span className="font-semibold text-blue-500">a</span> — {magnitudeWord(magA)},{" "}
+              <span className="font-semibold text-amber-500">b</span> — {magnitudeWord(magB)}
             </div>
             <div className="text-sm" style={{ color: simColor }}>
               {simText}
             </div>
             <div className="text-center pt-1">
-              <span className="text-sm text-muted">dot product is </span>
+              <span className="text-sm text-muted">скалярное произведение = </span>
               <span className="text-2xl font-bold font-mono" style={{ color: dotColor }}>
                 {dotProduct.toFixed(2)}
               </span>

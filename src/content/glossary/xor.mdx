@@ -1,18 +1,18 @@
 ---
 term: XOR
-aliases: [exclusive or]
+aliases: [исключающее ИЛИ, исключающего ИЛИ, exclusive or]
 firstAppearance: neurons
 ---
 
-**XOR** (short for "exclusive or") is a logic operation that is true when exactly one of its two inputs is true, but not both.
+**XOR** (сокращение от «exclusive or», исключающее ИЛИ) — это логическая операция, которая истинна тогда, когда истинен ровно один из двух её входов, но не оба сразу.
 
-It means "one or the other, but not both." XOR is famous in the history of AI because a single [neuron](/glossary#neuron) *can't* compute it. You need at least two [layers](/glossary#layer) — hidden neurons that compute intermediate facts (like OR and NAND), and an output neuron that combines them.
+Она означает «одно или другое, но не оба вместе». XOR знаменита в истории ИИ тем, что один [нейрон](/glossary#neuron) *не способен* её вычислить. Нужны как минимум два [слоя](/glossary#layer) — скрытые нейроны, вычисляющие промежуточные факты (например, OR и NAND), и выходной нейрон, который их объединяет.
 
-Here's the full truth table:
+Вот полная таблица истинности:
 
-- **0 XOR 0 = 0** — neither input on.
-- **0 XOR 1 = 1** — exactly one on.
-- **1 XOR 0 = 1** — exactly one on.
-- **1 XOR 1 = 0** — both on, so *not* exclusive.
+- **0 XOR 0 = 0** — оба входа выключены.
+- **0 XOR 1 = 1** — включён ровно один.
+- **1 XOR 0 = 1** — включён ровно один.
+- **1 XOR 1 = 0** — включены оба, то есть *не* исключающее.
 
-XOR's unsolvability by a single layer was the heart of the 1969 *Perceptrons* critique that helped trigger the first "AI winter." The fix, stacking layers, is the same idea that powers every deep network today.
+Неразрешимость XOR одним слоем лежала в основе критики из книги *«Персептроны»* 1969 года, которая помогла запустить первую «зиму ИИ». Решение — наложение слоёв друг на друга — это та же идея, на которой работают все современные глубокие сети.

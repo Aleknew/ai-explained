@@ -1,18 +1,18 @@
 ---
-term: pre-training
-aliases: [pre-train, pre-trains, pre-trained, pretraining, pretrained]
+term: предобучение
+aliases: [предобучения, предобучению, предобучением, предобучении, претрейн, pre-training]
 firstAppearance: post-training
 ---
 
-**Pre-training** is the first and largest part of training a language model, where it reads an enormous amount of text and learns to predict the next word.
+**Предобучение** — это первая и самая масштабная часть обучения языковой модели, на которой она читает колоссальный объём текста и учится предсказывать следующее слово.
 
-Nothing in pre-training tells the model to be helpful. It is only ever asked what comes next. Getting good at that means learning grammar, facts, arithmetic, and how people behave, because all of those are needed to guess the next word correctly.
+Ничто в предобучении не учит модель быть полезной. Её всегда спрашивают только одно: что идёт дальше. Чтобы хорошо с этим справляться, нужно усвоить грамматику, факты, арифметику и то, как ведут себя люди, потому что всё это необходимо для точного угадывания следующего слова.
 
-What pre-training gives a model:
+Что предобучение даёт модели:
 
-- **Spelling and grammar** — after enough text, "the cat sat on the" is followed by "mat", not "mat's".
-- **Facts about the world** — it has seen that Everest is 8,849 m often enough to predict it.
-- **How people write** — a recipe, a legal contract, and a forum argument each continue differently.
-- **Reasoning it was never taught** — to predict the last word of a murder mystery, it helps to have worked out who did it.
+- **Орфографию и грамматику** — после достаточного объёма текста после «кот сидел на» следует «коврике», а не «ковриком».
+- **Факты о мире** — она встречала, что высота Эвереста равна 8849 м, достаточно часто, чтобы предсказать это.
+- **Стили письма** — кулинарный рецепт, юридический договор и спор на форуме продолжаются по-разному.
+- **Рассуждения, которым её не учили** — чтобы предсказать последнее слово детектива, полезно сначала разобраться, кто преступник.
 
-Pre-training uses almost all of the compute that goes into a model, often more than 99%.
+Предобучение забирает почти все вычислительные ресурсы, затрачиваемые на модель, — нередко более 99%.

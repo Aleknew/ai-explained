@@ -1,18 +1,18 @@
 ---
-term: language model
-aliases: [language models]
+term: языковая модель
+aliases: [языковые модели, языковой модели, языковых моделей, языковую модель, языковым моделям, языковой моделью, языковыми моделями, языковых моделях, language model]
 firstAppearance: neurons
 ---
 
-A **language model** is a model that takes some text as input and predicts what text would come next.
+**Языковая модель** — это модель, которая принимает на вход текст и предсказывает, какой текст должен идти дальше.
 
-Feed it "the cat sat on the ___" and a good language model assigns higher probability to "mat" than to "elephant". To generate longer text, pick one of the likely next tokens, add it to the input, and repeat. That's how ChatGPT writes paragraph-long answers one token at a time.
+Подайте ей «кот сидел на ___», и хорошая языковая модель присвоит слову «коврике» более высокую вероятность, чем слову «слоне». Чтобы сгенерировать более длинный текст, достаточно выбрать один из вероятных следующих токенов, добавить его ко входу и повторить. Именно так ChatGPT пишет длинные ответы по одному токену за раз.
 
-Some examples:
+Несколько примеров:
 
-- **Autocomplete on your phone** — a tiny language model trained to suggest the next word as you type.
-- **A bigram model** — counts how often each pair of words appears in training data, then predicts the next word from the previous one only.
-- **GPT-2** — a transformer-based language model with 1.5 billion parameters; the first model that wrote convincingly long passages.
-- **Frontier chat LLMs (ChatGPT, Claude, Gemini)** — transformer-based language models with hundreds of billions of parameters, trained on large amounts of text (including all the data on the internet), then tuned to behave like helpful assistants.
+- **Автодополнение на телефоне** — крошечная языковая модель, обученная подсказывать следующее слово, пока вы печатаете.
+- **Биграммная модель** — подсчитывает, как часто каждая пара слов встречается в обучающих данных, а затем предсказывает следующее слово только по предыдущему.
+- **GPT-2** — языковая модель на базе трансформера с 1,5 миллиарда параметров; первая модель, научившаяся писать убедительные длинные фрагменты текста.
+- **Передовые чат-LLM (ChatGPT, Claude, Gemini)** — языковые модели на базе трансформера с сотнями миллиардов параметров, обученные на огромных объёмах текста (включая все данные из интернета) и затем настроенные вести себя как полезные ассистенты.
 
-Every chatbot, every code-completion tool, every "AI that writes things" is some flavour of language model — they differ mostly in size and training.
+Каждый чат-бот, каждый инструмент автодополнения кода, любой «ИИ, который пишет тексты» — это та или иная разновидность языковой модели; различаются они в основном размером и обучением.

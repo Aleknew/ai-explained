@@ -144,6 +144,12 @@ function outputColorRGB(v: number): [number, number, number] {
 
 type PatternName = "XOR" | "Circle" | "Spirals";
 
+const PATTERN_LABELS: Record<PatternName, string> = {
+  XOR: "XOR",
+  Circle: "Круг",
+  Spirals: "Спирали",
+};
+
 function generateData(pattern: PatternName, n: number = 200): { x: number; y: number; label: number }[] {
   const data: { x: number; y: number; label: number }[] = [];
 
@@ -566,8 +572,8 @@ export function NetworkTrainer() {
 
   return (
     <WidgetContainer
-      title="Network Trainer"
-      description="Can you find the smallest network that solves each pattern? Click to place green dots, shift-click or right-click for red."
+      title="Тренажёр нейросети"
+      description="Сможете найти самую маленькую сеть для каждого узора? Кликните, чтобы поставить зелёную точку, Shift-клик или правый клик — для красной."
       onReset={handleReset}
     >
       {/* Preset buttons + Clear */}
@@ -582,21 +588,21 @@ export function NetworkTrainer() {
                 : "bg-foreground/5 text-foreground hover:bg-foreground/10"
             }`}
           >
-            {p}
+            {PATTERN_LABELS[p]}
           </button>
         ))}
         <button
           onClick={handleClearDots}
           className="px-2.5 py-1 text-[11px] font-medium rounded bg-foreground/5 text-foreground hover:bg-foreground/10 transition-colors"
         >
-          Clear Dots
+          Очистить точки
         </button>
       </div>
 
       {/* Architecture controls */}
       <div className="flex flex-wrap gap-3 mb-4 items-end">
         <div>
-          <div className="text-[10px] font-medium text-muted mb-1">Layers: {numLayers}</div>
+          <div className="text-[10px] font-medium text-muted mb-1">Слои: {numLayers}</div>
           <input
             type="range"
             min={1}
@@ -608,7 +614,7 @@ export function NetworkTrainer() {
           />
         </div>
         <div>
-          <div className="text-[10px] font-medium text-muted mb-1">Neurons/layer: {neuronsPerLayer}</div>
+          <div className="text-[10px] font-medium text-muted mb-1">Нейронов в слое: {neuronsPerLayer}</div>
           <input
             type="range"
             min={2}
@@ -631,20 +637,20 @@ export function NetworkTrainer() {
                 : "bg-accent text-white hover:bg-accent/80"
             }`}
           >
-            {isTraining ? "Stop" : "Train"}
+            {isTraining ? "Стоп" : "Обучить"}
           </button>
           <button
             onClick={resetNetwork}
             className="px-3 py-1.5 text-xs font-medium rounded-md bg-foreground/5 text-foreground hover:bg-foreground/10 transition-colors"
           >
-            Reset Network
+            Сбросить сеть
           </button>
           {hasAnswer && (
             <button
               onClick={handleShowAnswer}
               className="px-3 py-1.5 text-xs font-medium rounded-md bg-success/10 text-success hover:bg-success/20 transition-colors"
             >
-              Show Optimal
+              Показать оптимум
             </button>
           )}
         </div>
@@ -655,8 +661,8 @@ export function NetworkTrainer() {
         {/* Classification canvas */}
         <div className="flex-1 min-w-0">
           <div className="text-[10px] font-medium text-muted mb-1">
-            Classification Region {epoch > 0 && `(epoch ${epoch})`}
-            {dotCount > 0 && ` · ${dotCount} dots`}
+            Область классификации {epoch > 0 && `(эпоха ${epoch})`}
+            {dotCount > 0 && ` · ${dotCount} т.`}
           </div>
           <div className="relative aspect-square w-full max-w-[400px] rounded-lg overflow-hidden border border-border">
             <canvas
@@ -669,40 +675,40 @@ export function NetworkTrainer() {
             />
           </div>
           <div className="text-[9px] text-muted mt-1">
-            Click = green dot · Shift-click or right-click = red dot
+            Клик = зелёная точка · Shift-клик или правый клик = красная точка
           </div>
         </div>
 
         {/* Right column: network diagram, loss curve, architecture */}
         <div className="md:w-56 flex-shrink-0">
           {/* Network diagram */}
-          <div className="text-[10px] font-medium text-muted mb-1">Network</div>
+          <div className="text-[10px] font-medium text-muted mb-1">Сеть</div>
           <div className="border border-border rounded-lg bg-surface p-2 mb-3">
             <NetworkDiagram layers={numLayers} neurons={neuronsPerLayer} />
           </div>
 
           {/* Loss curve */}
-          <div className="text-[10px] font-medium text-muted mb-1">Training Loss</div>
+          <div className="text-[10px] font-medium text-muted mb-1">Потери при обучении</div>
           <svg viewBox="0 0 200 55" className="w-full border border-border rounded-lg bg-surface">
             {lossCurvePath && (
               <path d={lossCurvePath} fill="none" stroke="#10b981" strokeWidth={1.5} />
             )}
             {lossHistory.length === 0 && (
               <text x={100} y={30} textAnchor="middle" className="fill-muted text-[8px]">
-                Press Train to start
+                Нажмите «Обучить» для старта
               </text>
             )}
           </svg>
           {lossHistory.length > 0 && (
             <div className="text-[10px] font-mono text-muted mt-1">
-              Loss: {lossHistory[lossHistory.length - 1].toFixed(4)}
+              Потери: {lossHistory[lossHistory.length - 1].toFixed(4)}
             </div>
           )}
 
           {/* Architecture summary */}
           <div className="mt-3 text-[10px] text-muted">
             <div>
-              {numLayers} hidden layer{numLayers > 1 ? "s" : ""} &times; {neuronsPerLayer} neurons
+              {numLayers} {numLayers === 1 ? "скрытый слой" : numLayers < 5 ? "скрытых слоя" : "скрытых слоёв"} &times; {neuronsPerLayer} нейр.
               {" · "}
               {(() => {
                 let p = 0;
@@ -712,7 +718,7 @@ export function NetworkTrainer() {
                 }
                 return p;
               })()}{" "}
-              params
+              парам.
             </div>
           </div>
         </div>

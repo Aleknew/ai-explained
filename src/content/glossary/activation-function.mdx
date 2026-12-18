@@ -1,19 +1,19 @@
 ---
-term: activation function
-aliases: [activation functions]
+term: функция активации
+aliases: [функции активации, функцию активации, функцией активации, функциях активации, функций активации, функциям активации, функциями активации]
 firstAppearance: neurons
 ---
 
-An **activation function** is the function applied at the end of a neuron to turn its weighted sum into a final output.
+**Функция активации** — это функция, применяемая на выходе нейрона для преобразования его взвешенной суммы в итоговый результат.
 
-Without one, stacking neurons in layers would collapse mathematically into a single linear model — you'd get nothing extra from depth. The activation function is what makes deep networks more powerful than shallow ones.
+Без неё объединение нейронов в слои математически свелось бы к одной линейной модели — глубина сети не давала бы никакого преимущества. Именно функция активации делает глубокие сети мощнее однослойных.
 
-Some common activation functions:
+Некоторые распространённые функции активации:
 
-- **sigmoid** — smoothly squashes any number into the range 0 to 1. Big positive inputs become close to 1, big negative inputs become close to 0, with a smooth slope in between. The classic activation, used in the neurons chapter's examples.
-- **ReLU** — `max(0, x)`. Passes positive numbers through unchanged; turns negatives into 0. Simpler than sigmoid and very widely used.
-- **Swish** (also called **SiLU**) — `x · sigmoid(x)`. Like ReLU for positive values, but with a small dip below zero on the negative side. Neurons that want to switch "off" settle at the bottom of the dip rather than drifting into ReLU's flat dead zone — which is why most frontier models prefer Swish.
-- **tanh** — like sigmoid but ranges from −1 to 1 instead of 0 to 1.
-- **softmax** — applied at the very end of a classifier to turn raw scores into probabilities that sum to 1.
+- **сигмоида** — плавно сжимает любое число в диапазон от 0 до 1. Большие положительные входы становятся близки к 1, большие отрицательные — к 0, а между ними проходит плавный склон. Классическая функция активации, использованная в примерах главы о нейронах.
+- **ReLU** — `max(0, x)`. Пропускает положительные числа без изменений, а отрицательные превращает в 0. Проще сигмоиды и очень широко применяется.
+- **Swish** (также называемая **SiLU**) — `x · sigmoid(x)`. Ведёт себя как ReLU для положительных значений, но имеет небольшой провал ниже нуля в отрицательной области. Нейроны, которым нужно «выключиться», оседают на дне этого провала, вместо того чтобы попадать в плоскую «мёртвую зону» ReLU — поэтому большинство передовых моделей предпочитают Swish.
+- **tanh** — похожа на сигмоиду, но выдаёт значения в диапазоне от −1 до 1 вместо 0 до 1.
+- **softmax** — применяется в самом конце классификатора, чтобы превратить сырые оценки в вероятности, сумма которых равна 1.
 
-All activation functions share one critical property: they're smooth enough that training can use small parameter nudges to improve the model.
+Все функции активации объединяет одно важнейшее свойство: они достаточно гладкие, чтобы при обучении модель можно было улучшать небольшими подстройками параметров.

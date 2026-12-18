@@ -22,7 +22,7 @@ export function ValueChip({
 }) {
   const w = text.length * 8 + 10;
   return (
-    <g className="cursor-pointer select-none" role="button" aria-label={`Adjust ${label}`} onClick={onSelect}>
+    <g className="cursor-pointer select-none" role="button" aria-label={`Настроить: ${label}`} onClick={onSelect}>
       {/* Taller invisible tap area than the 20-unit chip. */}
       <rect x={x - w / 2 - 4} y={y - 18} width={w + 8} height={36} fill="transparent" />
       <rect

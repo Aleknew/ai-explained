@@ -66,9 +66,9 @@ function describeArc(cx: number, cy: number, r: number, a1: number, a2: number):
 type DotType = "similarity" | "projection" | "full";
 
 const TABS: { id: DotType; label: string }[] = [
-  { id: "similarity", label: "Similarity" },
-  { id: "projection", label: "Projection" },
-  { id: "full", label: "Full Dot Product" },
+  { id: "similarity", label: "Сходство" },
+  { id: "projection", label: "Проекция" },
+  { id: "full", label: "Полное скалярное произв." },
 ];
 
 const INITIAL_VECTORS: Record<DotType, { a: [number, number]; b: [number, number] }> = {
@@ -216,20 +216,20 @@ function TypeExplorer({ type }: { type: DotType }) {
 
       <div className="space-y-3 min-w-[170px]">
         <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1">
-          <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Vectors</div>
+          <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Векторы</div>
           <div className="font-mono text-xs">
             <span className="text-blue-500">a</span> = ({aDisp[0].toFixed(2)}, {aDisp[1].toFixed(2)})
-            {type === "similarity" && <span className="text-muted ml-1">unit</span>}
+            {type === "similarity" && <span className="text-muted ml-1">ед.</span>}
           </div>
           <div className="font-mono text-xs">
             <span className="text-amber-500">b</span> = ({bDisp[0].toFixed(2)}, {bDisp[1].toFixed(2)})
-            {(type === "similarity" || type === "projection") && <span className="text-muted ml-1">unit</span>}
+            {(type === "similarity" || type === "projection") && <span className="text-muted ml-1">ед.</span>}
           </div>
         </div>
 
         <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1">
           <div className="text-[10px] font-bold uppercase tracking-widest text-muted">
-            {type === "similarity" ? "Similarity" : type === "projection" ? "Projection" : "Dot Product"}
+            {type === "similarity" ? "Сходство" : type === "projection" ? "Проекция" : "Скалярное произв."}
           </div>
 
           <div className="font-mono text-xs">
@@ -237,7 +237,7 @@ function TypeExplorer({ type }: { type: DotType }) {
             {" + "}
             <span className="text-blue-500">{aDisp[1].toFixed(2)}</span>×<span className="text-amber-500">{bDisp[1].toFixed(2)}</span>
           </div>
-          <div className="font-mono text-xs">angle = {thetaDeg.toFixed(1)}°</div>
+          <div className="font-mono text-xs">угол = {thetaDeg.toFixed(1)}°</div>
           <div className="mt-1 border-t border-foreground/10 pt-1 font-mono text-sm font-bold" style={{ color: dotColor }}>
             {dotProduct.toFixed(3)}
           </div>
@@ -246,24 +246,24 @@ function TypeExplorer({ type }: { type: DotType }) {
         <div className="text-xs text-muted">
           {type === "similarity" && (
             dotProduct > 0.01
-              ? "Same direction — high similarity"
+              ? "Одинаковое направление — высокое сходство"
               : dotProduct < -0.01
-                ? "Opposite directions — negative similarity"
-                : "Perpendicular — zero similarity"
+                ? "Противоположные направления — отрицательное сходство"
+                : "Перпендикулярны — нулевое сходство"
           )}
           {type === "projection" && (
             dotProduct > 0.01
-              ? "a has a component in b's direction"
+              ? "у a есть составляющая в направлении b"
               : dotProduct < -0.01
-                ? "a points away from b's direction"
-                : "a is perpendicular to b — zero projection"
+                ? "a направлен в сторону от b"
+                : "a перпендикулярен b — нулевая проекция"
           )}
           {type === "full" && (
             dotProduct > 0.01
-              ? "Positive: vectors point the same way"
+              ? "Положительное: векторы смотрят в одну сторону"
               : dotProduct < -0.01
-                ? "Negative: vectors point opposite ways"
-                : "Zero: vectors are perpendicular"
+                ? "Отрицательное: векторы смотрят в разные стороны"
+                : "Ноль: векторы перпендикулярны"
           )}
         </div>
       </div>
@@ -280,8 +280,8 @@ export function DotProductTypes() {
 
   return (
     <WidgetContainer
-      title="Three Types of Dot Product"
-      description="The same operation, three levels of constraint"
+      title="Три вида скалярного произведения"
+      description="Одна операция, три уровня ограничений"
       onReset={handleReset}
     >
       <WidgetTabs
@@ -292,13 +292,13 @@ export function DotProductTypes() {
 
       <div className="mt-1 mb-3 text-sm text-muted">
         {activeTab === "similarity" && (
-          <>Both vectors have length 1. The dot product is pure direction comparison: a similarity score from −1 (opposite) to 1 (identical). How much do these point in the same direction?</>
+          <>Оба вектора имеют длину 1. Скалярное произведение здесь — чистое сравнение направлений: оценка сходства от −1 (противоположны) до 1 (идентичны). Насколько они смотрят в одну сторону?</>
         )}
         {activeTab === "projection" && (
-          <>Vector <span className="text-amber-500 font-semibold">b</span> is a unit direction; <span className="text-blue-500 font-semibold">a</span> is free. The dot product tells you how far a extends in b&apos;s direction.</>
+          <>Вектор <span className="text-amber-500 font-semibold">b</span> — единичное направление; <span className="text-blue-500 font-semibold">a</span> свободен. Скалярное произведение показывает, насколько далеко a простирается в направлении b.</>
         )}
         {activeTab === "full" && (
-          <>Both vectors are free. The dot product combines direction similarity with both lengths.</>
+          <>Оба вектора свободны. Скалярное произведение объединяет сходство направлений и обе длины.</>
         )}
       </div>
 

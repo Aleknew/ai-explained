@@ -16,36 +16,36 @@ const N_POSITIONS = 50;
 const SHAPES: Shape[] = [
   {
     id: "linear",
-    title: "Steady decline",
+    title: "Равномерное убывание",
     alibiCan: true,
     score: (d) => Math.max(0.05, 1 - d * 0.02),
     task:
-      "Each step further away costs the same amount of attention. ALiBi can do exactly this — pick a slope and that's the falloff for every word in the head. Steady, but rigid.",
+      "Каждый следующий шаг стоит одинакового количества внимания. ALiBi умеет именно это — выберите наклон, и он задаст спад для каждого слова в голове. Стабильно, но жёстко.",
   },
   {
     id: "sharp",
-    title: "Sharp local focus",
+    title: "Резкий локальный фокус",
     alibiCan: false,
     score: (d) => 0.05 + 0.95 * Math.exp(-d * 0.7),
     task:
-      "Almost all attention within 4–5 words, almost nothing beyond. Useful for a word like \"the\" that just needs the next noun, or for a verb finding its nearby subject. The right answer is almost always within a handful of words, so looking far away just adds noise.",
+      "Почти всё внимание в пределах 4–5 слов, а дальше — почти ноль. Полезно для предлога, которому нужно следующее существительное, или для глагола, ищущего ближайшее подлежащее. Нужный ответ почти всегда рядом, а дальний контекст лишь добавляет шум.",
   },
   {
     id: "wide",
-    title: "Wide and flat",
+    title: "Широкий и плоский",
     alibiCan: false,
     score: (d) => 0.55 + 0.45 * Math.exp(-d * 0.04),
     task:
-      "Roughly equal attention out to 40+ words. Useful for figuring out a paragraph's topic, or whether the writing is happy or sad. Every word contributes a little, and a word 30 positions back matters about as much as one 5 positions back.",
+      "Примерно равное внимание на 40+ слов назад. Полезно для понимания темы абзаца или общей тональности текста. Каждое слово вносит небольшой вклад, и слово за 30 позиций почти так же важно, как слово за 5 позиций.",
   },
   {
     id: "twostage",
-    title: "Close focus + long tail",
+    title: "Ближний фокус + длинный хвост",
     alibiCan: false,
     score: (d) =>
       0.6 * Math.exp(-d * 0.5) + 0.4 * Math.max(0.1, 1 - d * 0.015),
     task:
-      "Strong attention nearby, then a steady low level reaching far back. Useful for pronouns like \"he\" or \"she\" that usually refer to a nearby name but sometimes need to reach back to the start of a story. Or for code, where a variable is usually defined a few lines up but might come from an import at the top of the file.",
+      "Сильное внимание вблизи, а затем ровный невысокий уровень далеко назад. Полезно для местоимений вроде «он» или «она», которые обычно ссылаются на ближайшее имя, но иногда тянутся к началу истории. Или для кода, где переменная чаще объявлена несколькими строками выше, но может прийти из импорта в начале файла.",
   },
 ];
 
@@ -123,7 +123,7 @@ function ShapeChart({
         opacity={0.5}
         fill="currentColor"
       >
-        distance from word →
+        расстояние от слова →
       </text>
       {/* Rotated, so the glyphs extend left of x: keep x far enough in that
           the label isn't clipped by the SVG's left edge. */}
@@ -136,7 +136,7 @@ function ShapeChart({
         transform={`rotate(-90, 11, ${pad.top + plotH / 2})`}
         textAnchor="middle"
       >
-        attention
+        внимание
       </text>
     </svg>
   );
@@ -145,8 +145,8 @@ function ShapeChart({
 export function DistancePenaltyShapes() {
   return (
     <WidgetContainer
-      title="Shapes of Distance Falloff"
-      description='ALiBi can only produce the first shape — a straight-line decline. Each of the others suits a different kind of "what should I look at?" question.'
+      title="Формы затухания по расстоянию"
+      description='ALiBi способен создать только первую форму — линейный спад. Каждая из остальных подходит для своего типа вопроса «на что мне смотреть?».'
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {SHAPES.map((s) => (
@@ -169,7 +169,7 @@ export function DistancePenaltyShapes() {
                     : "bg-purple-500 text-white"
                 }`}
               >
-                {s.alibiCan ? "ALiBi can do this" : "Needs RoPE"}
+                {s.alibiCan ? "ALiBi может так" : "Нужен RoPE"}
               </span>
             </div>
             <ShapeChart score={s.score} alibiCan={s.alibiCan} />

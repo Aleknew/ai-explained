@@ -1,23 +1,23 @@
 ---
-term: tensor
-aliases: [tensors]
+term: тензор
+aliases: [тензоры, тензора, тензоров, тензору, тензорам, тензором, тензорами, тензоре, тензорах, tensor]
 firstAppearance: computation
 ---
 
-A **tensor** is a generalisation of vectors and matrices to arbitrarily shaped blocks of numbers.
+**Тензор** — это обобщение векторов и матриц на блоки чисел произвольной формы.
 
-An N-dimensional vector has N numbers in it — its **shape** is `(N,)`. An N × M matrix has N × M numbers laid out in a grid of rows and columns — shape `(N, M)`. A tensor generalises both: its shape can have any number of values — `(N, M, K)`, `(N, M, K, J)`, and so on — describing how big the tensor is along each axis.
+У N-мерного вектора внутри N чисел — его **форма** (shape) равна `(N,)`. У матрицы N × M числа расположены в сетке из строк и столбцов — форма `(N, M)`. Тензор обобщает оба случая: его форма может иметь сколько угодно измерений — `(N, M, K)`, `(N, M, K, J)` и так далее — описывая размер тензора вдоль каждой оси.
 
-The **shape** notation comes from numpy and PyTorch: a vector might have shape `(768,)`, a transformer's weight matrix might have shape `(768, 768)`, and a batch of images might have shape `(32, 3, 224, 224)`.
+Нотация **формы** пришла из NumPy и PyTorch: у вектора может быть форма `(768,)`, у матрицы весов трансформера — `(768, 768)`, а у пакета изображений — `(32, 3, 224, 224)`.
 
-In popular usage, "tensor" often just means "a matrix stored in GPU memory" — because most tensors inside a neural network actually are matrices, and what distinguishes them from regular matrices in your code is that they live on the GPU.
+На практике «тензором» часто называют просто «матрицу, хранящуюся в памяти GPU» — потому что большинство тензоров внутри нейросети на самом деле являются матрицами, и в коде их отличает от обычных матриц именно то, что они живут на видеокарте.
 
-Some examples:
+Несколько примеров:
 
-- **`5`** — shape `()`. A single number; the smallest possible tensor.
-- **`[1, 2, 3]`** — shape `(3,)`. A 3-dimensional vector.
-- **A black-and-white photo** — shape `(height, width)`. A matrix.
-- **A colour photo** — shape `(height, width, 3)`. The extra axis holds the three colour channels.
-- **A batch of 32 colour photos** — shape `(32, height, width, 3)`. 32 photos arranged so the model can process them all at once.
+- **`5`** — форма `()`. Одно число; самый маленький возможный тензор.
+- **`[1, 2, 3]`** — форма `(3,)`. Трёхмерный вектор.
+- **Чёрно-белое фото** — форма `(высота, ширина)`. Матрица.
+- **Цветное фото** — форма `(высота, ширина, 3)`. Дополнительная ось хранит три цветовых канала.
+- **Пакет из 32 цветных фото** — форма `(32, высота, ширина, 3)`. 32 фотографии, уложенные так, чтобы модель могла обработать их все разом.
 
-"Tensor" sounds fancy but in practice it just means "a block of numbers with a given shape, stored on the GPU".
+Слово «тензор» звучит солидно, но на деле обычно означает просто «блок чисел заданной формы, хранящийся на GPU».

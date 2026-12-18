@@ -15,62 +15,62 @@ interface Example {
 const SMOOTH_EXAMPLES: Example[] = [
   {
     id: "runner",
-    label: "Runner",
+    label: "Бегун",
     smooth: true,
-    tweak: "A runner tries a slightly longer stride",
-    result: "Their time changes by a fraction of a second",
-    why: "A small change to technique gives a small change in performance — so the runner knows whether the tweak helped.",
+    tweak: "Бегун пробует делать шаг чуть длиннее",
+    result: "Его время меняется на долю секунды",
+    why: "Небольшое изменение техники даёт небольшое изменение результата — и бегун сразу понимает, помогла ли правка.",
   },
   {
     id: "writer",
-    label: "Writer",
+    label: "Писатель",
     smooth: true,
-    tweak: "A writer adds a bit more detail to a scene",
-    result: "Readers rate the story a little higher or a little lower",
-    why: "A small change to the writing gives a small change in how much people enjoy it — so the writer can tell what's working.",
+    tweak: "Писатель добавляет чуть больше деталей в сцену",
+    result: "Читатели оценивают рассказ чуть выше или чуть ниже",
+    why: "Небольшое изменение текста даёт небольшое изменение в том, насколько он нравится читателям — и автор понимает, что работает.",
   },
   {
     id: "evolution",
-    label: "Evolution",
+    label: "Эволюция",
     smooth: true,
-    tweak: "A mutation makes an animal's legs slightly longer",
-    result: "It runs a little faster or a little slower",
-    why: "Small genetic changes produce small changes in survival ability — so natural selection gets useful feedback.",
+    tweak: "Мутация делает ноги животного чуть длиннее",
+    result: "Оно бегает чуть быстрее или чуть медленнее",
+    why: "Малые генетические изменения дают малые изменения выживаемости — так естественный отбор получает полезную обратную связь.",
   },
   {
     id: "chef",
-    label: "Chef",
+    label: "Повар",
     smooth: true,
-    tweak: "A chef adds a pinch more salt to a recipe",
-    result: "Diners find the dish a little tastier or a little too salty",
-    why: "A tiny change to the recipe gives a tiny change in the taste — so the chef can gradually dial in the perfect amount.",
+    tweak: "Повар добавляет щепотку соли в рецепт",
+    result: "Гости находят блюдо чуть вкуснее или чуть пересоленным",
+    why: "Крошечное изменение рецепта даёт крошечное изменение вкуса — так повар может постепенно подобрать идеальную меру.",
   },
 ];
 
 const NON_SMOOTH_EXAMPLES: Example[] = [
   {
     id: "lock",
-    label: "Combination lock",
+    label: "Кодовый замок",
     smooth: false,
-    tweak: "You try a code that's one digit off from the right answer",
-    result: "The lock stays locked — exactly as stuck as a code that's completely wrong",
-    why: "Being close gives you zero feedback. The only way to find the code is to try every combination or get lucky.",
+    tweak: "Вы пробуете код, который отличается от верного всего на одну цифру",
+    result: "Замок остаётся закрыт — точно так же, как при полностью неверном коде",
+    why: "То, что вы близко, не даёт никакой обратной связи. Единственный способ найти код — перебрать все комбинации или угадать.",
   },
   {
     id: "game",
-    label: "Buying a game",
+    label: "Покупка игры",
     smooth: false,
-    tweak: "You're interested in a video game but not sure you'll like it",
-    result: "You can't half-buy it and gradually find out — you either spend the money or you don't",
-    why: "There's no way to make a small change and get a small amount of feedback. It's all or nothing.",
+    tweak: "Вам интересна игра, но вы не уверены, понравится ли она",
+    result: "Нельзя купить её наполовину и постепенно разобраться — вы либо тратите деньги, либо нет",
+    why: "Нет способа сделать маленькое изменение и получить небольшой отклик. Либо всё, либо ничего.",
   },
   {
     id: "nofeedback",
-    label: "Game with no feedback",
+    label: "Игра без подсказок",
     smooth: false,
-    tweak: "You change your strategy slightly in a game that only tells you \"you won\" or \"you lost\"",
-    result: "You get the same win or loss — no idea if your new strategy was almost right or completely wrong",
-    why: "Without knowing how close you were, you can't tell which changes helped. You're stuck guessing blindly instead of improving step by step.",
+    tweak: "Вы слегка меняете стратегию в игре, которая говорит только «вы выиграли» или «вы проиграли»",
+    result: "Вы получаете тот же выигрыш или проигрыш — без понятия, была ли новая стратегия почти верной или совсем провальной",
+    why: "Не зная, насколько вы близки, нельзя понять, какие правки помогли. Приходится гадать вслепую вместо того, чтобы улучшаться шаг за шагом.",
   },
 ];
 
@@ -88,14 +88,14 @@ export function SmoothRealWorld() {
 
   return (
     <WidgetContainer
-      title="Smooth vs. Non-Smooth in Real Life"
-      description="Optimization only works when small changes give useful feedback"
+      title="Гладкое против негладкого в реальной жизни"
+      description="Оптимизация работает только тогда, когда малые изменения дают полезную обратную связь"
       onReset={reset}
     >
       {/* Two rows of buttons */}
       <div className="mb-4 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-24 shrink-0 text-xs font-bold uppercase tracking-wide" style={{ color: GOOD_COLOR }}>Smooth</span>
+          <span className="w-24 shrink-0 text-xs font-bold uppercase tracking-wide" style={{ color: GOOD_COLOR }}>Гладкое</span>
           {SMOOTH_EXAMPLES.map((e) => (
             <button
               key={e.id}
@@ -112,7 +112,7 @@ export function SmoothRealWorld() {
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="w-24 shrink-0 text-xs font-bold uppercase tracking-wide" style={{ color: ERROR_COLOR }}>Non-smooth</span>
+          <span className="w-24 shrink-0 text-xs font-bold uppercase tracking-wide" style={{ color: ERROR_COLOR }}>Негладкое</span>
           {NON_SMOOTH_EXAMPLES.map((e) => (
             <button
               key={e.id}
@@ -135,14 +135,14 @@ export function SmoothRealWorld() {
         <div className="flex gap-2">
           <span className="mt-0.5 shrink-0 font-bold" style={{ color }}>→</span>
           <div>
-            <span className="font-semibold text-foreground">Small tweak: </span>
+            <span className="font-semibold text-foreground">Небольшая правка: </span>
             <span className="text-muted">{selected.tweak}</span>
           </div>
         </div>
         <div className="flex gap-2">
           <span className="mt-0.5 shrink-0 font-bold" style={{ color }}>→</span>
           <div>
-            <span className="font-semibold text-foreground">Result: </span>
+            <span className="font-semibold text-foreground">Результат: </span>
             <span className="text-muted">{selected.result}</span>
           </div>
         </div>

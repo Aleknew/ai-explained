@@ -1,18 +1,18 @@
 ---
-term: prefix
-aliases: [prefixes, sentence prefix, sentence prefixes]
+term: префикс
+aliases: [префиксы, префикса, префиксов, префиксу, префиксам, префиксом, префиксами, префиксе, префиксах, prefix]
 firstAppearance: embeddings
 ---
 
-A **prefix** is the start of a piece of text, up to the point where the next word is missing.
+**Префикс** — это начало фрагмента текста вплоть до места, где не хватает следующего слова.
 
-A language model is given a prefix and has to predict the word that comes next. The blank at the end marks the missing word.
+Языковой модели передают префикс, и она должна предсказать слово, которое идёт следом. Пропуск в конце отмечает недостающее слово.
 
-Some examples:
+Несколько примеров:
 
-- **"I like to pet my ___"** — a prefix that is usually followed by "dog" or "cat".
-- **"I was bitten by a ___"** — followed by "dog" far more often than "wolf", because people meet far more dogs than wolves.
-- **"The capital of France is ___"** — a prefix where predicting the next word means knowing a fact.
-- **A whole conversation so far** — when a chatbot writes a reply, everything said up to that point is the prefix, and it adds one word at a time.
+- **«Я люблю гладить своего ___»** — префикс, за которым обычно следует «пса» или «кота».
+- **«Меня укусил ___»** — продолжается словом «пёс» гораздо чаще, чем «волк», потому что люди встречаются с собаками намного чаще, чем с волками.
+- **«Столица Франции — ___»** — префикс, где предсказание следующего слова требует знания факта.
+- **Весь разговор до текущего момента** — когда чат-бот пишет ответ, всё сказанное до этой точки является префиксом, и он добавляет по одному слову за раз.
 
-The prefix a model is working from is also called its context.
+Префикс, с которым работает модель, также называют её контекстом.

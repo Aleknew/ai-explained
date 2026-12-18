@@ -12,39 +12,39 @@ interface WordEntry {
 
 const WORDS: WordEntry[] = [
   // Animals
-  { word: "ant",       size: -0.7,  alive: 9.5, dangerous: 0.5 },
-  { word: "mouse",     size: 0.9,   alive: 9.5, dangerous: 0.3 },
-  { word: "cat",       size: 1.65,  alive: 9.5, dangerous: 1.5 },
-  { word: "dog",       size: 1.78,  alive: 9.5, dangerous: 2.5 },
-  { word: "horse",     size: 2.38,  alive: 9.5, dangerous: 2 },
-  { word: "bear",      size: 2.3,   alive: 9.5, dangerous: 8 },
-  { word: "elephant",  size: 2.78,  alive: 9.5, dangerous: 4 },
+  { word: "муравей",   size: -0.7,  alive: 9.5, dangerous: 0.5 },
+  { word: "мышь",      size: 0.9,   alive: 9.5, dangerous: 0.3 },
+  { word: "кошка",     size: 1.65,  alive: 9.5, dangerous: 1.5 },
+  { word: "собака",    size: 1.78,  alive: 9.5, dangerous: 2.5 },
+  { word: "лошадь",    size: 2.38,  alive: 9.5, dangerous: 2 },
+  { word: "медведь",   size: 2.3,   alive: 9.5, dangerous: 8 },
+  { word: "слон",      size: 2.78,  alive: 9.5, dangerous: 4 },
 
   // Food
-  { word: "bread",     size: 1.48,  alive: 0.3, dangerous: 0 },
-  { word: "apple",     size: 0.9,   alive: 0.5, dangerous: 0 },
-  { word: "cake",      size: 1.4,   alive: 0.3, dangerous: 0 },
+  { word: "хлеб",      size: 1.48,  alive: 0.3, dangerous: 0 },
+  { word: "яблоко",    size: 0.9,   alive: 0.5, dangerous: 0 },
+  { word: "торт",      size: 1.4,   alive: 0.3, dangerous: 0 },
 
   // Vehicles
-  { word: "bicycle",   size: 2.23, alive: 0.3, dangerous: 1 },
-  { word: "car",       size: 2.65, alive: 0.3, dangerous: 4 },
-  { word: "truck",     size: 2.85, alive: 0.3, dangerous: 5 },
-  { word: "airplane",  size: 3.54, alive: 0.3, dangerous: 6 },
+  { word: "велосипед", size: 2.23, alive: 0.3, dangerous: 1 },
+  { word: "машина",    size: 2.65, alive: 0.3, dangerous: 4 },
+  { word: "грузовик",  size: 2.85, alive: 0.3, dangerous: 5 },
+  { word: "самолёт",   size: 3.54, alive: 0.3, dangerous: 6 },
 
   // Instruments
-  { word: "flute",     size: 1.81, alive: 0.3, dangerous: 0 },
-  { word: "guitar",    size: 2.0,  alive: 0.3, dangerous: 0 },
-  { word: "piano",     size: 2.18, alive: 0.3, dangerous: 0 },
+  { word: "флейта",    size: 1.81, alive: 0.3, dangerous: 0 },
+  { word: "гитара",    size: 2.0,  alive: 0.3, dangerous: 0 },
+  { word: "пианино",   size: 2.18, alive: 0.3, dangerous: 0 },
 
   // Objects
-  { word: "book",      size: 1.4,  alive: 0.3, dangerous: 0 },
-  { word: "knife",     size: 1.4,  alive: 0.3, dangerous: 7 },
+  { word: "книга",     size: 1.4,  alive: 0.3, dangerous: 0 },
+  { word: "нож",       size: 1.4,  alive: 0.3, dangerous: 7 },
 ];
 
 const AXES = [
-  { id: "size" as const, label: "Size", left: "Tiny", right: "Huge", min: -1, max: 3.8 },
-  { id: "alive" as const, label: "Alive", left: "Not alive", right: "Alive", min: -0.5, max: 10.5 },
-  { id: "dangerous" as const, label: "Dangerous", left: "Safe", right: "Dangerous", min: -0.5, max: 10.5 },
+  { id: "size" as const, label: "Размер", left: "Крошечный", right: "Огромный", min: -1, max: 3.8 },
+  { id: "alive" as const, label: "Живое", left: "Неживое", right: "Живое", min: -0.5, max: 10.5 },
+  { id: "dangerous" as const, label: "Опасность", left: "Безопасное", right: "Опасное", min: -0.5, max: 10.5 },
 ];
 
 function labelWidth(word: string): number {
@@ -145,8 +145,8 @@ export function WordNumberLine() {
 
   return (
     <WidgetContainer
-      title="Words on a Number Line"
-      description="Each word gets a single number. Toggle axes to see how one dimension captures one property but conflates everything else."
+      title="Слова на числовой прямой"
+      description="Каждому слову соответствует одно число. Переключайте оси, чтобы увидеть, как одно измерение отражает одно свойство, но смешивает всё остальное."
       onReset={resetState}
     >
       <div className="mb-4 flex flex-wrap gap-2">
@@ -236,11 +236,11 @@ export function WordNumberLine() {
 
       <div className="mt-2 rounded-lg bg-surface p-3 text-xs text-muted">
         {axisIdx === 0 ? (
-          <>Notice how elephant ends up next to truck and car — they&apos;re all big, but have nothing else in common. One number can&apos;t separate &quot;big animal&quot; from &quot;big machine&quot;.</>
+          <>Обратите внимание: слон оказывается рядом с грузовиком и машиной — все они большие, но больше у них нет ничего общего. Одно число не может отделить «большое животное» от «большой машины».</>
         ) : axisIdx === 1 ? (
-          <>Now animals separate from objects. But elephant and mouse are neighbors — even though they&apos;re completely different sizes.</>
+          <>Теперь животные отделились от предметов. Но слон и мышь стали соседями — хотя они совершенно разного размера.</>
         ) : (
-          <>Dangerous things cluster together: bear, knife, airplane. But a dangerous animal and a dangerous weapon are very different things.</>
+          <>Опасные объекты собираются вместе: медведь, нож, самолёт. Но опасное животное и опасное оружие — совершенно разные вещи.</>
         )}
       </div>
     </WidgetContainer>

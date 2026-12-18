@@ -1,85 +1,85 @@
-The transformer is the architecture behind every major AI you have heard of, ChatGPT, Claude, Gemini and Llama included. It is the wiring that connects embeddings, attention and positional encoding into something that can read a passage of text and say what comes next. This chapter puts the pieces together and follows a sentence through the whole machine.
+Трансформер — это архитектура, лежащая в основе каждого крупного ИИ, о котором вы слышали, включая ChatGPT, Claude, Gemini и Llama. Это связующая схема, которая объединяет эмбеддинги, механизм внимания и позиционное кодирование в систему, способную прочитать фрагмент текста и сказать, что пойдёт дальше. В этой главе мы соберём все детали воедино и проследим путь предложения через всю машину.
 
-## A Transformer At a Glance
+## Трансформер в первом приближении
 
-The core idea behind the transformer is simple. We pass a passage of text through a sequence of layers. Each layer creates a better representation of each token by combining what is already known about the token with information from other tokens. The transformer uses attention to identify which other tokens have relevant information.
+Основная идея трансформера проста. Мы пропускаем фрагмент текста через последовательность слоёв. Каждый слой создаёт улучшенное представление каждого токена, объединяя то, что уже известно об этом токене, с информацией от других токенов. Чтобы определить, у каких именно токенов есть нужная информация, трансформер использует механизм внимания.
 
-The original paper that introduced transformers was called *"Attention Is All You Need"*, and indeed attention is where a lot of the work is happening, identifying which other tokens have information relevant to the current token.
+Оригинальная статья, представившая трансформеры, называлась *«Attention Is All You Need»* («Внимание — всё, что вам нужно»), и действительно: именно в механизме внимания происходит большая часть работы по поиску токенов, релевантных текущему токену.
 
-The picture below shows a very simple transformer doing its work on a tiny sentence. The final layer's embedding of the last token tells us enough to predict the next word.
+На схеме ниже показан очень простой трансформер, обрабатывающий короткое предложение. Эмбеддинг последнего токена на финальном слое даёт нам достаточно информации, чтобы предсказать следующее слово.
 
 <TransformerOverviewWidget>
-Tap any word-cell to see which earlier words fed into it. Tap a layer's name on the left to see what that layer is doing.
+Нажмите на любую ячейку со словом, чтобы увидеть, какие более ранние слова передали в неё информацию. Нажмите на название слоя слева, чтобы увидеть, что делает этот слой.
 </TransformerOverviewWidget>
 
-The representation of each token gets more sophisticated at each layer, by bringing in information from the tokens it paid attention to.
+Представление каждого токена становится всё более содержательным на каждом следующем слое за счёт подтягивания информации от токенов, на которые он обратил внимание.
 
-This looks a lot like a regular neural network: boxes in layers, connected by links whose weights control how strongly the signal flows. The big difference: in a normal neural network the wiring is fixed, learned once during training. Here, attention tells us which information should flow where. And, as you'll see later, each node actually has its own little neural network combining the information flowing in with what it already knows.
+Это очень похоже на обычную нейронную сеть: блоки, выстроенные в слои, соединённые связями, веса которых определяют силу сигнала. Большая разница в том, что в обычной нейросети «проводка» фиксирована — она выучивается один раз при обучении. Здесь же внимание решает, какая информация и куда должна течь. И, как вы увидите дальше, у каждого узла на самом деле есть собственная небольшая нейросеть, объединяющая поступающую информацию с тем, что он уже знает.
 
-## A Transformer In More Detail
+## Трансформер в деталях
 
-The playground below shows a more detailed example with a longer sentence and more layers. Go through the layers one at a time and see how the representation of each token becomes more sophisticated as we bring in information from other tokens.
+В интерактивном примере ниже показан более подробный случай с более длинным предложением и большим числом слоёв. Пройдите по слоям один за другим и посмотрите, как представление каждого токена усложняется по мере того, как мы добавляем информацию от других токенов.
 
 <TransformerInActionWidget>
-Tap **Next layer** to step through, or jump to any layer in the strip above the passage. **Previous-token** gives every word a copy of its predecessor. **Place in the scene** ties words to scene-locations. **Resolve pronouns** wires *her* to the astronaut. **Previous-token** (again) lets *blue* re-pull *her* with all the new context. **Find what verb acts on this** binds objects to their verbs. Tap **Predict** to see the top guesses for the next word.
+Нажимайте **Next layer**, чтобы идти шаг за шагом, или переключитесь на любой слой в полоске над текстом. **Previous-token** передаёт каждому слову копию его предшественника. **Place in the scene** привязывает слова к месту действия. **Resolve pronouns** связывает *her* (её) с астронавтом. **Previous-token** (снова) позволяет *blue* (голубой) заново подтянуть *her* уже со всем новым контекстом. **Find what verb acts on this** связывает объекты с их глаголами. Нажмите **Predict**, чтобы увидеть главные догадки для следующего слова.
 </TransformerInActionWidget>
 
-The model never sees *Earth* spelled out. But by the last layer, *blue*'s representation says *a blue thing belonging to the astronaut on Mars, seen in the Martian sky*, and the embedding for *Earth* (a blue planet, home to humans, visible from other planets in our solar system) lines up almost exactly. That's where the prediction comes from.
+Модель нигде не видит слова *Earth* (Земля). Но к последнему слою представление слова *blue* говорит: *нечто голубое, принадлежащее астронавту на Марсе, видимое на марсианском небе*, и эмбеддинг слова *Earth* (голубая планета, дом человечества, видимая с других планет Солнечной системы) совпадает с ним почти идеально. Отсюда и берётся предсказание.
 
-## Large Language Models are Very Large
+## Большие языковые модели действительно очень большие
 
-The example we have in the playground above has 5 layers, with one attention head on each layer. Real transformers are much, much, much bigger. Most frontier models don't disclose their exact dimensions, but GPT-3 had 96 layers with 96 heads per layer, and the latest models are believed to be significantly larger.
+В примере выше было 5 слоёв с одной головой внимания на каждом слое. Настоящие трансформеры намного, намного, намного больше. Большинство передовых моделей не раскрывают свои точные размеры, но у GPT-3 было 96 слоёв и по 96 голов на слой, а новейшие модели, как считается, значительно крупнее.
 
-Modern LLMs also use embeddings with thousands of dimensions (12,288 for GPT-3). This provides enough space to encode complex things like "A blue thing that belongs to a human astronaut, seen by that astronaut in the sky of Mars, which is a planet in Earth's solar system".
+Современные LLM также используют эмбеддинги с тысячами измерений (12 288 у GPT-3). Этого пространства хватает, чтобы закодировать сложные смыслы вроде «нечто голубое, принадлежащее человеку-астронавту, видимое этим астронавтом на небе Марса, который является планетой в Солнечной системе Земли».
 
-## Interpretability
+## Интерпретируемость
 
-The examples given above have their representations written by hand rather than being generated by a real transformer. One of the weird things about real transformers is that we usually don't actually know what the intermediate representations of tokens mean, or even what a particular attention head or particular layer is trying to do. When we train a transformer, it isn't trying to produce layers, heads, or representations that make sense to humans. It is just trying to come up with representations that best help it complete its task, such as predicting the next word.
+В примерах выше представления были написаны вручную, а не сгенерированы настоящим трансформером. Одна из странностей реальных трансформеров заключается в том, что мы обычно не знаем, что именно означают промежуточные представления токенов и что пытается сделать конкретная голова внимания или конкретный слой. Когда мы обучаем трансформер, он не стремится создавать слои, головы или представления, понятные человеку. Он просто пытается подобрать такие представления, которые лучше всего помогут ему выполнить задачу — например, предсказать следующее слово.
 
-Trying to understand the inner thought processes of transformers is an area of active research.
+Попытки понять внутренние «мыслительные процессы» трансформеров — это активная область исследований.
 
-## Inside One Transformer Layer
+## Внутри одного слоя трансформера
 
-We said at the beginning that each layer of a transformer creates a new representation for each token by using attention to find relevant tokens, and combining information from those tokens with what we already know about that token.
+В начале мы сказали, что каждый слой трансформера создаёт новое представление для каждого токена, используя внимание для поиска релевантных токенов и объединяя полученную от них информацию с тем, что уже известно об этом токене.
 
-The playground below gives more detail on how exactly a single layer of a transformer does that. Tap each box to see a description of what it does and how it does it.
+Схема ниже подробнее показывает, как именно устроен один слой трансформера. Нажимайте на каждый блок, чтобы увидеть описание того, что он делает и как именно.
 
-(One transformer layer is sometimes also called a *transformer block*. The two names mean the same thing. We'll stick with "layer" because that's how people describe model size: "GPT-3 has 96 layers".)
+(Один слой трансформера иногда называют *блоком трансформера* — *transformer block*. Оба названия означают одно и то же. Мы будем придерживаться слова «слой», потому что именно так обычно описывают размер модели: «у GPT-3 96 слоёв».)
 
 <TransformerBlockDiagramWidget>
-Tap any box, or hit Next Block to step through. The grey box is one transformer layer. A real model stacks many of these (GPT-3 stacks 96).
+Нажмите на любой блок или используйте Next Block, чтобы пройти по шагам. Серый прямоугольник — это один слой трансформера. Настоящая модель ставит много таких слоёв друг на друга (у GPT-3 их 96).
 </TransformerBlockDiagramWidget>
 
 
-## The Big Picture
+## Общая картина
 
-We've come a long way:
+Мы прошли долгий путь:
 
-1. **Everything is numbers** (<Ch slug="computation" />): text, images, sound, all just lists of numbers.
-2. **Small improvements add up** (<Ch slug="optimization" />): gradient descent finds good solutions step by step.
-3. **Neural networks learn patterns** (<Ch slug="neurons" />): layers of neurons can learn anything.
-4. **Vectors capture meaning** (<Ch slug="vectors" />): similar things end up with similar numbers.
-5. **Embeddings give words geometry** (<Ch slug="embeddings" />): words live in a space where closeness equals similarity.
-6. **Prediction requires understanding** (<Ch slug="next-word-prediction" />): to guess the next word, you have to *get* the sentence.
-7. **Attention lets words talk** (<Ch slug="attention" />): each word chooses which others to listen to.
-8. **Position encoding adds order** (<Ch slug="positions" />): so "dog bit man" isn't the same as "man bit dog".
-9. **The transformer wires it all together** (this chapter): and meaning emerges from prediction.
+1. **Всё есть числа** (<Ch slug="computation" />): текст, изображения, звук — всё это просто списки чисел.
+2. **Малые улучшения накапливаются** (<Ch slug="optimization" />): градиентный спуск шаг за шагом находит хорошие решения.
+3. **Нейронные сети учат закономерности** (<Ch slug="neurons" />): слои нейронов способны выучить что угодно.
+4. **Векторы передают смысл** (<Ch slug="vectors" />): похожие вещи получают похожие числа.
+5. **Эмбеддинги задают словам геометрию** (<Ch slug="embeddings" />): слова живут в пространстве, где близость равна сходству.
+6. **Предсказание требует понимания** (<Ch slug="next-word-prediction" />): чтобы угадать следующее слово, нужно *понять* предложение.
+7. **Внимание позволяет словам общаться** (<Ch slug="attention" />): каждое слово выбирает, кого из других слушать.
+8. **Позиционное кодирование добавляет порядок** (<Ch slug="positions" />): чтобы «собака укусила человека» не равнялось «человек укусил собаку».
+9. **Трансформер соединяет всё это вместе** (эта глава): и из предсказания рождается смысл.
 
-This same architecture, scaled up enormously, is the engine inside ChatGPT, Claude, and Gemini.
+Эта же самая архитектура, масштабированная в огромных размерах, работает внутри ChatGPT, Claude и Gemini.
 
-## But It Isn't a Chatbot Yet
+## Но это ещё не чат-бот
 
-Train a transformer on the whole internet, type in a question, and you might not get an answer. You might get a list of other people's questions, as if yours were one line in a forum's index page. A transformer has only ever learned to continue text. Nobody has told it that it's supposed to be helping you.
+Обучите трансформер на всём интернете, введите вопрос — и вы можете не получить ответа. Вместо этого модель может выдать список чужих вопросов, как будто ваш вопрос — просто одна из строчек на странице форума. Трансформер учился только продолжать текст. Никто не говорил ему, что он должен вам помогать.
 
-Getting from here to the assistant you actually talk to is the next part of this tutorial:
+Путь отсюда к ассистенту, с которым вы действительно общаетесь, — тема следующей части этого курса:
 
-1. **Post-training** (<Ch slug="post-training" />): a second, much smaller round of training that makes the helpful completion the likely one.
-2. **Conversations** (<Ch slug="conversations" />): how a back-and-forth chat becomes one long document the model can continue.
-3. **Reasoning** (<Ch slug="reasoning" />): why a model that writes out its working before it answers gets dramatically better.
-4. **Agents** (<Ch slug="agents" />): how a model wrapped in a program can run tools and get things done.
+1. **Дообучение (Post-training)** (<Ch slug="post-training" />): второй, гораздо меньший этап обучения, который делает полезный ответ самым вероятным продолжением.
+2. **Диалоги** (<Ch slug="conversations" />): как переписка туда-сюда превращается в один длинный документ, который модель может продолжать.
+3. **Рассуждения (Reasoning)** (<Ch slug="reasoning" />): почему модель, которая расписывает ход своих мыслей перед ответом, отвечает намного лучше.
+4. **Агенты** (<Ch slug="agents" />): как модель, обёрнутая в программу, может запускать инструменты и выполнять реальные задачи.
 
-All four are built on the transformer you now understand.
+Все четыре опираются на трансформер, который вы теперь понимаете.
 
 <TryItInPyTorch notebook="transformers">
-Build a complete transformer from scratch in PyTorch. Train one on simple patterns, visualize what the attention heads learn, then train a bigger one on real stories and experiment with temperature and generation.
+Соберите полноценный трансформер с нуля на PyTorch. Обучите его на простых паттернах, визуализируйте, чему учатся головы внимания, затем обучите более крупную модель на настоящих историях и поэкспериментируйте с температурой и генерацией.
 </TryItInPyTorch>

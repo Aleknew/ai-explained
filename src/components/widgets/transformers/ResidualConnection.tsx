@@ -14,11 +14,11 @@ import { ToggleControl } from "../shared/ToggleControl";
 
 const LAYER_COLORS = ["#94a3b8", "#60a5fa", "#f59e0b", "#4ade80", "#a78bfa"];
 const LAYER_LABELS = [
-  "Embedding",
-  "Is it a noun?",
-  "Is it the subject?",
-  "Is it a character?",
-  "What emotion?",
+  "Эмбеддинг",
+  "Это сущ.?",
+  "Подлежащее?",
+  "Персонаж?",
+  "Какая эмоция?",
 ];
 
 const DIM = 8;
@@ -73,7 +73,7 @@ function VectorRow({
                   : `color-mix(in srgb, ${color} ${Math.round(intensity * 70)}%, transparent)`,
                 border: `1px solid color-mix(in srgb, ${color} 20%, transparent)`,
               }}
-              title={`Dimension ${d + 1}: ${v.toFixed(2)}`}
+              title={`Измерение ${d + 1}: ${v.toFixed(2)}`}
             >
               <span
                 className="text-xs font-mono"
@@ -162,14 +162,14 @@ export function ResidualConnection() {
 
   return (
     <WidgetContainer
-      title="Residual Connections"
-      description="See how each layer's discoveries add up in a single token's vector."
+      title="Остаточные связи (Residual Connections)"
+      description="Посмотрите, как открытия каждого слоя суммируются в векторе одного токена."
       onReset={handleReset}
     >
       {/* Toggle */}
       <div className="mb-5">
         <ToggleControl
-          label="Residual connections (keep earlier layers' work)"
+          label="Остаточные связи (сохранять работу ранних слоёв)"
           checked={residualEnabled}
           onChange={setResidualEnabled}
         />
@@ -242,7 +242,7 @@ export function ResidualConnection() {
         <VectorRow
           values={finalValues}
           color="#333"
-          label="= Final vector"
+          label="= Итоговый вектор"
           maxAbs={maxAbs}
         />
       </div>
@@ -257,16 +257,16 @@ export function ResidualConnection() {
       >
         {residualEnabled ? (
           <>
-            Each row is what one layer figured out about this word. The final
-            vector is the sum of all of them — it contains everything every layer
-            discovered. Try cranking one slider up to see that layer dominate, or
-            turning it down to zero to see what the vector looks like without it.
+            Каждая строка — это то, что один слой выяснил об этом слове. Итоговый
+            вектор равен их сумме — он содержит всё, что нашёл каждый слой.
+            Попробуйте выкрутить один ползунок вверх, чтобы этот слой доминировал, или
+            обнулить его, чтобы увидеть вектор без него.
           </>
         ) : (
           <>
-            Without residuals, only the last layer&apos;s output survives.
-            Everything the earlier layers discovered is thrown away. Toggle
-            residuals back on to see all the layers&apos; contributions stack up.
+            Без остаточных связей выживает только выход последнего слоя.
+            Всё, что обнаружили ранние слои, отбрасывается. Включите
+            остаточные связи обратно, чтобы увидеть, как складывается вклад всех слоёв.
           </>
         )}
       </div>

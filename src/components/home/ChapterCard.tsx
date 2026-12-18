@@ -2,6 +2,12 @@ import Link from "next/link";
 import type { Chapter } from "@/lib/curriculum";
 import { ChapterArt } from "./art/ChapterArt";
 
+function pluralWidgets(n: number): string {
+  if (n % 10 === 1 && n % 100 !== 11) return "интерактивный виджет";
+  if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return "интерактивных виджета";
+  return "интерактивных виджетов";
+}
+
 export function ChapterCard({
   chapter,
   accent,
@@ -29,7 +35,7 @@ export function ChapterCard({
           className="font-mono text-[11px] font-semibold uppercase tracking-wider"
           style={{ color: ink }}
         >
-          Chapter {chapter.id}
+          Глава {chapter.id}
         </span>
         <h3 className="mt-0.5 font-semibold text-foreground group-hover:text-accent-dark">
           {chapter.title}
@@ -39,10 +45,10 @@ export function ChapterCard({
           {widgetCount > 0 && <WidgetBadge count={widgetCount} />}
           {chapter.polishing && (
             <span
-              title="I'm still polishing this chapter — it's good enough to read, but isn't yet at the point where my 11-year-old fully understands it."
+              title="Эта глава ещё дорабатывается — её уже можно читать, но она пока не доведена до уровня, когда её полностью понимает мой 11-летний ребёнок."
               className="inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800 ring-1 ring-inset ring-amber-200"
             >
-              Polishing
+              Дорабатывается
             </span>
           )}
         </div>
@@ -59,7 +65,7 @@ function WidgetBadge({ count }: { count: number }) {
         <circle cx={10} cy={4} r={2} fill="white" stroke="currentColor" strokeWidth={1.5} />
         <circle cx={5} cy={12} r={2} fill="white" stroke="currentColor" strokeWidth={1.5} />
       </svg>
-      {count} interactive {count === 1 ? "widget" : "widgets"}
+      {count} {pluralWidgets(count)}
     </span>
   );
 }

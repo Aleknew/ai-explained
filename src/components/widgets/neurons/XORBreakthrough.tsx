@@ -122,8 +122,8 @@ export function XORBreakthrough() {
 
   return (
     <WidgetContainer
-      title="XOR Breakthrough"
-      description="Toggle between 1 and 2 layers to see how hidden layers solve XOR"
+      title="Прорыв с XOR"
+      description="Переключайтесь между 1 и 2 слоями, чтобы увидеть, как скрытые слои решают XOR"
       onReset={reset}
     >
       {/* Layer toggle */}
@@ -136,7 +136,7 @@ export function XORBreakthrough() {
               : "bg-foreground/5 text-muted hover:bg-foreground/10"
           }`}
         >
-          1 Layer
+          1 слой
         </button>
         <button
           onClick={() => setUseTwoLayers(true)}
@@ -146,17 +146,17 @@ export function XORBreakthrough() {
               : "bg-foreground/5 text-muted hover:bg-foreground/10"
           }`}
         >
-          2 Layers
+          2 слоя
         </button>
         <span className={`ml-2 text-xs font-medium ${correct ? "text-success" : "text-error/60"}`}>
-          {correct ? "✓ XOR solved!" : "✗ XOR not solved"}
+          {correct ? "✓ XOR решён!" : "✗ XOR не решён"}
         </span>
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row">
         {/* Input space */}
         <div className="flex-1">
-          <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">Input Space</div>
+          <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">Пространство входов</div>
           <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="w-full max-w-[260px] rounded-lg border border-border">
             {inputHeatmap.map((c, i) => (
               <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} fill={c.color} />
@@ -195,13 +195,13 @@ export function XORBreakthrough() {
         {/* Hidden space (only shown for 2 layers) */}
         {useTwoLayers && (
           <div className="flex-1">
-            <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">Hidden Layer Space</div>
+            <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">Пространство скрытого слоя</div>
             <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="w-full max-w-[260px] rounded-lg border border-border">
               {hiddenHeatmap.map((c, i) => (
                 <rect key={i} x={c.x} y={c.y} width={c.w} height={c.h} fill={c.color} />
               ))}
-              <text x={PAD + PLOT / 2} y={SVG_H - 6} textAnchor="middle" className="fill-muted text-[9px]">Neuron A (OR)</text>
-              <text x={8} y={PAD + PLOT / 2} textAnchor="middle" className="fill-muted text-[9px]" transform={`rotate(-90, 8, ${PAD + PLOT / 2})`}>Neuron B (NAND)</text>
+              <text x={PAD + PLOT / 2} y={SVG_H - 6} textAnchor="middle" className="fill-muted text-[9px]">Нейрон A (OR)</text>
+              <text x={8} y={PAD + PLOT / 2} textAnchor="middle" className="fill-muted text-[9px]" transform={`rotate(-90, 8, ${PAD + PLOT / 2})`}>Нейрон B (NAND)</text>
 
               {/* Decision boundary in hidden space */}
               {(() => {
@@ -251,7 +251,7 @@ export function XORBreakthrough() {
               })}
             </svg>
             <div className="mt-1 text-[10px] text-muted text-center">
-              The hidden layer <strong>moved the points</strong> — XOR is now separable with one line!
+              Скрытый слой <strong>сдвинул точки</strong> — теперь XOR можно разделить одной прямой!
             </div>
           </div>
         )}
@@ -259,7 +259,7 @@ export function XORBreakthrough() {
         {!useTwoLayers && (
           <div className="flex-1 flex items-center justify-center">
             <div className="rounded-lg border border-dashed border-border p-6 text-center text-xs text-muted">
-              Switch to <strong>2 Layers</strong> to see the hidden layer&apos;s transformed space
+              Переключитесь на <strong>2 слоя</strong>, чтобы увидеть преобразованное пространство скрытого слоя
             </div>
           </div>
         )}
@@ -267,14 +267,14 @@ export function XORBreakthrough() {
 
       {/* Network diagram */}
       <div className="mt-4">
-        <div className="text-[10px] font-semibold text-muted uppercase tracking-wider mb-2">Network Architecture</div>
+        <div className="text-[10px] font-semibold text-muted uppercase tracking-wider mb-2">Архитектура сети</div>
         <div className="flex items-center justify-center gap-3 text-xs text-muted">
           <div className="flex flex-col items-center gap-1">
             <div className="flex gap-1">
               <div className="h-6 w-6 rounded-full bg-foreground/10 flex items-center justify-center text-[9px]">A</div>
               <div className="h-6 w-6 rounded-full bg-foreground/10 flex items-center justify-center text-[9px]">B</div>
             </div>
-            <span className="text-[9px]">Input</span>
+            <span className="text-[9px]">Вход</span>
           </div>
           <span className="text-muted/40">→</span>
           {useTwoLayers && (
@@ -284,14 +284,14 @@ export function XORBreakthrough() {
                   <div className="h-6 w-6 rounded-full bg-accent/20 flex items-center justify-center text-[9px] text-accent">H1</div>
                   <div className="h-6 w-6 rounded-full bg-accent/20 flex items-center justify-center text-[9px] text-accent">H2</div>
                 </div>
-                <span className="text-[9px]">Hidden</span>
+                <span className="text-[9px]">Скрытый</span>
               </div>
               <span className="text-muted/40">→</span>
             </>
           )}
           <div className="flex flex-col items-center gap-1">
             <div className="h-6 w-6 rounded-full bg-success/20 flex items-center justify-center text-[9px] text-success">y</div>
-            <span className="text-[9px]">Output</span>
+            <span className="text-[9px]">Выход</span>
           </div>
         </div>
       </div>

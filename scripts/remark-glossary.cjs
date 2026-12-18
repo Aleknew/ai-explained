@@ -61,8 +61,8 @@ function buildAliasRegex(aliases) {
   const sorted = [...aliases].sort((a, b) => b.length - a.length);
   const escaped = sorted.map((a) => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   return new RegExp(
-    `(?<![A-Za-z0-9_])(?:${escaped.join("|")})(?![A-Za-z0-9_])`,
-    "gi",
+    `(?<![\\p{L}\\p{N}_])(?:${escaped.join("|")})(?![\\p{L}\\p{N}_])`,
+    "giu",
   );
 }
 

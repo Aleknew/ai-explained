@@ -1,20 +1,20 @@
 ---
-term: gradient
-aliases: [gradients]
+term: градиент
+aliases: [градиенты, градиента, градиентов, градиенту, градиентам, градиентом, градиентами, градиенте, градиентах, gradient]
 firstAppearance: optimization
 ---
 
-A **gradient** is a number for each parameter of a model, telling you which way to nudge that parameter to reduce the loss fastest from where the model currently is.
+**Градиент** — это число для каждого параметра модели, подсказывающее, в какую сторону сдвинуть этот параметр, чтобы быстрее всего уменьшить потери из текущего состояния модели.
 
-The "from where the model currently is" matters: a gradient isn't a fixed property of a parameter. It depends on the current values of *every* parameter, plus the training data being looked at. As soon as gradient descent takes a step and the parameters shift, all the gradients change. The gradient only says "*right now, given this state, here's the direction to move*"; once you've moved, the gradient has to be recomputed before the next step.
+Уточнение «из текущего состояния модели» очень важно: градиент — не постоянное свойство параметра. Он зависит от текущих значений *каждого* параметра, а также от рассматриваемых обучающих данных. Как только градиентный спуск делает шаг и параметры сдвигаются, все градиенты меняются. Градиент говорит лишь: «*прямо сейчас, при таком состоянии, двигаться нужно сюда*»; как только вы сдвинулись, перед следующим шагом градиент приходится вычислять заново.
 
-Take the gradients of every parameter together and you can think of them as a single vector pointing in the direction of fastest loss reduction across the whole model. That vector is what gradient descent follows — for one step.
+Если собрать градиенты всех параметров вместе, можно представить их как один вектор, указывающий направление скорейшего уменьшения потерь по всей модели. Именно за этим вектором следует градиентный спуск — на один шаг.
 
-Some examples:
+Несколько примеров:
 
-- **A one-parameter model** — the gradient is a single number: the slope of the loss curve at the parameter's current value. Move the parameter and the slope changes.
-- **A two-parameter model** — the gradient is two numbers, forming an arrow on a 2D loss landscape that points in the steepest downhill direction *from where you are*. Take a step and the arrow tilts.
-- **A million-parameter network** — a million numbers, one per parameter, computed efficiently by [backpropagation](/glossary#backpropagation). After every training step, they all get recomputed.
-- **The gradient inside ChatGPT** — about a trillion numbers, recomputed at every training step.
+- **Модель с одним параметром** — градиент это одно число: наклон кривой потерь при текущем значении параметра. Сдвиньте параметр — и наклон изменится.
+- **Модель с двумя параметрами** — градиент это два числа, образующие стрелку на двумерном ландшафте потерь, которая указывает в самом крутом направлении вниз *из точки, где вы находитесь*. Сделайте шаг — и стрелка повернётся.
+- **Сеть с миллионом параметров** — миллион чисел, по одному на параметр, эффективно вычисляемых [обратным распространением ошибки](/glossary#backpropagation). После каждого шага обучения все они пересчитываются заново.
+- **Градиент внутри ChatGPT** — около триллиона чисел, пересчитываемых на каждом шаге обучения.
 
-Training is, mechanically, the loop of *compute the gradient, take a small step in its direction, repeat* — and the reason it has to be a loop is that the gradient changes every time you take a step.
+Технически обучение — это цикл *вычислить градиент, сделать небольшой шаг в его направлении, повторить* — и причиной, по которой это должен быть цикл, служит то, что градиент меняется при каждом шаге.

@@ -35,7 +35,7 @@ function normalizeToUnit(values: number[], changedIdx: number, newVal: number): 
 }
 
 export function UnitVectorExplorer() {
-  const [name, setName] = useState("Dragopus");
+  const [name, setName] = useState("Драконо осьминог");
   const [values, setValues] = useState(() => {
     const v = Math.sqrt(1 / ANIMAL_PROPS.length);
     return ANIMAL_PROPS.map(() => v);
@@ -46,7 +46,7 @@ export function UnitVectorExplorer() {
   }, []);
 
   const handleReset = useCallback(() => {
-    setName("Dragopus");
+    setName("Драконо осьминог");
     const v = Math.sqrt(1 / ANIMAL_PROPS.length);
     setValues(ANIMAL_PROPS.map(() => v));
   }, []);
@@ -55,12 +55,12 @@ export function UnitVectorExplorer() {
 
   return (
     <WidgetContainer
-      title="Unit Vectors"
-      description="A unit vector has magnitude 1 — the standard size for a vector"
+      title="Единичные векторы"
+      description="Единичный вектор имеет длину 1 — стандартный масштаб для вектора"
       onReset={handleReset}
     >
       <p className="text-sm text-muted mb-3">
-        Design your own animal! Drag any slider to change a property. The other properties automatically scale down so the vector stays a unit vector — the sum of squares always equals 1.
+        Создайте своё животное! Передвигайте любой ползунок, чтобы изменить свойство. Остальные свойства автоматически уменьшаются, чтобы вектор оставался единичным — сумма квадратов всегда равна 1.
       </p>
       <div className="grid gap-4 sm:grid-cols-2 items-start">
         <div className="space-y-3">
@@ -69,7 +69,7 @@ export function UnitVectorExplorer() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="w-full rounded-md border border-foreground/10 bg-foreground/[0.02] px-3 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent/30"
-            placeholder="Name your animal..."
+            placeholder="Назовите ваше животное..."
           />
           {ANIMAL_PROPS.map((prop, i) => (
             <SliderControl
@@ -93,7 +93,7 @@ export function UnitVectorExplorer() {
             animate={false}
           />
           <div className="rounded-lg bg-foreground/[0.03] p-3">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Sum of squares</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">Сумма квадратов</div>
             <div className="font-mono text-sm">
               {values.map((v, i) => (
                 <span key={i}>

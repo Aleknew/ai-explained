@@ -44,8 +44,8 @@ export function Transform1D() {
 
   return (
     <WidgetContainer
-      title="1D Transformation"
-      description="A &lsquo;matrix&rsquo; in one dimension is just a single number"
+      title="1D-преобразование"
+      description="&laquo;Матрица&raquo; в одном измерении — это просто одно число"
       onReset={handleReset}
     >
       <svg ref={svgRef} viewBox={`0 0 600 ${svgH}`} className="w-full">
@@ -66,7 +66,7 @@ export function Transform1D() {
           fill="#6b7280"
           fontWeight="600"
         >
-          input
+          вход
         </text>
 
         {/* Input tick marks */}
@@ -111,7 +111,7 @@ export function Transform1D() {
           fill="#6b7280"
           fontWeight="600"
         >
-          output
+          выход
         </text>
 
         {/* Output tick marks */}
@@ -198,13 +198,13 @@ export function Transform1D() {
           fill="#6b7280"
           fontFamily="var(--font-mono)"
         >
-          output = {scalar.toFixed(1)} × input
+          выход = {scalar.toFixed(1)} × вход
         </text>
       </svg>
 
       <div className="mt-2 space-y-2">
         <SliderControl
-          label="Multiply by"
+          label="Умножить на"
           value={scalar}
           min={-3}
           max={3}
@@ -215,19 +215,19 @@ export function Transform1D() {
       </div>
 
       <div className="mt-3 text-center text-sm text-muted">
-        {scalar === 0 && <span>Everything collapses to zero</span>}
-        {scalar === 1 && <span>Identity — nothing changes</span>}
-        {scalar === -1 && <span>Everything flips across zero</span>}
+        {scalar === 0 && <span>Всё схлопывается в ноль</span>}
+        {scalar === 1 && <span>Тождественное преобразование — ничего не меняется</span>}
+        {scalar === -1 && <span>Всё отражается относительно нуля</span>}
         {Math.abs(scalar) > 1 && (
           <span>
-            Stretching by {Math.abs(scalar).toFixed(1)}×
-            {scalar < 0 ? " and flipping" : ""}
+            Растяжение в {Math.abs(scalar).toFixed(1)}×
+            {scalar < 0 ? " с отражением" : ""}
           </span>
         )}
         {Math.abs(scalar) > 0 && Math.abs(scalar) < 1 && (
           <span>
-            Shrinking to {Math.abs(scalar).toFixed(1)}×
-            {scalar < 0 ? " and flipping" : ""}
+            Сжатие до {Math.abs(scalar).toFixed(1)}×
+            {scalar < 0 ? " с отражением" : ""}
           </span>
         )}
       </div>

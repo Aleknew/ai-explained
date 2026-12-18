@@ -18,7 +18,7 @@ function outputColor(v: number): string {
     const t = (v - 0.5) / 0.5;
     const r = Math.round(160 + (16 - 160) * t);
     const g = Math.round(160 + (185 - 160) * t);
-    const b = Math.round(160 + (16 - 160) * t);
+    const b = Math.round(160 + (129 - 160) * t);
     return `rgb(${r},${g},${b})`;
   }
 }
@@ -466,8 +466,8 @@ export function NeuronOptimizer() {
 
   return (
     <WidgetContainer
-      title="Neuron Optimizer"
-      description="Pick a gate, explore the loss landscape, then optimize."
+      title="Оптимизатор нейрона"
+      description="Выберите вентиль, изучите ландшафт потерь, затем запустите оптимизацию."
       onReset={reset}
     >
       {/* Gate selector */}
@@ -491,16 +491,16 @@ export function NeuronOptimizer() {
       <div className="flex flex-col md:flex-row gap-4 mb-4">
         {/* Truth table */}
         <div className="flex-1 min-w-0">
-          <div className="text-xs font-semibold text-foreground mb-2">Truth Table</div>
+          <div className="text-xs font-semibold text-foreground mb-2">Таблица истинности</div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-border">
                   <th className="px-2 py-1.5 text-left font-medium text-muted">A</th>
                   <th className="px-2 py-1.5 text-left font-medium text-muted">B</th>
-                  <th className="px-2 py-1.5 text-left font-medium text-muted">Output</th>
-                  <th className="px-2 py-1.5 text-left font-medium text-muted">Target</th>
-                  <th className="px-2 py-1.5 text-left font-medium text-muted">Loss</th>
+                  <th className="px-2 py-1.5 text-left font-medium text-muted">Выход</th>
+                  <th className="px-2 py-1.5 text-left font-medium text-muted">Цель</th>
+                  <th className="px-2 py-1.5 text-left font-medium text-muted">Потери</th>
                   <th className="px-2 py-1.5 text-center font-medium text-muted"></th>
                 </tr>
               </thead>
@@ -541,7 +541,7 @@ export function NeuronOptimizer() {
             </table>
           </div>
           <div className="mt-2 text-xs font-semibold">
-            Total Loss:{" "}
+            Суммарные потери:{" "}
             <span className={`font-mono ${totalLoss < 0.5 ? "text-success" : "text-foreground"}`}>
               {totalLoss.toFixed(3)}
             </span>
@@ -552,8 +552,8 @@ export function NeuronOptimizer() {
         <div className="flex-1 min-w-0">
           <div className="text-xs font-semibold text-foreground mb-2">
             {selectedRow !== null
-              ? `Neuron (row: A=${INPUT_COMBOS[selectedRow][0]}, B=${INPUT_COMBOS[selectedRow][1]})`
-              : "Neuron"}
+              ? `Нейрон (строка: A=${INPUT_COMBOS[selectedRow][0]}, B=${INPUT_COMBOS[selectedRow][1]})`
+              : "Нейрон"}
           </div>
           {selectedRow !== null ? (
             <NeuronDiagramReadonly
@@ -565,7 +565,7 @@ export function NeuronOptimizer() {
             />
           ) : (
             <div className="flex items-center justify-center h-32 text-sm text-muted border border-dashed border-border rounded-lg">
-              Click a row in the truth table to see the neuron in action
+              Нажмите на строку в таблице истинности, чтобы увидеть работу нейрона
             </div>
           )}
         </div>
@@ -573,11 +573,11 @@ export function NeuronOptimizer() {
 
       {/* Loss curve panels */}
       <div className="text-xs font-semibold text-foreground mb-2">
-        Loss Landscape (each curve sweeps one parameter, holding the others fixed)
+        Ландшафт потерь (каждая кривая меняет один параметр, фиксируя остальные)
       </div>
       <div className="flex gap-2 mb-4">
         <LossCurvePanel
-          label="Weight A"
+          label="Вес A"
           param="wA"
           value={wA}
           gradient={gradients.dWA}
@@ -588,7 +588,7 @@ export function NeuronOptimizer() {
           targets={targets}
         />
         <LossCurvePanel
-          label="Weight B"
+          label="Вес B"
           param="wB"
           value={wB}
           gradient={gradients.dWB}
@@ -599,7 +599,7 @@ export function NeuronOptimizer() {
           targets={targets}
         />
         <LossCurvePanel
-          label="Bias"
+          label="Смещение"
           param="bias"
           value={bias}
           gradient={gradients.dBias}
@@ -618,7 +618,7 @@ export function NeuronOptimizer() {
           disabled={isOptimizing}
           className="px-4 py-2 text-sm font-medium rounded-md transition-colors bg-foreground/10 text-foreground hover:bg-foreground/20 disabled:opacity-40"
         >
-          Step
+          Шаг
         </button>
         <button
           onClick={startOptimize}
@@ -628,10 +628,10 @@ export function NeuronOptimizer() {
               : "bg-accent text-white hover:bg-accent/80"
           }`}
         >
-          {isOptimizing ? "Stop" : "Optimize"}
+          {isOptimizing ? "Стоп" : "Оптимизировать"}
         </button>
         {totalLoss < 0.5 && (
-          <span className="text-xs font-medium text-success">Converged!</span>
+          <span className="text-xs font-medium text-success">Сошлось!</span>
         )}
       </div>
     </WidgetContainer>

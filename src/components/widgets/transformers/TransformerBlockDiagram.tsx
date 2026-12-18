@@ -25,104 +25,104 @@ interface BlockInfo {
 const BLOCKS: BlockInfo[] = [
   {
     id: "tokenization",
-    tabLabel: "Tokenization",
-    diagramLabel: "Tokenizer",
+    tabLabel: "Токенизация",
+    diagramLabel: "Токенизатор",
     description:
-      "Splits raw text into tokens.\n\n Common words get their own token; rare words are assembled from pieces (e.g. \"unbreakable\" → \"un\", \"break\", \"able\").",
-    chapterLinks: [{ label: "Chapter 5: Embeddings", href: "/embeddings" }],
+      "Разбивает исходный текст на токены.\n\n Частые слова получают собственный токен, а редкие собираются из кусочков (например, «неразрушимый» → «не», «разруш», «имый»).",
+    chapterLinks: [{ label: "Глава 5: Эмбеддинги", href: "/embeddings" }],
     color: "#e9d5ff",
     border: "#9333ea",
   },
   {
     id: "embedding",
-    tabLabel: "Embedding",
-    diagramLabel: "Token Embedding",
+    tabLabel: "Эмбеддинг",
+    diagramLabel: "Эмбеддинг токенов",
     description:
-      "Converts each token to a vector that represents its meaning.\n\n Similar words end up with similar vectors. Directions in the space also carry meaning — for example, the direction from 'king' to 'queen' is similar to the direction from 'man' to 'woman'.\n\n The mapping from tokens to embedding vectors is learned, just like every other part of the neural network.",
-    chapterLinks: [{ label: "Chapter 5: Embeddings", href: "/embeddings" }],
+      "Преобразует каждый токен в вектор, отражающий его смысл.\n\n Похожие слова получают близкие векторы. Направления в этом пространстве тоже несут смысл — например, направление от «король» к «королева» похоже на направление от «мужчина» к «женщина».\n\n Отображение токенов в векторы эмбеддингов обучается, как и любая другая часть нейросети.",
+    chapterLinks: [{ label: "Глава 5: Эмбеддинги", href: "/embeddings" }],
     color: "#d1fae5",
     border: "#059669",
   },
   {
     id: "attention",
-    tabLabel: "Attention",
+    tabLabel: "Внимание",
     diagramLabel: "Multi-Head Attention",
     description:
-      "Find related words and get information from them.\n\n Each token is mapped to a query vector, a key vector, and a value vector. If another token's key matches this token's query, we pull in that token's value vector. We use softmax applied to the dot product of query and key to determine how much we pull in each value.\n\n A causal mask ensures that a token only pays attention to tokens before it.\n\n This step also includes positional encoding so that it takes account of word position.\n\n There may be multiple attention \"heads\" in one attention block — meaning that we run attention multiple times, using different keys, queries, and values, to model different kinds of word relationships.",
+      "Находит связанные слова и извлекает из них информацию.\n\n Каждый токен отображается в вектор запроса (query), вектор ключа (key) и вектор значения (value). Если ключ другого токена совпадает с запросом текущего, мы подтягиваем его вектор значения. С помощью Softmax от скалярного произведения query и key мы определяем, сколько информации взять из каждого значения.\n\n Каузальная маска гарантирует, что токен обращает внимание только на предшествующие ему токены.\n\n Этот шаг также включает позиционное кодирование, чтобы учитывать порядок слов.\n\n В одном блоке внимания может быть несколько «голов» — то есть мы запускаем внимание несколько раз с разными ключами, запросами и значениями, чтобы моделировать разные типы связей между словами.",
     chapterLinks: [
-      { label: "Chapter 7: Attention", href: "/attention" },
-      { label: "Chapter 8: Positional Encoding", href: "/positions" },
+      { label: "Глава 7: Внимание", href: "/attention" },
+      { label: "Глава 8: Позиционное кодирование", href: "/positions" },
     ],
     color: "#fed7aa",
     border: "#f97316",
   },
   {
     id: "addresidual1",
-    tabLabel: "Add Residual",
-    diagramLabel: "Add Residual",
+    tabLabel: "+ Residual",
+    diagramLabel: "Сложение (Residual)",
     description:
-      "This is a simple one. Add the result of the attention block to the embedding we previously had for the token.\n\n This ensures that each layer of the transformer is adding new information to what we already know.",
+      "Всё просто: прибавляем результат блока внимания к предыдущему эмбеддингу токена.\n\n Это гарантирует, что каждый слой трансформера добавляет новую информацию к уже накопленным знаниям.",
     chapterLinks: [],
     color: "#fecaca",
     border: "#dc2626",
   },
   {
     id: "layernorm1",
-    tabLabel: "Layer Norm",
-    diagramLabel: "Layer Norm",
+    tabLabel: "LayerNorm",
+    diagramLabel: "LayerNorm",
     description:
-      "A simple one. Scale the values of the embedding so the average is 0 and the spread is 1.\n\n Without this, the values in the embedding could get really big or really small, which makes the model harder to train.",
+      "Всё просто: масштабируем значения эмбеддинга так, чтобы среднее стало равно 0, а разброс — 1.\n\n Без этого значения в эмбеддинге могли бы стать слишком большими или слишком маленькими, что затруднило бы обучение модели.",
     chapterLinks: [],
     color: "#fef08a",
     border: "#ca8a04",
   },
   {
     id: "feedforward",
-    tabLabel: "Feed Forward",
-    diagramLabel: "Feed-Forward Network",
+    tabLabel: "Feed-Forward",
+    diagramLabel: "Сеть Feed-Forward",
     description:
-      "Do a bit of thinking to process what we learned from the other tokens.\n\n Each transformer layer has its own two-layer neural network which it applies to each token.",
-    chapterLinks: [{ label: "Chapter 3: Neural Networks", href: "/neurons" }],
+      "«Обдумываем» и обрабатываем то, что узнали от других токенов.\n\n У каждого слоя трансформера есть своя двухслойная нейросеть, которая применяется к каждому токену отдельно.",
+    chapterLinks: [{ label: "Глава 3: Нейросети", href: "/neurons" }],
     color: "#bfdbfe",
     border: "#3b82f6",
   },
   {
     id: "addresidual2",
-    tabLabel: "Add Residual",
-    diagramLabel: "Add Residual",
+    tabLabel: "+ Residual",
+    diagramLabel: "Сложение (Residual)",
     description:
-      "This is a simple one. Add the result of the feed forward network to the embedding we already had for the token.\n\n This ensures that the feed forward network is computing a modification to what we already knew and doesn't need to worry about having to preserve existing knowledge.\n\n Residuals also make the network easier to train.",
+      "Всё просто: прибавляем результат сети Feed-Forward к уже имеющемуся эмбеддингу токена.\n\n Благодаря этому сеть Feed-Forward вычисляет лишь поправку к уже известному и не обязана сохранять старую информацию.\n\n Остаточные связи (residuals) также упрощают обучение сети.",
     chapterLinks: [],
     color: "#fecaca",
     border: "#dc2626",
   },
   {
     id: "layernorm2",
-    tabLabel: "Layer Norm",
-    diagramLabel: "Layer Norm",
+    tabLabel: "LayerNorm",
+    diagramLabel: "LayerNorm",
     description:
-        "A simple one. Scale the values of the embedding so the average is 0 and the spread is 1.\n\n Without this, the values in the embedding could get really big or really small, which makes the model harder to train.\n\n The same as the layer norm applied after attention, except that this one is after the feed forward network.",
+      "Всё просто: масштабируем значения эмбеддинга так, чтобы среднее стало равно 0, а разброс — 1.\n\n Без этого значения в эмбеддинге могли бы стать слишком большими или слишком маленькими, что затруднило бы обучение модели.\n\n То же самое, что и LayerNorm после внимания, только на этот раз после сети Feed-Forward.",
     chapterLinks: [],
     color: "#fef08a",
     border: "#ca8a04",
   },
   {
     id: "stacking",
-    tabLabel: "× N Layers",
-    diagramLabel: "More Transformer Layers",
+    tabLabel: "× N слоёв",
+    diagramLabel: "Ещё слои трансформера",
     description:
-      "A typical transformer stacks many transformer layers on top of each other.\n\n Each transformer layer computes a more sophisticated embedding for each token, incorporating more knowledge from other tokens.\n\n State-of-the-art models like GPT-5 don't disclose how many layers they have, but GPT-3 was 96 layers.",
+      "Обычный трансформер состоит из множества слоёв, поставленных друг на друга.\n\n Каждый слой вычисляет всё более глубокий эмбеддинг для каждого токена, вбирая всё больше контекста от других токенов.\n\n Разработчики новейших моделей вроде GPT-5 не раскрывают точное число слоёв, но в GPT-3 их было 96.",
     chapterLinks: [],
     color: "#f3f4f6",
     border: "#9ca3af",
   },
   {
     id: "output",
-    tabLabel: "Output",
-    diagramLabel: "Next Token Probabilities",
+    tabLabel: "Выход",
+    diagramLabel: "Вероятности след. токена",
     description:
-      "If the transformer is being used for next word prediction, then at the end of the transformer, we identify the likely next token.\n\n The way this works is a lot like how attention works. We compute a query vector from the final token's representation, take the dot product of that query with the embedding of every word in the vocabulary, and then use softmax to get the probability of each possible next token.",
-    chapterLinks: [{ label: "Chapter 6: Next-Word Prediction", href: "/next-word-prediction" }],
+      "Если трансформер используется для предсказания следующего слова, то в самом конце мы определяем наиболее вероятный следующий токен.\n\n Работает это очень похоже на механизм внимания: мы берём представление последнего токена, вычисляем его скалярное произведение с эмбеддингом каждого слова в словаре и применяем Softmax, чтобы получить вероятности всех возможных следующих токенов.",
+    chapterLinks: [{ label: "Глава 6: Предсказание след. слова", href: "/next-word-prediction" }],
     color: "#fce7f3",
     border: "#db2777",
   },
@@ -334,7 +334,7 @@ function MobilePopup({
       }`}
       style={{ top: `${anchorPct}%` }}
       role="region"
-      aria-label="Block details"
+      aria-label="Детали блока"
     >
       <div
         className="relative rounded-lg border-2 bg-white p-3 shadow-lg"
@@ -361,11 +361,11 @@ function MobilePopup({
           </span>
           <div className="flex items-center gap-2">
             <span className="text-[11px] text-muted">
-              {tabIdx + 1} of {total}
+              {tabIdx + 1} из {total}
             </span>
             <button
               onClick={onClose}
-              aria-label="Close"
+              aria-label="Закрыть"
               className="-mr-2 -mt-2 rounded-md p-2 text-muted transition-colors hover:bg-foreground/5 hover:text-foreground sm:-mr-1 sm:-mt-1 sm:p-1"
             >
               <svg
@@ -410,7 +410,7 @@ function MobilePopup({
               onClick={onPrev}
               className="rounded-md bg-accent px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-accent/90"
             >
-              ← Previous
+              ← Назад
             </button>
           ) : (
             <span />
@@ -420,7 +420,7 @@ function MobilePopup({
               onClick={onNext}
               className="rounded-md bg-accent px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-accent/90"
             >
-              Next Block →
+              Следующий блок →
             </button>
           ) : (
             <span />
@@ -466,8 +466,8 @@ export function TransformerBlockDiagram() {
 
   return (
     <WidgetContainer
-      title="The Transformer — Component by Component"
-      description="Tap any box to learn about it, then hit Next Block to continue."
+      title="Трансформер — блок за блоком"
+      description="Нажмите на любой блок, чтобы узнать о нём подробнее, затем нажмите «Следующий блок»."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
@@ -510,7 +510,7 @@ export function TransformerBlockDiagram() {
               fill="#333"
               className="select-none"
             >
-              Transformer Block
+              Блок трансформера
             </text>
 
             {/* ── Arrows (bottom to top) ── */}
@@ -572,7 +572,7 @@ export function TransformerBlockDiagram() {
               fill="#666"
               className="select-none"
             >
-              &quot;The cat sat on the mat&quot;
+              &quot;Кот сидел на коврике&quot;
             </text>
           </svg>
 
@@ -594,7 +594,7 @@ export function TransformerBlockDiagram() {
         <div className="hidden flex-1 flex-col lg:flex">
           <div className="flex-1 rounded-lg border border-border bg-surface p-5">
             <div className="mb-1 text-sm text-muted">
-              {tabIdx + 1} of {BLOCKS.length}
+              {tabIdx + 1} из {BLOCKS.length}
             </div>
             <div
               className="mb-3 inline-block rounded-md px-3 py-1.5 font-bold"
@@ -636,7 +636,7 @@ export function TransformerBlockDiagram() {
                 }}
                 className="rounded-lg bg-accent px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent/90"
               >
-                ← Previous
+                ← Назад
               </button>
             )}
             {tabIdx < BLOCKS.length - 1 && (
@@ -647,7 +647,7 @@ export function TransformerBlockDiagram() {
                 }}
                 className="rounded-lg bg-accent px-6 py-2.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent/90"
               >
-                Next Block →
+                Следующий блок →
               </button>
             )}
           </div>

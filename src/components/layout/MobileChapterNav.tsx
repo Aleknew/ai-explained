@@ -41,7 +41,7 @@ export function MobileChapterNav() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Open chapter list"
+        aria-label="Открыть список глав"
         aria-expanded={open}
         className={`fixed left-3 top-2.5 z-[55] flex h-9 w-9 items-center justify-center rounded-md text-muted transition-transform duration-200 hover:bg-surface hover:text-foreground lg:hidden ${
           hidden && !open ? "-translate-y-[calc(100%+0.625rem)]" : "translate-y-0"
@@ -68,7 +68,7 @@ export function MobileChapterNav() {
         <div className="fixed inset-0 z-[60] lg:hidden">
           <button
             type="button"
-            aria-label="Close chapter list"
+            aria-label="Закрыть список глав"
             onClick={() => setOpen(false)}
             className="absolute inset-0 bg-black/40"
           />
@@ -77,7 +77,7 @@ export function MobileChapterNav() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close chapter list"
+                aria-label="Закрыть список глав"
                 className="flex h-8 w-8 items-center justify-center rounded-md text-muted hover:bg-surface hover:text-foreground"
               >
                 <svg

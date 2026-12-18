@@ -1,16 +1,16 @@
 ---
-term: universal approximator
-aliases: [universal approximators]
+term: универсальный аппроксиматор
+aliases: [универсальные аппроксиматоры, универсального аппроксиматора, универсальных аппроксиматоров, универсальному аппроксиматору, универсальным аппроксиматором, универсальном аппроксиматоре, universal approximator]
 firstAppearance: computation
 ---
 
-A **universal approximator** is a kind of model that, made big enough and given the right parameters, can match any function whose inputs and outputs are of finite size.
+**Универсальный аппроксиматор** — это вид модели, который при достаточном размере и правильно подобранных параметрах способен воспроизвести любую функцию, чьи входы и выходы имеют конечный размер.
 
-"Of finite size" means the inputs and outputs are a fixed number of digits, like a photo of a given resolution, or a prompt of a given length. Every number a computer handles is like this. Neural networks are universal approximators. Most models aren't: the cubic formula in the Computation chapter can only ever draw a gentle curve, however you set its four knobs.
+«Конечный размер» означает, что входы и выходы состоят из фиксированного числа цифр, как фотография заданного разрешения или промпт заданной длины. Каждое число, с которым работает компьютер, устроено именно так. Нейронные сети являются универсальными аппроксиматорами. Большинство моделей — нет: кубическая формула из главы о вычислениях всегда сможет нарисовать лишь плавную кривую, как бы вы ни крутили её четыре ручки.
 
-Why "approximator"? The name comes from the mathematical version, the *universal approximation theorem*, which is about numbers with unlimited precision. For those, a network can match any smooth function only as closely as you like, never perfectly. With the finite numbers computers actually use, that gap disappears.
+Почему «аппроксиматор» (приближатель)? Название происходит от математической формулировки — *универсальной теоремы аппроксимации*, которая говорит о числах с бесконечной точностью. Для них сеть может приблизиться к любой гладкой функции сколь угодно близко, но никогда не идеально. Для конечных чисел, которыми на деле пользуются компьютеры, этот зазор исчезает.
 
-Some things to keep in mind:
+О чём стоит помнить:
 
-- **Existing isn't the same as being small or findable.** A giant lookup table, with one row for every possible input, could also match any such function, but it would be impossibly big. The theorem only says a good network exists. It doesn't say how many neurons it needs, or whether training will find the right weights.
-- **One pass does a fixed amount of work.** Some problems need far more steps than any network of sensible size can fit into one pass. A model that feeds its own output back in, step after step, can keep working for as long as a problem needs. That's what a language model does when it writes out its working.
+- **Существование — не то же самое, что малый размер или лёгкость поиска.** Гигантская таблица поиска со строкой для каждого возможного входа тоже могла бы воспроизвести любую такую функцию, но она была бы невообразимо огромной. Теорема лишь утверждает, что хорошая сеть существует. Она не говорит, сколько нейронов ей понадобится и найдёт ли обучение нужные веса.
+- **Один проход выполняет фиксированный объём работы.** Некоторые задачи требуют гораздо больше шагов, чем может уместиться в одном проходе сети разумного размера. Модель, которая подаёт собственный выход обратно на вход шаг за шагом, может продолжать работу столько, сколько требует задача. Именно так делает языковая модель, когда расписывает ход своих рассуждений.

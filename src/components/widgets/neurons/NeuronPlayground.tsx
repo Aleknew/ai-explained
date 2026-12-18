@@ -18,11 +18,11 @@ function isApproxSigmoid(v: number): boolean {
 }
 
 function outputLabel(v: number): string {
-  if (v >= 0.9) return "Definitely true";
-  if (v >= 0.65) return "Probably true";
-  if (v > 0.35) return "Uncertain";
-  if (v > 0.1) return "Probably false";
-  return "Definitely false";
+  if (v >= 0.9) return "Точно истина";
+  if (v >= 0.65) return "Скорее истина";
+  if (v > 0.35) return "Неопределённо";
+  if (v > 0.1) return "Скорее ложь";
+  return "Точно ложь";
 }
 
 function outputColor(v: number): string {
@@ -82,25 +82,25 @@ const COMPACT = {
 };
 
 function interpretInput(v: number): string {
-  if (v >= 0.9) return "true";
-  if (v >= 0.65) return "probably true";
-  if (v > 0.35) return "unsure";
-  if (v > 0.1) return "probably false";
-  return "false";
+  if (v >= 0.9) return "истина";
+  if (v >= 0.65) return "скорее истина";
+  if (v > 0.35) return "неуверенно";
+  if (v > 0.1) return "скорее ложь";
+  return "ложь";
 }
 
 function interpretWeight(v: number): string {
   const a = Math.abs(v);
-  if (a < 1) return "ignored";
-  if (v > 0) return a >= 8 ? "strongly for" : "weakly for";
-  return a >= 8 ? "strongly against" : "weakly against";
+  if (a < 1) return "игнорируется";
+  if (v > 0) return a >= 8 ? "сильно за" : "слабо за";
+  return a >= 8 ? "сильно против" : "слабо против";
 }
 
 function interpretBias(v: number): string {
   const a = Math.abs(v);
-  if (a < 1) return "neutral";
-  if (v > 0) return a >= 10 ? "strongly on" : "leans on";
-  return a >= 10 ? "strongly off" : "leans off";
+  if (a < 1) return "нейтрально";
+  if (v > 0) return a >= 10 ? "сильно вкл." : "ближе к вкл.";
+  return a >= 10 ? "сильно выкл." : "ближе к выкл.";
 }
 
 // Small inline slider rendered via foreignObject
@@ -319,8 +319,8 @@ export function NeuronPlayground() {
 
   return (
     <WidgetContainer
-      title="Neurons as Smooth Logic"
-      description="Tap each gate to see a neuron smoothly shift its weights to compute it."
+      title="Нейроны как плавная логика"
+      description="Нажмите на любой вентиль, чтобы увидеть, как нейрон плавно подстраивает веса."
       onReset={reset}
     >
       {/* Gate selector */}
@@ -344,7 +344,7 @@ export function NeuronPlayground() {
       </div>
 
       <div className="mb-2 text-center font-mono text-sm text-foreground">
-        output = sigmoid(weight<sub>A</sub> &times; input<sub>A</sub> + weight<sub>B</sub> &times; input<sub>B</sub> + bias)
+        выход = sigmoid(вес<sub>A</sub> &times; вход<sub>A</sub> + вес<sub>B</sub> &times; вход<sub>B</sub> + смещение)
       </div>
 
       {/* Interactive neuron diagram */}
@@ -352,7 +352,7 @@ export function NeuronPlayground() {
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
-        aria-label="Interactive neuron diagram"
+        aria-label="Интерактивная схема нейрона"
       >
         <defs>
           <marker
@@ -375,7 +375,7 @@ export function NeuronPlayground() {
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Input A
+          Вход A
         </text>
         {compact && active === "inputA" && (
           <circle cx={IN_X} cy={IN_A_Y} r={27} fill="#3b82f6" opacity={0.18} />
@@ -404,7 +404,7 @@ export function NeuronPlayground() {
             fill="transparent"
             className="cursor-pointer"
             role="button"
-            aria-label="Adjust Input A"
+            aria-label="Настроить Вход A"
             onClick={() => selectFromDiagram("inputA")}
           />
         )}
@@ -430,7 +430,7 @@ export function NeuronPlayground() {
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Input B
+          Вход B
         </text>
         {compact && active === "inputB" && (
           <circle cx={IN_X} cy={IN_B_Y} r={27} fill="#3b82f6" opacity={0.18} />
@@ -459,7 +459,7 @@ export function NeuronPlayground() {
             fill="transparent"
             className="cursor-pointer"
             role="button"
-            aria-label="Adjust Input B"
+            aria-label="Настроить Вход B"
             onClick={() => selectFromDiagram("inputB")}
           />
         )}
@@ -506,7 +506,7 @@ export function NeuronPlayground() {
             max={15}
             step={0.1}
             onChange={setW1}
-            label="Weight A"
+            label="Вес A"
             interpret={interpretWeight}
             width={90}
           />
@@ -516,7 +516,7 @@ export function NeuronPlayground() {
             x={waX}
             y={waY}
             text={`×${w1.toFixed(1)}`}
-            label="Weight A"
+            label="Вес A"
             active={active === "w1"}
             onSelect={() => selectFromDiagram("w1")}
           />
@@ -560,7 +560,7 @@ export function NeuronPlayground() {
             max={15}
             step={0.1}
             onChange={setW2}
-            label="Weight B"
+            label="Вес B"
             interpret={interpretWeight}
             width={90}
           />
@@ -570,7 +570,7 @@ export function NeuronPlayground() {
             x={wbX}
             y={wbY}
             text={`×${w2.toFixed(1)}`}
-            label="Weight B"
+            label="Вес B"
             active={active === "w2"}
             onSelect={() => selectFromDiagram("w2")}
           />
@@ -593,7 +593,7 @@ export function NeuronPlayground() {
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Sum
+          Сумма
         </text>
         <circle
           cx={SUM_X}
@@ -632,7 +632,7 @@ export function NeuronPlayground() {
             max={20}
             step={0.1}
             onChange={setBias}
-            label="Bias"
+            label="Смещение"
             interpret={interpretBias}
             width={90}
           />
@@ -643,7 +643,7 @@ export function NeuronPlayground() {
               x={SUM_X}
               y={SUM_Y + 52}
               text={`${bias >= 0 ? "+" : ""}${bias.toFixed(1)}`}
-              label="Bias"
+              label="Смещение"
               active={active === "bias"}
               onSelect={() => selectFromDiagram("bias")}
             />
@@ -653,7 +653,7 @@ export function NeuronPlayground() {
               textAnchor="middle"
               className="fill-muted text-[12px] font-semibold pointer-events-none select-none"
             >
-              bias
+              смещение
             </text>
           </>
         )}
@@ -687,7 +687,7 @@ export function NeuronPlayground() {
           fontSize={fontSize(9)}
           className="fill-success font-semibold uppercase tracking-wider pointer-events-none select-none"
         >
-          Activation
+          Активация
         </text>
         <path d={sigmoidPath} fill="none" stroke="#10b981" strokeWidth="2" />
         <line
@@ -737,7 +737,7 @@ export function NeuronPlayground() {
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Output
+          Выход
         </text>
         <circle
           cx={OUT_X}
@@ -765,7 +765,7 @@ export function NeuronPlayground() {
             fontSize={fontSize(8)}
             className={`${compact ? "fill-muted" : "fill-white/70"} pointer-events-none select-none`}
           >
-            approx
+            прибл.
           </text>
         )}
         <text
@@ -781,11 +781,11 @@ export function NeuronPlayground() {
         <div className="mt-3 space-y-2 rounded-lg bg-surface p-3">
           {(
             [
-              { param: "inputA", label: "Input A", value: inputA, min: 0, max: 1, set: setInputA, interpret: interpretInput },
-              { param: "inputB", label: "Input B", value: inputB, min: 0, max: 1, set: setInputB, interpret: interpretInput },
-              { param: "w1", label: "Weight A", value: w1, min: -15, max: 15, set: setW1, interpret: interpretWeight },
-              { param: "w2", label: "Weight B", value: w2, min: -15, max: 15, set: setW2, interpret: interpretWeight },
-              { param: "bias", label: "Bias", value: bias, min: -20, max: 20, set: setBias, interpret: interpretBias },
+              { param: "inputA", label: "Вход A", value: inputA, min: 0, max: 1, set: setInputA, interpret: interpretInput },
+              { param: "inputB", label: "Вход B", value: inputB, min: 0, max: 1, set: setInputB, interpret: interpretInput },
+              { param: "w1", label: "Вес A", value: w1, min: -15, max: 15, set: setW1, interpret: interpretWeight },
+              { param: "w2", label: "Вес B", value: w2, min: -15, max: 15, set: setW2, interpret: interpretWeight },
+              { param: "bias", label: "Смещение", value: bias, min: -20, max: 20, set: setBias, interpret: interpretBias },
             ] as const
           ).map((slider) => (
             <div key={slider.param} {...rowProps(slider.param)}>
@@ -806,7 +806,7 @@ export function NeuronPlayground() {
       {/* Truth table */}
       <div className="mt-4">
         <div className="text-xs font-semibold text-foreground mb-2">
-          Input Combinations
+          Комбинации входов
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
@@ -819,12 +819,12 @@ export function NeuronPlayground() {
                   B
                 </th>
                 <th className="px-2 py-1.5 text-left font-medium text-muted">
-                  Output
+                  Выход
                 </th>
                 {gateTargets && (
                   <>
                     <th className="px-2 py-1.5 text-left font-medium text-muted">
-                      Target
+                      Цель
                     </th>
                     <th className="px-2 py-1.5 text-center font-medium text-muted">
                     </th>
@@ -866,7 +866,7 @@ export function NeuronPlayground() {
                           {out.toFixed(2)}
                         </span>
                         <span className="text-[10px] sm:text-[8px] text-muted h-3 leading-3">
-                          {isApproxSigmoid(out) ? "approx" : ""}
+                          {isApproxSigmoid(out) ? "прибл." : ""}
                         </span>
                       </div>
                     </td>
@@ -902,7 +902,7 @@ export function NeuronPlayground() {
           onClick={() => selectGate(nextGate)}
           className="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-dark"
         >
-          Try the Next Logic Gate →
+          Попробовать следующий вентиль →
         </button>
       </div>
     </WidgetContainer>

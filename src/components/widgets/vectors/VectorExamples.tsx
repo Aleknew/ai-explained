@@ -177,12 +177,12 @@ function CharacterPreview({ health, strength, speed }: { health: number; strengt
   const barWidth = 120;
   const stats = [
     { label: "HP", value: health, max: 100, color: "#22c55e" },
-    { label: "STR", value: strength, max: 100, color: "#ef4444" },
-    { label: "SPD", value: speed, max: 100, color: "#3b82f6" },
+    { label: "СИЛ", value: strength, max: 100, color: "#ef4444" },
+    { label: "СКР", value: speed, max: 100, color: "#3b82f6" },
   ];
   return (
     <div className="space-y-2">
-      <div className="mb-2 text-xs text-muted">Role-playing game character stats</div>
+      <div className="mb-2 text-xs text-muted">Характеристики персонажа ролевой игры</div>
       {stats.map((s) => (
         <div key={s.label} className="flex items-center gap-3">
           <span className="w-8 text-right font-mono text-xs font-bold text-muted">{s.label}</span>
@@ -240,7 +240,7 @@ function VelocityPreview({ vx, vy }: { vx: number; vy: number }) {
 
       {/* Labels */}
       <text x={cx} y={size - 4} textAnchor="middle" fontSize={9} fill="currentColor" opacity={0.4}>
-        speed: {speed} | heading: {angleDeg.toFixed(0)}°
+        скорость: {speed} | курс: {angleDeg.toFixed(0)}°
       </text>
     </svg>
   );
@@ -249,39 +249,39 @@ function VelocityPreview({ vx, vy }: { vx: number; vy: number }) {
 const EXAMPLES: Example[] = [
   {
     id: "position",
-    label: "Position",
+    label: "Координаты",
     dimensions: [
-      { name: "Latitude", min: -90, max: 90, step: 1, initial: 37, unit: "°" },
-      { name: "Longitude", min: -180, max: 180, step: 1, initial: -122, unit: "°" },
+      { name: "Широта", min: -90, max: 90, step: 1, initial: 37, unit: "°" },
+      { name: "Долгота", min: -180, max: 180, step: 1, initial: -122, unit: "°" },
     ],
     render: (values, onChange) => <PositionPreview lat={values[0]} lng={values[1]} onChange={onChange} />,
   },
   {
     id: "color",
-    label: "Color",
+    label: "Цвет",
     dimensions: [
-      { name: "Red", min: 0, max: 255, step: 1, initial: 66 },
-      { name: "Green", min: 0, max: 255, step: 1, initial: 135 },
-      { name: "Blue", min: 0, max: 255, step: 1, initial: 245 },
+      { name: "Красный", min: 0, max: 255, step: 1, initial: 66 },
+      { name: "Зелёный", min: 0, max: 255, step: 1, initial: 135 },
+      { name: "Синий", min: 0, max: 255, step: 1, initial: 245 },
     ],
     render: (values) => <ColorPreview r={values[0]} g={values[1]} b={values[2]} />,
   },
   {
     id: "velocity",
-    label: "Velocity",
+    label: "Скорость",
     dimensions: [
-      { name: "East/West", min: -60, max: 60, step: 1, initial: 30 },
-      { name: "North/South", min: -60, max: 60, step: 1, initial: 40 },
+      { name: "Восток/Запад", min: -60, max: 60, step: 1, initial: 30 },
+      { name: "Север/Юг", min: -60, max: 60, step: 1, initial: 40 },
     ],
     render: (values) => <VelocityPreview vx={values[0]} vy={values[1]} />,
   },
   {
     id: "character",
-    label: "Game Character",
+    label: "Персонаж игры",
     dimensions: [
-      { name: "Health", min: 0, max: 100, step: 1, initial: 80 },
-      { name: "Strength", min: 0, max: 100, step: 1, initial: 45 },
-      { name: "Speed", min: 0, max: 100, step: 1, initial: 70 },
+      { name: "Здоровье", min: 0, max: 100, step: 1, initial: 80 },
+      { name: "Сила", min: 0, max: 100, step: 1, initial: 45 },
+      { name: "Скорость", min: 0, max: 100, step: 1, initial: 70 },
     ],
     render: (values) => <CharacterPreview health={values[0]} strength={values[1]} speed={values[2]} />,
   },
@@ -322,8 +322,8 @@ export function VectorExamples() {
 
   return (
     <WidgetContainer
-      title="Vectors in Everyday Life"
-      description="A vector is just a list of numbers that describes something"
+      title="Векторы в повседневной жизни"
+      description="Вектор — это просто список чисел, описывающий что-либо"
       onReset={handleReset}
     >
       <WidgetTabs tabs={VECTOR_TABS} activeTab={selectedId} onTabChange={setSelectedId} />
@@ -337,7 +337,7 @@ export function VectorExamples() {
           {/* Vector notation */}
           <div className="rounded-lg bg-foreground/[0.03] p-3">
             <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-muted">
-              Vector
+              Вектор
             </div>
             <div className="font-mono text-sm">
               ({currentValues.map((v, i) => (

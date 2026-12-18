@@ -1,111 +1,111 @@
-To understand what a word means, we often need to look at other words in the document, including some that came much earlier. The technique AI models use to do that is called *Attention*. In this chapter we'll explain how it works.
+Чтобы понять, что означает слово, нам часто приходится смотреть на другие слова в документе — включая те, что встречались намного раньше. Метод, который модели ИИ используют для этого, называется **механизмом внимания** (*Attention*). В этой главе мы разберёмся, как он работает.
 
-## Some Tokens Need Other Tokens
+## Одним токенам нужны другие токены
 
-You often can't tell what a token means on its own. Take "bank": is it a place for money, or the side of a river? You have to look at the tokens around it. A token like "it" is even harder: it can stand for almost anything, so you have to look back to find what it points to.
+Часто невозможно понять значение токена в изоляции. Возьмём английское слово «bank»: это учреждение для денег (банк) или берег реки? Нужно посмотреть на соседние токены. С токеном вроде «it» («оно» / «это») ещё сложнее: он может обозначать почти что угодно, поэтому приходится оглянуться назад и найти, на что именно он указывает.
 
 <WhyAttentionMattersWidget>
-Each sentence has one highlighted token. Follow the arrow to the token it depends on. Flip through the examples: the token it needs might be what a pronoun stands for, who did an action, where a scene is set, or a name from far back.
+В каждом предложении выделен один токен. Проследите по стрелке, от какого токена он зависит. Полистайте примеры: нужный токен может быть тем, что заменяет местоимение, тем, кто совершил действие, местом действия или именем, упомянутым далеко позади.
 </WhyAttentionMattersWidget>
 
-Different tokens need different things in order for us to understand what they mean. "it" needs the thing it stands for. "opened" needs whoever did the opening. "sky" needs the planet it hangs over. "treaty" needs a name from pages ago.
+Разным токенам для понимания их смысла нужны разные вещи. Токену «it» нужен объект, на который он указывает. Токену «opened» (открыл) нужен тот, кто открыл. Токену «sky» (небо) нужна планета, над которой оно раскинулось. Токену «treaty» (договор) нужно название, упомянутое несколько страниц назад.
 
 
-## Searching for a Match
+## Поиск совпадения
 
-So how do we know which tokens we need to "pay attention to" in order to understand the meaning of a particular token?
+Итак, как узнать, на какие именно токены нужно «обратить внимание», чтобы понять смысл конкретного токена?
 
-The "Attention" algorithm does this by giving each token three things:
+Алгоритм «внимания» (Attention) решает это, выдавая каждому токену три сущности:
 
-- A token's **query** is what it is looking for, like the words you type into a search box.
-- A token's **key** is what it advertises to the other tokens, like the title of a web page.
-- A token's **value** is the information it provides if you pay attention to it, like the contents of the page.
+- **Запрос (query)** токена — то, что он ищет, как слова, которые вы вводите в строку поиска.
+- **Ключ (key)** токена — то, что он объявляет другим токенам о себе, как заголовок веб-страницы.
+- **Значение (value)** токена — информация, которую он предоставляет, если на него обратить внимание, как содержимое самой страницы.
 
-To understand a token, we take that token's **query** and compare it against every other token's **key** to find the tokens whose **keys** seem most similar to that **query**. 
+Чтобы понять токен, мы берём его **запрос (query)** и сравниваем с **ключом (key)** каждого другого токена, чтобы найти токены, чьи **ключи** больше всего похожи на этот **запрос**.
 
-This might seem a bit confusing, but it makes more sense once you play with the playground below:
+Это может звучать немного запутанно, но всё станет гораздо понятнее, когда вы поиграете с интерактивным примером ниже:
 
 <AnsweringQuestionsWidget>
-Each example shows the highlighted token's query, the key of the token it matches, and the value it pulls in. Tap the other underlined tokens to see that their keys don't fit. Flip through the examples to find strong matches and one loose match.
+В каждом примере показан запрос (query) выделенного токена, ключ (key) подходящего токена и значение (value), которое он подтягивает. Нажимайте на другие подчёркнутые токены, чтобы увидеть, что их ключи не подходят. Полистайте примеры: вы найдёте как точные совпадения, так и одно приблизительное.
 </AnsweringQuestionsWidget>
 
 
-## Matching with the Dot Product
+## Сопоставление через скалярное произведение
 
-How does a computer decide whether a query matches a key? So far we've written queries and keys in plain English, but comparing English text is tricky. How do we know that "a place with a sky" matches "a planet"?
+Как компьютер решает, совпадает ли запрос с ключом? Пока мы записывали запросы и ключи обычными словами, но сравнивать текст напрямую сложно. Откуда программе знать, что «место с небом» («a place with a sky») соответствует «планете» («a planet»)?
 
-In <Ch slug="vectors" /> and <Ch slug="embeddings" /> we showed that AI models can represent almost anything using vectors. We also showed that we can use the dot product to compare two vectors to see how similar their meanings are. 
+В <Ch slug="vectors" /> и <Ch slug="embeddings" /> мы показали, что модели ИИ могут представлять почти всё что угодно в виде векторов. Мы также показали, что можно использовать скалярное произведение, чтобы сравнить два вектора и узнать, насколько близки их смыслы.
 
-Indeed this is how Attention compares a query to a key. The query and key are both vectors, and their dot product gives a single **match score** we can read as a similarity from 0 (nothing in common) to 1 (a perfect match).
+Именно так внимание сравнивает запрос с ключом. И запрос, и ключ — это векторы, а их скалярное произведение даёт единую **оценку совпадения (match score)**, которую можно читать как степень сходства от 0 (ничего общего) до 1 (идеальное совпадение).
 
 <MatchingQuestionsWidget>
-The same examples, with each key now scored against the query, from 0 to 1. The score is the dot product of the query and the key. The "bank" example is a loose match (0.6) and still wins.
+Те же примеры, но теперь каждый ключ оценён относительно запроса по шкале от 0 до 1. Оценка — это скалярное произведение запроса и ключа. В примере с «bank» совпадение неполное (0.6), но оно всё равно побеждает.
 </MatchingQuestionsWidget>
 
-From here on we'll write each query and key in plain English and the match as a single score. Underneath they're still vectors and dot products.
+Дальше мы будем записывать каждый запрос и ключ простым текстом, а совпадение — одним числом. Но под капотом это по-прежнему векторы и скалярные произведения.
 
-## Dividing Your Attention
+## Распределение внимания
 
-Usually more than one token matches, at least a little. So instead of crowning a single winner, attention blends everything it looked at, giving each token a say in proportion to how well it matched. To do this, we turn the match scores into percentages that add up to 100%.
+Обычно хотя бы немного подходит больше одного токена. Поэтому вместо того, чтобы объявлять одного-единственного победителя, внимание смешивает всё, на что посмотрело, давая каждому токену голос пропорционально тому, насколько хорошо он подошёл. Для этого мы превращаем оценки совпадения в проценты, сумма которых равна 100%.
 
-Most AI models do this with a function called **softmax**. Softmax always makes the percentages add up to 100%, and gives a bigger share to bigger scores.
+Большинство моделей ИИ делают это с помощью функции **softmax**. Softmax всегда делает сумму процентов равной 100% и отдаёт большую долю более высоким оценкам.
 
 <SoftmaxExplorerWidget>
-Try "Score of 1": A scores 1 and the rest score 0, yet A only gets about 47% and each zero still keeps around 18%. Now try "Score of 9": same shape, but A takes almost everything. Small scores stay flat; big scores make the winner dominate.
+Попробуйте «Score of 1»: A получает оценку 1, а остальные — 0, но при этом A достаётся всего около 47%, и каждый ноль всё ещё удерживает примерно 18%. Теперь попробуйте «Score of 9»: форма та же, но A забирает почти всё. Маленькие оценки распределяются плоско; большие оценки позволяют победителю доминировать.
 </SoftmaxExplorerWidget>
 
-The scores we gave in the previous section range from 0 to 1, but that range doesn't work well with softmax. For softmax to treat one match as clearly better than the rest, the scores need to be much bigger, like 9 instead of 1. So from here on we'll use larger match scores. A real model gets them by giving its key and query vectors larger magnitudes, which stretches out their dot products.
+Оценки в предыдущем разделе лежали в диапазоне от 0 до 1, но такой диапазон плохо работает с softmax. Чтобы softmax считал одно совпадение явно лучше остальных, оценки должны быть намного крупнее — например, 9 вместо 1. Поэтому дальше мы будем использовать более крупные оценки совпадения. Настоящая модель получает их, задавая векторам ключей и запросов большую длину, что растягивает их скалярные произведения.
 
 
-## What if nothing matches?
+## А что, если ничего не подходит?
 
-We need one more trick to make softmax work nicely. Softmax requires its percentages to add up to 100%, but what do we do if nothing matches and we don't want to pay attention to any previous tokens? The fix is a **sink**: an extra token with a small fixed score. When the real tokens all score low, the sink out-competes them and quietly absorbs the attention. When something genuinely matches, it easily beats the sink.
+Нам нужен ещё один трюк, чтобы softmax работал гладко. Softmax требует, чтобы проценты в сумме давали 100%, но что делать, если ничего не подходит и мы не хотим обращать внимание ни на один из предыдущих токенов? Решение — **сток (sink)**: дополнительный токен с небольшой фиксированной оценкой. Когда у всех реальных токенов низкие оценки, сток обходит их и тихо поглощает внимание. Когда же находится настоящее совпадение, оно легко побеждает сток.
 
 <AttentionSinkWidget>
-Drag the sliders, or hit a preset. "Nothing matches": every real token scores low, so the sink (fixed at 3) wins most of the attention. "Something matches": token A scores 8, far above the sink, so it wins and the sink barely registers.
+Двигайте ползунки или выберите пресет. «Nothing matches»: у каждого реального токена низкая оценка, поэтому сток (зафиксированный на 3) забирает большую часть внимания. «Something matches»: токен A получает 8 — намного выше стока, поэтому он побеждает, а сток почти ничего не получает.
 </AttentionSinkWidget>
 
-Real models don't always add a dedicated sink token. Often they just learn to dump spare attention on a comma, the first token, or the token itself.
+Настоящие модели не всегда добавляют отдельный токен-сток. Часто они просто учатся сбрасывать лишнее внимание на запятую, первый токен или на сам текущий токен.
 
-## What Did You Find?
+## Что же мы нашли?
 
-The reason we pay attention to another token is to extract information from it. That information is the token's **value**, which is yet another vector.
+Мы обращаем внимание на другой токен, чтобы извлечь из него информацию. Эта информация — **значение (value)** токена, которое представляет собой ещё один вектор.
 
-Attention combines the values of all the tokens, weighting each by its softmax percentage.
+Внимание объединяет значения всех токенов, взвешивая каждое на его процент из softmax.
 
-It's kind of crazy that this works. Why should you be able to blend these value vectors together and get something that makes any sense? It works because of something we saw in <Ch slug="embeddings" />: the vectors AI models use are built so that if you average two of them, the result combines their meanings. 
+Довольно удивительно, что это вообще работает. Почему можно просто смешать эти векторы значений и получить что-то осмысленное? Это работает благодаря свойству, которое мы видели в <Ch slug="embeddings" />: векторы моделей ИИ устроены так, что если усреднить два из них, результат объединит их смыслы.
 
 
 <AttentionValuesWidget>
-Try "A clear value": "it" pays almost all its attention to "glass", so it gathers "the glass". Try "An even split": "it" could be the cat or the dog, so it gathers "either the cat or the dog". Try "A leaning blend": "pounced" is looking for the animal that pounced, and since cats are known for pouncing it fits the cat better than the dog, so it gathers "probably the cat, maybe the dog".
+Попробуйте «A clear value»: «it» направляет почти всё внимание на «glass», поэтому извлекает «the glass» (стакан). Попробуйте «An even split»: «it» может быть как кошкой, так и собакой, поэтому получается «either the cat or the dog» (либо кошка, либо собака). Попробуйте «A leaning blend»: «pounced» (прыгнул/бросился) ищет животное, которое совершило прыжок, и поскольку кошки известны такими прыжками, это больше подходит кошке, чем собаке — выходит «probably the cat, maybe the dog» (вероятно, кошка, возможно, собака).
 </AttentionValuesWidget>
 
-## Where the Vectors Come From
+## Откуда берутся векторы
 
-Where do a token's query, key, and value actually come from? You don't need to write them by hand. The model uses a neural network to compute them from the token's embedding, and we use optimization to train the neural network to produce the queries, keys, and values that do the best job at predicting the next token in the training data.
+Откуда на самом деле берутся запрос, ключ и значение токена? Не нужно писать их вручную. Модель использует нейронную сеть, чтобы вычислить их из эмбеддинга токена, а мы с помощью оптимизации обучаем эту нейросеть выдавать такие запросы, ключи и значения, которые лучше всего справляются с предсказанием следующего токена в обучающих данных.
 
-## Multi-Headed Attention
+## Многоголовое внимание
 
-In the examples we've given so far, each token only has a single query. But in practice, there are often lots of different kinds of information we might want in order to understand the meaning of a token. Where is this happening? Who did this action? Which of several meanings of this word might be relevant?
+В примерах выше у каждого токена был только один запрос. Но на практике часто нужно сразу много разных видов информации, чтобы понять смысл токена. Где это происходит? Кто совершил действие? Какое из нескольких значений этого слова здесь уместно?
 
-So in practice we usually do **multi-headed attention**. We have multiple **attention heads**, each of which computes a different query, key, and value for each token. We also usually have multiple layers of attention, where each layer adds more information on top of what was gathered by the previous layers.
+Поэтому на практике обычно используют **многоголовое внимание (multi-headed attention)**. У нас есть несколько **голов внимания (attention heads)**, и каждая из них вычисляет свой собственный запрос, ключ и значение для каждого токена. Обычно у нас также есть несколько слоёв внимания, где каждый слой добавляет новую информацию поверх того, что собрали предыдущие слои.
 
-You'll see this in more depth when we discuss Transformers in <Ch slug="transformers" />.
+Вы увидите это подробнее, когда мы перейдём к Трансформерам в <Ch slug="transformers" />.
 
 
-## What We've Built
+## Что мы построили
 
-Attention is:
+Механизм внимания — это:
 
-1. **Query, key, value.** Each token looks for something (query), advertises what it has (key), and offers an answer (value), like a search.
-2. **Match scores.** The dot product of a query and a key scores how well two tokens fit.
-3. **Softmax.** Turn those scores into percentages that add up to 100%.
-4. **The sink.** A safe place for attention to go when nothing in the sentence fits.
-5. **Blended values.** Combine the chosen values using those percentages.
-6. **Many heads.** Several heads run side by side, each looking for something different.
+1. **Запрос, ключ, значение.** Каждый токен что-то ищет (query), объявляет, что у него есть (key), и предлагает ответ (value) — как в поисковике.
+2. **Оценки совпадения.** Скалярное произведение запроса и ключа оценивает, насколько хорошо два токена подходят друг другу.
+3. **Softmax.** Превращает эти оценки в проценты, дающие в сумме 100%.
+4. **Сток.** Безопасное место, куда уходит внимание, когда в предложении ничто не подходит.
+5. **Смешанные значения.** Выбранные значения объединяются с весами, равными этим процентам.
+6. **Много голов.** Несколько голов работают бок о бок, и каждая ищет что-то своё.
 
-One thing is still missing: attention has no idea *where* the tokens are, only *what* they are. "The dog chased the cat" and "the cat chased the dog" give exactly the same scores. The next chapter fixes that with a trick involving rotation.
+Не хватает только одной вещи: внимание понятия не имеет, *где* находятся токены — оно знает только, *что* это за токены. Фразы «Собака погналась за кошкой» и «Кошка погналась за собакой» дадут абсолютно одинаковые оценки. В следующей главе мы исправим это с помощью трюка с поворотом векторов.
 
 <TryItInPyTorch notebook="attention">
-Compute dot-product attention from scratch, build query/key/value projections, visualize attention heatmaps on real sentences, implement multi-head attention, and see how scrambled token order doesn't change attention scores, a problem we'll solve in the next chapter.
+Вычислите внимание через скалярное произведение с нуля, постройте проекции query/key/value, визуализируйте тепловые карты внимания на реальных предложениях, реализуйте многоголовое внимание и убедитесь, что перестановка порядка слов не меняет оценки внимания — проблему, которую мы решим в следующей главе.
 </TryItInPyTorch>

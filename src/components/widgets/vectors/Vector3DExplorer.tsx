@@ -5,6 +5,14 @@ import { WidgetContainer } from "../shared/WidgetContainer";
 
 const PROPERTIES = ["big", "scary", "hairy", "cuddly", "fast", "fat"] as const;
 type Property = (typeof PROPERTIES)[number];
+const PROPERTY_LABELS: Record<Property, string> = {
+  big: "Большой",
+  scary: "Страшный",
+  hairy: "Пушистый",
+  cuddly: "Милый",
+  fast: "Быстрый",
+  fat: "Упитанный",
+};
 
 interface Animal {
   name: string;
@@ -69,7 +77,7 @@ function PropTabs({ label, value, onChange, color, disabled = [] }: { label: str
                     : "bg-foreground/5 text-muted hover:bg-foreground/10"
               }`}
             >
-              {p.charAt(0).toUpperCase() + p.slice(1)}
+              {PROPERTY_LABELS[p]}
             </button>
           );
         })}
@@ -130,14 +138,14 @@ export function Vector3DExplorer() {
 
   return (
     <WidgetContainer
-      title="Vectors in 3D"
-      description="Three properties place animals in a 3D space — drag to rotate"
+      title="Векторы в 3D"
+      description="Три свойства размещают животных в 3D-пространстве — перетаскивайте для вращения"
       onReset={handleReset}
     >
       <div className="mb-4 space-y-3">
-        <PropTabs label="X axis" value={xProp} onChange={(p) => setXProp(p)} color="#ef4444" disabled={[yProp, zProp]} />
-        <PropTabs label="Y axis" value={yProp} onChange={(p) => setYProp(p)} color="#22c55e" disabled={[xProp, zProp]} />
-        <PropTabs label="Z axis" value={zProp} onChange={(p) => setZProp(p)} color="#3b82f6" disabled={[xProp, yProp]} />
+        <PropTabs label="Ось X" value={xProp} onChange={(p) => setXProp(p)} color="#ef4444" disabled={[yProp, zProp]} />
+        <PropTabs label="Ось Y" value={yProp} onChange={(p) => setYProp(p)} color="#22c55e" disabled={[xProp, zProp]} />
+        <PropTabs label="Ось Z" value={zProp} onChange={(p) => setZProp(p)} color="#3b82f6" disabled={[xProp, yProp]} />
       </div>
 
       <svg
@@ -156,7 +164,7 @@ export function Vector3DExplorer() {
             <g key={axis.id}>
               <line x1={fx} y1={fy} x2={tx} y2={ty} stroke={axis.color} strokeWidth={1.5} strokeOpacity={0.4} />
               <text x={tx} y={ty - 6} textAnchor="middle" fontSize={10} fill={axis.color} fontWeight={600}>
-                {axis.label.charAt(0).toUpperCase() + axis.label.slice(1)}
+                {PROPERTY_LABELS[axis.label]}
               </text>
             </g>
           );
@@ -178,7 +186,7 @@ export function Vector3DExplorer() {
       </svg>
 
       <p className="mt-2 text-center text-xs text-muted">
-        Drag to rotate. Three dimensions capture more distinctions, but our animal vectors have six properties — they really live in 6D space.
+        Перетаскивайте для вращения. Три измерения передают больше различий, но у наших векторов животных шесть свойств — на самом деле они живут в 6D-пространстве.
       </p>
     </WidgetContainer>
   );

@@ -195,24 +195,26 @@ export function LinearCollapseDemo() {
 
   return (
     <WidgetContainer
-      title="Linear Collapse Demo"
-      description="See what happens when you remove the activation function"
+      title="Демонстрация линейного схлопывания"
+      description="Посмотрите, что происходит, если убрать функцию активации"
       onReset={buildAndReset}
     >
       <div className="flex flex-col gap-4 lg:flex-row">
         {/* Controls */}
         <div className="flex flex-col gap-3 lg:w-52">
           <SliderControl
-            label="Depth"
+            label="Глубина"
             value={depth}
             min={1}
             max={5}
             step={1}
             onChange={(v) => setDepth(Math.round(v))}
-            formatValue={(v) => `${v} layers`}
+            formatValue={(v) =>
+              `${v} ${v === 1 ? "слой" : v < 5 ? "слоя" : "слоёв"}`
+            }
           />
           <ToggleControl
-            label="Activation function"
+            label="Функция активации"
             checked={useActivation}
             onChange={setUseActivation}
           />
@@ -225,17 +227,17 @@ export function LinearCollapseDemo() {
                 : "bg-accent/10 text-accent hover:bg-accent/20"
             }`}
           >
-            {training ? "Stop" : "Train"}
+            {training ? "Стоп" : "Обучить"}
           </button>
 
           {epoch > 0 && (
             <div className="text-xs text-muted space-y-1">
               <div>
-                Epoch: <span className="font-mono font-bold text-foreground">{epoch}</span>
+                Эпоха: <span className="font-mono font-bold text-foreground">{epoch}</span>
               </div>
               {loss !== null && (
                 <div>
-                  Loss: <span className="font-mono font-bold text-foreground">{loss.toFixed(4)}</span>
+                  Потери: <span className="font-mono font-bold text-foreground">{loss.toFixed(4)}</span>
                 </div>
               )}
             </div>
@@ -243,7 +245,7 @@ export function LinearCollapseDemo() {
 
           {!useActivation && (
             <div className="mt-2 rounded-md bg-warning/10 px-3 py-2 text-[10px] text-warning leading-relaxed">
-              <strong>No activation:</strong> No matter how many layers, the decision boundary stays straight — all layers collapse to one.
+              <strong>Без активации:</strong> Сколько бы слоёв ни было, граница решений остаётся прямой — все слои схлопываются в один.
             </div>
           )}
         </div>
@@ -284,7 +286,7 @@ export function LinearCollapseDemo() {
             ))}
           </svg>
           <div className="mt-1 text-center text-[10px] text-muted">
-            Blue = class 0, Orange = class 1. Background shows network prediction.
+            Синий = класс 0, оранжевый = класс 1. Фон показывает предсказание сети.
           </div>
         </div>
       </div>

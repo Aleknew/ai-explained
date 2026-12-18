@@ -234,7 +234,7 @@ function LandscapePanel({
             fontSize={11 * ts}
             opacity={0.45}
           >
-            Tap to drop a ball
+            Нажмите, чтобы бросить шарик
           </text>
         )}
       </svg>
@@ -243,15 +243,15 @@ function LandscapePanel({
       <div className="flex min-h-10 flex-wrap items-start justify-center gap-x-3 text-xs text-muted sm:h-5 sm:min-h-0 sm:items-center">
         {steps > 0 && (
           <span>
-            Steps: <span className="font-mono font-bold text-foreground">{steps}</span>
+            Шагов: <span className="font-mono font-bold text-foreground">{steps}</span>
           </span>
         )}
         {loss !== null && !dropping && (
           <span>
-            Loss: <span className="font-mono font-bold text-foreground">{loss.toFixed(4)}</span>
+            Потери: <span className="font-mono font-bold text-foreground">{loss.toFixed(4)}</span>
           </span>
         )}
-        {settled && <span className="font-medium text-success">Converged</span>}
+        {settled && <span className="font-medium text-success">Сошлось</span>}
       </div>
     </div>
   );
@@ -381,21 +381,21 @@ export function SmoothVsRugged() {
 
   return (
     <WidgetContainer
-      title="Smooth vs. Non-Smooth"
-      description="Tap anywhere to drop a ball — can gradient descent find the bottom?"
+      title="Гладкое против негладкого"
+      description="Нажмите куда угодно, чтобы бросить шарик — сможет ли градиентный спуск найти дно?"
       onReset={reset}
     >
       {/* Side by side even on phones, so both landscapes are on screen together. */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4">
         <LandscapePanel
-          title="Smooth"
+          title="Гладкая функция"
           fn={smoothFn}
           maxY={maxY}
           panelData={smoothData}
           onClickAt={(x, y) => dropBall(smoothFn, setSmoothData, smoothTimerRef, x, y)}
         />
         <LandscapePanel
-          title="Step function (non-smooth)"
+          title="Ступенчатая функция (негладкая)"
           fn={stepFn}
           maxY={maxY}
           panelData={ruggedData}

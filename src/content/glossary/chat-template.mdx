@@ -1,18 +1,18 @@
 ---
-term: chat template
-aliases: [chat templates]
+term: шаблон чата
+aliases: [шаблоны чата, шаблона чата, шаблонов чата, шаблону чата, шаблонам чата, шаблоном чата, шаблонами чата, шаблоне чата, шаблонах чата, chat template]
 firstAppearance: conversations
 ---
 
-A **chat template** is the format that turns a conversation into the single block of text a model is given, with markers saying who said what.
+**Шаблон чата** — это формат, который превращает разговор в единый блок текста, передаваемый модели, с маркерами, указывающими, кто и что сказал.
 
-A model does not see turns, or people, or a chat window. It sees one long piece of text and writes what comes after it. The template is what puts that text together: the system prompt, then each message in order, each one wrapped in markers, ending with the marker that opens the model's own turn.
+Модель не видит ни реплик, ни людей, ни окна чата. Она видит один длинный кусок текста и дописывает то, что идёт следом. Именно шаблон собирает этот текст воедино: системный промпт, затем каждое сообщение по порядку, обёрнутое в маркеры, и в конце — маркер, открывающий собственную реплику модели.
 
-What the markers do:
+Что делают эти маркеры:
 
-- **They say who is speaking** — something like `<|user|>` before your message and `<|assistant|>` before the reply, so the model can tell your words from its own.
-- **They are real tokens** — not punctuation the model has to interpret, but entries in its vocabulary, the same as any word.
-- **They say where a turn ends** — the model writes the closing marker itself when its reply is finished, which is how the program running it knows to stop and show you the answer.
-- **They leave the last turn open** — the text handed over ends with the marker that starts the model's turn, so an answer is the thing left to write.
+- **Указывают, кто говорит** — что-то вроде `<|user|>` перед вашим сообщением и `<|assistant|>` перед ответом, чтобы модель отличала ваши слова от своих.
+- **Являются настоящими токенами** — это не знаки препинания, которые модели нужно как-то толковать, а полноценные записи в её словаре, такие же, как любое слово.
+- **Отмечают конец реплики** — модель сама дописывает закрывающий маркер, когда ответ завершён; так программа, запускающая её, понимает, что пора остановиться и показать вам ответ.
+- **Оставляют последнюю реплику открытой** — переданный текст заканчивается маркером начала реплики модели, поэтому единственное, что остаётся дописать — это ответ.
 
-The exact markers differ from model to model. Send a model text in a shape it was not post-trained on and it behaves noticeably worse.
+Конкретные маркеры различаются от модели к модели. Если подать модели текст в формате, на котором она не проходила постобучение, она станет вести себя заметно хуже.

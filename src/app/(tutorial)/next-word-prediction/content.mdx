@@ -1,101 +1,101 @@
-How do you teach an AI the sum of all human knowledge? It turns out that one of the most effective ways is to train it to be really good at predicting the next word of an arbitrary piece of human-written text. This chapter explains why.
+Как научить ИИ всей сумме человеческих знаний? Оказывается, один из самых эффективных способов — натренировать его отлично предсказывать следующее слово в произвольном тексте, написанном человеком. В этой главе мы разберёмся, почему это работает.
 
-## The Game
+## Игра
 
-Start with a game. I'll show you the beginning of a sentence, and you try to guess the next word. Ready?
+Начнём с игры. Я покажу вам начало предложения, а вы попробуйте угадать следующее слово. Готовы?
 
 <NextWordGameWidget>
-Play through all the sentences. Some are easy, some are tricky. Pay attention to *what you needed to know* to guess correctly. Grammar? Facts about the world? Common sense? Emotions?
+Пройдите все предложения. Одни простые, другие каверзные. Обратите внимание, *что именно вам нужно было знать*, чтобы ответить правильно. Грамматику? Факты об окружающем мире? Здравый смысл? Эмоции?
 </NextWordGameWidget>
 
-Look at what just happened. To predict the next word of "The capital of France is ___," you needed to *know* that the capital of France is Paris. To predict what someone did after opening a letter, you needed to understand *human emotions*. To predict "two plus two equals ___," you needed *arithmetic*.
+Посмотрите, что только что произошло. Чтобы предсказать следующее слово в фразе «Столица Франции — ___», вам нужно было *знать*, что столица Франции — Париж. Чтобы предсказать, что человек сделал, открыв письмо, нужно было понимать *человеческие эмоции*. Чтобы продолжить «два плюс два равно ___», нужна была *арифметика*.
 
 <KeyInsight>
-Predicting the next word requires grammar, facts, common sense, even emotional understanding. The better you predict, the more you must understand. **Prediction REQUIRES understanding.**
+Предсказание следующего слова требует знания грамматики, фактов, здравого смысла и даже понимания эмоций. Чем точнее вы предсказываете, тем больше вы должны понимать. **Предсказание ТРЕБУЕТ понимания.**
 </KeyInsight>
 
-This is what we're going to teach a computer to do. And it turns out this single task, predict the next word, is the key to building AI systems that can write, reason, and hold conversations.
+Именно этому мы и научим компьютер. И оказывается, что эта единственная задача — предсказание следующего слова — ключ к созданию систем ИИ, способных писать, рассуждать и вести диалог.
 
-## The Simplest Approach: Count What Comes Next
+## Простейший подход: подсчитывать, что идёт дальше
 
-How would *you* build a next-word predictor? The most obvious strategy: read a huge pile of English text, and for every word, count what word usually follows it.
+Как бы *вы* построили предсказатель следующего слова? Самая очевидная стратегия: взять огромную кучу текстов и для каждого слова подсчитать, какое слово обычно следует за ним.
 
-The word "of" is most often followed by "the." The word "he" is often followed by "was." The word "she" by "was." You get the idea.
+После предлога «в» чаще всего идёт существительное или прилагательное, а в английском языке после «of» чаще всего идёт «the», после «he» — «was», после «she» — «was». Идея понятна.
 
-This is called a **bigram model**. It predicts the next word based on just the *one* previous word. It's a giant lookup table: for each word, store a list of what typically follows it, ranked by frequency.
+Такой подход называется **биграммной моделью** (bigram model). Она предсказывает следующее слово, опираясь лишь на *одно* предыдущее слово. По сути, это гигантская таблица соответствий: для каждого слова хранится список слов, которые обычно идут следом, отсортированный по частоте.
 
 <BigramExplorerWidget>
-**Explore mode**: Pick a starting word like "he" or "she," then tap the predictions to build a sentence one word at a time. You're doing exactly what the bigram model does, picking the next word based only on the current one. "of" → "the" is a very strong prediction (33%!), while other words have more spread-out options. After a few clicks, read your sentence back. Each pair of words sounds fine, but the whole thing is nonsense!
+**Режим исследования (Explore)**: выберите начальное слово, например «he» или «she», и нажимайте на варианты предсказаний, чтобы собрать предложение слово за словом. Вы делаете ровно то же, что и биграммная модель — выбираете следующее слово только по текущему. Переход «of» → «the» очень уверенный (33%!), тогда как у других слов варианты распределены более равномерно. После нескольких кликов перечитайте получившееся предложение. Каждая пара слов звучит нормально, но целиком выходит бессмыслица!
 
-**Generate mode**: Pick a starting word and hit Generate to watch the model build sentences automatically. Try the temperature slider: low temperature always picks the top prediction (safe but repetitive), high temperature picks more randomly (wilder). Watch 30 words appear. Same result as doing it by hand, just faster.
+**Режим генерации (Generate)**: выберите начальное слово и нажмите Generate, чтобы увидеть, как модель строит предложения автоматически. Попробуйте ползунок температуры: при низкой температуре модель всегда выбирает самый вероятный вариант (безопасно, но однообразно), при высокой — выбирает более случайно (более смело и хаотично). Посмотрите, как появляются 30 слов. Тот же результат, что и вручную, только быстрее.
 </BigramExplorerWidget>
 
-Each individual prediction is reasonable. "of the," "he was," "it is" all sound right. But string them together and you get a random walk through common word pairs. The model has no memory beyond one word. "The cat sat on" means nothing to it. All it sees is "on."
+Каждое отдельное предсказание выглядит разумно: «of the», «he was», «it is» звучат естественно. Но если сложить их вместе, получится случайное блуждание по частым парам слов. У модели нет памяти дальше одного слова. «The cat sat on» («Кот сидел на») для неё ничего не значит — она видит только «on».
 
-How does the model choose between its options? It uses the frequencies as *probabilities*. If "the" follows "of" 33% of the time, the model has a 33% chance of picking it. This randomness is controlled by **temperature**: at low temperature, the model almost always picks the single most likely word. At high temperature, it picks more evenly from all options. We'll see temperature again when we get to real language models.
+Как модель выбирает между вариантами? Она использует частоты как *вероятности*. Если «the» следует за «of» в 33% случаев, у модели есть 33% шанс выбрать его. Эта случайность регулируется **температурой**: при низкой температуре модель почти всегда выбирает одно самое вероятное слово. При высокой температуре она распределяет выбор более равномерно между всеми вариантами. Мы ещё встретимся с температурой, когда дойдём до настоящих языковых моделей.
 
-## The N-gram Wall
+## Стена N-грамм
 
-You can probably see where this is going. What about *trigrams* (3 words of context)? 4-grams? 10-grams? More context should help, right?
+Вы наверняка уже видите, к чему всё идёт. А что насчёт *триграмм* (контекст из 3 слов)? 4-грамм? 10-грамм? Больше контекста должно помочь, верно?
 
-It does, but we hit a wall. The same wall we saw back in <Ch slug="computation" /> with the lookup table explosion.
+Помогает, но мы упираемся в стену. В ту самую стену, которую мы видели ещё в <Ch slug="computation" /> при комбинаторном взрыве таблиц поиска.
 
 <NgramExplosionWidget>
-Start with bigrams (context size 2) and a small vocabulary. Increase the context size and watch the combinations explode. By the time you reach 5-grams with a realistic vocabulary, you need more entries than there are words on the entire internet. At 10-grams, you've blown past the atoms in the universe.
+Начните с биграмм (размер контекста 2) и небольшого словаря. Увеличивайте размер контекста и наблюдайте, как число комбинаций взлетает вверх. К моменту, когда вы дойдёте до 5-грамм с реалистичным словарём, вам понадобится больше записей, чем слов во всём интернете. На 10-граммах число превысит количество атомов во Вселенной.
 </NgramExplosionWidget>
 
-The problem: a 10-gram model needs to have seen every possible sequence of 10 words to make good predictions. But with a vocabulary of 50,000 words, there are 50,000^10 possible 10-word sequences. That's a number with 47 digits. There aren't enough books, websites, or documents in the world to cover even a tiny fraction of those combinations.
+Проблема в том, что 10-граммной модели нужно хотя бы раз увидеть каждую возможную последовательность из 10 слов, чтобы делать хорошие предсказания. Но при словаре в 50 000 слов существует $50\,000^{10}$ возможных последовательностей из 10 слов. Это число с 47 цифрами. В мире просто нет столько книг, сайтов и документов, чтобы покрыть хотя бы крошечную долю этих комбинаций.
 
-Most 10-word sequences the model encounters will be ones it has *never seen before*. It can't predict what comes after "The curious elephant carefully examined the ancient" if it's never seen that exact sequence in its training data.
+Большинство последовательностей из 10 слов, с которыми столкнётся модель, она *никогда раньше не видела*. Она не сможет предсказать продолжение фразы «Любопытный слон внимательно осмотрел древний...», если ни разу не встречала именно такую последовательность в обучающих данных.
 
-We need a model that can **generalize**, that can make reasonable predictions for word combinations it's never encountered. Sound familiar? This is exactly the problem we solved with neural networks and embeddings.
+Нам нужна модель, способная к **обобщению** — умеющая делать разумные предсказания для комбинаций слов, с которыми она никогда не сталкивалась. Звучит знакомо? Это ровно та же задача, которую мы решили с помощью нейронных сетей и эмбеддингов.
 
-## Neural Networks to the Rescue
+## Нейронные сети спешат на помощь
 
-The idea: instead of a lookup table, use a neural network. Feed it the *embeddings* of the previous few words, pass them through a neural network, and have it output a prediction for the next word.
+Идея такова: вместо таблицы поиска использовать нейронную сеть. Подать ей на вход *эмбеддинги* нескольких предыдущих слов, пропустить их через нейросеть и получить на выходе предсказание следующего слова.
 
-Why would this work? Because embeddings capture *meaning*. "Cat" and "dog" have similar embeddings because they appear in similar contexts. So a neural network that learns "the cat ___" → "was" will automatically generalize to "the dog ___" → "was", because the inputs look almost the same!
+Почему это работает? Потому что эмбеддинги передают *смысл*. У слов «cat» (кошка) и «dog» (собака) похожие эмбеддинги, так как они встречаются в похожих контекстах. Поэтому нейросеть, выучившая «the cat ___» → «was», автоматически обобщит это знание на «the dog ___» → «was», ведь входные данные выглядят почти одинаково!
 
-The network doesn't need to have seen every possible word. It just needs to learn patterns over the *continuous space* of embeddings. Below is a real neural network we trained on 50,000 children's stories. It looks at the last 3 tokens and predicts what comes next.
+Сети не нужно видеть каждое возможное сочетание слов. Ей достаточно выучить закономерности в *непрерывном пространстве* эмбеддингов. Ниже — настоящая нейронная сеть, которую мы обучили на 50 000 детских сказок. Она смотрит на 3 последних токена и предсказывает, что будет дальше.
 
 <SimpleNNPredictorWidget>
-**Explore tab**: Type text and see live predictions. Tap any prediction to extend the sentence; try building a story! "once upon a" confidently predicts "time." Try different story beginnings like "the little" or "she was very." Compare similar words: type "the cat" vs "the dog" and they get similar predictions, because the model generalizes through embeddings.
+**Вкладка Explore**: вводите текст и смотрите предсказания в реальном времени. Нажимайте на любое предсказание, чтобы продолжить фразу — попробуйте сочинить сказку! После «once upon a» модель уверенно предсказывает «time». Попробуйте разные зачины вроде «the little» или «she was very». Сравните похожие слова: введите «the cat» и «the dog» — они получат похожие предсказания, потому что модель обобщает через эмбеддинги.
 
-**Generate tab**: Enter a prompt and hit Generate to watch the model write word by word. Try the temperature slider: low temperature always picks the safest prediction (repetitive but grammatical), high temperature picks more randomly (creative but chaotic). Try generating from the same prompt twice at high temperature. You'll get different stories each time!
+**Вкладка Generate**: введите начало фразы и нажмите Generate, чтобы наблюдать, как модель пишет слово за словом. Попробуйте ползунок температуры: низкая температура всегда выбирает самое безопасное предсказание (однообразно, но грамматически верно), высокая — выбирает более случайно (креативно, но хаотично). Попробуйте сгенерировать продолжение с одного и того же начала дважды при высокой температуре — каждый раз получатся разные истории!
 </SimpleNNPredictorWidget>
 
 <KeyInsight>
-Neural networks + embeddings solve the lookup table problem. Instead of memorizing every possible word sequence, the network learns patterns over *meanings*. Similar words produce similar predictions automatically, because they have similar embeddings.
+Нейронные сети и эмбеддинги решают проблему таблиц поиска. Вместо того чтобы заучивать каждую возможную последовательность слов, сеть учит закономерности в пространстве *смыслов*. Похожие слова автоматически дают похожие предсказания, потому что у них похожие эмбеддинги.
 </KeyInsight>
 
-## More Context, Same Problem
+## Больше контекста — та же проблема
 
-Our neural network uses 3 tokens of context, a big improvement over bigrams. We could try 5, 10, or even 20 tokens. More context = better predictions.
+Наша нейросеть использует контекст из 3 токенов — большой шаг вперёд по сравнению с биграммами. Можно попробовать 5, 10 или даже 20 токенов. Больше контекста = лучше предсказания.
 
-But this approach has serious limitations:
+Но у этого подхода есть серьёзные ограничения:
 
-**Fixed window size.** We have to decide in advance how many previous words to look at, but the meaning of a sentence often depends on text from far earlier. A novel might spend a chapter establishing that **John** is a disgraced surgeon trying to redeem himself. Thousands of words later, the text simply says "John picked up the scalpel." To predict what comes next, the model needs everything it learned about John, far beyond any fixed window. Or a thriller might spend pages laying out **the plan**, a careful heist with five precise steps. Later, "they began the plan" carries all that meaning, but only if the model can still see where the plan was described.
+**Фиксированный размер окна.** Нам приходится заранее решать, на сколько предыдущих слов смотреть, но смысл предложения часто зависит от текста, который был намного раньше. Роман может целую главу объяснять, что **Джон** — опальный хирург, пытающийся искупить вину. Тысячи слов спустя в тексте просто сказано: «Джон взял скальпель». Чтобы предсказать, что произойдёт дальше, модели нужно всё, что она узнала о Джоне, далеко за пределами любого фиксированного окна. Или триллер может страницами излагать **план** — тщательное ограбление из пяти чётких шагов. Позже фраза «они приступили к плану» несёт в себе весь этот смысл, но только если модель всё ещё видит, где этот план описывался.
 
-**Size explosion.** Longer windows mean more input dimensions, which means more parameters, which means harder training. A window of 10 words with 300-dimensional embeddings gives 3,000 input features. That's manageable, but we'd really like to look at thousands of words for context.
+**Взрывной рост размера.** Более широкое окно означает больше входных измерений, что означает больше параметров и более сложное обучение. Окно из 10 слов с 300-мерными эмбеддингами даёт 3 000 входных признаков. С этим ещё можно справиться, но на деле нам хотелось бы учитывать тысячи слов контекста.
 
-We need something different. Not a fixed window. Not a lookup table. Something that can *dynamically choose* which earlier words matter, based on what it's trying to predict.
+Нам нужно нечто иное. Не фиксированное окно. Не таблица поиска. Механизм, который может *динамически выбирать*, какие из предыдущих слов важны, исходя из того, что именно он пытается предсказать прямо сейчас.
 
-## "It Just Predicts the Next Word"
+## «Она просто предсказывает следующее слово»
 
-You'll sometimes hear people dismiss large language models by saying they "just predict the next word", as if that means they can't really be intelligent. By now, you should be suspicious of this argument. As we've seen, predicting the next word well requires grammar, facts, common sense, and even emotional understanding. It's a task that *demands* broad knowledge of the world.
+Иногда можно услышать, как люди пренебрежительно отзываются о больших языковых моделях, говоря, что они «просто предсказывают следующее слово», как будто это означает, что они не могут быть по-настоящему разумными. К этому моменту такой аргумент уже должен вызывать у вас подозрение. Как мы видели, качественное предсказание следующего слова требует грамматики, фактов, здравого смысла и даже понимания эмоций. Это задача, которая *требует* широких знаний о мире.
 
-But there's a deeper problem with the dismissal: modern LLMs don't *just predict the next word*. Next word prediction is a powerful way that AI models learn to extract knowledge from the vast amount of text that humans have written. However once they have that knowledge, we use many other techniques (covered in future chapters) to teach them how to apply that knowledge productively. 
+Но у такого пренебрежительного суждения есть и более глубокий изъян: современные LLM не *просто предсказывают следующее слово*. Предсказание следующего слова — это мощный способ, с помощью которого модели ИИ учатся извлекать знания из огромных массивов текста, написанного людьми. Однако, как только у них появляются эти знания, мы используем множество других методов (о них пойдёт речь в следующих главах), чтобы научить модели продуктивно эти знания применять.
 
-Next word prediction is an important part of *how an AI model learns*, but it's not what it *does*. It's like how a soccer player learns ball control by doing simple drills, and then applies that in a real game.
+Предсказание следующего слова — важная часть того, *как модель ИИ учится*, но не то, что она *делает*. Это как футболист, который отрабатывает контроль мяча на простых упражнениях, а затем применяет этот навык в настоящей игре.
 
-There's also a deeper irony in dismissing prediction as unintelligent. The neuroscientist Karl Friston's *free energy principle* proposes that the brain itself is a prediction machine. It builds an internal model of the world and constantly predicts what it will experience next, updating that model when predictions fail. If Friston is right, then learning by prediction isn't a cheap shortcut to intelligence. It may be *how all intelligence works*.
+Есть и ещё более глубокая ирония в том, чтобы считать предсказание неразумным. Нейробиолог Карл Фристон в своём *принципе свободной энергии* предполагает, что сам человеческий мозг — это машина для предсказаний. Он строит внутреннюю модель мира и постоянно предсказывает, что испытает в следующий момент, обновляя эту модель, когда предсказания не сбываются. Если Фристон прав, то обучение через предсказание — не дешёвый обходной путь к интеллекту. Возможно, именно так *работает любой интеллект*.
 
-## What's Next
+## Что дальше
 
-What if the network could *choose* which earlier words to pay attention to? Instead of only looking at the last 5 words, what if it could look at every word that came before and decide: "For predicting *this* word, I need to focus on *that* word three sentences ago, and *that* word right before me, and ignore everything else"?
+Что, если бы сеть могла *выбирать*, на какие из предыдущих слов обращать внимание? Вместо того чтобы смотреть только на последние 5 слов, что, если бы она могла окинуть взглядом все предшествующие слова и решить: «Чтобы предсказать *вот это* слово, мне нужно сосредоточиться на *том* слове три предложения назад и на *том* слове прямо передо мной, а всё остальное проигнорировать»?
 
-That's the idea behind **attention**, and it changed everything. In <Ch slug="attention" />, we'll see how it works, built from pieces you already know: embeddings, dot products, and neural networks.
+Именно в этом заключается идея **механизма внимания (attention)**, и она изменила всё. В <Ch slug="attention" /> мы увидим, как она работает, собирая её из уже знакомых вам деталей: эмбеддингов, скалярных произведений и нейронных сетей.
 
 <TryItInPyTorch notebook="next-word-prediction">
-Build a bigram model from word counts, see the n-gram explosion, train a neural network next-word predictor, visualize how similar words cluster in embedding space, and experiment with temperature sampling.
+Постройте биграммную модель по частотам слов, посмотрите на комбинаторный взрыв n-грамм, обучите нейросеть для предсказания следующего слова, визуализируйте кластеры похожих слов в пространстве эмбеддингов и поэкспериментируйте с температурой сэмплирования.
 </TryItInPyTorch>

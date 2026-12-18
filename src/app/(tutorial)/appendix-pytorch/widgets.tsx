@@ -1,1 +1,1 @@
-// No interactive widgets for this appendix — it's a text + code-snippet chapter.
+// В этом приложении нет интерактивных виджетов — это глава с текстом и фрагментами кода.

@@ -40,8 +40,8 @@ function loadCompactModel(
 
 type CompactData = { label: string; v: number[][]; f: { v: number[]; c: string }[] };
 
-const CHICKEN = loadCompactModel(chickenData as CompactData, "Chicken by jeremy [CC-BY] via Poly Pizza");
-const SHIBA = loadCompactModel(shibaData as CompactData, "Shiba Inu by Pat Siefring [CC-BY] via Poly Pizza");
+const CHICKEN = { ...loadCompactModel(chickenData as CompactData, "Курица — автор jeremy [CC-BY] через Poly Pizza"), label: "Курица" };
+const SHIBA = { ...loadCompactModel(shibaData as CompactData, "Сиба-ину — автор Pat Siefring [CC-BY] через Poly Pizza"), label: "Сиба-ину" };
 
 const MODELS: Record<string, Model3D> = {
   chicken: CHICKEN,
@@ -306,14 +306,14 @@ export function Transform3D() {
 
   return (
     <WidgetContainer
-      title="3D Matrix Transformation"
-      description="Nine numbers control where three basis vectors land — and all of 3D space follows"
+      title="3D-преобразование матрицей"
+      description="Девять чисел задают, куда попадут три базисных вектора — и за ними следует всё 3D-пространство"
       onReset={handleReset}
     >
       {/* Model selector */}
       {modelIds.length > 1 && (
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-muted">Model:</span>
+          <span className="text-xs font-medium text-muted">Модель:</span>
           {modelIds.map((id) => (
             <button
               key={id}
@@ -384,9 +384,9 @@ export function Transform3D() {
       {/* Basis vector slider boxes */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
-          { label: "where X lands", col: 0, border: "border-red-400", bg: "bg-red-500/5", text: "text-red-500", textSub: "text-red-400", accent: "#ef4444" },
-          { label: "where Y lands", col: 1, border: "border-green-500", bg: "bg-green-500/5", text: "text-green-600", textSub: "text-green-500", accent: "#22c55e" },
-          { label: "where Z lands", col: 2, border: "border-blue-500", bg: "bg-blue-500/5", text: "text-blue-500", textSub: "text-blue-400", accent: "#3b82f6" },
+          { label: "куда попадает X", col: 0, border: "border-red-400", bg: "bg-red-500/5", text: "text-red-500", textSub: "text-red-400", accent: "#ef4444" },
+          { label: "куда попадает Y", col: 1, border: "border-green-500", bg: "bg-green-500/5", text: "text-green-600", textSub: "text-green-500", accent: "#22c55e" },
+          { label: "куда попадает Z", col: 2, border: "border-blue-500", bg: "bg-blue-500/5", text: "text-blue-500", textSub: "text-blue-400", accent: "#3b82f6" },
         ].map(({ label, col, border, bg, text, textSub, accent }) => (
           <div key={col} className={`rounded-lg border-2 ${border} ${bg} p-2`}>
             <div className={`mb-1 text-[10px] font-semibold ${text}`}>{label}</div>
@@ -412,10 +412,10 @@ export function Transform3D() {
       {/* Operation buttons */}
       <div className="mt-3 flex flex-wrap justify-center gap-2">
         {([
-          { op: "rotate" as OpType, label: "Rotate" },
-          { op: "scale" as OpType, label: "Scale" },
-          { op: "shear" as OpType, label: "Shear" },
-          { op: "flatten" as OpType, label: "Flatten" },
+          { op: "rotate" as OpType, label: "Поворот" },
+          { op: "scale" as OpType, label: "Масштаб" },
+          { op: "shear" as OpType, label: "Сдвиг" },
+          { op: "flatten" as OpType, label: "Сплющить" },
         ]).map(({ op, label }) => (
           <button
             key={op}
@@ -433,14 +433,14 @@ export function Transform3D() {
           onClick={handleReset}
           className="rounded-md border border-border px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
         >
-          Identity
+          Тождественная
         </button>
       </div>
 
       {/* Expandable operation panels */}
       {activeOp === "rotate" && (
         <div className="mt-3 rounded-lg border border-accent/30 bg-accent/5 p-3">
-          <div className="mb-2 text-xs font-semibold text-accent">Rotation</div>
+          <div className="mb-2 text-xs font-semibold text-accent">Поворот</div>
           {[
             { label: "X", value: rotX, color: "#ef4444", set: (v: number) => updateRotation(v, rotY, rotZ) },
             { label: "Y", value: rotY, color: "#22c55e", set: (v: number) => updateRotation(rotX, v, rotZ) },
@@ -461,7 +461,7 @@ export function Transform3D() {
 
       {activeOp === "scale" && (
         <div className="mt-3 rounded-lg border border-accent/30 bg-accent/5 p-3">
-          <div className="mb-2 text-xs font-semibold text-accent">Scale</div>
+          <div className="mb-2 text-xs font-semibold text-accent">Масштаб</div>
           {[
             { label: "X", value: scX, color: "#ef4444", set: (v: number) => updateScale(v, scY, scZ) },
             { label: "Y", value: scY, color: "#22c55e", set: (v: number) => updateScale(scX, v, scZ) },
@@ -482,19 +482,19 @@ export function Transform3D() {
 
       {activeOp === "shear" && (
         <div className="mt-3 rounded-lg border border-accent/30 bg-accent/5 p-3">
-          <div className="mb-2 text-xs font-semibold text-accent">Shear</div>
+          <div className="mb-2 text-xs font-semibold text-accent">Сдвиг</div>
           <div className="mb-2 flex flex-wrap gap-1.5">
             {["XY", "XZ", "YX", "YZ", "ZX", "ZY"].map((p) => (
               <button key={p} onClick={() => updateShear(p, shearAmt)}
                 className={`rounded border px-2 py-0.5 text-[10px] font-medium ${
                   shearPlane === p ? "border-accent bg-accent/10 text-accent" : "border-border text-muted"
                 }`}>
-                {p[0]} by {p[1]}
+                {p[0]} по {p[1]}
               </button>
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-medium text-muted">Amount</span>
+            <span className="text-[10px] font-medium text-muted">Величина</span>
             <input type="range" min={-2} max={2} step={0.01} value={shearAmt}
               onChange={(e) => updateShear(shearPlane, parseFloat(e.target.value))}
               className="h-1 flex-1" />
@@ -507,7 +507,7 @@ export function Transform3D() {
 
       {activeOp === "flatten" && (
         <div className="mt-3 rounded-lg border border-accent/30 bg-accent/5 p-3">
-          <div className="mb-2 text-xs font-semibold text-accent">Flatten (collapse an axis)</div>
+          <div className="mb-2 text-xs font-semibold text-accent">Сплющить (схлопнуть ось)</div>
           <div className="flex gap-2">
             {[
               { axis: "X", color: "#ef4444" },
@@ -521,7 +521,7 @@ export function Transform3D() {
                     : "border-border text-muted hover:bg-surface"
                 }`}
                 style={{ color }}>
-                Flatten {axis}
+                Схлопнуть {axis}
               </button>
             ))}
           </div>

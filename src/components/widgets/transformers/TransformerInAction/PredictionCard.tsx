@@ -20,10 +20,10 @@ export function PredictionCard({
     <div className="flex flex-col gap-4">
       <div className="rounded-lg border border-border bg-foreground/[0.03] p-4 text-sm">
         <div className="mb-2 text-xs font-medium uppercase tracking-wider text-muted">
-          Final representation feeding the prediction
+          Итоговое представление для предсказания
         </div>
         <div className="mb-2 text-sm text-muted">
-          The model reads this representation of the final word{" "}
+          Модель считывает это представление последнего слова{" "}
           <span className="font-mono text-foreground">&ldquo;{predictionSlotToken}&rdquo;</span>:
         </div>
         <div className="mb-3 border-l-4 border-green-500 bg-green-50 px-3 py-2 text-sm text-foreground">
@@ -32,20 +32,20 @@ export function PredictionCard({
 
         <div className="mb-3 rounded border-l-4 border-purple-400 bg-purple-50 px-3 py-2 dark:bg-purple-900/20">
           <div className="text-xs font-medium uppercase tracking-wider text-purple-900 dark:text-purple-300">
-            What the model&apos;s embedding says about &ldquo;{answerEmbedding.token}&rdquo;
+            Что эмбеддинг модели говорит о слове &laquo;{answerEmbedding.token}&raquo;
           </div>
           <div className="mt-1 italic">{answerEmbedding.description}</div>
         </div>
 
         <div className="text-sm text-foreground/70">
-          Blue&apos;s accumulated representation closely matches this embedding — that&apos;s why
-          &ldquo;planet&rdquo; and &ldquo;Earth&rdquo; rank as top candidates.
+          Накопленное представление слова «голубую» точно совпадает с этим эмбеддингом — поэтому
+          «планету» и «Землю» занимают первые места среди кандидатов.
         </div>
       </div>
 
       <div className="rounded-lg border border-border bg-foreground/[0.03] p-4 text-sm">
         <div className="mb-3 text-xs font-medium uppercase tracking-wider text-muted">
-          Prediction · top candidates for the next token
+          Предсказание · главные кандидаты на следующий токен
         </div>
         <div className="grid gap-1.5">
           {predictions.map((pred) => (
@@ -64,7 +64,7 @@ export function PredictionCard({
           ))}
         </div>
         <div className="mt-3 text-xs italic text-muted">
-          Illustrative probabilities — this is a hand-constructed pedagogical example, not a real model run.
+          Иллюстративные вероятности — это учебный пример, созданный вручную, а не реальный запуск модели.
         </div>
       </div>
     </div>

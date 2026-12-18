@@ -153,8 +153,8 @@ export function Gradient2DCurve() {
 
   return (
     <WidgetContainer
-      title="Gradient: The Slope Points Downhill"
-      description="Tap on the curve to place a ball — the red arrow is the gradient, pointing downhill"
+      title="Градиент: наклон указывает вниз"
+      description="Нажмите на кривую, чтобы поместить шарик — красная стрелка показывает градиент, направленный вниз по склону"
       onReset={reset}
     >
       {/* Button */}
@@ -164,7 +164,7 @@ export function Gradient2DCurve() {
           disabled={startX === null || running}
           className="rounded-md bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-600 sm:px-3 sm:py-1.5 sm:text-xs transition-colors hover:bg-emerald-500/20 disabled:opacity-40"
         >
-          {running ? "Running..." : "Run gradient descent"}
+          {running ? "Выполняется..." : "Запустить градиентный спуск"}
         </button>
 
         {/* Stats */}
@@ -172,9 +172,9 @@ export function Gradient2DCurve() {
           <div className="flex items-center gap-2 text-xs">
             <span className="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
             <span className="text-muted">
-              {gradientPath.length - 1} steps
+              шагов: {gradientPath.length - 1}
               <span className="ml-1 font-mono font-bold text-foreground">
-                (error: {gradientPath[gradientPath.length - 1].y.toFixed(2)})
+                (ошибка: {gradientPath[gradientPath.length - 1].y.toFixed(2)})
               </span>
             </span>
           </div>
@@ -200,10 +200,10 @@ export function Gradient2DCurve() {
           stroke="currentColor" strokeWidth="1" opacity={0.2}
         />
         <text x={SVG_WIDTH / 2} y={SVG_HEIGHT - 6} textAnchor="middle" fontSize={11 * ts} fill="currentColor" opacity={0.4}>
-          parameter value
+          значение параметра
         </text>
         <text x={12} y={SVG_HEIGHT / 2} textAnchor="middle" fontSize={11 * ts} fill="currentColor" opacity={0.4} transform={`rotate(-90, 12, ${SVG_HEIGHT / 2})`}>
-          error
+          ошибка
         </text>
 
         {/* Curve */}
@@ -276,7 +276,7 @@ export function Gradient2DCurve() {
                   fontWeight="600"
                   fill="#e11d48"
                 >
-                  gradient
+                  градиент
                 </text>
               </g>
             );
@@ -293,7 +293,7 @@ export function Gradient2DCurve() {
             fontSize={13 * ts}
             opacity={0.45}
           >
-            Tap anywhere on the curve to place a ball
+            Нажмите в любом месте кривой, чтобы поставить шарик
           </text>
         )}
       </svg>

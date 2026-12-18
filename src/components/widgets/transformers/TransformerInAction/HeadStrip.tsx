@@ -17,7 +17,7 @@ export function HeadStrip({ heads, selectedHeadId, onSelect, layerLabel }: HeadS
   return (
     <div className="flex flex-wrap items-center gap-1.5 pl-4">
       <span className="mr-2 text-xs font-medium uppercase tracking-wider text-muted">
-        Heads in {layerLabel}
+        Головы на слое {layerLabel}
       </span>
       {heads.map((head) => (
         <button

@@ -1,18 +1,18 @@
 ---
-term: positional encoding
-aliases: [positional encodings, position encoding, position encodings]
+term: позиционное кодирование
+aliases: [позиционного кодирования, позиционному кодированию, позиционным кодированием, позиционном кодировании, позиционные кодирования, позиционные эмбеддинги, positional encoding]
 firstAppearance: positions
 ---
 
-A **positional encoding** is the technique used to give an attention-based model a sense of where each token is in the sequence, since attention by itself is position-blind.
+**Позиционное кодирование** — это метод, который даёт модели на основе внимания представление о том, где именно в последовательности находится каждый токен, поскольку сам по себе механизм внимания не различает позиции.
 
-Without a positional encoding, "the dog bit the man" and "the man bit the dog" would produce identical attention patterns — the model would see which words are present but not which came first. Positional encoding fixes this so word order matters. The two main approaches used in practice are ALiBi (linear distance penalties added to attention scores) and RoPE (rotating each token's query and key vectors by an angle proportional to position).
+Без позиционного кодирования фразы «собака укусила человека» и «человек укусил собаку» дали бы одинаковые карты внимания — модель видела бы, какие слова присутствуют, но не какое из них шло раньше. Позиционное кодирование исправляет это, делая порядок слов важным. На практике в основном используют два подхода: ALiBi (линейные штрафы за расстояние, добавляемые к оценкам внимания) и RoPE (поворот векторов запроса и ключа каждого токена на угол, пропорциональный позиции).
 
-Some examples:
+Несколько примеров:
 
-- **No positional encoding** — attention treats the words as a bag with no order; "dog bit man" = "man bit dog". Broken for language.
-- **ALiBi** — subtract a small penalty from each attention score proportional to the distance between tokens. Used by BLOOM and MPT.
-- **RoPE** — rotate each token's query and key vectors by an angle proportional to position; the dot product then naturally falls off with distance. Used by Llama, Mistral, Gemma, Qwen, DeepSeek.
-- **Combined with causal masking** — positional encoding handles *distance*; causal masking handles *direction* (each token can only attend to earlier tokens).
+- **Без позиционного кодирования** — внимание обращается со словами как с неупорядоченным мешком; «собака укусила человека» = «человек укусил собаку». Для языка это не работает.
+- **ALiBi** — вычитает из каждой оценки внимания небольшой штраф, пропорциональный расстоянию между токенами. Используется в BLOOM и MPT.
+- **RoPE** — поворачивает векторы запроса и ключа каждого токена на угол, пропорциональный позиции; затем скалярное произведение естественным образом убывает с расстоянием. Используется в Llama, Mistral, Gemma, Qwen, DeepSeek.
+- **В сочетании с каузальным маскированием** — позиционное кодирование отвечает за *расстояние*, а каузальное маскирование — за *направление* (каждый токен может смотреть только на предыдущие токены).
 
-Positional encoding is one of the under-appreciated pieces of modern transformers — without it, attention couldn't tell a sentence from a bag of words.
+Позиционное кодирование — один из недооценённых элементов современных трансформеров: без него внимание не смогло бы отличить предложение от набора разрозненных слов.

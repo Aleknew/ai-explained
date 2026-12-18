@@ -52,8 +52,8 @@ function TruthTable({
         <tr className="border-b border-border">
           <th className="px-2 py-1.5 font-semibold text-muted">A</th>
           <th className="px-2 py-1.5 font-semibold text-muted">B</th>
-          <th className="px-2 py-1.5 font-semibold text-muted">Output</th>
-          <th className="px-2 py-1.5 font-semibold text-muted">IF/THEN?</th>
+          <th className="px-2 py-1.5 font-semibold text-muted">Выход</th>
+          <th className="px-2 py-1.5 font-semibold text-muted">ЕСЛИ/ТО?</th>
         </tr>
       </thead>
       <tbody>
@@ -128,8 +128,8 @@ export function ArithmeticVsBooleanDemo() {
 
   return (
     <WidgetContainer
-      title="Arithmetic vs Boolean: Can You Build AND?"
-      description="Challenge: Build an AND gate using only + and ×. Then discover what you're missing."
+      title="Арифметика против логики: можно ли построить AND?"
+      description="Задача: соберите вентиль AND, используя только + и ×. А затем узнайте, чего не хватает."
       onReset={handleReset}
     >
       <div className="grid gap-6 md:grid-cols-2">
@@ -137,7 +137,7 @@ export function ArithmeticVsBooleanDemo() {
         <div className="space-y-4">
           <div className="space-y-3">
             <SliderControl
-              label="Input A"
+              label="Вход A"
               value={inputs.a}
               min={0}
               max={1}
@@ -146,7 +146,7 @@ export function ArithmeticVsBooleanDemo() {
               formatValue={(v) => String(v)}
             />
             <SliderControl
-              label="Input B"
+              label="Вход B"
               value={inputs.b}
               min={0}
               max={1}
@@ -181,13 +181,13 @@ export function ArithmeticVsBooleanDemo() {
 
           <div className="space-y-2 rounded-lg border border-border p-3">
             <ToggleControl
-              label="Add threshold (step function)"
+              label="Добавить порог (ступенчатая функция)"
               checked={useThreshold}
               onChange={setUseThreshold}
             />
             {useThreshold && (
               <SliderControl
-                label="Threshold"
+                label="Порог"
                 value={threshold}
                 min={0}
                 max={3}
@@ -220,19 +220,19 @@ export function ArithmeticVsBooleanDemo() {
             }`}
           >
             {andCheck
-              ? "You built AND! The threshold is the seed of a neuron."
+              ? "Вы построили AND! Пороговая функция — это основа нейрона."
               : operation === "×" && !useThreshold
-                ? "A × B gives 1 only when both are 1... but also gives 0.5 × 0.5 = 0.25. Not quite boolean. Try the threshold!"
+                ? "A × B даёт 1 только когда оба входа равны 1... но для 0.5 × 0.5 даёт 0.25. Не совсем логическая операция. Попробуйте добавить порог!"
                 : !useThreshold
-                  ? "A + B gives 2 when both are 1. That's not AND (should be 1). Can you fix it?"
-                  : "Adjust the threshold until AND works for all inputs."}
+                  ? "A + B даёт 2, когда оба входа равны 1. Это не AND (должно быть 1). Сможете исправить?"
+                  : "Настройте порог так, чтобы AND работал для всех входов."}
           </div>
         </div>
 
         {/* Truth table */}
         <div>
           <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">
-            Truth Table
+            Таблица истинности
           </h4>
           <TruthTable ops={ops} hasThreshold={useThreshold} />
 
@@ -240,24 +240,24 @@ export function ArithmeticVsBooleanDemo() {
             <p className="text-xs leading-relaxed text-foreground/70">
               {!useThreshold ? (
                 <>
-                  <strong>The problem:</strong> Addition and multiplication are
-                  smooth and continuous — they can&apos;t produce sharp 0/1 decisions.
-                  You need something that <em>thresholds</em> — that makes a
-                  hard decision. Toggle on the threshold to see.
+                  <strong>Проблема:</strong> Сложение и умножение — плавные и
+                  непрерывные операции, они не могут принимать резкие решения
+                  0/1. Нужно что-то с <em>порогом</em>, что делает жёсткий
+                  выбор. Включите порог, чтобы увидеть.
                 </>
               ) : andCheck ? (
                 <>
-                  <strong>The insight:</strong> A weighted sum + a threshold
-                  step function = a logic gate. This is exactly what a neuron
-                  does: inputs × weights, sum them up, apply an activation
-                  function. You just invented the fundamental unit of neural
-                  networks.
+                  <strong>Ключевая идея:</strong> Взвешенная сумма + пороговая
+                  ступенчатая функция = логический вентиль. Именно это делает
+                  нейрон: умножает входы на веса, суммирует их и применяет
+                  функцию активации. Вы только что изобрели базовый элемент
+                  нейросетей.
                 </>
               ) : (
                 <>
-                  <strong>Hint:</strong> For A + B, you need a threshold between
-                  1 and 2 (so that a single 1 doesn&apos;t pass, but 1+1=2 does). For
-                  A × B, try a threshold between 0 and 1.
+                  <strong>Подсказка:</strong> Для A + B нужен порог между 1 и 2
+                  (чтобы одна 1 не проходила, а 1+1=2 проходило). Для A × B
+                  попробуйте порог между 0 и 1.
                 </>
               )}
             </p>

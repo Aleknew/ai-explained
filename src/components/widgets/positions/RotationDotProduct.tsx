@@ -102,15 +102,15 @@ export function RotationDotProduct() {
 
   return (
     <WidgetContainer
-      title="Rotation Doesn't Change the Dot Product"
-      description="Two unit vectors on a circle. Drag them or use the sliders — the dot product depends only on the angle between them."
+      title="Вращение не меняет скалярное произведение"
+      description="Два единичных вектора на окружности. Перетаскивайте их или двигайте ползунки — скалярное произведение зависит только от угла между ними."
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
         {/* Sliders */}
         <div className="flex flex-col gap-2">
           <SliderControl
-            label="Base angle"
+            label="Базовый угол"
             value={baseAngle}
             min={0}
             max={359}
@@ -119,7 +119,7 @@ export function RotationDotProduct() {
             formatValue={(v) => `${v}°`}
           />
           <SliderControl
-            label="Angle between"
+            label="Угол между ними"
             value={diffAngle}
             min={-180}
             max={180}
@@ -244,10 +244,10 @@ export function RotationDotProduct() {
 
           {/* Calculation panel — column on right on desktop, full-width below on mobile */}
           <div className="flex flex-col gap-3 w-full md:w-[260px] md:flex-shrink-0">
-            {/* Vector components */}
+            {/* Компоненты векторов */}
             <div className="rounded-lg border border-border bg-surface text-xs">
               <div className="px-3 py-2 border-b border-border font-medium text-muted">
-                Vector components
+                Компоненты векторов
               </div>
               <div className="px-3 py-2 space-y-1.5 font-mono text-[12px]">
                 <div>
@@ -272,7 +272,7 @@ export function RotationDotProduct() {
             {/* Dot product calculation — the headline result */}
             <div className="rounded-lg border-2 border-accent/60 bg-accent/5 text-xs shadow-sm">
               <div className="px-3 py-2 border-b border-accent/30 font-semibold uppercase tracking-wide text-accent text-[11px]">
-                Dot product
+                Скалярное произведение
               </div>
               <div className="px-3 py-2 space-y-1.5 font-mono text-[12px]">
                 {["x", "y"].map((dim, i) => (
@@ -302,9 +302,9 @@ export function RotationDotProduct() {
                 cos({diffAngle}°) = {cosDiff.toFixed(4)}
               </div>
               <div className="text-foreground/70 leading-relaxed">
-                The dot product always equals cos(angle between).
-                Slide the base angle — the individual x and y values change,
-                but the dot product stays the same.
+                Скалярное произведение всегда равно cos(угла между векторами).
+                Меняйте базовый угол — отдельные значения x и y изменятся,
+                но скалярное произведение останется прежним.
               </div>
             </div>
           </div>

@@ -41,7 +41,7 @@ function WidgetSlot({ children, tryIt, label }: { children: React.ReactNode; try
     <Suspense
       fallback={
         <div className="my-8 flex items-center justify-center rounded-xl border border-dashed border-border p-12 text-sm text-muted">
-          Loading widget...
+          Загрузка виджета...
         </div>
       }
     >
@@ -70,7 +70,7 @@ export function BigramExplorerWidget({ children }: { children?: React.ReactNode 
 
 export function NgramExplosionWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуйте">
       <NgramExplosion />
     </WidgetSlot>
   );

@@ -1,18 +1,18 @@
 ---
-term: completion
-aliases: [completions]
+term: дополнение
+aliases: [дополнения, дополнений, дополнению, дополнениям, дополнением, дополнениями, дополнении, дополнениях, completion]
 firstAppearance: post-training
 ---
 
-A **completion** is the text a model writes when you hand it a piece of text to continue.
+**Дополнение** — это текст, который модель пишет, когда вы передаёте ей фрагмент текста для продолжения.
 
-The text you hand over is the prompt. The model reads it and writes what comes next, and that is the completion. Chatting, reasoning and using tools are all built out of this one step, by choosing what goes into the prompt and what to do with the completion that comes back.
+Текст, который вы передаёте, — это промпт. Модель читает его и пишет то, что должно идти дальше, и это называется дополнением. Общение в чате, рассуждения и использование инструментов строятся из этого единственного шага — за счёт выбора того, что поместить в промпт и что делать с вернувшимся дополнением.
 
-Some completions:
+Несколько примеров дополнений:
 
-- **Finishing a sentence** — the prompt is "the cat sat on the", and the completion is "mat".
-- **Answering a question** — the prompt is your question, and the completion is an answer, because on the page the model learned from, answers are what follow questions.
-- **A reply in a chat** — the prompt is every message so far, with markers saying who said what, and the completion is the next thing the assistant says.
-- **A request that is not for you** — sometimes the completion is a tool call, addressed to the program running the model rather than to the person reading.
+- **Завершение предложения** — промпт «кот сидел на», а дополнение — «коврике».
+- **Ответ на вопрос** — промпт это ваш вопрос, а дополнение — ответ, потому что на страницах, на которых училась модель, за вопросами следуют ответы.
+- **Реплика в чате** — промпт включает всю переписку с маркерами говорящих, а дополнение — следующая фраза ассистента.
+- **Запрос не для вас** — иногда дополнением оказывается вызов инструмента, адресованный программе, которая запускает модель, а не человеку-читателю.
 
-The same machine produces all four. What changes is the prompt it was given, and who reads the completion.
+Во всех четырёх случаях работает одна и та же машина. Меняется лишь промпт, который ей подали, и то, кто читает дополнение.

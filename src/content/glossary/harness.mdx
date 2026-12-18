@@ -1,18 +1,18 @@
 ---
-term: harness
-aliases: [harnesses, agent harness]
+term: обвязка
+aliases: [обвязки, обвязку, обвязкой, обвязке, обвязок, обвязкам, обвязками, обвязках, harness]
 firstAppearance: conversations
 ---
 
-A **harness** is the ordinary program that runs a model: it builds the prompt, reads what the model writes, runs any tools, and decides when to stop.
+**Обвязка** — это обычная программа, которая запускает модель: она собирает промпт, читает то, что пишет модель, запускает инструменты и решает, когда остановиться.
 
-The model only turns text into more text. Everything around that is the harness. When an agent searches the web, the harness is what actually made the request, because the model can only write down that it would like one made.
+Сама модель лишь превращает текст в другой текст. Всё, что происходит вокруг, — это обвязка. Когда агент ищет что-то в интернете, именно обвязка на самом деле отправляет запрос, потому что модель может лишь написать текстом, что хотела бы, чтобы такой запрос был сделан.
 
-What a harness does:
+Что делает обвязка:
 
-- **Builds the prompt** — glues the system prompt, the conversation so far, and anything else needed into the one stream of text the model completes.
-- **Runs the tools** — sees a tool call, stops generation, does the search, and pastes the result back in as a new message.
-- **Loops** — lets the model write again, and keeps going until it produces an ordinary reply instead of another tool call.
-- **Hides the plumbing** — shows the human the messages meant for them, and not the traffic between the model and the tools.
+- **Собирает промпт** — склеивает системный промпт, историю разговора и всё остальное нужное в единый поток текста, который модель должна продолжить.
+- **Запускает инструменты** — замечает вызов инструмента, останавливает генерацию, выполняет поиск и вставляет результат обратно как новое сообщение.
+- **Ведёт цикл** — позволяет модели писать снова и повторяет это, пока та не выдаст обычный ответ вместо очередного вызова инструмента.
+- **Скрывает служебную часть** — показывает человеку сообщения, предназначенные ему, скрывая обмен между моделью и инструментами.
 
-Two products built on the same model can behave very differently because their harnesses differ.
+Два продукта, построенные на одной и той же модели, могут вести себя совершенно по-разному, потому что у них разные обвязки.

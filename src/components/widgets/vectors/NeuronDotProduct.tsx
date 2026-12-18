@@ -85,14 +85,14 @@ function NeuronDiagram({ dot, bias, output, outColor }: {
   ];
 
   return (
-    <svg ref={svgRef} viewBox={`0 0 ${ND_W} ${ND_H}`} className="w-full mb-4 select-none" aria-label="Neuron as dot product diagram">
+    <svg ref={svgRef} viewBox={`0 0 ${ND_W} ${ND_H}`} className="w-full mb-4 select-none" aria-label="Диаграмма нейрона как скалярного произведения">
       <defs>
         <marker id="ndp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
           <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
         </marker>
       </defs>
 
-      <text x={ND_IN_X} y={12} textAnchor="middle" className="fill-foreground font-bold" style={{ fontSize: fontSize(11) }}>Input x</text>
+      <text x={ND_IN_X} y={12} textAnchor="middle" className="fill-foreground font-bold" style={{ fontSize: fontSize(11) }}>Вход x</text>
 
       {inputNodes.map((node, i) => {
         if (!node.label) {
@@ -114,21 +114,21 @@ function NeuronDiagram({ dot, bias, output, outColor }: {
       })}
 
       {/* On phones the header shifts right so it clears "Input x". */}
-      <text x={compact ? 118 : (ND_IN_X + 16 + ND_SUM_X - 26) / 2} y={12} textAnchor="middle" className="fill-foreground font-bold" style={{ fontSize: fontSize(11) }}>Weight w</text>
+      <text x={compact ? 118 : (ND_IN_X + 16 + ND_SUM_X - 26) / 2} y={12} textAnchor="middle" className="fill-foreground font-bold" style={{ fontSize: fontSize(11) }}>Вес w</text>
 
       <circle cx={ND_SUM_X} cy={ND_SUM_Y} r={24} fill="#fef9ee" stroke="#f59e0b" strokeWidth="1.5" />
       <text x={ND_SUM_X} y={ND_SUM_Y - 3} textAnchor="middle" className="fill-foreground font-semibold" style={{ fontSize: fontSize(10) }}>w · x</text>
-      <text x={ND_SUM_X} y={ND_SUM_Y + 10} textAnchor="middle" className="fill-foreground font-semibold" style={{ fontSize: fontSize(10) }}>+ bias</text>
+      <text x={ND_SUM_X} y={ND_SUM_Y + 10} textAnchor="middle" className="fill-foreground font-semibold" style={{ fontSize: fontSize(10) }}>+ смещение</text>
 
       <line x1={ND_SUM_X} y1={ND_SUM_Y + 38} x2={ND_SUM_X} y2={ND_SUM_Y + 26} stroke="#9ca3af" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#ndp-arrow)" />
-      <text x={ND_SUM_X} y={ND_SUM_Y + 50} textAnchor="middle" className="fill-muted" style={{ fontSize: fontSize(9) }}>bias = {bias.toFixed(1)}</text>
+      <text x={ND_SUM_X} y={ND_SUM_Y + 50} textAnchor="middle" className="fill-muted" style={{ fontSize: fontSize(9) }}>смещение = {bias.toFixed(1)}</text>
 
       <text x={ND_SUM_X} y={ND_SUM_Y - 30} textAnchor="middle" className="fill-warning font-bold font-mono" style={{ fontSize: fontSize(11) }}>{preActivation.toFixed(2)}</text>
 
       <line x1={ND_SUM_X + 26} y1={ND_SUM_Y} x2={ND_ACT_X - ND_ACT_W / 2 - 4} y2={ND_ACT_Y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ndp-arrow)" />
 
       <rect x={ND_ACT_X - ND_ACT_W / 2} y={ND_ACT_Y - ND_ACT_H / 2} width={ND_ACT_W} height={ND_ACT_H} rx={8} fill="#f0fdf4" stroke="#10b981" strokeWidth="1.5" />
-      <text x={ND_ACT_X} y={ND_ACT_Y - ND_ACT_H / 2 - 6} textAnchor="middle" className="fill-success font-semibold uppercase tracking-wider" style={{ fontSize: fontSize(8) }}>Activation</text>
+      <text x={ND_ACT_X} y={ND_ACT_Y - ND_ACT_H / 2 - 6} textAnchor="middle" className="fill-success font-semibold uppercase tracking-wider" style={{ fontSize: fontSize(8) }}>Активация</text>
       <path d={sigmoidPath} fill="none" stroke="#10b981" strokeWidth="2" />
       <line x1={opSx} y1={ndPB} x2={opSx} y2={opSy} stroke="#f59e0b" strokeWidth="1" strokeDasharray="2,2" opacity={0.6} />
       <line x1={ndPL} y1={opSy} x2={opSx} y2={opSy} stroke="#f59e0b" strokeWidth="1" strokeDasharray="2,2" opacity={0.6} />
@@ -136,7 +136,7 @@ function NeuronDiagram({ dot, bias, output, outColor }: {
 
       <line x1={ND_ACT_X + ND_ACT_W / 2 + 2} y1={ND_ACT_Y} x2={ND_OUT_X - 22} y2={ND_OUT_Y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ndp-arrow)" />
 
-      <text x={ND_OUT_X} y={ND_OUT_Y - 26} textAnchor="middle" className="fill-foreground font-bold" style={{ fontSize: fontSize(11) }}>Output</text>
+      <text x={ND_OUT_X} y={ND_OUT_Y - 26} textAnchor="middle" className="fill-foreground font-bold" style={{ fontSize: fontSize(11) }}>Выход</text>
       <circle cx={ND_OUT_X} cy={ND_OUT_Y} r={20} fill={outColor} stroke={outColor} strokeWidth="2" />
       <text x={ND_OUT_X} y={ND_OUT_Y + 5} textAnchor="middle" className="fill-white font-bold font-mono" style={{ fontSize: fontSize(13) }}>{output.toFixed(2)}</text>
     </svg>
@@ -154,7 +154,7 @@ function ProductColumn({ vecW, vecX, properties, dot }: {
   return (
     <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] overflow-hidden shrink-0" style={{ maxWidth: "10rem" }}>
       <div className="py-2 px-3 text-sm font-medium text-foreground border-b border-foreground/10 bg-foreground/[0.02]">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Умножение</span>
       </div>
       {properties.map((prop, i) => {
         const product = products[i];
@@ -206,14 +206,14 @@ function DomainNeuronTab({ domain, bias, onBiasChange, weightMag, onWeightMagCha
       <NeuronDiagram dot={dot} bias={bias} output={output} outColor={outColor} />
 
       <div className="mb-4 space-y-2">
-        <SliderControl label="bias" value={bias} min={-Math.round(defaultMag * 2)} max={Math.round(defaultMag * 2)} step={0.1} onChange={onBiasChange} />
-        <SliderControl label="weight magnitude" value={weightMag} min={0} max={Math.round(defaultMag * 2)} step={0.1} onChange={onWeightMagChange} />
+        <SliderControl label="смещение" value={bias} min={-Math.round(defaultMag * 2)} max={Math.round(defaultMag * 2)} step={0.1} onChange={onBiasChange} />
+        <SliderControl label="длина вектора весов" value={weightMag} min={0} max={Math.round(defaultMag * 2)} step={0.1} onChange={onWeightMagChange} />
       </div>
 
       <div className="grid grid-cols-2 gap-2 items-start md:grid-cols-[1fr_1fr_auto]">
         {/* Row 1: selectors */}
         <div>
-          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-amber-500">Weight (Detects)</div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-amber-500">Вес (Детектор)</div>
           <div className="flex flex-wrap gap-1">
             {domain.items.map((item, i) => (
               <button
@@ -231,7 +231,7 @@ function DomainNeuronTab({ domain, bias, onBiasChange, weightMag, onWeightMagCha
           </div>
         </div>
         <div>
-          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-blue-500">Input</div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-blue-500">Вход</div>
           <div className="flex flex-wrap gap-1">
             {domain.items.map((item, i) => (
               <button
@@ -255,13 +255,13 @@ function DomainNeuronTab({ domain, bias, onBiasChange, weightMag, onWeightMagCha
         <VectorCard
           name={`${weightItem.name} × ${weightMag.toFixed(1)}`} emoji={weightItem.emoji}
           properties={domain.properties} values={scaledWeightValues}
-          barColor="#f59e0b" label="weight" labelColor="#f59e0b"
+          barColor="#f59e0b" label="вес" labelColor="#f59e0b"
           barMax={Math.max(weightMag, 1)}
         />
         <VectorCard
           name={inputItem.name} emoji={inputItem.emoji}
           properties={domain.properties} values={inputItem.values}
-          barColor="#3b82f6" label="input" labelColor="#3b82f6"
+          barColor="#3b82f6" label="вход" labelColor="#3b82f6"
         />
         {/* Multiply column: own row spanning weight+input on mobile */}
         <div className="col-span-2 mt-2 flex justify-center md:col-span-1 md:mt-0 md:justify-start">
@@ -310,8 +310,8 @@ export function NeuronDotProduct() {
 
   return (
     <WidgetContainer
-      title="A Neuron Is a Dot Product"
-      description="The weighted sum is the dot product of inputs and weights"
+      title="Нейрон — это скалярное произведение"
+      description="Взвешенная сумма — это скалярное произведение входов и весов"
       onReset={handleReset}
     >
       <WidgetTabs

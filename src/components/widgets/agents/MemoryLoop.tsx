@@ -19,8 +19,8 @@ export function MemoryLoop() {
 
   return (
     <WidgetContainer
-      title="Remembering between conversations"
-      description="Separate conversations, weeks apart. Nothing about the model changes in between."
+      title="Память между диалогами"
+      description="Разные диалоги с разницей в недели. В самой модели за это время ничего не меняется."
       onReset={() => setScenarioId(memoryScenarios[0].id)}
     >
       <WidgetTabs

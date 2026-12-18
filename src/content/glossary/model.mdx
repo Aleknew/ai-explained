@@ -1,17 +1,17 @@
 ---
-term: model
-aliases: [models]
+term: модель
+aliases: [модели, моделей, моделью, моделям, моделями, моделях, model]
 firstAppearance: computation
 ---
 
-A **model** is a function whose behaviour you can adjust by tuning its parameters.
+**Модель** — это функция, поведение которой можно настраивать, подбирая её параметры.
 
-Some examples, from one knob to a trillion:
+Несколько примеров — от одной ручки настройки до триллиона:
 
-- **bigger(x) = x · m** — input `x`, parameter `m`. Set `m` to 2 and the model doubles things; set it to 10 and it makes them ten times bigger.
-- **lineY(x) = m · x + c** — input `x`, parameters `m` and `c`. Computes the y-coordinate of a straight line at `x`; different values of `m` and `c` draw different lines.
-- **curveY(x) = a + b · x + c · x² + d · x³** — one input, four parameters that decide the curve's shape.
-- **isCat(photo) = something complex** — millions of parameters that decide whether it's a cat.
-- **chatReply(messages) = something complex** — like ChatGPT. About a trillion parameters tuned during training.
+- **bigger(x) = x · m** — вход `x`, параметр `m`. Задайте `m = 2`, и модель удваивает числа; задайте `10`, и она увеличивает их в десять раз.
+- **lineY(x) = m · x + c** — вход `x`, параметры `m` и `c`. Вычисляет координату y прямой линии в точке `x`; разные значения `m` и `c` рисуют разные прямые.
+- **curveY(x) = a + b · x + c · x² + d · x³** — один вход, четыре параметра, определяющие форму кривой.
+- **isCat(photo) = нечто сложное** — миллионы параметров, решающих, есть ли на фото кот.
+- **chatReply(messages) = нечто сложное** — как ChatGPT. Около триллиона параметров, настроенных во время обучения.
 
-Training is the process of finding parameter values that make the model do the job you want.
+Обучение — это процесс поиска таких значений параметров, при которых модель выполняет нужную вам задачу.

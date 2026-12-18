@@ -22,7 +22,7 @@ function SimilarityReadout({ similarity }: { similarity: number }) {
         {text}
       </div>
       <div className="font-mono text-sm text-muted mt-1">
-        similarity = {similarity.toFixed(2)}
+        сходство = {similarity.toFixed(2)}
       </div>
     </div>
   );
@@ -40,7 +40,7 @@ function ProductColumn({ vecA, vecB, properties, similarity }: {
   return (
     <div className="rounded-lg border border-foreground/10 bg-foreground/[0.02] overflow-hidden shrink-0" style={{ maxWidth: "10rem" }}>
       <div className="py-2 px-3 text-sm font-medium text-foreground border-b border-foreground/10 bg-foreground/[0.02]">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Multiply</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-muted">Умножение</span>
       </div>
       {properties.map((prop, i) => {
         const product = products[i];
@@ -93,7 +93,7 @@ function DomainItemTab({ domain }: { domain: VectorDomain }) {
       <div className="grid grid-cols-2 gap-2 items-start md:grid-cols-[1fr_1fr_auto]">
         {/* Row 1: selectors */}
         <div>
-          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-blue-500">A</div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-blue-500">А</div>
           <div className="flex flex-wrap gap-1">
             {domain.items.map((item, i) => (
               <button
@@ -111,7 +111,7 @@ function DomainItemTab({ domain }: { domain: VectorDomain }) {
           </div>
         </div>
         <div>
-          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-amber-500">B</div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-widest text-amber-500">Б</div>
           <div className="flex flex-wrap gap-1">
             {domain.items.map((item, i) => (
               <button
@@ -135,12 +135,12 @@ function DomainItemTab({ domain }: { domain: VectorDomain }) {
         <VectorCard
           name={itemA.name} emoji={itemA.emoji}
           properties={domain.properties} values={vecA}
-          barColor="#3b82f6" label="A" labelColor="#3b82f6"
+          barColor="#3b82f6" label="А" labelColor="#3b82f6"
         />
         <VectorCard
           name={itemB.name} emoji={itemB.emoji}
           properties={domain.properties} values={vecB}
-          barColor="#f59e0b" label="B" labelColor="#f59e0b"
+          barColor="#f59e0b" label="Б" labelColor="#f59e0b"
         />
         {/* Multiply column: own row spanning A+B on mobile, col 3 on desktop */}
         <div className="col-span-2 mt-2 flex justify-center md:col-span-1 md:mt-0 md:justify-start">
@@ -166,8 +166,8 @@ export function DotProductComparison() {
 
   return (
     <WidgetContainer
-      title="Measuring Similarity"
-      description="The dot product of two unit vectors measures how similar they are"
+      title="Измерение сходства"
+      description="Скалярное произведение двух единичных векторов измеряет, насколько они похожи"
       onReset={handleReset}
     >
       <WidgetTabs

@@ -19,21 +19,21 @@ function sigmoid(x: number): number {
 }
 
 function magnitudeWord(mag: number): string {
-  if (mag < 0.5) return "tiny";
-  if (mag < 1.5) return "small";
-  if (mag < 3.0) return "medium";
-  if (mag < 4.5) return "big";
-  return "very big";
+  if (mag < 0.5) return "крошечный";
+  if (mag < 1.5) return "маленький";
+  if (mag < 3.0) return "средний";
+  if (mag < 4.5) return "большой";
+  return "очень большой";
 }
 
 function directionWord(similarity: number): string {
-  if (similarity > 0.95) return "Same direction";
-  if (similarity > 0.7) return "Similar direction";
-  if (similarity > 0.3) return "Somewhat similar";
-  if (similarity > -0.3) return "Perpendicular";
-  if (similarity > -0.7) return "Somewhat opposite";
-  if (similarity > -0.95) return "Opposite-ish";
-  return "Opposite direction";
+  if (similarity > 0.95) return "То же направление";
+  if (similarity > 0.7) return "Похожее направление";
+  if (similarity > 0.3) return "Отчасти похожи";
+  if (similarity > -0.3) return "Перпендикулярны";
+  if (similarity > -0.7) return "Отчасти противоположны";
+  if (similarity > -0.95) return "Почти противоположны";
+  return "Противоположное направление";
 }
 
 function outputColor(v: number): string {
@@ -238,12 +238,12 @@ export function NeuronDecisionBoundary() {
 
   return (
     <WidgetContainer
-      title="A Neuron Draws a Line"
-      description="The heatmap shows the neuron's output for every possible input"
+      title="Нейрон проводит границу"
+      description="Тепловая карта показывает выход нейрона для каждого возможного входа"
       onReset={handleReset}
     >
       {/* Neuron diagram matching NeuronFreePlay / NeuronDiagram style */}
-      <svg viewBox={`0 0 ${ND_W} ${ND_H}`} className="w-full mb-4 select-none" aria-label="Neuron as dot product diagram">
+      <svg viewBox={`0 0 ${ND_W} ${ND_H}`} className="w-full mb-4 select-none" aria-label="Диаграмма нейрона как скалярного произведения">
         <defs>
           <marker id="ndb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af" />
@@ -251,7 +251,7 @@ export function NeuronDecisionBoundary() {
         </defs>
 
         {/* "Input x" label above input nodes */}
-        <text x={ND_IN_X} y={12} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Input x</text>
+        <text x={ND_IN_X} y={12} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Вход x</text>
 
         {/* Input nodes */}
         {inputNodes.map((node, i) => {
@@ -274,16 +274,16 @@ export function NeuronDecisionBoundary() {
         })}
 
         {/* "Weight w" label above weight lines */}
-        <text x={(ND_IN_X + 16 + ND_SUM_X - 26) / 2} y={12} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Weight w</text>
+        <text x={(ND_IN_X + 16 + ND_SUM_X - 26) / 2} y={12} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Вес w</text>
 
         {/* Sum node — shows w · x */}
         <circle cx={ND_SUM_X} cy={ND_SUM_Y} r={24} fill="#fef9ee" stroke="#f59e0b" strokeWidth="1.5" />
         <text x={ND_SUM_X} y={ND_SUM_Y - 3} textAnchor="middle" className="fill-foreground text-[10px] font-semibold">w · x</text>
-        <text x={ND_SUM_X} y={ND_SUM_Y + 10} textAnchor="middle" className="fill-foreground text-[10px] font-semibold">+ bias</text>
+        <text x={ND_SUM_X} y={ND_SUM_Y + 10} textAnchor="middle" className="fill-foreground text-[10px] font-semibold">+ смещение</text>
 
         {/* Bias arrow */}
         <line x1={ND_SUM_X} y1={ND_SUM_Y + 38} x2={ND_SUM_X} y2={ND_SUM_Y + 26} stroke="#9ca3af" strokeWidth="1" strokeDasharray="3,2" markerEnd="url(#ndb-arrow)" />
-        <text x={ND_SUM_X} y={ND_SUM_Y + 50} textAnchor="middle" className="fill-muted text-[9px]">bias = {bias.toFixed(1)}</text>
+        <text x={ND_SUM_X} y={ND_SUM_Y + 50} textAnchor="middle" className="fill-muted text-[9px]">смещение = {bias.toFixed(1)}</text>
 
         {/* Sum value */}
         <text x={ND_SUM_X} y={ND_SUM_Y - 30} textAnchor="middle" className="fill-warning text-[11px] font-bold font-mono">{preActivation.toFixed(2)}</text>
@@ -293,7 +293,7 @@ export function NeuronDecisionBoundary() {
 
         {/* Activation function box */}
         <rect x={ND_ACT_X - ND_ACT_W / 2} y={ND_ACT_Y - ND_ACT_H / 2} width={ND_ACT_W} height={ND_ACT_H} rx={8} fill="#f0fdf4" stroke="#10b981" strokeWidth="1.5" />
-        <text x={ND_ACT_X} y={ND_ACT_Y - ND_ACT_H / 2 - 6} textAnchor="middle" className="fill-success text-[8px] font-semibold uppercase tracking-wider">Activation</text>
+        <text x={ND_ACT_X} y={ND_ACT_Y - ND_ACT_H / 2 - 6} textAnchor="middle" className="fill-success text-[8px] font-semibold uppercase tracking-wider">Активация</text>
         {/* Sigmoid curve */}
         <path d={sigmoidPath} fill="none" stroke="#10b981" strokeWidth="2" />
         {/* Operating point */}
@@ -305,7 +305,7 @@ export function NeuronDecisionBoundary() {
         <line x1={ND_ACT_X + ND_ACT_W / 2 + 2} y1={ND_ACT_Y} x2={ND_OUT_X - 22} y2={ND_OUT_Y} stroke="#9ca3af" strokeWidth="1.5" markerEnd="url(#ndb-arrow)" />
 
         {/* Output node */}
-        <text x={ND_OUT_X} y={ND_OUT_Y - 26} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Output</text>
+        <text x={ND_OUT_X} y={ND_OUT_Y - 26} textAnchor="middle" className="fill-foreground text-[11px] font-bold">Выход</text>
         <circle cx={ND_OUT_X} cy={ND_OUT_Y} r={20} fill={outColor} stroke={outColor} strokeWidth="2" />
         <text x={ND_OUT_X} y={ND_OUT_Y + 5} textAnchor="middle" className="fill-white text-[13px] font-bold font-mono">{output.toFixed(2)}</text>
       </svg>
@@ -369,9 +369,9 @@ export function NeuronDecisionBoundary() {
           )}
 
           {/* Weight vector */}
-          <Arrow fx={CX} fy={CY} tx={wsx} ty={wsy} color="#f59e0b" width={2.5} label="weight w" />
+          <Arrow fx={CX} fy={CY} tx={wsx} ty={wsy} color="#f59e0b" width={2.5} label="вес w" />
           {/* Input vector */}
-          <Arrow fx={CX} fy={CY} tx={xsx} ty={xsy} color="#3b82f6" width={2.5} label="input x" />
+          <Arrow fx={CX} fy={CY} tx={xsx} ty={xsy} color="#3b82f6" width={2.5} label="вход x" />
 
           {/* Output dot at input position */}
           <circle cx={xsx} cy={xsy} r={9} fill={outColor} stroke="white" strokeWidth={2} />
@@ -385,17 +385,17 @@ export function NeuronDecisionBoundary() {
         {/* Bias slider + Computation breakdown */}
         <div className="min-w-[170px] space-y-4">
           <div className="space-y-2">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Bias</div>
-            <SliderControl label="bias" value={bias} min={-10} max={10} step={0.1} onChange={setBias} />
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Смещение (bias)</div>
+            <SliderControl label="смещение" value={bias} min={-10} max={10} step={0.1} onChange={setBias} />
           </div>
           {/* Word descriptions */}
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">What&apos;s happening</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Что происходит</div>
             <div className="text-sm">
-              <span className="font-semibold text-blue-500">Input</span> is {magnitudeWord(magX)} ({magX.toFixed(2)})
+              <span className="font-semibold text-blue-500">Вход</span> — {magnitudeWord(magX)} ({magX.toFixed(2)})
             </div>
             <div className="text-sm">
-              <span className="font-semibold text-amber-500">Weight</span> is {magnitudeWord(magW)} ({magW.toFixed(2)})
+              <span className="font-semibold text-amber-500">Вес</span> — {magnitudeWord(magW)} ({magW.toFixed(2)})
             </div>
             <div className="text-sm" style={{ color: cosTheta > 0.01 ? "#22c55e" : cosTheta < -0.01 ? "#ef4444" : "#94a3b8" }}>
               {directionWord(cosTheta)} ({cosTheta.toFixed(2)})
@@ -403,7 +403,7 @@ export function NeuronDecisionBoundary() {
           </div>
 
           <div className="rounded-lg bg-foreground/[0.03] p-3 space-y-1.5" style={{ fontVariantNumeric: "tabular-nums" }}>
-            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Computation</div>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-muted">Вычисление</div>
             <div className="font-mono text-xs whitespace-pre">
               <span className="text-amber-500">w</span> · <span className="text-blue-500">x</span> = ({fmt(w1)}×{fmt(x1)}) + ({fmt(w2)}×{fmt(x2)})
             </div>
@@ -411,7 +411,7 @@ export function NeuronDecisionBoundary() {
               {"    "}= {fmt(dot)}
             </div>
             <div className="mt-1.5 font-mono text-xs whitespace-pre">
-              + bias ({fmt(bias)}) = {fmt(preActivation)}
+              + смещение ({fmt(bias)}) = {fmt(preActivation)}
             </div>
             <div className="mt-1.5 border-t border-foreground/10 pt-1.5 font-mono text-xs whitespace-pre">
               sigmoid({fmt(preActivation)}) = <span className="font-bold" style={{ color: outColor }}>{output.toFixed(3)}</span>

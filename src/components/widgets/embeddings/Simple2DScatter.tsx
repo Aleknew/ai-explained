@@ -29,57 +29,57 @@ interface QuadPoint {
 
 const VENN_WORDS: VennPoint[] = [
   // Pure animals — right side (x=7-9.5), various sizes
-  { word: "ant",       category: "animal", vennX: 8,   vennY: 0.5 },
-  { word: "cat",       category: "animal", vennX: 9,   vennY: 2.5 },
-  { word: "dog",       category: "animal", vennX: 7.5, vennY: 4 },
-  { word: "horse",     category: "animal", vennX: 9,   vennY: 7 },
-  { word: "elephant",  category: "animal", vennX: 8,   vennY: 9.5 },
+  { word: "муравей",   category: "animal", vennX: 8,   vennY: 0.5 },
+  { word: "кошка",     category: "animal", vennX: 9,   vennY: 2.5 },
+  { word: "собака",    category: "animal", vennX: 7.5, vennY: 4 },
+  { word: "лошадь",    category: "animal", vennX: 9,   vennY: 7 },
+  { word: "слон",      category: "animal", vennX: 8,   vennY: 9.5 },
 
   // Pure foods — left side (x=0.5-3), various sizes
-  { word: "grape",     category: "food", vennX: 1.5, vennY: 0.5 },
-  { word: "apple",     category: "food", vennX: 2.5, vennY: 1.5 },
-  { word: "bread",     category: "food", vennX: 1,   vennY: 3 },
-  { word: "cake",      category: "food", vennX: 2,   vennY: 4 },
-  { word: "pizza",     category: "food", vennX: 1.5, vennY: 5.5 },
+  { word: "виноград",  category: "food", vennX: 1.5, vennY: 0.5 },
+  { word: "яблоко",    category: "food", vennX: 2.5, vennY: 1.5 },
+  { word: "хлеб",      category: "food", vennX: 1,   vennY: 3 },
+  { word: "торт",      category: "food", vennX: 2,   vennY: 4 },
+  { word: "пицца",     category: "food", vennX: 1.5, vennY: 5.5 },
 
   // Both animal AND food — middle (x=4-6), various sizes
-  { word: "shrimp",    category: "both", vennX: 4.5, vennY: 1 },
-  { word: "chicken",   category: "both", vennX: 5.5, vennY: 3 },
-  { word: "salmon",    category: "both", vennX: 4.5, vennY: 3.5 },
-  { word: "duck",      category: "both", vennX: 5.5, vennY: 4.5 },
-  { word: "lamb",      category: "both", vennX: 5,   vennY: 6 },
+  { word: "креветка",  category: "both", vennX: 4.5, vennY: 1 },
+  { word: "курица",    category: "both", vennX: 5.5, vennY: 3 },
+  { word: "лосось",    category: "both", vennX: 4.5, vennY: 3.5 },
+  { word: "утка",      category: "both", vennX: 5.5, vennY: 4.5 },
+  { word: "ягнёнок",   category: "both", vennX: 5,   vennY: 6 },
 ];
 
 const SCATTER_WORDS: WordPoint[] = [
   // Animals
-  { word: "ant",       category: "animal", size: 0.5, dangerous: 0.3 },
-  { word: "cat",       category: "animal", size: 3,   dangerous: 1.5 },
-  { word: "dog",       category: "animal", size: 4.5, dangerous: 2.5 },
-  { word: "horse",     category: "animal", size: 7,   dangerous: 2 },
-  { word: "bear",      category: "animal", size: 8,   dangerous: 8.5 },
-  { word: "shark",     category: "animal", size: 7.5, dangerous: 9 },
-  { word: "elephant",  category: "animal", size: 9.5, dangerous: 3.5 },
+  { word: "муравей",   category: "animal", size: 0.5, dangerous: 0.3 },
+  { word: "кошка",     category: "animal", size: 3,   dangerous: 1.5 },
+  { word: "собака",    category: "animal", size: 4.5, dangerous: 2.5 },
+  { word: "лошадь",    category: "animal", size: 7,   dangerous: 2 },
+  { word: "медведь",   category: "animal", size: 8,   dangerous: 8.5 },
+  { word: "акула",     category: "animal", size: 7.5, dangerous: 9 },
+  { word: "слон",      category: "animal", size: 9.5, dangerous: 3.5 },
 
   // Foods
-  { word: "bread",     category: "food", size: 2,   dangerous: 0 },
-  { word: "pizza",     category: "food", size: 2.5, dangerous: 0 },
-  { word: "cake",      category: "food", size: 3.5, dangerous: 0 },
-  { word: "apple",     category: "food", size: 1,   dangerous: 0 },
+  { word: "хлеб",      category: "food", size: 2,   dangerous: 0 },
+  { word: "пицца",     category: "food", size: 2.5, dangerous: 0 },
+  { word: "торт",      category: "food", size: 3.5, dangerous: 0 },
+  { word: "яблоко",    category: "food", size: 1,   dangerous: 0 },
 
   // Vehicles
-  { word: "bicycle",   category: "vehicle", size: 3,   dangerous: 1 },
-  { word: "car",       category: "vehicle", size: 5.5, dangerous: 4 },
-  { word: "truck",     category: "vehicle", size: 8,   dangerous: 5 },
-  { word: "airplane",  category: "vehicle", size: 9.5, dangerous: 6.5 },
+  { word: "велосипед", category: "vehicle", size: 3,   dangerous: 1 },
+  { word: "машина",    category: "vehicle", size: 5.5, dangerous: 4 },
+  { word: "грузовик",  category: "vehicle", size: 8,   dangerous: 5 },
+  { word: "самолёт",   category: "vehicle", size: 9.5, dangerous: 6.5 },
 
   // Instruments
-  { word: "flute",     category: "instrument", size: 1,   dangerous: 0 },
-  { word: "guitar",    category: "instrument", size: 3.5, dangerous: 0 },
-  { word: "piano",     category: "instrument", size: 6.5, dangerous: 0 },
+  { word: "флейта",    category: "instrument", size: 1,   dangerous: 0 },
+  { word: "гитара",    category: "instrument", size: 3.5, dangerous: 0 },
+  { word: "пианино",   category: "instrument", size: 6.5, dangerous: 0 },
 
   // Objects
-  { word: "knife",     category: "object", size: 1.5, dangerous: 7 },
-  { word: "gun",       category: "object", size: 1.5, dangerous: 10 },
+  { word: "нож",       category: "object", size: 1.5, dangerous: 7 },
+  { word: "пистолет",  category: "object", size: 1.5, dangerous: 10 },
 ];
 
 // Four overlapping rectangles for animal categories.
@@ -93,32 +93,32 @@ const SCATTER_WORDS: WordPoint[] = [
 //   y: 0→6.5      |  y: 0→6.5
 const QUAD_WORDS: QuadPoint[] = [
   // Wild ↔ Water overlap (top center) — ocean wildlife
-  { word: "shark",     category: "multi",    quadX: 5,   quadY: 8.5 },
-  { word: "whale",     category: "multi",    quadX: 4.5, quadY: 9.5 },
-  { word: "jellyfish", category: "multi",    quadX: 5.5, quadY: 9.5 },
-  { word: "seahorse",  category: "multi",    quadX: 6,   quadY: 8 },
+  { word: "акула",          category: "multi",    quadX: 5,   quadY: 8.5 },
+  { word: "кит",            category: "multi",    quadX: 4.5, quadY: 9.5 },
+  { word: "медуза",         category: "multi",    quadX: 5.5, quadY: 9.5 },
+  { word: "морской конёк",  category: "multi",    quadX: 6,   quadY: 8 },
 
   // Wild ↔ Land overlap (left center) — land wildlife
-  { word: "wolf",      category: "multi",    quadX: 1.5, quadY: 5.5 },
-  { word: "deer",      category: "multi",    quadX: 2.5, quadY: 5 },
-  { word: "bear",      category: "multi",    quadX: 1.5, quadY: 4.5 },
-  { word: "ant",       category: "multi",    quadX: 2.5, quadY: 6 },
-  { word: "mole",      category: "multi",    quadX: 1,   quadY: 5 },
+  { word: "волк",           category: "multi",    quadX: 1.5, quadY: 5.5 },
+  { word: "олень",          category: "multi",    quadX: 2.5, quadY: 5 },
+  { word: "медведь",        category: "multi",    quadX: 1.5, quadY: 4.5 },
+  { word: "муравей",        category: "multi",    quadX: 2.5, quadY: 6 },
+  { word: "крот",           category: "multi",    quadX: 1,   quadY: 5 },
 
   // Water ↔ Domestic overlap (right center) — pet fish
-  { word: "goldfish",  category: "multi",    quadX: 8,   quadY: 5 },
+  { word: "золотая рыбка",  category: "multi",    quadX: 8,   quadY: 5 },
 
   // Land ↔ Domestic overlap (bottom center) — pets / farm animals
-  { word: "cow",       category: "multi",    quadX: 5,   quadY: 2 },
-  { word: "chicken",   category: "multi",    quadX: 5.5, quadY: 1 },
-  { word: "cat",       category: "multi",    quadX: 4.5, quadY: 2.5 },
-  { word: "hamster",   category: "multi",    quadX: 6,   quadY: 1.5 },
-  { word: "rabbit",    category: "multi",    quadX: 5,   quadY: 0.5 },
+  { word: "корова",         category: "multi",    quadX: 5,   quadY: 2 },
+  { word: "курица",         category: "multi",    quadX: 5.5, quadY: 1 },
+  { word: "кошка",          category: "multi",    quadX: 4.5, quadY: 2.5 },
+  { word: "хомяк",          category: "multi",    quadX: 6,   quadY: 1.5 },
+  { word: "кролик",         category: "multi",    quadX: 5,   quadY: 0.5 },
 
   // Center — animals genuinely spanning all four categories
-  { word: "frog",      category: "multi",    quadX: 4.5, quadY: 5.5 },
-  { word: "duck",      category: "multi",    quadX: 5.5, quadY: 5 },
-  { word: "turtle",    category: "multi",    quadX: 5,   quadY: 4.5 },
+  { word: "лягушка",        category: "multi",    quadX: 4.5, quadY: 5.5 },
+  { word: "утка",           category: "multi",    quadX: 5.5, quadY: 5 },
+  { word: "черепаха",       category: "multi",    quadX: 5,   quadY: 4.5 },
 ];
 
 // Four clearly distinct, non-overlapping categories in separate quadrants.
@@ -140,32 +140,32 @@ const DISTINCT_WORDS: QuadPoint[] = [
   // Bot-right quadrant safe zone: x 6.2–8.8,  y 1.2–3.8
 
   // Animals (top-left): slow→fast, small→big
-  { word: "ant",       category: "animal",     quadX: 1.3, quadY: 6.3 },
-  { word: "cat",       category: "animal",     quadX: 2.2, quadY: 6.8 },
-  { word: "dog",       category: "animal",     quadX: 2.8, quadY: 7.3 },
-  { word: "horse",     category: "animal",     quadX: 3.7, quadY: 8.0 },
-  { word: "elephant",  category: "animal",     quadX: 1.6, quadY: 8.7 },
+  { word: "муравей",   category: "animal",     quadX: 1.3, quadY: 6.3 },
+  { word: "кошка",     category: "animal",     quadX: 2.2, quadY: 6.8 },
+  { word: "собака",    category: "animal",     quadX: 2.8, quadY: 7.3 },
+  { word: "лошадь",    category: "animal",     quadX: 3.7, quadY: 8.0 },
+  { word: "слон",      category: "animal",     quadX: 1.6, quadY: 8.7 },
 
   // Buildings (top-right): old→modern, short→tall
-  { word: "barn",       category: "building",  quadX: 6.4, quadY: 6.3 },
-  { word: "church",     category: "building",  quadX: 6.8, quadY: 7.4 },
-  { word: "lighthouse", category: "building",  quadX: 7.4, quadY: 7.0 },
-  { word: "house",      category: "building",  quadX: 8.0, quadY: 6.7 },
-  { word: "skyscraper", category: "building",  quadX: 8.6, quadY: 8.7 },
+  { word: "амбар",     category: "building",   quadX: 6.4, quadY: 6.3 },
+  { word: "церковь",   category: "building",   quadX: 6.8, quadY: 7.4 },
+  { word: "маяк",      category: "building",   quadX: 7.4, quadY: 7.0 },
+  { word: "дом",       category: "building",   quadX: 8.0, quadY: 6.7 },
+  { word: "небоскрёб", category: "building",   quadX: 8.6, quadY: 8.7 },
 
   // Planets (bottom-left): near→far, small→big
-  { word: "mercury",   category: "planet",     quadX: 1.3, quadY: 1.3 },
-  { word: "venus",     category: "planet",     quadX: 1.8, quadY: 1.8 },
-  { word: "mars",      category: "planet",     quadX: 2.3, quadY: 1.5 },
-  { word: "saturn",    category: "planet",     quadX: 3.4, quadY: 3.2 },
-  { word: "jupiter",   category: "planet",     quadX: 2.9, quadY: 3.7 },
+  { word: "меркурий",  category: "planet",     quadX: 1.3, quadY: 1.3 },
+  { word: "венера",    category: "planet",     quadX: 1.8, quadY: 1.8 },
+  { word: "марс",      category: "planet",     quadX: 2.3, quadY: 1.5 },
+  { word: "сатурн",    category: "planet",     quadX: 3.4, quadY: 3.2 },
+  { word: "юпитер",    category: "planet",     quadX: 2.9, quadY: 3.7 },
 
   // Instruments (bottom-right): low→high pitch, small→big
-  { word: "flute",     category: "instrument", quadX: 8.6, quadY: 1.3 },
-  { word: "violin",    category: "instrument", quadX: 7.8, quadY: 1.8 },
-  { word: "guitar",    category: "instrument", quadX: 7.2, quadY: 2.6 },
-  { word: "drum",      category: "instrument", quadX: 6.5, quadY: 2.0 },
-  { word: "piano",     category: "instrument", quadX: 6.4, quadY: 3.6 },
+  { word: "флейта",    category: "instrument", quadX: 8.6, quadY: 1.3 },
+  { word: "скрипка",   category: "instrument", quadX: 7.8, quadY: 1.8 },
+  { word: "гитара",    category: "instrument", quadX: 7.2, quadY: 2.6 },
+  { word: "барабан",   category: "instrument", quadX: 6.5, quadY: 2.0 },
+  { word: "пианино",   category: "instrument", quadX: 6.4, quadY: 3.6 },
 ];
 
 // Per-quadrant axis labels for the "four distinct" preset
@@ -177,10 +177,10 @@ const DISTINCT_AXES: {
   // quadrant bounds in data space
   x1: number; x2: number; y1: number; y2: number;
 }[] = [
-  { label: "Animals",     fill: "#22c55e", xLabel: ["slow", "fast"],   yLabel: ["small", "big"],  x1: 0, x2: 5, y1: 5, y2: 10 },
-  { label: "Buildings",   fill: "#3b82f6", xLabel: ["old", "modern"],  yLabel: ["short", "tall"], x1: 5, x2: 10, y1: 5, y2: 10 },
-  { label: "Planets",     fill: "#8b5cf6", xLabel: ["near", "far"],    yLabel: ["small", "big"],  x1: 0, x2: 5, y1: 0, y2: 5 },
-  { label: "Instruments", fill: "#f97316", xLabel: ["low", "high"],    yLabel: ["small", "big"],  x1: 5, x2: 10, y1: 0, y2: 5 },
+  { label: "Животные",    fill: "#22c55e", xLabel: ["медл.", "быстр."], yLabel: ["мал.", "больш."], x1: 0, x2: 5, y1: 5, y2: 10 },
+  { label: "Здания",      fill: "#3b82f6", xLabel: ["стар.", "совр."],  yLabel: ["низк.", "высок."], x1: 5, x2: 10, y1: 5, y2: 10 },
+  { label: "Планеты",     fill: "#8b5cf6", xLabel: ["близ.", "дал."],   yLabel: ["мал.", "больш."], x1: 0, x2: 5, y1: 0, y2: 5 },
+  { label: "Инструменты", fill: "#f97316", xLabel: ["низк.", "высок."], yLabel: ["мал.", "больш."], x1: 5, x2: 10, y1: 0, y2: 5 },
 ];
 
 type PresetId = "animal-food" | "four-distinct" | "four-overlap";
@@ -194,18 +194,18 @@ interface PresetDef {
 const PRESETS: PresetDef[] = [
   {
     id: "animal-food",
-    label: "Animal or Food?",
-    description: "Chicken, salmon, and lamb are BOTH animals AND food \u2014 they sit in the overlap. Two dimensions let us represent overlapping categories, like a Venn diagram.",
+    label: "Животное или еда?",
+    description: "Курица, лосось и ягнёнок — это И животные, И еда, поэтому они находятся на пересечении. Два измерения позволяют представлять пересекающиеся категории, как на диаграмме Венна.",
   },
   {
     id: "four-distinct",
-    label: "Four Distinct Categories",
-    description: "Each quadrant uses the same two numbers for completely different axes \u2014 size and speed for animals, height and age for buildings, and so on. The category determines what the dimensions mean, just like how regions of the number line meant different things in the previous widget.",
+    label: "Четыре разные категории",
+    description: "Каждый квадрант использует те же два числа для совершенно разных осей — размер и скорость для животных, высота и возраст для зданий и так далее. Категория определяет смысл измерений, точно так же, как участки числовой прямой в предыдущем виджете.",
   },
   {
     id: "four-overlap",
-    label: "Four Overlapping Categories",
-    description: "Four overlapping regions for wild, water, land, and domestic animals. Where regions overlap, animals belong to multiple categories \u2014 a shark is both wild and aquatic, a goldfish is both aquatic and domestic. But even two dimensions isn\u2019t enough \u2014 a bear is wild and lives on land, but this layout puts it right next to a mole. You\u2019d need more dimensions to tell them apart.",
+    label: "Четыре пересекающиеся категории",
+    description: "Четыре пересекающиеся области: дикие, водные, сухопутные и домашние животные. На пересечении животное принадлежит сразу нескольким категориям — акула одновременно дикая и водная, золотая рыбка — водная и домашняя. Но даже двух измерений мало: медведь дикий и сухопутный, но здесь он оказывается рядом с кротом. Чтобы их различить, нужно больше измерений.",
   },
 ];
 
@@ -226,19 +226,19 @@ const CATEGORY_COLORS: Record<string, string> = {
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
-  animal: "Animals",
-  vehicle: "Vehicles",
-  instrument: "Instruments",
-  food: "Food",
-  object: "Other",
-  both: "Animal + Food",
-  wild: "Wild",
-  water: "Water",
-  land: "Land",
-  domestic: "Domestic",
-  multi: "Multiple",
-  building: "Buildings",
-  planet: "Planets",
+  animal: "Животные",
+  vehicle: "Транспорт",
+  instrument: "Инструменты",
+  food: "Еда",
+  object: "Другое",
+  both: "Животное + Еда",
+  wild: "Дикие",
+  water: "Водные",
+  land: "Сухопутные",
+  domestic: "Домашние",
+  multi: "Несколько",
+  building: "Здания",
+  planet: "Планеты",
 };
 
 const MARGIN = { top: 20, right: 20, bottom: 40, left: 50 };
@@ -388,8 +388,8 @@ export function Simple2DScatter() {
 
   return (
     <WidgetContainer
-      title="Two Dimensions of Meaning"
-      description="Plot words using two properties at once. Toggle between views to see different ways two dimensions organize meaning."
+      title="Два измерения смысла"
+      description="Разместите слова по двум свойствам сразу. Переключайте вкладки, чтобы увидеть разные способы организации смысла в 2D."
       onReset={resetState}
     >
       <WidgetTabs tabs={tabs} activeTab={activePreset} onTabChange={(id) => { setActivePreset(id); setHoveredWord(null); }} />
@@ -451,7 +451,7 @@ export function Simple2DScatter() {
                 className="text-[12px] font-semibold pointer-events-none select-none"
                 fill="#ef4444" opacity={0.5}
               >
-                Food
+                Еда
               </text>
 
               {/* Animal region: x 3.5 → 10 */}
@@ -469,7 +469,7 @@ export function Simple2DScatter() {
                 className="text-[12px] font-semibold pointer-events-none select-none"
                 fill="#22c55e" opacity={0.5}
               >
-                Animals
+                Животные
               </text>
 
               {/* Overlap label */}
@@ -480,7 +480,7 @@ export function Simple2DScatter() {
                 className="text-[10px] font-medium pointer-events-none select-none"
                 fill="#a855f7" opacity={0.6}
               >
-                both
+                оба
               </text>
             </>
           )}
@@ -576,10 +576,10 @@ export function Simple2DScatter() {
           {isQuad && (() => {
             // Each rectangle covers ~65% of each axis, creating overlap where they intersect.
             const rects = [
-              { x1: 0, y1: 3.5, x2: 6.5, y2: 10,  fill: "#ef4444", label: "Wild",     lx: 1.5, ly: 9.5 },
-              { x1: 3.5, y1: 3.5, x2: 10, y2: 10,  fill: "#3b82f6", label: "Water",    lx: 8.5, ly: 9.5 },
-              { x1: 0, y1: 0, x2: 6.5, y2: 6.5,    fill: "#22c55e", label: "Land",     lx: 1.5, ly: 0.5 },
-              { x1: 3.5, y1: 0, x2: 10, y2: 6.5,   fill: "#f97316", label: "Domestic", lx: 8.5, ly: 0.5 },
+              { x1: 0, y1: 3.5, x2: 6.5, y2: 10,  fill: "#ef4444", label: "Дикие",     lx: 1.5, ly: 9.5 },
+              { x1: 3.5, y1: 3.5, x2: 10, y2: 10,  fill: "#3b82f6", label: "Водные",    lx: 8.5, ly: 9.5 },
+              { x1: 0, y1: 0, x2: 6.5, y2: 6.5,    fill: "#22c55e", label: "Суша",      lx: 1.5, ly: 0.5 },
+              { x1: 3.5, y1: 0, x2: 10, y2: 6.5,   fill: "#f97316", label: "Домашние",  lx: 8.5, ly: 0.5 },
             ];
             return (
               <>
@@ -634,7 +634,7 @@ export function Simple2DScatter() {
                 textAnchor="middle"
                 className="fill-muted text-[11px] font-medium"
               >
-                {isVenn ? "Food  \u2190  \u2192  Animal" : "Small  \u2190  \u2192  Big"}
+                {isVenn ? "Еда  \u2190  \u2192  Животное" : "Маленький  \u2190  \u2192  Большой"}
               </text>
               <text
                 x={12}
@@ -643,7 +643,7 @@ export function Simple2DScatter() {
                 className="fill-muted text-[11px] font-medium"
                 transform={`rotate(-90, 12, ${dims.height / 2})`}
               >
-                {isVenn ? "Small  \u2190  \u2192  Big" : "Safe  \u2190  \u2192  Dangerous"}
+                {isVenn ? "Маленький  \u2190  \u2192  Большой" : "Безопасный  \u2190  \u2192  Опасный"}
               </text>
             </>
           )}

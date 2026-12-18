@@ -85,14 +85,14 @@ export function Popup({
       className="absolute z-10 w-[min(300px,calc(100%-16px))] rounded-lg border border-amber-700 bg-white p-3 text-xs text-foreground shadow-lg"
       style={{ left: `${leftPct}%`, top: `${topPct}%`, transform }}
       role="region"
-      aria-label="Cell details"
+      aria-label="Детали ячейки"
     >
       <div className="mb-1 flex items-baseline justify-between">
         <div className="font-semibold text-amber-900">{title}</div>
         <button
           onClick={onClose}
           className="-m-2 p-2 text-muted hover:text-foreground"
-          aria-label="Close popup"
+          aria-label="Закрыть"
         >
           ✕
         </button>

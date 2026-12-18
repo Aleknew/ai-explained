@@ -21,14 +21,25 @@ const TARGET_B = -3;
 const WORD_TO_NUM: Record<string, number> = {
   zero: 0, one: 1, two: 2, three: 3, four: 4,
   five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  ноль: 0, один: 1, два: 2, три: 3, четыре: 4,
+  пять: 5, шесть: 6, семь: 7, восемь: 8, девять: 9, десять: 10,
 };
 
-// Parse "times <number> plus/minus <number>" → { a, b } or null
+// Parse "умножить на <number> плюс/минус <number>" or "times <number> plus/minus <number>" → { a, b } or null
 function parseExpression(text: string): { a: number; b: number } | null {
   let s = text.trim().toLowerCase();
 
   for (const [word, num] of Object.entries(WORD_TO_NUM)) {
-    s = s.replace(new RegExp(`\\b${word}\\b`, "g"), String(num));
+    s = s.replace(new RegExp(`(^|\\s)${word}(?=\\s|$)`, "g"), `$1${num}`);
+  }
+
+  const mRu = s.match(/(?:умножить\s+на|на)\s+(-?[\d.]+)\s+(плюс|минус)\s+(-?[\d.]+)/);
+  if (mRu) {
+    const a = parseFloat(mRu[1]);
+    const sign = mRu[2] === "плюс" ? 1 : -1;
+    const b = sign * parseFloat(mRu[3]);
+    if (isNaN(a) || isNaN(b)) return null;
+    return { a, b };
   }
 
   const m = s.match(/times\s+(-?[\d.]+)\s+(plus|minus)\s+(-?[\d.]+)/);
@@ -122,12 +133,12 @@ function Graph({
       <line x1={SVG_WIDTH - 85} y1={14} x2={SVG_WIDTH - 65} y2={14}
         stroke="var(--color-success)" strokeWidth="2" strokeDasharray="4,2" />
       <text x={SVG_WIDTH - 62} y={17} fontSize="9" fill="currentColor" opacity={0.5}>
-        Target
+        Цель
       </text>
       <line x1={SVG_WIDTH - 85} y1={26} x2={SVG_WIDTH - 65} y2={26}
         stroke="var(--color-accent)" strokeWidth="2" />
       <text x={SVG_WIDTH - 62} y={29} fontSize="9" fill="currentColor" opacity={0.5}>
-        Yours
+        Ваша
       </text>
     </svg>
   );
@@ -142,7 +153,7 @@ function formatFn(a: number, b: number, decimals = 0): string {
 
 export function ModelComparison() {
   // Text mode
-  const [text, setText] = useState("times four plus two");
+  const [text, setText] = useState("умножить на четыре плюс два");
   const parsed = parseExpression(text);
   const textError = parsed ? computeError(parsed.a, parsed.b) : null;
 
@@ -152,22 +163,22 @@ export function ModelComparison() {
   const sliderError = computeError(sliderA, sliderB);
 
   const reset = useCallback(() => {
-    setText("times four plus two");
+    setText("умножить на четыре плюс два");
     setSliderA(4);
     setSliderB(2);
   }, []);
 
   return (
     <WidgetContainer
-      title="Text vs. Sliders: Why Representation Matters"
-      description={`Match the dashed target line: ${formatFn(TARGET_A, TARGET_B)}`}
+      title="Текст против ползунков: почему важно представление"
+      description={`Повторите пунктирную целевую прямую: ${formatFn(TARGET_A, TARGET_B)}`}
       onReset={reset}
     >
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {/* ── Text mode ── */}
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-foreground">
-            Edit text (non-smooth)
+            Редактировать текст (негладко)
           </span>
 
           <input
@@ -183,7 +194,7 @@ export function ModelComparison() {
               <>
                 <span>{formatFn(parsed.a, parsed.b)}</span>
                 <span className="ml-auto">
-                  Error:{" "}
+                  Ошибка:{" "}
                   <span className="font-mono font-bold text-foreground">
                     {textError!.toFixed(2)}
                   </span>
@@ -191,13 +202,13 @@ export function ModelComparison() {
               </>
             ) : (
               <span className="text-[var(--color-error)]">
-                Can&apos;t parse &mdash; try &ldquo;times 3 minus 1&rdquo;
+                Не удалось распознать &mdash; попробуйте &laquo;умножить на 3 минус 1&raquo;
               </span>
             )}
           </div>
 
           {textError !== null && textError < 0.05 && (
-            <span className="text-xs font-bold text-success">Matched!</span>
+            <span className="text-xs font-bold text-success">Совпадение!</span>
           )}
 
           <Graph
@@ -210,12 +221,12 @@ export function ModelComparison() {
         {/* ── Slider mode ── */}
         <div className="flex flex-col gap-2">
           <span className="text-xs font-semibold text-foreground">
-            Drag sliders (smooth)
+            Двигать ползунки (гладко)
           </span>
 
           <div className="flex flex-col gap-2 rounded-md border border-border bg-white px-3 py-2.5 dark:bg-gray-900">
             <label className="flex items-center gap-2 text-xs text-muted">
-              <span className="w-14 shrink-0 font-medium">Multiply</span>
+              <span className="w-16 shrink-0 font-medium">Умножить</span>
               <input
                 type="range"
                 min={-5}
@@ -230,7 +241,7 @@ export function ModelComparison() {
               </span>
             </label>
             <label className="flex items-center gap-2 text-xs text-muted">
-              <span className="w-14 shrink-0 font-medium">Add</span>
+              <span className="w-16 shrink-0 font-medium">Прибавить</span>
               <input
                 type="range"
                 min={-5}
@@ -249,7 +260,7 @@ export function ModelComparison() {
           <div className="flex items-center gap-2 text-xs text-muted min-h-[20px]">
             <span>{formatFn(sliderA, sliderB, 1)}</span>
             <span className="ml-auto">
-              Error:{" "}
+              Ошибка:{" "}
               <span className="font-mono font-bold text-foreground">
                 {sliderError.toFixed(2)}
               </span>
@@ -257,7 +268,7 @@ export function ModelComparison() {
           </div>
 
           {sliderError < 0.05 && (
-            <span className="text-xs font-bold text-success">Matched!</span>
+            <span className="text-xs font-bold text-success">Совпадение!</span>
           )}
 
           <Graph currentA={sliderA} currentB={sliderB} valid={true} />

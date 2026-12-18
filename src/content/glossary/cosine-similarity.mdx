@@ -1,20 +1,20 @@
 ---
-term: cosine similarity
-aliases: []
+term: косинусное сходство
+aliases: [косинусного сходства, косинусному сходству, косинусным сходством, косинусном сходстве, косинусная близость, cosine similarity]
 firstAppearance: vectors
 ---
 
-**Cosine similarity** is the dot product of two unit vectors — a single number from −1 to 1 measuring how similar the two vectors are.
+**Косинусное сходство** — это скалярное произведение двух единичных векторов: одно число от −1 до 1, показывающее, насколько похожи два вектора.
 
-Because both vectors are scaled to size 1, the dot product depends only on the direction they point: 1 if they point the same way, 0 if they're at right angles, −1 if they point in opposite directions. Vector sizes can't sneak in to distort the comparison.
+Поскольку оба вектора отмасштабированы к длине 1, скалярное произведение зависит только от направления, куда они указывают: 1 — если они смотрят в одну сторону, 0 — если находятся под прямым углом, −1 — если направлены в противоположные стороны. Размеры векторов не могут просочиться и исказить сравнение.
 
-Some examples:
+Несколько примеров:
 
-- **A vector compared with itself** — cosine similarity = 1. Same direction exactly.
-- **Two vectors at right angles** — cosine similarity = 0. They share nothing.
-- **A bear vector and a dog vector** — cosine similarity high (≈ 0.8) because they share many properties. A bear and a mouse is much lower.
-- **Two word embeddings** — "cat" and "dog" have high cosine similarity because they appear in similar contexts and the embedding has placed them nearby. "Cat" and "democracy" sit nearly perpendicular.
+- **Вектор в сравнении с самим собой** — косинусное сходство = 1. Точно то же направление.
+- **Два вектора под прямым углом** — косинусное сходство = 0. У них нет ничего общего.
+- **Вектор медведя и вектор собаки** — высокое косинусное сходство (≈ 0,8), потому что у них много общих свойств. Между медведем и мышью оно гораздо ниже.
+- **Два эмбеддинга слов** — у слов «кошка» и «собака» высокое косинусное сходство, потому что они встречаются в схожих контекстах и эмбеддинг расположил их рядом. «Кошка» и «демократия» почти перпендикулярны.
 
-Cosine similarity is how AI models compare meaning at scale — search, recommendation, clustering, and retrieval all ultimately ask "how close is this vector to that one?" and answer with cosine similarity.
+Косинусное сходство — это то, как ИИ-модели сравнивают смыслы в больших масштабах: поиск, рекомендации, кластеризация и извлечение информации в конечном счёте спрашивают «насколько этот вектор близок к тому?» и отвечают с помощью косинусного сходства.
 
-If you're familiar with trigonometry, it's called *cosine* similarity because it's the cosine of the angle between the two vectors.
+Если вы знакомы с тригонометрией: оно называется *косинусным* сходством, потому что равно косинусу угла между двумя векторами.

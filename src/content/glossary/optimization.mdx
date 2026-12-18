@@ -1,18 +1,18 @@
 ---
-term: optimization
-aliases: [optimisation, optimisations, optimizations, optimise, optimises, optimised, optimising, optimize, optimizes, optimized, optimizing]
+term: оптимизация
+aliases: [оптимизации, оптимизацию, оптимизацией, оптимизировать, оптимизирует, оптимизируя, optimization]
 firstAppearance: optimization
 ---
 
-**Optimization** is the process of making something better step by step — measure how far it is from perfect, make a small change, keep it if it helped, repeat.
+**Оптимизация** — это процесс пошагового улучшения чего-либо: измерить, насколько результат далёк от идеала, внести небольшое изменение, сохранить его, если стало лучше, и повторить.
 
-This same loop appears almost anywhere complex things get built. The chapter calls it *incremental optimization*: nothing is designed perfectly in one shot; you reach a good solution by accumulating reliable tiny improvements.
+Этот же цикл встречается почти везде, где создаются сложные вещи. В книге это называется *инкрементальной оптимизацией*: ничто не проектируется идеально с первой попытки; к хорошему решению приходят за счёт накопления надёжных крошечных улучшений.
 
-Some examples:
+Несколько примеров:
 
-- **Natural evolution** — random changes, tested by survival, kept or eliminated. The original incremental optimizer.
-- **The scientific method** — propose a hypothesis, run an experiment, accept or reject, refine.
-- **The Wright brothers' wings** — built and tested hundreds of wing designs, measured which generated more lift, kept what worked. The airplane was iterated into existence.
-- **Training a neural network** — measure the loss, calculate the gradient (the direction of fastest improvement), nudge every parameter that way, repeat over billions of steps.
+- **Естественная эволюция** — случайные изменения, проверка выживанием, сохранение или отсев. Самый первый инкрементальный оптимизатор.
+- **Научный метод** — выдвинуть гипотезу, провести эксперимент, принять или отвергнуть, уточнить.
+- **Крылья братьев Райт** — построили и испытали сотни конструкций крыла, измерили, какое даёт большую подъёмную силу, оставили то, что работало. Самолёт был доведён до ума шаг за шагом.
+- **Обучение нейросети** — измерить потери, вычислить градиент (направление скорейшего улучшения), сдвинуть каждый параметр в ту сторону, повторить миллиарды раз.
 
-Training a model is just optimization applied to its parameters, with the loss as the number to minimize. The "small change" step uses gradient descent, which is what makes training fast enough to work in practice — without it, you'd be optimizing by random guesses.
+Обучение модели — это просто оптимизация, применённая к её параметрам, где минимизируемым числом служат потери. Шаг «небольшого изменения» использует градиентный спуск, который делает обучение достаточно быстрым для практики — без него оптимизация сводилась бы к случайному угадыванию.

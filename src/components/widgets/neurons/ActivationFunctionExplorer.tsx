@@ -269,22 +269,22 @@ export function ActivationFunctionExplorer() {
 
   return (
     <WidgetContainer
-      title="Activation Function Explorer"
-      description="Compare how different activations affect gradient flow in deep networks"
+      title="Исследователь функций активации"
+      description="Сравните, как разные функции активации влияют на поток градиентов в глубоких сетях"
       onReset={resetAll}
     >
       <div className="flex flex-col gap-3">
         {/* Top controls */}
         <div className="flex flex-wrap items-center gap-3">
-          <SelectControl label="Activation" value={fnName} options={FN_OPTIONS} onChange={(v) => setFnName(v as FnName)} />
+          <SelectControl label="Активация" value={fnName} options={FN_OPTIONS} onChange={(v) => setFnName(v as FnName)} />
           <SliderControl
-            label="Depth"
+            label="Глубина"
             value={depth}
             min={3}
             max={10}
             step={1}
             onChange={(v) => setDepth(Math.round(v))}
-            formatValue={(v) => `${v} layers`}
+            formatValue={(v) => `слоёв: ${v}`}
           />
           <button
             onClick={train}
@@ -294,11 +294,11 @@ export function ActivationFunctionExplorer() {
                 : "bg-accent/10 text-accent hover:bg-accent/20"
             }`}
           >
-            {training ? "Stop" : "Train"}
+            {training ? "Стоп" : "Обучить"}
           </button>
           {epoch > 0 && (
             <span className="text-xs text-muted">
-              Epoch: <span className="font-mono font-bold text-foreground">{epoch}</span>
+              Эпоха: <span className="font-mono font-bold text-foreground">{epoch}</span>
             </span>
           )}
         </div>
@@ -307,7 +307,7 @@ export function ActivationFunctionExplorer() {
           {/* Left: function curve */}
           <div className="flex-1">
             <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">
-              Function &amp; Derivative
+              Функция и производная
             </div>
             <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="w-full rounded-lg border border-border bg-surface">
               {/* Zero line */}
@@ -334,7 +334,7 @@ export function ActivationFunctionExplorer() {
           {/* Center: training visualization */}
           <div>
             <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">
-              Spiral Classification
+              Классификация спиралей
             </div>
             <svg
               viewBox={`0 0 ${TRAIN_SVG} ${TRAIN_SVG}`}
@@ -372,7 +372,7 @@ export function ActivationFunctionExplorer() {
         {/* Gradient heatmap */}
         <div>
           <div className="mb-1 text-[10px] font-semibold text-muted uppercase tracking-wider">
-            Gradient Magnitude by Layer (rows) over Training (columns)
+            Величина градиента по слоям (строки) в ходе обучения (столбцы)
           </div>
           <svg viewBox={`0 0 ${HEAT_W} ${HEAT_H}`} className="w-full rounded-lg border border-border bg-[#141414]">
             {gradHeatmapCells.map((c, i) => (
@@ -395,14 +395,14 @@ export function ActivationFunctionExplorer() {
             })}
             {gradHistory.length === 0 && (
               <text x={HEAT_W / 2} y={HEAT_H / 2 + 3} textAnchor="middle" className="fill-white/30 text-[10px]">
-                Press Train to see gradient flow
+                Нажмите «Обучить», чтобы увидеть поток градиентов
               </text>
             )}
           </svg>
           <div className="mt-1 flex items-center gap-3 text-[9px] text-muted">
-            <span>Dark = vanishing gradient</span>
+            <span>Тёмный = затухающий градиент</span>
             <span className="inline-block h-2 w-8 rounded" style={{ background: "linear-gradient(to right, #141414, #10b981)" }} />
-            <span>Bright = strong gradient</span>
+            <span>Яркий = сильный градиент</span>
           </div>
         </div>
       </div>

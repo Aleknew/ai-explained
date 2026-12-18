@@ -94,9 +94,9 @@ export function EmbeddingPlayground() {
 
   if (loading) {
     return (
-      <WidgetContainer title="Try a Real Embedding" description="Loading...">
+      <WidgetContainer title="Попробуйте настоящий эмбеддинг" description="Загрузка...">
         <div className="flex items-center justify-center p-8 text-sm text-muted">
-          Loading word vectors...
+          Загрузка векторов слов...
         </div>
       </WidgetContainer>
     );
@@ -104,21 +104,21 @@ export function EmbeddingPlayground() {
 
   if (error || !data) {
     return (
-      <WidgetContainer title="Try a Real Embedding">
-        <div className="p-4 text-sm text-error">Failed to load embedding data.</div>
+      <WidgetContainer title="Попробуйте настоящий эмбеддинг">
+        <div className="p-4 text-sm text-error">Не удалось загрузить данные эмбеддингов.</div>
       </WidgetContainer>
     );
   }
 
   return (
     <WidgetContainer
-      title="Try a Real Embedding"
-      description="Type a word to see its nearest neighbors in GloVe's 50-dimensional space."
+      title="Попробуйте настоящий эмбеддинг"
+      description="Введите английское слово из словаря GloVe, чтобы увидеть его ближайших соседей в 50-мерном пространстве."
       onReset={resetState}
     >
       {/* Preset buttons */}
       <div className="mb-4 flex flex-wrap gap-2">
-        <span className="text-[10px] font-medium uppercase tracking-wider text-muted self-center">Try:</span>
+        <span className="text-[10px] font-medium uppercase tracking-wider text-muted self-center">Примеры:</span>
         {PRESET_WORDS.map((word) => (
           <button
             key={word}
@@ -138,7 +138,7 @@ export function EmbeddingPlayground() {
         {/* Left: Input */}
         <div>
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Word
+            Слово
           </label>
           <Autocomplete
             words={data.words}
@@ -153,12 +153,12 @@ export function EmbeddingPlayground() {
         {/* Right: Results */}
         <div>
           <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-            Nearest Neighbors
+            Ближайшие соседи
           </label>
 
           {results.length === 0 ? (
             <div className="rounded-lg bg-surface p-4 text-xs text-muted">
-              {wordSet.has(mainWord) ? "No results found." : `"${mainWord}" not in vocabulary.`}
+              {wordSet.has(mainWord) ? "Ничего не найдено." : `Слова «${mainWord}» нет в словаре.`}
             </div>
           ) : (
             <div className="space-y-0.5">

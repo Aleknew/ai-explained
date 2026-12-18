@@ -18,21 +18,21 @@ const TOP_WORDS = [
 ];
 
 const SENTENCES = [
-  { text: "The cat sat on the", answer: "mat" },
-  { text: "The capital of France is", answer: "Paris" },
-  { text: "She opened the letter and began to", answer: "read" },
-  { text: "The scientist discovered a new", answer: "species" },
-  { text: "I couldn't believe how", answer: "fast" },
-  { text: "Two plus two equals", answer: "four" },
-  { text: "The dog chased the", answer: "cat" },
-  { text: "In 1969, humans first walked on the", answer: "moon" },
+  { text: "Кот сидел на", answer: "коврике" },
+  { text: "Столица Франции —", answer: "Париж" },
+  { text: "Она открыла письмо и начала", answer: "читать" },
+  { text: "Учёный открыл новый", answer: "вид" },
+  { text: "Я не мог поверить, насколько это", answer: "быстро" },
+  { text: "Два плюс два равно", answer: "четыре" },
+  { text: "Собака погналась за", answer: "кошкой" },
+  { text: "В 1969 году человек впервые ступил на", answer: "Луну" },
 ];
 
 type Mode = "predict" | "generate";
 
 const UNIGRAM_TABS: { id: Mode; label: string }[] = [
-  { id: "predict", label: "Predict" },
-  { id: "generate", label: "Generate" },
+  { id: "predict", label: "Предсказание" },
+  { id: "generate", label: "Генерация" },
 ];
 
 export function UnigramPredictor() {
@@ -106,14 +106,14 @@ export function UnigramPredictor() {
 
   return (
     <WidgetContainer
-      title="Unigram Predictor"
-      description="What if you always guessed the most common English word?"
+      title="Униграммный предсказатель"
+      description="Что, если всегда угадывать самое частое слово в английском языке?"
       onReset={resetState}
     >
       {/* Frequency chart */}
       <div className="mb-4">
         <div className="mb-2 text-xs font-medium text-muted">
-          Top 10 most common English words
+          Топ-10 самых частых английских слов
         </div>
         <div className="space-y-1">
           {TOP_WORDS.map((w) => (
@@ -144,10 +144,10 @@ export function UnigramPredictor() {
             <>
               <div className="flex items-center justify-between text-xs text-muted">
                 <span>
-                  Sentence {predictIdx + 1} of {SENTENCES.length}
+                  Предложение {predictIdx + 1} из {SENTENCES.length}
                 </span>
                 <span className="font-mono">
-                  Correct: {correctCount}/{predictResults.length}
+                  Верно: {correctCount}/{predictResults.length}
                 </span>
               </div>
 
@@ -157,7 +157,7 @@ export function UnigramPredictor() {
               </div>
 
               <div className="text-center text-xs text-muted">
-                Model always predicts: <span className="font-mono font-bold text-foreground">&ldquo;{prediction}&rdquo;</span>
+                Модель всегда предсказывает: <span className="font-mono font-bold text-foreground">&laquo;{prediction}&raquo;</span>
               </div>
 
               {!showPrediction ? (
@@ -165,17 +165,17 @@ export function UnigramPredictor() {
                   onClick={handlePredict}
                   className="w-full rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
                 >
-                  See Prediction
+                  Показать предсказание
                 </button>
               ) : (
                 <div className="space-y-2">
                   {correctAnswers.includes(sentence.answer) ? (
                     <div className="flex items-center gap-2 rounded-md bg-green-50 px-3 py-2 text-sm font-medium text-green-700">
-                      <span>&#10003;</span> Lucky! The answer was &ldquo;{sentence.answer}&rdquo;
+                      <span>&#10003;</span> Повезло! Ответ был &laquo;{sentence.answer}&raquo;
                     </div>
                   ) : (
                     <div className="rounded-md bg-error/10 px-3 py-2 text-sm text-error">
-                      &#10007; Wrong. The answer was &ldquo;{sentence.answer}&rdquo;, not &ldquo;the&rdquo;.
+                      &#10007; Неверно. Правильный ответ — &laquo;{sentence.answer}&raquo;, а не &laquo;the&raquo;.
                     </div>
                   )}
                   {predictIdx + 1 < SENTENCES.length && (
@@ -183,7 +183,7 @@ export function UnigramPredictor() {
                       onClick={handleNextSentence}
                       className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
                     >
-                      Next
+                      Далее
                     </button>
                   )}
                 </div>
@@ -191,30 +191,30 @@ export function UnigramPredictor() {
             </>
           ) : (
             <div className="text-center text-sm text-muted">
-              Done! The unigram model got{" "}
-              <span className="font-bold text-foreground">{correctCount}</span> out of{" "}
-              <span className="font-bold text-foreground">{SENTENCES.length}</span>{" "}
-              right. Not great.
+              Готово! Униграммная модель угадала{" "}
+              <span className="font-bold text-foreground">{correctCount}</span> из{" "}
+              <span className="font-bold text-foreground">{SENTENCES.length}</span>.
+              Не очень впечатляет.
             </div>
           )}
         </div>
       ) : (
         <div className="space-y-3">
           <div className="text-xs text-muted">
-            The unigram model generates text by always picking the most common word.
+            Униграммная модель генерирует текст, всегда выбирая самое частое слово.
           </div>
           <div className="flex gap-2">
             <button
               onClick={handleGenerate}
               className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
             >
-              {isGenerating ? "Stop" : "Generate Text"}
+              {isGenerating ? "Стоп" : "Сгенерировать текст"}
             </button>
             <button
               onClick={handleClear}
               className="rounded-md border border-border px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
             >
-              Clear
+              Очистить
             </button>
           </div>
           {generatedWords.length > 0 && (
@@ -223,7 +223,7 @@ export function UnigramPredictor() {
                 {generatedWords.join(" ")}
               </div>
               <div className="text-xs text-muted">
-                {generatedWords.length} words generated. Riveting stuff.
+                Сгенерировано слов: {generatedWords.length}. Захватывающее чтение.
               </div>
             </>
           )}

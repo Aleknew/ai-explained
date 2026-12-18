@@ -1,18 +1,18 @@
 ---
-term: label
-aliases: [labels, labelled, labeled, labelling, labeling]
+term: метка
+aliases: [метки, меток, метку, меткой, метке, меткам, метками, метках, разметка, разметки, размеченный, размеченные, label]
 firstAppearance: vectors
 ---
 
-A **label** is the correct answer attached to a training example, telling the model what the right output should be.
+**Метка** — это правильный ответ, прикреплённый к обучающему примеру и сообщающий модели, каким должен быть верный выход.
 
-Every training example comes with a label — the "right answer" the model is supposed to produce. Training compares the model's prediction to the label, measures the error, and adjusts parameters to bring the two closer together. Without labels there's nothing to compare predictions against.
+Каждый обучающий пример сопровождается меткой — «правильным ответом», который модель должна выдать. Обучение сравнивает предсказание модели с меткой, измеряет ошибку и подстраивает параметры так, чтобы сблизить их. Без меток не с чем сравнивать предсказания.
 
-Some examples:
+Несколько примеров:
 
-- **An image's class label** — "cat" attached to a photo of a cat. The model is trained to output "cat" when shown that photo.
-- **A next-word example** — given "the cat sat on the", the label is the actual word that came next in the training text ("mat", say).
-- **A sentiment label** — given a movie review, the label is "positive" or "negative".
-- **A bounding-box label** — for object detection, the label is a rectangle around each object plus what kind of object it is.
+- **Метка класса изображения** — слово «кот», прикреплённое к фотографии кота. Модель учится выдавать «кот», когда ей показывают эту фотографию.
+- **Пример для предсказания следующего слова** — для фрагмента «кот сидел на» меткой служит реальное слово, которое шло дальше в обучающем тексте (скажем, «коврике»).
+- **Метка тональности** — для отзыва на фильм меткой служит «положительный» или «отрицательный».
+- **Метка ограничивающей рамки** — в задаче обнаружения объектов меткой является прямоугольник вокруг каждого объекта и его тип.
 
-Collecting labelled data — usually by paying humans to label examples one at a time — is often the most expensive and slowest part of training a new model.
+Сбор размеченных данных — обычно за счёт оплаты людям, которые размечают примеры по одному, — зачастую самая дорогая и медленная часть обучения новой модели.

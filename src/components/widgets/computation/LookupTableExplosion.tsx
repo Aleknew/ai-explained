@@ -29,9 +29,9 @@ interface InputConfig {
 
 const INPUT_CONFIGS: Record<InputType, InputConfig> = {
   image: {
-    label: "Image",
-    sizeLabel: "Image size",
-    depthLabel: "Color depth",
+    label: "Изображение",
+    sizeLabel: "Размер изображения",
+    depthLabel: "Глубина цвета",
     sizes: [
       { label: "2\u00d72", count: 4 },
       { label: "3\u00d73", count: 9 },
@@ -40,70 +40,70 @@ const INPUT_CONFIGS: Record<InputType, InputConfig> = {
       { label: "28\u00d728 (MNIST)", count: 784 },
       { label: "256\u00d7256", count: 65536 },
       { label: "512\u00d7512", count: 262144 },
-      { label: "1080p photo", count: 2073600 },
+      { label: "Фото 1080p", count: 2073600 },
     ],
     depths: [
-      { label: "Black & white", values: 2 },
-      { label: "Grayscale (256 shades)", values: 256 },
-      { label: "Full color (RGB)", values: 16777216 },
+      { label: "Чёрно-белое", values: 2 },
+      { label: "Оттенки серого (256)", values: 256 },
+      { label: "Полный цвет (RGB)", values: 16777216 },
     ],
     defaultSize: 0,
     defaultDepth: 0,
     explain: (size, depth) =>
-      `${size.count.toLocaleString()} pixels, each with ${depth.values.toLocaleString()} possible values`,
+      `${size.count.toLocaleString()} пикселей, у каждого ${depth.values.toLocaleString()} возможных значений`,
   },
   text: {
-    label: "Text",
-    sizeLabel: "Text length",
-    depthLabel: "Character set",
+    label: "Текст",
+    sizeLabel: "Длина текста",
+    depthLabel: "Набор символов",
     sizes: [
-      { label: "1 character", count: 1 },
-      { label: "5 characters", count: 5 },
-      { label: "10 characters", count: 10 },
-      { label: "A tweet (280 chars)", count: 280 },
-      { label: "A paragraph (500 chars)", count: 500 },
-      { label: "A page (2,000 chars)", count: 2000 },
+      { label: "1 символ", count: 1 },
+      { label: "5 символов", count: 5 },
+      { label: "10 символов", count: 10 },
+      { label: "Пост (280 симв.)", count: 280 },
+      { label: "Абзац (500 симв.)", count: 500 },
+      { label: "Страница (2 000 симв.)", count: 2000 },
     ],
     depths: [
-      { label: "Digits only (0\u20139)", values: 10 },
-      { label: "Lowercase letters (a\u2013z)", values: 26 },
-      { label: "Keyboard characters", values: 95 },
-      { label: "Unicode (all languages)", values: 65536 },
+      { label: "Только цифры (0\u20139)", values: 10 },
+      { label: "Строчные буквы (a\u2013z)", values: 26 },
+      { label: "Символы клавиатуры", values: 95 },
+      { label: "Unicode (все языки)", values: 65536 },
     ],
     defaultSize: 0,
     defaultDepth: 0,
     explain: (size, depth) =>
-      `${size.count.toLocaleString()} characters, each with ${depth.values.toLocaleString()} possibilities`,
+      `${size.count.toLocaleString()} символов, для каждого ${depth.values.toLocaleString()} вариантов`,
   },
   sound: {
-    label: "Sound",
-    sizeLabel: "Duration",
-    depthLabel: "Quality",
+    label: "Звук",
+    sizeLabel: "Длительность",
+    depthLabel: "Качество",
     sizes: [
-      { label: "0.1 seconds", count: 4410 },
-      { label: "1 second", count: 44100 },
-      { label: "5 seconds", count: 220500 },
-      { label: "30 seconds", count: 1323000 },
-      { label: "3 minutes (a song)", count: 7938000 },
+      { label: "0.1 секунды", count: 4410 },
+      { label: "1 секунда", count: 44100 },
+      { label: "5 секунд", count: 220500 },
+      { label: "30 секунд", count: 1323000 },
+      { label: "3 минуты (песня)", count: 7938000 },
     ],
     depths: [
-      { label: "Low (256 levels)", values: 256 },
-      { label: "CD quality (65,536 levels)", values: 65536 },
+      { label: "Низкое (256 уровней)", values: 256 },
+      { label: "CD-качество (65 536 уровней)", values: 65536 },
     ],
     defaultSize: 0,
     defaultDepth: 0,
     explain: (size, depth) =>
-      `${size.count.toLocaleString()} samples, each with ${depth.values.toLocaleString()} possible levels`,
+      `${size.count.toLocaleString()} отсчётов, у каждого ${depth.values.toLocaleString()} возможных уровней`,
   },
 };
 
 const COMPARISONS = [
-  { label: "Grains of sand on Earth", exponent: 19 },
-  { label: "Stars in observable universe", exponent: 24 },
-  { label: "Atoms in a human body", exponent: 28 },
-  { label: "Atoms in Earth", exponent: 50 },
-  { label: "Atoms in observable universe", exponent: 80 },
-  { label: "Possible chess games", exponent: 120 },
+  { label: "Песчинок на Земле", exponent: 19 },
+  { label: "Звёзд в наблюдаемой Вселенной", exponent: 24 },
+  { label: "Атомов в теле человека", exponent: 28 },
+  { label: "Атомов на Земле", exponent: 50 },
+  { label: "Атомов в наблюдаемой Вселенной", exponent: 80 },
+  { label: "Возможных шахматных партий", exponent: 120 },
 ];
 
 function formatBigNumber(count: number, values: number): { mantissa: string; exponent: number } {
@@ -114,9 +114,9 @@ function formatBigNumber(count: number, values: number): { mantissa: string; exp
 }
 
 const INPUT_TYPE_TABS: { id: InputType; label: string }[] = [
-  { id: "image", label: "Image" },
-  { id: "text", label: "Text" },
-  { id: "sound", label: "Sound" },
+  { id: "image", label: "Изображение" },
+  { id: "text", label: "Текст" },
+  { id: "sound", label: "Звук" },
 ];
 
 export function LookupTableExplosion() {
@@ -147,8 +147,8 @@ export function LookupTableExplosion() {
 
   return (
     <WidgetContainer
-      title="Lookup Table Explosion"
-      description="How many entries would a lookup table need?"
+      title="Взрыв таблицы поиска"
+      description="Сколько записей потребовалось бы для таблицы поиска?"
       onReset={resetState}
     >
       {/* Type selector */}
@@ -206,7 +206,7 @@ export function LookupTableExplosion() {
       {/* Big number */}
       <div className="text-center">
         <p className="mb-1 text-xs text-muted">
-          {depth.values.toLocaleString()}<sup className="max-sm:text-[10px]">{size.count.toLocaleString()}</sup> possible inputs =
+          {depth.values.toLocaleString()}<sup className="max-sm:text-[10px]">{size.count.toLocaleString()}</sup> возможных входов =
         </p>
         <p
           className="font-mono text-3xl font-bold transition-colors duration-300"
@@ -222,7 +222,7 @@ export function LookupTableExplosion() {
             </>
           )}
         </p>
-        <p className="mt-1 text-xs text-muted">table entries needed</p>
+        <p className="mt-1 text-xs text-muted">записей в таблице требуется</p>
       </div>
 
       {/* Comparisons */}
@@ -250,7 +250,7 @@ export function LookupTableExplosion() {
 
       {exponent > 80 && (
         <p className="mt-3 text-center text-xs font-medium text-error">
-          More entries than atoms in the observable universe!
+          Больше записей, чем атомов в наблюдаемой Вселенной!
         </p>
       )}
     </WidgetContainer>

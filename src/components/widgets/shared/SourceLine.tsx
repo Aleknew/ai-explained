@@ -4,7 +4,7 @@ import type { Source } from "./caseTypes";
 export function SourceLine({ sources, compact = false }: { sources: Source[]; compact?: boolean }) {
   return (
     <p className={`text-xs leading-relaxed text-muted ${compact ? "mt-2" : "mt-4 border-t border-widget-border pt-3"}`}>
-      Sources:{" "}
+      Источники:{" "}
       {sources.map((source, i) => (
         <span key={source.url}>
           {i > 0 && " · "}

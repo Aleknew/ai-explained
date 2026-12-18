@@ -20,15 +20,15 @@ interface Token {
 // "it" sends a query of 10 in the noun dimension; nouns answer with key = 1,
 // so the dot product is 10 for a noun and 0 for everything else.
 const DOG: Token = {
-  label: "dog", key: [1], query: [0],
+  label: "пёс", key: [1], query: [0],
   color: "text-blue-600 dark:text-blue-400",
 };
 const CAT: Token = {
-  label: "cat", key: [1], query: [0],
+  label: "кота", key: [1], query: [0],
   color: "text-amber-600 dark:text-amber-400",
 };
 const IT: Token = {
-  label: "it", key: [0], query: [10],
+  label: "его", key: [0], query: [10],
   color: "text-purple-600 dark:text-purple-400",
 };
 
@@ -40,7 +40,7 @@ const filler = (label: string): Token => ({
 
 // "it" refers to the cat (the one that got bitten). The cat sits 3 positions
 // back and the dog 6, so a distance penalty tips attention toward the cat.
-const TOKENS: Token[] = [filler("The"), DOG, filler("chased"), filler("the"), CAT, filler("and"), filler("bit"), IT];
+const TOKENS: Token[] = [filler("Наш"), DOG, filler("догнал"), filler("там"), CAT, filler("и"), filler("цапнул"), IT];
 
 /* ------------------------------------------------------------------ */
 /*  Math                                                              */
@@ -125,7 +125,7 @@ export function ALiBiToyTokens() {
   // Find the two nouns for the description card
   const nounInfo = tokens
     .map((t, i) => ({ label: t.label, distance: itIdx - i, idx: i }))
-    .filter((t) => t.label === "cat" || t.label === "dog")
+    .filter((t) => t.label === "кота" || t.label === "пёс")
     .sort((a, b) => a.distance - b.distance);
   const closer = nounInfo[0];
   const farther = nounInfo[1];
@@ -134,16 +134,16 @@ export function ALiBiToyTokens() {
   let descriptionTone: "neutral" | "low" | "medium" | "high" = "neutral";
   if (closer && farther) {
     if (slope < 0.05) {
-      description = `No distance penalty, so "it" pays equal attention to "${closer.label}" and "${farther.label}" even though "${closer.label}" is closer to "it".`;
+      description = `Штрафа за расстояние нет, поэтому «его» уделяет одинаковое внимание токенам «${closer.label}» и «${farther.label}», хотя «${closer.label}» ближе.`;
       descriptionTone = "low";
     } else if (slope < 0.25) {
-      description = `Distance penalty is low, so "it" pays similar attention to "${closer.label}" and "${farther.label}".`;
+      description = `Штраф за расстояние невелик, поэтому «его» уделяет почти одинаковое внимание токенам «${closer.label}» и «${farther.label}».`;
       descriptionTone = "low";
     } else if (slope < 0.7) {
-      description = `Distance penalty is medium, so "it" pays a bit more attention to "${closer.label}" because "${closer.label}" is closer to "it" than "${farther.label}".`;
+      description = `Средний штраф за расстояние: «его» обращает чуть больше внимания на «${closer.label}», так как этот токен ближе, чем «${farther.label}».`;
       descriptionTone = "medium";
     } else {
-      description = `Distance penalty is high, so "it" mostly pays attention to "${closer.label}" and ignores "${farther.label}".`;
+      description = `Высокий штраф за расстояние: «его» смотрит в основном на «${closer.label}» и игнорирует «${farther.label}».`;
       descriptionTone = "high";
     }
   }
@@ -198,15 +198,15 @@ export function ALiBiToyTokens() {
 
   return (
     <WidgetContainer
-      title="ALiBi: Distance Penalties"
-      description="Drag the slope to see how a linear distance penalty shifts attention toward closer tokens"
+      title="ALiBi: штрафы за расстояние"
+      description="Двигайте наклон, чтобы увидеть, как линейный штраф за расстояние смещает внимание к более близким токенам"
       onReset={handleReset}
     >
       <div className="flex flex-col gap-5">
         {/* Slope slider */}
         <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 dark:border-blue-900 dark:bg-blue-950/30">
           <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
-            Distance penalty slope (m)
+            Наклон штрафа за расстояние (m)
           </div>
           <SliderControl
             label=""
@@ -219,8 +219,8 @@ export function ALiBiToyTokens() {
           />
           <div className="mt-1 text-[11px] text-blue-700/70 dark:text-blue-400/70">
             {slope === 0
-              ? "No penalty — attention is position-blind. Both nouns get equal scores."
-              : `score = q · k − ${slope.toFixed(1)} × distance`}
+              ? "Нет штрафа — внимание не видит позиций. Оба существительных получают одинаковые оценки."
+              : `оценка = q · k − ${slope.toFixed(1)} × расстояние`}
           </div>
         </div>
 
@@ -307,9 +307,9 @@ export function ALiBiToyTokens() {
 
               {/* Row label: Dot product */}
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-foreground/80">
-                Dot product
+                Скал. произв.
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  query · key
+                  запрос · ключ
                 </div>
               </div>
               {tokens.map((_, i) => (
@@ -323,9 +323,9 @@ export function ALiBiToyTokens() {
 
               {/* Row label: Distance */}
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-foreground/80">
-                Distance
+                Дистанция
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  positions from &ldquo;it&rdquo;
+                  шагов от «его»
                 </div>
               </div>
               {tokens.map((_, i) => (
@@ -339,9 +339,9 @@ export function ALiBiToyTokens() {
 
               {/* Row label: Distance penalty */}
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-red-600 dark:text-red-400">
-                Distance penalty
+                Штраф за дист.
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  − slope × distance
+                  − наклон × дист.
                 </div>
               </div>
               {tokens.map((_, i) => {
@@ -368,9 +368,9 @@ export function ALiBiToyTokens() {
 
               {/* Row label: Score */}
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-foreground/80">
-                Score
+                Итоговый балл
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  dot − penalty
+                  скал. − штраф
                 </div>
               </div>
               {tokens.map((_, i) => (
@@ -384,9 +384,9 @@ export function ALiBiToyTokens() {
 
               {/* Row label: Attention */}
               <div className="sticky left-0 z-[11] bg-[var(--color-widget-bg)] pr-2 text-right text-xs font-semibold sm:text-sm text-accent">
-                Attention
+                Внимание
                 <div className="text-[10px] font-normal leading-tight text-muted">
-                  after softmax
+                  после Softmax
                 </div>
               </div>
               {tokens.map((_, i) => {
@@ -411,7 +411,7 @@ export function ALiBiToyTokens() {
                           isSelected ? "text-accent" : "text-muted"
                         }`}
                       >
-                        {isSelected ? "query" : pct(weight)}
+                        {isSelected ? "запрос" : pct(weight)}
                       </span>
                     )}
                   </div>

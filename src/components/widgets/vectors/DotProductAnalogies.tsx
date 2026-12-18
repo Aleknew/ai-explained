@@ -34,104 +34,104 @@ interface Scenario {
 const SCENARIOS: Scenario[] = [
   {
     id: "animals",
-    label: "Animals",
-    xAxis: "Cuddly",
-    yAxis: "Scary",
-    detectorLabel: "Looking for",
-    inputLabel: "What you found",
+    label: "Животные",
+    xAxis: "Милый",
+    yAxis: "Страшный",
+    detectorLabel: "Кого ищем",
+    inputLabel: "Кого нашли",
     detectors: (() => {
       const raw = [
-        { name: "Bear", emoji: "🐻", x: 0.50, y: 0.90 },
-        { name: "Rabbit", emoji: "🐰", x: 0.90, y: 0.05 },
-        { name: "Shark", emoji: "🦈", x: 0.05, y: 0.95 },
-        { name: "Cat", emoji: "🐱", x: 0.95, y: 0.05 },
-        { name: "Dog", emoji: "🐕", x: 0.85, y: 0.15 },
-        { name: "Eagle", emoji: "🦅", x: 0.15, y: 0.40 },
-        { name: "Elephant", emoji: "🐘", x: 0.40, y: 0.60 },
+        { name: "Медведь", emoji: "🐻", x: 0.50, y: 0.90 },
+        { name: "Кролик", emoji: "🐰", x: 0.90, y: 0.05 },
+        { name: "Акула", emoji: "🦈", x: 0.05, y: 0.95 },
+        { name: "Кот", emoji: "🐱", x: 0.95, y: 0.05 },
+        { name: "Собака", emoji: "🐕", x: 0.85, y: 0.15 },
+        { name: "Орёл", emoji: "🦅", x: 0.15, y: 0.40 },
+        { name: "Слон", emoji: "🐘", x: 0.40, y: 0.60 },
       ];
       return raw.map(a => { const m = Math.sqrt(a.x*a.x+a.y*a.y); return { ...a, x: a.x/m, y: a.y/m }; });
     })(),
     inputs: (() => {
       const raw = [
-        { name: "Bear", emoji: "🐻", x: 0.50, y: 0.90 },
-        { name: "Rabbit", emoji: "🐰", x: 0.90, y: 0.05 },
-        { name: "Shark", emoji: "🦈", x: 0.05, y: 0.95 },
-        { name: "Cat", emoji: "🐱", x: 0.95, y: 0.05 },
-        { name: "Dog", emoji: "🐕", x: 0.85, y: 0.15 },
-        { name: "Eagle", emoji: "🦅", x: 0.15, y: 0.40 },
-        { name: "Elephant", emoji: "🐘", x: 0.40, y: 0.60 },
+        { name: "Медведь", emoji: "🐻", x: 0.50, y: 0.90 },
+        { name: "Кролик", emoji: "🐰", x: 0.90, y: 0.05 },
+        { name: "Акула", emoji: "🦈", x: 0.05, y: 0.95 },
+        { name: "Кот", emoji: "🐱", x: 0.95, y: 0.05 },
+        { name: "Собака", emoji: "🐕", x: 0.85, y: 0.15 },
+        { name: "Орёл", emoji: "🦅", x: 0.15, y: 0.40 },
+        { name: "Слон", emoji: "🐘", x: 0.40, y: 0.60 },
       ];
       return raw.map(a => { const m = Math.sqrt(a.x*a.x+a.y*a.y); return { ...a, x: a.x/m, y: a.y/m }; });
     })(),
     explain: (_det, _inp, _dot, proj) => {
-      if (proj > 0.99) return "Identical — these animals are alike.";
-      if (proj > 0.95) return "Almost identical — these animals are very alike.";
-      if (proj > 0.8) return "Very similar animals.";
-      if (proj > 0.5) return "Somewhat similar — they share some traits.";
-      if (proj > 0.2) return "Not very similar.";
-      return "Very different animals.";
+      if (proj > 0.99) return "Идентичны — эти животные совпадают.";
+      if (proj > 0.95) return "Почти идентичны — эти животные очень похожи.";
+      if (proj > 0.8) return "Очень похожие животные.";
+      if (proj > 0.5) return "Отчасти похожи — у них есть общие черты.";
+      if (proj > 0.2) return "Мало похожи.";
+      return "Совсем разные животные.";
     },
   },
   {
     id: "velocity",
-    label: "Velocity",
-    xAxis: "East",
-    yAxis: "North",
-    detectorLabel: "Measuring",
-    inputLabel: "Vehicle",
+    label: "Скорость",
+    xAxis: "Восток",
+    yAxis: "Север",
+    detectorLabel: "Измеряем",
+    inputLabel: "Транспорт",
     centered: true,
     detectors: [
-      { name: "Northward speed", emoji: "⬆️", x: 0.00, y: 1.00 },
-      { name: "Eastward speed", emoji: "➡️", x: 1.00, y: 0.00 },
-      { name: "North-east speed", emoji: "↗️", x: 0.707, y: 0.707 },
+      { name: "Скорость на север", emoji: "⬆️", x: 0.00, y: 1.00 },
+      { name: "Скорость на восток", emoji: "➡️", x: 1.00, y: 0.00 },
+      { name: "Скорость на северо-восток", emoji: "↗️", x: 0.707, y: 0.707 },
     ],
     inputs: [
-      { name: "Car north-east 60", emoji: "🚗", x: 42.4, y: 42.4 },
-      { name: "Car due east 50", emoji: "🚗", x: 50, y: 0 },
-      { name: "Bike north 15", emoji: "🚲", x: 0, y: 15 },
-      { name: "Plane mostly north 200", emoji: "✈️", x: 60, y: 190 },
-      { name: "Boat north-west 30", emoji: "⛵", x: -21.2, y: 21.2 },
+      { name: "Машина на С-В 60", emoji: "🚗", x: 42.4, y: 42.4 },
+      { name: "Машина строго на восток 50", emoji: "🚗", x: 50, y: 0 },
+      { name: "Велосипед на север 15", emoji: "🚲", x: 0, y: 15 },
+      { name: "Самолёт в осн. на север 200", emoji: "✈️", x: 60, y: 190 },
+      { name: "Лодка на С-З 30", emoji: "⛵", x: -21.2, y: 21.2 },
     ],
     explain: (det, _inp, _dot, proj) => {
       const abs = Math.abs(proj);
-      const dirName = det.name.replace(" speed", "").toLowerCase();
-      if (abs < 0.5) return `Almost zero ${dirName} speed — they're moving perpendicular to that direction.`;
-      const qualifier = abs < 20 ? "slowly" : abs < 80 ? "" : "fast";
-      if (proj < 0) return `Moving ${qualifier} ${Math.round(abs)} mph in the opposite direction — negative ${dirName} speed.`.replace("  ", " ");
-      return `Moving ${qualifier} ${dirName} at ${Math.round(abs)} mph.`.replace("  ", " ");
+      const dirName = det.name.replace("Скорость ", "");
+      if (abs < 0.5) return `Почти нулевая скорость ${dirName} — движение перпендикулярно этому направлению.`;
+      const qualifier = abs < 20 ? "медленно" : abs < 80 ? "" : "быстро";
+      if (proj < 0) return `Движется ${qualifier} (${Math.round(abs)} миль/ч) в противоположном направлении — отрицательная скорость ${dirName}.`.replace("  ", " ");
+      return `Движется ${qualifier} ${dirName} со скоростью ${Math.round(abs)} миль/ч.`.replace("  ", " ");
     },
     projLabel: (det, dot) => {
       const abs = Math.round(Math.abs(dot));
-      const dirName = det.name.replace(" speed", "").toLowerCase();
+      const dirName = det.name.replace("Скорость ", "");
       if (abs < 1) return "";
-      if (dot < 0) return `-${abs} mph ${dirName}`;
-      return `${abs} mph ${dirName}`;
+      if (dot < 0) return `-${abs} миль/ч ${dirName}`;
+      return `${abs} миль/ч ${dirName}`;
     },
   },
   {
     id: "color",
-    label: "Color",
-    xAxis: "Red",
-    yAxis: "Blue",
-    detectorLabel: "Filter",
-    inputLabel: "Light",
+    label: "Цвет",
+    xAxis: "Красный",
+    yAxis: "Синий",
+    detectorLabel: "Фильтр",
+    inputLabel: "Свет",
     detectors: [
-      { name: "Red filter", emoji: "", swatch: "#ef4444", x: 1.0, y: 0.0 },
-      { name: "Blue filter", emoji: "", swatch: "#3b82f6", x: 0.0, y: 1.0 },
-      { name: "Purple filter", emoji: "", swatch: "#a855f7", x: 0.6, y: 0.8 },
+      { name: "Красный фильтр", emoji: "", swatch: "#ef4444", x: 1.0, y: 0.0 },
+      { name: "Синий фильтр", emoji: "", swatch: "#3b82f6", x: 0.0, y: 1.0 },
+      { name: "Фиолетовый фильтр", emoji: "", swatch: "#a855f7", x: 0.6, y: 0.8 },
     ],
     inputs: [
-      { name: "Bright red light", emoji: "", swatch: "#ef4444", x: 3.0, y: 0.0 },
-      { name: "Dim blue light", emoji: "", swatch: "#3b82f6", x: 0.0, y: 0.3 },
-      { name: "Bright purple light", emoji: "", swatch: "#a855f7", x: 1.8, y: 2.4 },
-      { name: "Bright white light", emoji: "", swatch: "#ffffff", x: 2.5, y: 2.5 },
-      { name: "Dim pink light", emoji: "", swatch: "#f9a8d4", x: 0.6, y: 0.2 },
+      { name: "Яркий красный свет", emoji: "", swatch: "#ef4444", x: 3.0, y: 0.0 },
+      { name: "Тусклый синий свет", emoji: "", swatch: "#3b82f6", x: 0.0, y: 0.3 },
+      { name: "Яркий фиолетовый свет", emoji: "", swatch: "#a855f7", x: 1.8, y: 2.4 },
+      { name: "Яркий белый свет", emoji: "", swatch: "#ffffff", x: 2.5, y: 2.5 },
+      { name: "Тусклый розовый свет", emoji: "", swatch: "#f9a8d4", x: 0.6, y: 0.2 },
     ],
     explain: (_det, _inp, _dot, proj) => {
-      if (proj < 0.1) return `Almost nothing gets through — the light has almost none of that color.`;
-      if (proj < 0.5) return `A little light gets through. There's a small amount of that color in the light.`;
-      if (proj < 1.5) return `A moderate amount of light gets through.`;
-      return `Lots of light gets through — the light is rich in that color.`;
+      if (proj < 0.1) return `Почти ничего не проходит — в этом свете почти нет такого цвета.`;
+      if (proj < 0.5) return `Проходит немного света. В нём есть небольшая доля этого цвета.`;
+      if (proj < 1.5) return `Проходит умеренное количество света.`;
+      return `Проходит много света — свет богат этим цветом.`;
     },
   },
 ];
@@ -226,8 +226,8 @@ export function DotProductAnalogies() {
 
   return (
     <WidgetContainer
-      title="Dot Products in Real Life"
-      description="The same operation answers different questions"
+      title="Скалярное произведение в жизни"
+      description="Одна и та же операция отвечает на разные вопросы"
       onReset={handleReset}
     >
       <WidgetTabs

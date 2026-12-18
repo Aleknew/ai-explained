@@ -1,93 +1,93 @@
 <Quiz slug="attention">
 
 <Question>
-What does *attention* let a model do?
+Что позволяет делать модели *механизм внимания (attention)*?
 
-<Choice>Translate any sentence into another language</Choice>
-<Choice>Predict the next word using a fixed window</Choice>
-<Choice correct>Pick out which earlier words matter</Choice>
-<Choice>Count how many times each word appears</Choice>
+<Choice>Переводить любое предложение на другой язык</Choice>
+<Choice>Предсказывать следующее слово с помощью фиксированного окна</Choice>
+<Choice correct>Выбирать, какие из более ранних слов важны</Choice>
+<Choice>Подсчитывать, сколько раз встречается каждое слово</Choice>
 
 <Feedback>
-Attention lets a model look at every word that came before and *choose* which ones are relevant to the word it's currently processing. The pronoun "it" can reach back to find the noun it refers to, however far away that noun is. No fixed window — the model dynamically picks what matters.
+Внимание позволяет модели просматривать все предшествующие слова и *выбирать*, какие из них относятся к текущему обрабатываемому слову. Местоимение «оно» может дотянуться до существительного, на которое ссылается, как бы далеко то ни находилось. Никакого фиксированного окна — модель динамически выбирает то, что важно.
 </Feedback>
 </Question>
 
 <Question>
-In attention, what does a token's *query* vector represent?
+Что в механизме внимания представляет вектор *запроса (query)* токена?
 
-<Choice>The token's position in the sentence</Choice>
-<Choice>The token's output value</Choice>
-<Choice>The token's softmax probability</Choice>
-<Choice correct>What the token is looking for</Choice>
+<Choice>Позицию токена в предложении</Choice>
+<Choice>Выходное значение токена</Choice>
+<Choice>Вероятность токена после softmax</Choice>
+<Choice correct>То, что токен ищет</Choice>
 
 <Feedback>
-Each token has three vectors. The *query* says what the token is looking for (e.g., a pronoun asking "where's the noun I refer to?"). The *key* says what each token has to offer ("I'm a noun"). The *value* says what gets shared when there's a match. A dot product of a query with each key gives the match scores.
+У каждого токена три вектора. *Запрос (query)* говорит, что токен ищет (например, местоимение спрашивает: «где существительное, к которому я отношусь?»). *Ключ (key)* говорит, что каждый токен может предложить («я существительное»). *Значение (value)* говорит, что передаётся при совпадении. Скалярное произведение запроса с каждым ключом даёт оценки совпадения.
 </Feedback>
 </Question>
 
 <Question>
-Why does each token have a *separate* query and key, rather than just one vector?
+Почему у каждого токена *отдельные* запрос (query) и ключ (key), а не один общий вектор?
 
-<Choice correct>What you offer differs from what you seek</Choice>
-<Choice>To make the math run faster</Choice>
-<Choice>Each vector encodes a different word</Choice>
-<Choice>Queries are used for math; keys for display</Choice>
+<Choice correct>То, что вы предлагаете, отличается от того, что вы ищете</Choice>
+<Choice>Чтобы вычисления работали быстрее</Choice>
+<Choice>Каждый вектор кодирует своё отдельное слово</Choice>
+<Choice>Запросы нужны для вычислений, а ключи — для отображения</Choice>
 
 <Feedback>
-A pronoun like "it" is looking for a noun, but isn't itself a noun. If query and key were the same vector, "it" would advertise itself as a noun while also seeking one. Separating *query* (what you're looking for) from *key* (what you're offering) lets each token honestly describe both ends of the match.
+Местоимение вроде «оно» ищет существительное, но само существительным не является. Если бы запрос и ключ были одним вектором, «оно» объявляло бы себя существительным и одновременно искало бы его. Разделение *запроса* (что вы ищете) и *ключа* (что вы предлагаете) позволяет каждому токену честно описывать обе стороны совпадения.
 </Feedback>
 </Question>
 
 <Question>
-"bank" is looking for "a river or money", but the closest key it finds is just "a river". How does attention handle this partial match?
+Слово «bank» ищет «реку или деньги», но ближайший ключ, который оно находит, — просто «река». Как внимание обрабатывает это частичное совпадение?
 
-<Choice>It ignores "river" because the match isn't exact</Choice>
-<Choice correct>"river" still scores well enough to win, so its value gets pulled in</Choice>
-<Choice>It waits for an exact match later in the sentence</Choice>
-<Choice>It splits attention equally across every token</Choice>
+<Choice>Оно игнорирует «реку», потому что совпадение неточное</Choice>
+<Choice correct>«Река» всё равно набирает достаточно высокий балл, чтобы победить, и её значение подтягивается</Choice>
+<Choice>Оно ждёт точного совпадения дальше по предложению</Choice>
+<Choice>Оно делит внимание поровну между всеми токенами</Choice>
 
 <Feedback>
-Matches don't have to be exact. The dot product measures how *similar* a query and key are, so "a river" overlaps enough with "a river or money" to score highly — not as high as a perfect match, but higher than everything else. "river" wins the attention and hands over its value, which is how "bank" learns it means the riverbank.
+Совпадения не обязаны быть точными. Скалярное произведение измеряет, насколько *похожи* запрос и ключ, поэтому «река» достаточно пересекается с «рекой или деньгами», чтобы получить высокую оценку — не такую высокую, как при идеальном совпадении, но выше, чем у всего остального. «Река» выигрывает внимание и передаёт своё значение, благодаря чему «bank» узнаёт, что речь идёт о береге реки.
 </Feedback>
 </Question>
 
 <Question>
-Why does the chapter introduce a *sink* token?
+Зачем в главе вводится токен-*сток (sink)*?
 
-<Choice>To make attention scores larger overall</Choice>
-<Choice>To save memory when storing keys</Choice>
-<Choice>To replace tokens that aren't useful</Choice>
-<Choice correct>To absorb attention when nothing matches</Choice>
+<Choice>Чтобы увеличить все оценки внимания в целом</Choice>
+<Choice>Чтобы экономить память при хранении ключей</Choice>
+<Choice>Чтобы заменять бесполезные токены</Choice>
+<Choice correct>Чтобы поглощать внимание, когда ничего не подходит</Choice>
 
 <Feedback>
-Softmax always allocates 100% of attention to *something*, even when no real match exists. Without a sink, a pronoun in a sentence with no nouns would still spread attention everywhere, with full confidence. The sink gives leftover attention a harmless place to land — when nothing real matches, the sink wins by default.
+Softmax всегда распределяет 100% внимания на *что-нибудь*, даже когда реального совпадения нет. Без стока местоимение в предложении без существительных всё равно разбросало бы внимание повсюду с полной уверенностью. Сток даёт остаточному вниманию безопасное место — когда ничего по-настоящему не подходит, сток побеждает по умолчанию.
 </Feedback>
 </Question>
 
 <Question>
-In the chapter we wrote each query and key as a short phrase like "a thing" or "a person". Do real attention heads work with tidy phrases like that?
+В главе мы записывали каждый запрос и ключ короткой фразой вроде «предмет» или «человек». Неужели настоящие головы внимания работают с такими аккуратными фразами?
 
-<Choice>Yes — they store the phrases as text</Choice>
-<Choice correct>No — they're learned vectors with no fixed meanings</Choice>
-<Choice>Yes, each vector stands for a concept like noun or verb</Choice>
-<Choice>No — they're just longer lists of words</Choice>
+<Choice>Да — они хранят эти фразы в виде текста</Choice>
+<Choice correct>Нет — это выученные векторы без фиксированных значений</Choice>
+<Choice>Да, каждый вектор обозначает понятие вроде существительного или глагола</Choice>
+<Choice>Нет — это просто более длинные списки слов</Choice>
 
 <Feedback>
-The plain-English phrases are a simplification to show the mechanics. Underneath, each query, key, and value is a vector, a list of numbers the model learns through gradient descent. The vectors the model learns will typically not encode simple concepts that make sense to humans.
+Фразы на обычном языке — упрощение, чтобы показать механику. Под капотом каждый запрос, ключ и значение — это вектор, список чисел, который модель выучивает с помощью градиентного спуска. Векторы, которые выучивает модель, обычно не кодируют простые понятия, понятные человеку.
 </Feedback>
 </Question>
 
 <Question>
-With attention as described in the chapter, "The dog chased the cat" and "The cat chased the dog" would produce *identical* attention scores. Why?
+При механизме внимания в том виде, как он описан в этой главе, фразы «Собака погналась за кошкой» и «Кошка погналась за собакой» дадут *идентичные* оценки внимания. Почему?
 
-<Choice>The model has memorized these specific sentences</Choice>
-<Choice>The dot product treats every word equally</Choice>
-<Choice correct>Attention scores ignore the order of words</Choice>
-<Choice>Softmax always gives the same percentages</Choice>
+<Choice>Модель запомнила именно эти конкретные предложения</Choice>
+<Choice>Скалярное произведение одинаково относится ко всем словам</Choice>
+<Choice correct>Оценки внимания игнорируют порядок слов</Choice>
+<Choice>Softmax всегда выдаёт одинаковые проценты</Choice>
 
 <Feedback>
-The attention mechanism matches tokens by *what they are*, not *where they sit*. Rearrange the words and each token's query, key, and value stay the same — so the attention scores between them stay the same too. "The dog chased the cat" and "the cat chased the dog" look identical to attention as built so far. The next chapter fixes this with a trick that rotates each token's vector by an amount based on its position.
+Механизм внимания сопоставляет токены по тому, *что они собой представляют*, а не по тому, *где они стоят*. Переставьте слова — и запрос, ключ и значение каждого токена останутся прежними, а значит, и оценки внимания между ними не изменятся. Фразы «Собака погналась за кошкой» и «Кошка погналась за собакой» для внимания в текущем виде выглядят одинаково. Следующая глава исправляет это трюком, который поворачивает вектор каждого токена на угол, зависящий от его позиции.
 </Feedback>
 </Question>
 

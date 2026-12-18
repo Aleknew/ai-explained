@@ -1,80 +1,80 @@
 <Quiz slug="vectors">
 
 <Question>
-A *vector* is best described as:
+*Вектор* лучше всего описать как:
 
-<Choice>A neuron that can distinguish things</Choice>
-<Choice>A pattern stored inside a neural network</Choice>
-<Choice correct>A list of numbers describing something</Choice>
-<Choice>An algorithm for classifying inputs</Choice>
+<Choice>Нейрон, способный различать объекты</Choice>
+<Choice>Паттерн, хранящийся внутри нейронной сети</Choice>
+<Choice correct>Список чисел, описывающий что-либо</Choice>
+<Choice>Алгоритм классификации входных данных</Choice>
 
 <Feedback>
-A vector is just a list of numbers that together describe something. Your position on Earth is a 2-number vector (latitude, longitude). A color is a 3-number vector (red, green, blue). An animal can be described by ratings on properties like big, scary, cuddly. Anything you can measure with numbers can be a vector.
+Вектор — это просто список чисел, которые вместе описывают какой-то объект. Ваше положение на Земле — это вектор из 2 чисел (широта, долгота). Цвет — вектор из 3 чисел (красный, зелёный, синий). Животное можно описать оценками по свойствам вроде «большой», «пугающий», «милый». Всё, что можно измерить числами, может быть вектором.
 </Feedback>
 </Question>
 
 <Question>
-For two *unit vectors*, what does the dot product compute?
+Что вычисляет скалярное произведение для двух *единичных векторов*?
 
-<Choice correct>A measure of how similar they are</Choice>
-<Choice>The sum of the two vectors' magnitudes</Choice>
-<Choice>A new vector from multiplying matching numbers</Choice>
-<Choice>A new vector from adding matching numbers</Choice>
+<Choice correct>Меру того, насколько они похожи</Choice>
+<Choice>Сумму длин двух векторов</Choice>
+<Choice>Новый вектор из попарного перемножения чисел</Choice>
+<Choice>Новый вектор из попарного сложения чисел</Choice>
 
 <Feedback>
-The dot product multiplies matching pairs of numbers and adds the results — producing a single number, not a vector. For two unit vectors, that number is biggest (close to 1) when they point in the same direction, smallest (close to −1) when they point opposite, and around 0 when they share little. That makes it a clean similarity score.
+Скалярное произведение перемножает соответствующие пары чисел и складывает результаты — выдавая одно число, а не вектор. Для двух единичных векторов это число максимально (близко к 1), когда они смотрят в одном направлении, минимально (близко к −1), когда они направлены в противоположные стороны, и около 0, когда у них мало общего. Это делает его удобной оценкой сходства.
 </Feedback>
 </Question>
 
 <Question>
-Imagine an animal vector that scores high on *every* property — big, scary, hairy, cuddly, fast, fat. Without any scaling, what goes wrong when you compare it with other animals?
+Представьте вектор животного, у которого высокие оценки по *каждому* свойству — большой, пугающий, пушистый, милый, быстрый, упитанный. Что пойдёт не так при сравнении его с другими животными без какого-либо масштабирования?
 
-<Choice>Nothing — this is fine</Choice>
-<Choice>It can't be compared with smaller animals</Choice>
-<Choice>It uses too much memory to store</Choice>
-<Choice correct>It looks similar to everything</Choice>
+<Choice>Ничего — это совершенно нормально</Choice>
+<Choice>Его нельзя сравнить с мелкими животными</Choice>
+<Choice>Оно занимает слишком много памяти для хранения</Choice>
+<Choice correct>Оно кажется похожим на всё подряд</Choice>
 
 <Feedback>
-The dot product naturally rewards big numbers. An animal scoring high on every property has a huge dot product with anything, so it appears similar to everything — which is obviously wrong. The fix is to scale every vector to magnitude 1 (a *unit vector*), so similarity comparisons depend on the *direction* of the vector rather than its size.
+Скалярное произведение естественным образом поощряет большие числа. Животное с высокими оценками по каждому свойству даёт огромное скалярное произведение с чем угодно, поэтому кажется похожим на всё — что явно неверно. Решение — отмасштабировать каждый вектор к длине 1 (*единичному вектору*), чтобы сравнение сходства зависело от *направления* вектора, а не от его размера.
 </Feedback>
 </Question>
 
 <Question>
-You have unit vectors for *dog* and *cat*. To get a vector representing an animal "in between" the two, what should you compute?
+У вас есть единичные векторы для *собаки* и *кошки*. Что нужно вычислить, чтобы получить вектор животного «посередине» между ними?
 
-<Choice>Multiply the two vectors element by element</Choice>
-<Choice correct>Take the average of the two vectors</Choice>
-<Choice>Take the dot product of the two vectors</Choice>
-<Choice>Subtract one vector from the other</Choice>
+<Choice>Перемножить два вектора поэлементно</Choice>
+<Choice correct>Взять среднее двух векторов</Choice>
+<Choice>Взять скалярное произведение двух векторов</Choice>
+<Choice>Вычесть один вектор из другого</Choice>
 
 <Feedback>
-Averaging two vectors element-by-element gives a new vector that combines information from both. The result lands "in between" the originals — average a bear vector and a rabbit vector and you get something medium-sized, moderately cuddly, sharing properties of each.
+Поэлементное усреднение двух векторов даёт новый вектор, объединяющий информацию из обоих. Результат оказывается «посередине» между исходными — усредните вектор медведя и вектор кролика, и вы получите нечто среднего размера, умеренно милое, разделяющее свойства обоих.
 </Feedback>
 </Question>
 
 <Question>
-Neuron A has weights (0.5, 0.5, 0.0). Neuron B has weights (1.0, 1.0, 0.0). What's the relationship between them?
+У нейрона A веса (0.5, 0.5, 0.0). У нейрона B веса (1.0, 1.0, 0.0). Какая связь между ними?
 
-<Choice>They are identical — only direction matters</Choice>
-<Choice>They detect different patterns from each other</Choice>
-<Choice>The smaller vector is invalid for use as weights</Choice>
-<Choice correct>Same pattern detected, with different sensitivity</Choice>
+<Choice>Они идентичны — значение имеет только направление</Choice>
+<Choice>Они распознают разные паттерны</Choice>
+<Choice>Меньший вектор недопустим для использования в качестве весов</Choice>
+<Choice correct>Распознают один и тот же паттерн, но с разной чувствительностью</Choice>
 
 <Feedback>
-Both weight vectors point in the same direction — they're proportional. The unit vector (the direction) tells you *what* a neuron detects; the magnitude tells you *how sensitive* it is. So these neurons detect the same pattern, but neuron B (with magnitude √2) gets twice as excited when it matches as neuron A (with magnitude ~0.7).
+Оба вектора весов указывают в одном направлении — они пропорциональны. Единичный вектор (направление) говорит, *что* распознаёт нейрон; длина говорит, *насколько он чувствителен*. Поэтому эти нейроны ищут один и тот же паттерн, но нейрон B (с длиной √2) реагирует при совпадении вдвое сильнее, чем нейрон A (с длиной ~0.7).
 </Feedback>
 </Question>
 
 <Question>
-Why can a single neuron be called a "pattern detector"?
+Почему одиночный нейрон можно назвать «детектором паттернов»?
 
-<Choice>Because it keeps a list of patterns it was trained on</Choice>
-<Choice>Because it remembers the most common input it has seen</Choice>
-<Choice correct>Its dot product is largest when input matches its weights</Choice>
-<Choice>Because it labels each input with its category</Choice>
+<Choice>Потому что он хранит список паттернов, на которых обучался</Choice>
+<Choice>Потому что он запоминает самый частый вход, который видел</Choice>
+<Choice correct>Его скалярное произведение максимально, когда вход совпадает с его весами</Choice>
+<Choice>Потому что он помечает каждый вход его категорией</Choice>
 
 <Feedback>
-A neuron's weighted sum is a dot product between its weight vector and the input vector. The dot product is biggest when the two vectors point in the same direction — that is, when the input looks like the pattern stored in the weights. So a neuron "fires" (produces a large output) precisely when it sees its target pattern.
+Взвешенная сумма нейрона — это скалярное произведение между его вектором весов и входным вектором. Скалярное произведение максимально, когда два вектора указывают в одном направлении — то есть когда вход похож на паттерн, сохранённый в весах. Так что нейрон «срабатывает» (выдаёт большой отклик) именно тогда, когда видит свой целевой паттерн.
 </Feedback>
 </Question>
 

@@ -30,11 +30,11 @@ function WidgetSlot({ children, tryIt }: { children: React.ReactNode; tryIt?: Re
     <Suspense
       fallback={
         <div className="my-8 flex items-center justify-center rounded-xl border border-dashed border-border p-12 text-sm text-muted">
-          Loading widget...
+          Загрузка виджета...
         </div>
       }
     >
-      <TryItProvider content={tryIt} label="Explore it">
+      <TryItProvider content={tryIt} label="Исследуйте">
         {children}
       </TryItProvider>
     </Suspense>
@@ -70,4 +70,3 @@ export function EnergyAndWaterWidget({ children }: { children?: React.ReactNode 
     </WidgetSlot>
   );
 }
-

@@ -1,18 +1,18 @@
 ---
-term: sigmoid
-aliases: [sigmoids]
+term: сигмоида
+aliases: [сигмоиды, сигмоиде, сигмоиду, сигмоидой, сигмоидах, сигмоидам, сигмоидами, sigmoid]
 firstAppearance: neurons
 ---
 
-A **sigmoid** is an S-shaped function that smoothly squashes any number into the range 0 to 1.
+**Сигмоида** — это S-образная функция, которая плавно сжимает любое число в диапазон от 0 до 1.
 
-Large positive inputs become close to 1; large negative inputs become close to 0; everything in between gets a smooth, graded value — like a dimmer switch instead of a light switch. Sigmoid functions appear all over maths, biology, and economics, anywhere you need to map an unbounded number into a bounded range. In AI, the sigmoid is one of the classic activation functions used in neurons.
+Большие положительные входы становятся близкими к 1; большие отрицательные — близкими к 0; всё, что между ними, получает плавное, градиентное значение — как диммер вместо обычного выключателя. Сигмоидные функции встречаются повсюду в математике, биологии и экономике — везде, где нужно отобразить неограниченное число в ограниченный интервал. В ИИ сигмоида — одна из классических функций активации, применяемых в нейронах.
 
-Some examples:
+Несколько примеров:
 
-- **sigmoid(0) = 0.5** — exactly halfway; the input is on the fence.
-- **sigmoid(10) ≈ 0.9999** — strongly positive input → nearly 1.
-- **sigmoid(−10) ≈ 0.00005** — strongly negative input → nearly 0.
-- **Inside a neuron** — the sigmoid runs after the weighted sum, turning the raw score into a fire-strength between 0 and 1.
+- **sigmoid(0) = 0,5** — ровно посередине; вход на границе.
+- **sigmoid(10) ≈ 0,9999** — сильно положительный вход → почти 1.
+- **sigmoid(−10) ≈ 0,00005** — сильно отрицательный вход → почти 0.
+- **Внутри нейрона** — сигмоида запускается после взвешенной суммы, превращая сырую оценку в силу срабатывания от 0 до 1.
 
-The sigmoid's smoothness is what makes it useful in neural networks — small changes to the inputs give small, predictable changes to the output, providing a gradient the optimizer can follow during training.
+Плавность сигмоиды — именно то, что делает её полезной в нейронных сетях: небольшие изменения входов дают небольшие, предсказуемые изменения выхода, обеспечивая градиент, по которому оптимизатор может двигаться при обучении.

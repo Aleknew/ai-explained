@@ -92,7 +92,7 @@ export function TransformerOverview() {
 
   const repBox = useMemo(() => {
     if (!selectedCell) {
-      return { label: null as string | null, body: "Tap any word-cell to see what it means at that layer." };
+      return { label: null as string | null, body: "Нажмите на любую ячейку слова, чтобы увидеть его значение на этом слое." };
     }
     const tokIndex = selectedCell.tokenIndex;
     const tok = simpleOverviewExample.tokens[tokIndex];
@@ -103,7 +103,7 @@ export function TransformerOverview() {
     const headerRight = `${layer}${layer !== "L0" && layer !== "Predict" ? ` · ${layerLabel}` : ""}`;
     if (layer === "Predict") {
       return {
-        label: `${headerLeft} → predicted next word`,
+        label: `${headerLeft} → предсказанное следующее слово`,
         body: simpleOverviewExample.predictRep,
       };
     }
@@ -159,7 +159,7 @@ export function TransformerOverview() {
   }, [selectedCell]);
 
   return (
-    <WidgetContainer title="A Transformer At a Glance" onReset={handleReset}>
+    <WidgetContainer title="Трансформер с высоты птичьего полёта" onReset={handleReset}>
       <div
         // Phones draw a compact grid that fits the width, so don't scroll it:
         // a scroll container would also clip the popup vertically.
@@ -197,7 +197,7 @@ export function TransformerOverview() {
           </div>
         ) : (
           <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-amber-900 dark:text-amber-300">
-            What this token means
+            Что означает этот токен
           </div>
         )}
         <div className="text-base text-foreground">{repBox.body}</div>
@@ -209,7 +209,7 @@ export function TransformerOverview() {
             onClick={handleNextToken}
             className="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-dark"
           >
-            Next token →
+            Следующий токен →
           </button>
         </div>
       )}

@@ -5,6 +5,14 @@ import { WidgetContainer } from "../shared/WidgetContainer";
 
 const PROPERTIES = ["big", "scary", "hairy", "cuddly", "fast", "fat"] as const;
 type Property = (typeof PROPERTIES)[number];
+const PROPERTY_LABELS: Record<Property, string> = {
+  big: "Большой",
+  scary: "Страшный",
+  hairy: "Пушистый",
+  cuddly: "Милый",
+  fast: "Быстрый",
+  fat: "Упитанный",
+};
 
 interface Animal {
   name: string;
@@ -18,15 +26,15 @@ interface Animal {
 }
 
 const ANIMALS: Animal[] = [
-  { name: "Bear",     emoji: "🐻", big: 0.90, scary: 0.85, hairy: 0.80, cuddly: 0.50, fast: 0.40, fat: 0.75 },
-  { name: "Rabbit",   emoji: "🐰", big: 0.10, scary: 0.02, hairy: 0.60, cuddly: 0.95, fast: 0.70, fat: 0.15 },
-  { name: "Shark",    emoji: "🦈", big: 0.80, scary: 0.95, hairy: 0.00, cuddly: 0.00, fast: 0.75, fat: 0.20 },
-  { name: "Mouse",    emoji: "🐭", big: 0.02, scary: 0.05, hairy: 0.30, cuddly: 0.40, fast: 0.60, fat: 0.10 },
-  { name: "Eagle",    emoji: "🦅", big: 0.35, scary: 0.60, hairy: 0.05, cuddly: 0.02, fast: 0.95, fat: 0.05 },
-  { name: "Elephant", emoji: "🐘", big: 0.98, scary: 0.30, hairy: 0.05, cuddly: 0.40, fast: 0.15, fat: 0.95 },
-  { name: "Snake",    emoji: "🐍", big: 0.20, scary: 0.85, hairy: 0.00, cuddly: 0.02, fast: 0.50, fat: 0.05 },
-  { name: "Cat",      emoji: "🐱", big: 0.15, scary: 0.30, hairy: 0.75, cuddly: 0.85, fast: 0.70, fat: 0.25 },
-  { name: "Dog",      emoji: "🐕", big: 0.45, scary: 0.20, hairy: 0.70, cuddly: 0.90, fast: 0.55, fat: 0.45 },
+  { name: "Медведь", emoji: "🐻", big: 0.90, scary: 0.85, hairy: 0.80, cuddly: 0.50, fast: 0.40, fat: 0.75 },
+  { name: "Кролик",  emoji: "🐰", big: 0.10, scary: 0.02, hairy: 0.60, cuddly: 0.95, fast: 0.70, fat: 0.15 },
+  { name: "Акула",   emoji: "🦈", big: 0.80, scary: 0.95, hairy: 0.00, cuddly: 0.00, fast: 0.75, fat: 0.20 },
+  { name: "Мышь",    emoji: "🐭", big: 0.02, scary: 0.05, hairy: 0.30, cuddly: 0.40, fast: 0.60, fat: 0.10 },
+  { name: "Орёл",    emoji: "🦅", big: 0.35, scary: 0.60, hairy: 0.05, cuddly: 0.02, fast: 0.95, fat: 0.05 },
+  { name: "Слон",    emoji: "🐘", big: 0.98, scary: 0.30, hairy: 0.05, cuddly: 0.40, fast: 0.15, fat: 0.95 },
+  { name: "Змея",    emoji: "🐍", big: 0.20, scary: 0.85, hairy: 0.00, cuddly: 0.02, fast: 0.50, fat: 0.05 },
+  { name: "Кот",     emoji: "🐱", big: 0.15, scary: 0.30, hairy: 0.75, cuddly: 0.85, fast: 0.70, fat: 0.25 },
+  { name: "Собака",  emoji: "🐕", big: 0.45, scary: 0.20, hairy: 0.70, cuddly: 0.90, fast: 0.55, fat: 0.45 },
 ];
 
 const SVG_SIZE = 350;
@@ -51,7 +59,7 @@ function PropTabs({ label, value, onChange }: { label: string; value: Property; 
                 : "bg-foreground/5 text-muted hover:bg-foreground/10"
             }`}
           >
-            {p.charAt(0).toUpperCase() + p.slice(1)}
+            {PROPERTY_LABELS[p]}
           </button>
         ))}
       </div>
@@ -72,13 +80,13 @@ export function Vector2DExplorer() {
 
   return (
     <WidgetContainer
-      title="Vectors in 2D"
-      description="Two properties place each animal as a point on a plane"
+      title="Векторы в 2D"
+      description="Два свойства задают положение каждого животного на плоскости"
       onReset={handleReset}
     >
       <div className="mb-4 space-y-3">
-        <PropTabs label="X axis" value={xProp} onChange={(p) => setXProp(p)} />
-        <PropTabs label="Y axis" value={yProp} onChange={(p) => setYProp(p)} />
+        <PropTabs label="Ось X" value={xProp} onChange={(p) => setXProp(p)} />
+        <PropTabs label="Ось Y" value={yProp} onChange={(p) => setYProp(p)} />
       </div>
 
       <svg viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`} className="mx-auto w-full max-w-[400px]">
@@ -104,14 +112,14 @@ export function Vector2DExplorer() {
 
         {/* Axis labels */}
         <text x={SVG_SIZE / 2} y={SVG_SIZE - 5} textAnchor="middle" fontSize={11} fill="currentColor" opacity={0.5} fontWeight={600}>
-          {xProp.charAt(0).toUpperCase() + xProp.slice(1)}
+          {PROPERTY_LABELS[xProp]}
         </text>
         <text
           x={12} y={SVG_SIZE / 2}
           textAnchor="middle" fontSize={11} fill="currentColor" opacity={0.5} fontWeight={600}
           transform={`rotate(-90, 12, ${SVG_SIZE / 2})`}
         >
-          {yProp.charAt(0).toUpperCase() + yProp.slice(1)}
+          {PROPERTY_LABELS[yProp]}
         </text>
 
         {/* Animals */}

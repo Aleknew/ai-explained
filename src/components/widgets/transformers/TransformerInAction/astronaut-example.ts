@@ -4,102 +4,102 @@ import { validateExample } from "./validate";
 const layers: ExampleData["layers"] = [
   {
     id: "L0",
-    label: "Start",
-    description: "Each token shows just its dictionary meaning — what the model knows before any word has talked to any other. Tap any word to see its raw embedding.",
+    label: "Старт",
+    description: "Каждый токен показывает только своё словарное значение — то, что модель знает ещё до того, как слова «пообщались» друг с другом. Нажмите на любое слово, чтобы увидеть его исходный эмбеддинг.",
     heads: [],
   },
   {
     id: "L1",
-    label: "Previous-token",
-    description: "Every word pulls a copy of the word immediately before it. Tap 'Mars' to see how it picks up that 'On' came before — the seed for later realising it's a location.",
+    label: "Предыдущий токен",
+    description: "Каждое слово забирает копию слова, стоящего прямо перед ним. Нажмите на «Марсе», чтобы увидеть, как оно подхватывает предлог «На» — это задел на будущее, чтобы понять, что речь идёт о месте действия.",
     heads: [
       {
         id: "prev",
-        label: "Previous-token",
-        description: "Uses normal attention — but every token offers the same Key and the same Value. Position encoding gives a strong bias toward the token immediately before, so each word effectively pulls a copy of its predecessor.",
+        label: "Предыдущий токен",
+        description: "Использует обычное внимание, но каждый токен предлагает одинаковый ключ (Key) и одинаковое значение (Value). Позиционное кодирование даёт сильное предпочтение токену прямо перед текущим, поэтому каждое слово фактически забирает копию предшественника.",
         kind: "positional",
       },
     ],
   },
   {
     id: "L2",
-    label: "Place in the scene",
-    description: "Words that need placing in the scene query for a scene-location. Astronaut, looked, and sky all reach Mars. Saw — coming later in the sentence — reaches both Mars AND the sky, since both are scene locations it can see.",
+    label: "Место в сцене",
+    description: "Слова, которые нужно привязать к обстановке, ищут место действия. «астронавт», «посмотрела» и «небо» обращаются к «Марсе». «увидела» — стоящее позже в предложении — обращается и к «Марсе», и к «небо», так как оба уже есть в контексте.",
     heads: [
       {
         id: "location",
-        label: "Place in the scene",
-        description: "Rule: a word that participates in the scene attends to scene-location nouns it can causally see. Mars is reachable by all four; sky is also reachable by saw (which comes after sky in the sentence).",
+        label: "Место в сцене",
+        description: "Правило: слово, участвующее в сцене, обращает внимание на существительные-локации, которые оно может каузально видеть слева. «Марсе» доступно всем четырём; «небо» также доступно глаголу «увидела» (который идёт после «небо»).",
         kind: "content",
       },
     ],
   },
   {
     id: "L3",
-    label: "Resolve pronouns",
-    description: "Every pronoun in the sentence attends to its noun. Tap 'her' to see it resolve to the astronaut — inheriting all the Mars context the astronaut accumulated at the previous layer.",
+    label: "Связь местоимений",
+    description: "Каждое местоимение в предложении обращается к своему существительному. Нажмите на «свою», чтобы увидеть, как оно связывается с «астронавт» — наследуя весь марсианский контекст, накопленный на предыдущем слое.",
     heads: [
       {
         id: "refers",
-        label: "Resolve pronouns",
-        description: "Rule: a pronoun attends to the nearest preceding compatible noun (matching person/gender/number). In this sentence, only 'her' matches the rule.",
+        label: "Связь местоимений",
+        description: "Правило: местоимение обращает внимание на ближайшее предшествующее подходящее существительное (совпадающее по лицу/роду/числу). В этом предложении под правило подходит только «свою».",
         kind: "content",
       },
     ],
   },
   {
     id: "L4",
-    label: "Previous-token",
-    description: "Same head as Layer 1 — every token pulls a copy of its previous token — but now the previous tokens have been enriched by the intervening layers. 'Blue' pulls 'her' again and this time gets her's resolved meaning ('the astronaut on Mars'). 'To' pulls 'looked' again and gets its Mars-enriched rep, and so on.",
+    label: "Предыдущий токен",
+    description: "Та же голова, что и на слое 1 — каждый токен забирает копию предыдущего, — но теперь предыдущие токены обогатились на промежуточных слоях. «голубую» снова подтягивает «свою» и на этот раз получает его раскрытый смысл («астронавт на Марсе»). «на» снова подтягивает «посмотрела» и получает контекст Марса, и так далее.",
     heads: [
       {
         id: "prev",
-        label: "Previous-token",
-        description: "Uses normal attention — every token offers the same Key and the same Value; position encoding biases strongly toward the token immediately before. The same head from Layer 1, re-applied over the now-richer representations.",
+        label: "Предыдущий токен",
+        description: "Использует обычное внимание: каждый токен предлагает одинаковый ключ и значение, а позиционное кодирование сильно смещено к предыдущему токену. Та же голова со слоя 1, применённая заново к уже более богатым представлениям.",
         kind: "positional",
       },
     ],
   },
   {
     id: "L5",
-    label: "Find what verb acts on this",
-    description: "Each word inside a verb's object-phrase pulls in its verb context. Sky (object of 'looked to') pulls 'looked'. Her (inside saw's object phrase) pulls 'saw'. Blue pulls BOTH 'saw' (its verb directly) AND 'her' (which has already absorbed saw's context via the previous-token pass) — when multiple tokens match the rule, attention pulls all of them.",
+    label: "Глагол для дополнения",
+    description: "Каждое слово внутри дополнения к глаголу подтягивает контекст своего глагола. «небо» (дополнение к «посмотрела на») подтягивает «посмотрела». «свою» (внутри дополнения к «увидела») подтягивает «увидела». «голубую» подтягивает И «увидела» (глагол напрямую), И «свою» (которое уже впитало контекст глагола на слое предыдущего токена) — когда под правило подходят несколько токенов, внимание собирает их все.",
     heads: [
       {
         id: "verb-of-object",
-        label: "Find what verb acts on this",
-        description: "Rule: a word within a verb's object-phrase pulls in its verb context. When multiple nearby tokens carry the verb's context (the verb itself, or a noun that already absorbed it), attention pulls all of them, weighted. Tap 'sky', 'her', or 'blue' to see each token's bindings.",
+        label: "Глагол для дополнения",
+        description: "Правило: слово внутри группы дополнения глагола подтягивает контекст этого глагола. Когда несколько ближайших токенов несут контекст глагола (сам глагол или слово, уже впитавшее его), внимание собирает их все с весами. Нажмите на «небо», «свою» или «голубую», чтобы увидеть связи.",
         kind: "content",
       },
     ],
   },
   {
     id: "Predict",
-    label: "Predict",
-    description: "The model reads 'blue's accumulated representation and ranks possible next words. The top candidate is 'planet' because everything blue now carries — Earth-human, on Mars, looking at the sky — fingerprints exactly that word.",
+    label: "Прогноз",
+    description: "Модель считывает накопленное представление слова «голубую» и ранжирует возможные следующие слова. Главный кандидат — «планету», потому что всё, что теперь несёт слово «голубую» — человек с Земли, на Марсе, смотрит на небо — точно указывает именно на это слово.",
     heads: [],
   },
 ];
 
 const predictions: ExampleData["predictions"] = [
-  { token: "planet", probability: 0.62 },
-  { token: "home", probability: 0.14 },
-  { token: "Earth", probability: 0.11 },
-  { token: "world", probability: 0.06 },
-  { token: "marble", probability: 0.04 },
-  { token: "dot", probability: 0.03 },
+  { token: "планету", probability: 0.62 },
+  { token: "родину", probability: 0.14 },
+  { token: "Землю", probability: 0.11 },
+  { token: "жемчужину", probability: 0.06 },
+  { token: "звезду", probability: 0.04 },
+  { token: "точку", probability: 0.03 },
 ];
 
 /*
- * Tokens in the passage. Indices used by pulls below:
- *  0: "On"        1: "Mars"      2: ","         3: "the"
- *  4: "astronaut" 5: "looked"    6: "to"        7: "the"
- *  8: "sky"       9: "and"      10: "saw"      11: "her"
- * 12: "blue"
+ * Токены в предложении. Индексы, используемые ниже:
+ *  0: "На"         1: "Марсе"     2: ","         3: "эта"
+ *  4: "астронавт"  5: "посмотрела" 6: "на"       7: "тёмное"
+ *  8: "небо"       9: "и"        10: "увидела"  11: "свою"
+ * 12: "голубую"
  */
 
-// Named indices for tokens referenced by non-positional head cards.
-// Cross-checked against the tokens array below — if you reorder tokens, update these too.
+// Именованные индексы для токенов, на которые ссылаются контентные карточки голов.
+// Проверяются на соответствие массиву tokens ниже — при изменении порядка токенов обновите и их.
 const IDX_MARS = 1;
 const IDX_ASTRONAUT = 4;
 const IDX_LOOKED = 5;
@@ -108,646 +108,646 @@ const IDX_SAW = 10;
 const IDX_HER = 11;
 
 const tokens: ExampleData["tokens"] = [
-  // 0: On
+  // 0: На
   {
-    token: "On",
+    token: "На",
     clickable: true,
     reps: {
-      L0: "A preposition meaning 'at the location of'.",
-      L1: "A preposition meaning 'at the location of'.",
-      L2: "A preposition meaning 'at the location of'.",
-      L3: "A preposition meaning 'at the location of'.",
-      L4: "A preposition meaning 'at the location of'.",
-      L5: "A preposition meaning 'at the location of'.",
+      L0: "Предлог места («на поверхности / в локации»).",
+      L1: "Предлог места («на поверхности / в локации»).",
+      L2: "Предлог места («на поверхности / в локации»).",
+      L3: "Предлог места («на поверхности / в локации»).",
+      L4: "Предлог места («на поверхности / в локации»).",
+      L5: "Предлог места («на поверхности / в локации»).",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "A preposition meaning 'at the location of'.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Предлог места («на поверхности / в локации»).",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [],
-          contribution: "no previous token (this is the first word)",
+          contribution: "нет предыдущего токена (это первое слово)",
         },
       },
       L4: {
         prev: {
           kind: "positional",
           interesting: false,
-          inputRep: "A preposition meaning 'at the location of'.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Предлог места («на поверхности / в локации»).",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [],
-          contribution: "no previous token (this is the first word)",
+          contribution: "нет предыдущего токена (это первое слово)",
         },
       },
     },
   },
-  // 1: Mars
+  // 1: Марсе
   {
-    token: "Mars",
+    token: "Марсе",
     clickable: true,
     reps: {
-      L0: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth.",
-      L1: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
-      L2: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
-      L3: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
-      L4: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
-      L5: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
+      L0: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля.",
+      L1: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
+      L2: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
+      L3: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
+      L4: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
+      L5: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 0, value: "A preposition meaning 'at the location of'.", weight: 1.0 },
+            { fromTokenIndex: 0, value: "Предлог места («на поверхности / в локации»).", weight: 1.0 },
           ],
-          contribution: "previous token is 'On'",
+          contribution: "предыдущий токен — «На»",
         },
       },
       L4: {
         prev: {
           kind: "positional",
           interesting: false,
-          inputRep: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 0, value: "A preposition meaning 'at the location of'.", weight: 1.0 },
+            { fromTokenIndex: 0, value: "Предлог места («на поверхности / в локации»).", weight: 1.0 },
           ],
-          contribution: "previous token is 'On'; its representation was not updated by intervening layers",
+          contribution: "предыдущий токен — «На»; его представление не изменилось на промежуточных слоях",
         },
       },
     },
   },
-  // 2: ","  (punctuation — not clickable)
+  // 2: ","  (пунктуация — не кликабельна)
   {
     token: ",",
     clickable: false,
     reps: {
-      L0: "a comma (pacing punctuation)",
-      L1: "a comma (pacing punctuation)",
-      L2: "a comma (pacing punctuation)",
-      L3: "a comma (pacing punctuation)",
-      L4: "a comma (pacing punctuation)",
-      L5: "a comma (pacing punctuation)",
+      L0: "запятая (знак препинания)",
+      L1: "запятая (знак препинания)",
+      L2: "запятая (знак препинания)",
+      L3: "запятая (знак препинания)",
+      L4: "запятая (знак препинания)",
+      L5: "запятая (знак препинания)",
     },
     headCards: {},
   },
-  // 3: the
+  // 3: эта
   {
-    token: "the",
+    token: "эта",
     clickable: true,
     reps: {
-      L0: "A definite article. Comes after a comma.",
-      L1: "A definite article. Comes after a comma.",
-      L2: "A definite article. Comes after a comma.",
-      L3: "A definite article. Comes after a comma.",
-      L4: "A definite article. Comes after a comma.",
-      L5: "A definite article. Comes after a comma.",
+      L0: "Указательное местоимение («эта», конкретная). Идёт после запятой.",
+      L1: "Указательное местоимение («эта», конкретная). Идёт после запятой.",
+      L2: "Указательное местоимение («эта», конкретная). Идёт после запятой.",
+      L3: "Указательное местоимение («эта», конкретная). Идёт после запятой.",
+      L4: "Указательное местоимение («эта», конкретная). Идёт после запятой.",
+      L5: "Указательное местоимение («эта», конкретная). Идёт после запятой.",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "A definite article. Comes after a comma.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Указательное местоимение («эта», конкретная). Идёт после запятой.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 2, value: "a comma (pacing punctuation)", weight: 1.0 },
+            { fromTokenIndex: 2, value: "запятая (знак препинания)", weight: 1.0 },
           ],
-          contribution: "previous token is ','",
+          contribution: "предыдущий токен — «,»",
         },
       },
       L4: {
         prev: {
           kind: "positional",
           interesting: false,
-          inputRep: "A definite article. Comes after a comma.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Указательное местоимение («эта», конкретная). Идёт после запятой.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 2, value: "a comma (pacing punctuation)", weight: 1.0 },
+            { fromTokenIndex: 2, value: "запятая (знак препинания)", weight: 1.0 },
           ],
-          contribution: "previous token is ','; its representation was not updated by intervening layers",
+          contribution: "предыдущий токен — «,»; его представление не изменилось на промежуточных слоях",
         },
       },
     },
   },
-  // 4: astronaut
+  // 4: астронавт
   {
-    token: "astronaut",
+    token: "астронавт",
     clickable: true,
     reps: {
-      L0: "An astronaut. A human trained to travel in space.",
-      L1: "An astronaut. A human trained to travel in space. The previous word was 'the' — so this is a specific astronaut.",
-      L2: "An astronaut. A human trained to travel in space. The previous word was 'the' — so this is a specific astronaut. Currently on Mars. Mars is the fourth planet from the sun. Mars is a cold, reddish desert world. Mars is another planet in our solar system, like Earth.",
-      L3: "An astronaut. A human trained to travel in space. The previous word was 'the' — so this is a specific astronaut. Currently on Mars. Mars is the fourth planet from the sun. Mars is a cold, reddish desert world. Mars is another planet in our solar system, like Earth.",
-      L4: "An astronaut. A human trained to travel in space. The previous word was 'the' — so this is a specific astronaut. Currently on Mars. Mars is the fourth planet from the sun. Mars is a cold, reddish desert world. Mars is another planet in our solar system, like Earth.",
-      L5: "An astronaut. A human trained to travel in space. The previous word was 'the' — so this is a specific astronaut. Currently on Mars. Mars is the fourth planet from the sun. Mars is a cold, reddish desert world. Mars is another planet in our solar system, like Earth.",
+      L0: "Астронавт. Человек, подготовленный к полётам в космос.",
+      L1: "Астронавт. Человек, подготовленный к полётам в космос. Предыдущее слово «эта» — значит, речь о конкретной женщине-астронавте.",
+      L2: "Астронавт. Человек, подготовленный к полётам в космос. Предыдущее слово «эта» — значит, речь о конкретной женщине-астронавте. Сейчас находится на Марсе. Марс — четвёртая планета от Солнца, холодный пустынный мир в нашей Солнечной системе, как и Земля.",
+      L3: "Астронавт. Человек, подготовленный к полётам в космос. Предыдущее слово «эта» — значит, речь о конкретной женщине-астронавте. Сейчас находится на Марсе. Марс — четвёртая планета от Солнца, холодный пустынный мир в нашей Солнечной системе, как и Земля.",
+      L4: "Астронавт. Человек, подготовленный к полётам в космос. Предыдущее слово «эта» — значит, речь о конкретной женщине-астронавте. Сейчас находится на Марсе. Марс — четвёртая планета от Солнца, холодный пустынный мир в нашей Солнечной системе, как и Земля.",
+      L5: "Астронавт. Человек, подготовленный к полётам в космос. Предыдущее слово «эта» — значит, речь о конкретной женщине-астронавте. Сейчас находится на Марсе. Марс — четвёртая планета от Солнца, холодный пустынный мир в нашей Солнечной системе, как и Земля.",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "An astronaut. A human trained to travel in space.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Астронавт. Человек, подготовленный к полётам в космос.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 3, value: "A definite article.", weight: 1.0 },
+            { fromTokenIndex: 3, value: "Указательное местоимение («эта», конкретная).", weight: 1.0 },
           ],
-          contribution: "previous token is 'the'",
+          contribution: "предыдущий токен — «эта»",
         },
       },
       L2: {
         location: {
           kind: "content",
-          inputRep: "An astronaut. A human trained to travel in space. The previous word was 'the' — so this is a specific astronaut.",
-          query: "a scene-location",
+          inputRep: "Астронавт. Человек, подготовленный к полётам в космос. Предыдущее слово «эта» — значит, речь о конкретной женщине-астронавте.",
+          query: "место действия сцены",
           pulls: [
             {
               fromTokenIndex: IDX_MARS,
-              key: "a scene-location",
-              value: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
+              key: "место действия сцены",
+              value: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
               weight: 1.0,
             },
           ],
-          contribution: "binds the astronaut to being on Mars",
+          contribution: "привязывает астронавта к нахождению на Марсе",
         },
       },
       L4: {
         prev: {
           kind: "positional",
           interesting: false,
-          inputRep: "An astronaut. A human trained to travel in space. The previous word was 'the' — so this is a specific astronaut. Currently on Mars. Mars is the fourth planet from the sun. Mars is a cold, reddish desert world. Mars is another planet in our solar system, like Earth.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Астронавт. Человек, подготовленный к полётам в космос. Предыдущее слово «эта» — значит, речь о конкретной женщине-астронавте. Сейчас находится на Марсе. Марс — четвёртая планета от Солнца, холодный пустынный мир в нашей Солнечной системе, как и Земля.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 3, value: "A definite article. Comes after a comma.", weight: 1.0 },
+            { fromTokenIndex: 3, value: "Указательное местоимение («эта», конкретная). Идёт после запятой.", weight: 1.0 },
           ],
-          contribution: "previous token is 'the'; its representation was not updated by intervening layers",
+          contribution: "предыдущий токен — «эта»; его представление не изменилось на промежуточных слоях",
         },
       },
     },
   },
-  // 5: looked
+  // 5: посмотрела
   {
-    token: "looked",
+    token: "посмотрела",
     clickable: true,
     reps: {
-      L0: "A past act of looking. Someone turned their visual attention somewhere.",
-      L1: "A past act of looking. Someone turned their visual attention somewhere. The looker is the astronaut. An astronaut is a human trained to travel in space.",
-      L2: "A past act of looking. Someone turned their visual attention somewhere. The looker is the astronaut. An astronaut is a human trained to travel in space. It happened on Mars. Mars is another planet in our solar system.",
-      L3: "A past act of looking. Someone turned their visual attention somewhere. The looker is the astronaut. An astronaut is a human trained to travel in space. It happened on Mars. Mars is another planet in our solar system.",
-      L4: "A past act of looking. Someone turned their visual attention somewhere. The looker is the astronaut. An astronaut is a human trained to travel in space. It happened on Mars. Mars is another planet in our solar system.",
-      L5: "A past act of looking. Someone turned their visual attention somewhere. The looker is the astronaut. An astronaut is a human trained to travel in space. It happened on Mars. Mars is another planet in our solar system.",
+      L0: "Действие в прошлом: взгляд, обращённый куда-то (жен. род).",
+      L1: "Действие в прошлом: взгляд, обращённый куда-то. Смотрела астронавт (человек, подготовленный к полётам в космос).",
+      L2: "Действие в прошлом: взгляд, обращённый куда-то. Смотрела астронавт (человек, подготовленный к полётам в космос). Это произошло на Марсе (планете Солнечной системы).",
+      L3: "Действие в прошлом: взгляд, обращённый куда-то. Смотрела астронавт (человек, подготовленный к полётам в космос). Это произошло на Марсе (планете Солнечной системы).",
+      L4: "Действие в прошлом: взгляд, обращённый куда-то. Смотрела астронавт (человек, подготовленный к полётам в космос). Это произошло на Марсе (планете Солнечной системы).",
+      L5: "Действие в прошлом: взгляд, обращённый куда-то. Смотрела астронавт (человек, подготовленный к полётам в космос). Это произошло на Марсе (планете Солнечной системы).",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "A past act of looking. Someone turned their visual attention somewhere.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Действие в прошлом: взгляд, обращённый куда-то (жен. род).",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 4, value: "An astronaut. A human trained to travel in space.", weight: 1.0 },
+            { fromTokenIndex: 4, value: "Астронавт. Человек, подготовленный к полётам в космос.", weight: 1.0 },
           ],
-          contribution: "previous token is 'astronaut'",
+          contribution: "предыдущий токен — «астронавт»",
         },
       },
       L2: {
         location: {
           kind: "content",
-          inputRep: "A past act of looking. Someone turned their visual attention somewhere. The looker is the astronaut. An astronaut is a human trained to travel in space.",
-          query: "a scene-location",
+          inputRep: "Действие в прошлом: взгляд, обращённый куда-то. Смотрела астронавт (человек, подготовленный к полётам в космос).",
+          query: "место действия сцены",
           pulls: [
             {
               fromTokenIndex: IDX_MARS,
-              key: "a scene-location",
-              value: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
+              key: "место действия сцены",
+              value: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
               weight: 1.0,
             },
           ],
-          contribution: "binds the looking to happen on Mars",
+          contribution: "привязывает действие взгляда к Марсу",
         },
       },
       L4: {
         prev: {
           kind: "positional",
           interesting: false,
-          inputRep: "A past act of looking. Someone turned their visual attention somewhere. The looker is the astronaut. An astronaut is a human trained to travel in space. It happened on Mars. Mars is another planet in our solar system.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Действие в прошлом: взгляд, обращённый куда-то. Смотрела астронавт (человек, подготовленный к полётам в космос). Это произошло на Марсе (планете Солнечной системы).",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
             {
               fromTokenIndex: IDX_ASTRONAUT,
-              value: "An astronaut. A human trained to travel in space. The previous word was 'the' — so this is a specific astronaut. Currently on Mars. Mars is the fourth planet from the sun. Mars is a cold, reddish desert world. Mars is another planet in our solar system, like Earth.",
+              value: "Астронавт. Человек, подготовленный к полётам в космос. Предыдущее слово «эта» — значит, речь о конкретной женщине-астронавте. Сейчас находится на Марсе. Марс — четвёртая планета от Солнца, холодный пустынный мир в нашей Солнечной системе, как и Земля.",
               weight: 1.0,
             },
           ],
-          contribution: "previous token is 'astronaut'; its representation has since been enriched by intervening layers",
+          contribution: "предыдущий токен — «астронавт»; его представление уже обогатилось на промежуточных слоях",
         },
       },
     },
   },
-  // 6: to
+  // 6: на
   {
-    token: "to",
+    token: "на",
     clickable: true,
     reps: {
-      L0: "A directional preposition.",
-      L1: "A directional preposition. Attached to the act of looking.",
-      L2: "A directional preposition. Attached to the act of looking.",
-      L3: "A directional preposition. Attached to the act of looking.",
-      L4: "A directional preposition. Attached to the act of looking. The looker is the astronaut. An astronaut is a human trained to travel in space. The looking happened on Mars.",
-      L5: "A directional preposition. Attached to the act of looking. The looker is the astronaut. An astronaut is a human trained to travel in space. The looking happened on Mars.",
+      L0: "Предлог направления.",
+      L1: "Предлог направления. Связан с действием взгляда («посмотрела»).",
+      L2: "Предлог направления. Связан с действием взгляда («посмотрела»).",
+      L3: "Предлог направления. Связан с действием взгляда («посмотрела»).",
+      L4: "Предлог направления. Связан с действием взгляда («посмотрела»). Смотрела астронавт (человек, подготовленный к полётам в космос). Действие происходило на Марсе.",
+      L5: "Предлог направления. Связан с действием взгляда («посмотрела»). Смотрела астронавт (человек, подготовленный к полётам в космос). Действие происходило на Марсе.",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "A directional preposition.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Предлог направления.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 5, value: "A past act of looking. Someone turned their visual attention somewhere.", weight: 1.0 },
+            { fromTokenIndex: 5, value: "Действие в прошлом: взгляд, обращённый куда-то (жен. род).", weight: 1.0 },
           ],
-          contribution: "previous token is 'looked'",
+          contribution: "предыдущий токен — «посмотрела»",
         },
       },
       L4: {
         prev: {
           kind: "positional",
-          inputRep: "A directional preposition. Attached to the act of looking.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Предлог направления. Связан с действием взгляда («посмотрела»).",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
             {
               fromTokenIndex: IDX_LOOKED,
-              value: "A past act of looking. Someone turned their visual attention somewhere. The looker is the astronaut. An astronaut is a human trained to travel in space. It happened on Mars. Mars is another planet in our solar system.",
+              value: "Действие в прошлом: взгляд, обращённый куда-то. Смотрела астронавт (человек, подготовленный к полётам в космос). Это произошло на Марсе (планете Солнечной системы).",
               weight: 1.0,
             },
           ],
-          contribution: "previous token is 'looked'; its representation has since been enriched by intervening layers",
+          contribution: "предыдущий токен — «посмотрела»; его представление уже обогатилось на промежуточных слоях",
         },
       },
     },
   },
-  // 7: the (second occurrence)
+  // 7: тёмное
   {
-    token: "the",
+    token: "тёмное",
     clickable: true,
     reps: {
-      L0: "A definite article. Comes after the preposition 'to'.",
-      L1: "A definite article. Comes after the preposition 'to'.",
-      L2: "A definite article. Comes after the preposition 'to'.",
-      L3: "A definite article. Comes after the preposition 'to'.",
-      L4: "A definite article. Comes after the preposition 'to'.",
-      L5: "A definite article. Comes after the preposition 'to'.",
+      L0: "Прилагательное «тёмное». Идёт после предлога «на».",
+      L1: "Прилагательное «тёмное». Идёт после предлога «на».",
+      L2: "Прилагательное «тёмное». Идёт после предлога «на».",
+      L3: "Прилагательное «тёмное». Идёт после предлога «на».",
+      L4: "Прилагательное «тёмное». Идёт после предлога «на».",
+      L5: "Прилагательное «тёмное». Идёт после предлога «на».",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "A definite article. Comes after the preposition 'to'.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Прилагательное «тёмное». Идёт после предлога «на».",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 6, value: "A directional preposition.", weight: 1.0 },
+            { fromTokenIndex: 6, value: "Предлог направления.", weight: 1.0 },
           ],
-          contribution: "previous token is 'to'",
+          contribution: "предыдущий токен — «на»",
         },
       },
       L4: {
         prev: {
           kind: "positional",
           interesting: false,
-          inputRep: "A definite article. Comes after the preposition 'to'.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Прилагательное «тёмное». Идёт после предлога «на».",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 6, value: "A directional preposition. Attached to the act of looking.", weight: 1.0 },
+            { fromTokenIndex: 6, value: "Предлог направления. Связан с действием взгляда («посмотрела»).", weight: 1.0 },
           ],
-          contribution: "previous token is 'to'; its representation was not updated by intervening layers",
+          contribution: "предыдущий токен — «на»; его представление не изменилось на промежуточных слоях",
         },
       },
     },
   },
-  // 8: sky
+  // 8: небо
   {
-    token: "sky",
+    token: "небо",
     clickable: true,
     reps: {
-      L0: "The sky. The expanse above. Where clouds and celestial objects appear.",
-      L1: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'.",
-      L2: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'. Here, the sky is above Mars. Mars is another planet in our solar system.",
-      L3: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'. Here, the sky is above Mars. Mars is another planet in our solar system.",
-      L4: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'. Here, the sky is above Mars. Mars is another planet in our solar system.",
-      L5: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'. Here, the sky is above Mars. Mars is another planet in our solar system. Now known to be what the astronaut looked at.",
+      L0: "Небо. Пространство над головой, где видны облака и небесные тела.",
+      L1: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо (предыдущее слово «тёмное»).",
+      L2: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо. Здесь это небо над Марсом (планетой Солнечной системы).",
+      L3: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо. Здесь это небо над Марсом (планетой Солнечной системы).",
+      L4: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо. Здесь это небо над Марсом (планетой Солнечной системы).",
+      L5: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо. Здесь это небо над Марсом (планетой Солнечной системы). Теперь известно, что именно на него смотрела астронавт.",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "The sky. The expanse above. Where clouds and celestial objects appear.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Небо. Пространство над головой, где видны облака и небесные тела.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 7, value: "A definite article.", weight: 1.0 },
+            { fromTokenIndex: 7, value: "Прилагательное «тёмное».", weight: 1.0 },
           ],
-          contribution: "previous token is 'the'",
+          contribution: "предыдущий токен — «тёмное»",
         },
       },
       L2: {
         location: {
           kind: "content",
-          inputRep: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'.",
-          query: "a scene-location",
+          inputRep: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо (предыдущее слово «тёмное»).",
+          query: "место действия сцены",
           pulls: [
             {
               fromTokenIndex: IDX_MARS,
-              key: "a scene-location",
-              value: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
+              key: "место действия сцены",
+              value: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
               weight: 1.0,
             },
           ],
-          contribution: "binds the sky to being above Mars",
+          contribution: "привязывает небо к пространству над Марсом",
         },
       },
       L4: {
         prev: {
           kind: "positional",
           interesting: false,
-          inputRep: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'. Here, the sky is above Mars. Mars is another planet in our solar system.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо. Здесь это небо над Марсом (планетой Солнечной системы).",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 7, value: "A definite article. Comes after the preposition 'to'.", weight: 1.0 },
+            { fromTokenIndex: 7, value: "Прилагательное «тёмное». Идёт после предлога «на».", weight: 1.0 },
           ],
-          contribution: "previous token is 'the'; its representation was not updated by intervening layers",
+          contribution: "предыдущий токен — «тёмное»; его представление не изменилось на промежуточных слоях",
         },
       },
       L5: {
         "verb-of-object": {
           kind: "content",
-          inputRep: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'. Here, the sky is above Mars. Mars is another planet in our solar system.",
-          query: "a verb acting on this thing",
+          inputRep: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо. Здесь это небо над Марсом (планетой Солнечной системы).",
+          query: "глагол, действующий на этот объект",
           pulls: [
             {
               fromTokenIndex: IDX_LOOKED,
-              key: "a verb whose object this is",
-              value: "A past act of looking. Someone turned their visual attention somewhere. The looker is the astronaut. An astronaut is a human trained to travel in space. It happened on Mars. Mars is another planet in our solar system.",
+              key: "глагол, к которому относится дополнение",
+              value: "Действие в прошлом: взгляд, обращённый куда-то. Смотрела астронавт (человек, подготовленный к полётам в космос). Это произошло на Марсе (планете Солнечной системы).",
               weight: 1.0,
             },
           ],
-          contribution: "sky binds to the act of looking as what was being looked at",
+          contribution: "«небо» связывается с действием взгляда как то, на что смотрели",
         },
       },
     },
   },
-  // 9: and
+  // 9: и
   {
-    token: "and",
+    token: "и",
     clickable: true,
     reps: {
-      L0: "The word 'and'. It joins what came before to what comes next.",
-      L1: "The word 'and'. It joins what came before to what comes next. The word right before is 'sky'.",
-      L2: "The word 'and'. It joins what came before to what comes next. The word right before is 'sky'.",
-      L3: "The word 'and'. It joins what came before to what comes next. The word right before is 'sky'.",
-      L4: "The word 'and'. It joins what came before to what comes next. The word right before is 'sky'. The sky here is above Mars.",
-      L5: "The word 'and'. It joins what came before to what comes next. The word right before is 'sky'. The sky here is above Mars.",
+      L0: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше.",
+      L1: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше. Слово прямо перед ним — «небо».",
+      L2: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше. Слово прямо перед ним — «небо».",
+      L3: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше. Слово прямо перед ним — «небо».",
+      L4: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше. Слово прямо перед ним — «небо». Небо здесь — над Марсом.",
+      L5: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше. Слово прямо перед ним — «небо». Небо здесь — над Марсом.",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "The word 'and'. It joins what came before to what comes next.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 8, value: "The sky. The expanse above. Where clouds and celestial objects appear.", weight: 1.0 },
+            { fromTokenIndex: 8, value: "Небо. Пространство над головой, где видны облака и небесные тела.", weight: 1.0 },
           ],
-          contribution: "previous token is 'sky'",
+          contribution: "предыдущий токен — «небо»",
         },
       },
       L4: {
         prev: {
           kind: "positional",
-          inputRep: "The word 'and'. It joins what came before to what comes next. The word right before is 'sky'.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше. Слово прямо перед ним — «небо».",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
             {
               fromTokenIndex: IDX_SKY,
-              value: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'. Here, the sky is above Mars. Mars is another planet in our solar system.",
+              value: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо. Здесь это небо над Марсом (планетой Солнечной системы).",
               weight: 1.0,
             },
           ],
-          contribution: "previous token is 'sky'; its representation has since been enriched by intervening layers",
+          contribution: "предыдущий токен — «небо»; его представление уже обогатилось на промежуточных слоях",
         },
       },
     },
   },
-  // 10: saw
+  // 10: увидела
   {
-    token: "saw",
+    token: "увидела",
     clickable: true,
     reps: {
-      L0: "A past act of seeing with the eyes.",
-      L1: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'.",
-      L2: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'. Happened on Mars. Mars is another planet in our solar system. Took place against the Martian sky.",
-      L3: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'. Happened on Mars. Mars is another planet in our solar system. Took place against the Martian sky.",
-      L4: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'. Happened on Mars. Mars is another planet in our solar system. Took place against the Martian sky.",
-      L5: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'. Happened on Mars. Mars is another planet in our solar system. Took place against the Martian sky.",
+      L0: "Действие в прошлом: восприятие глазами (жен. род).",
+      L1: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и».",
+      L2: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и». Произошло на Марсе (планете Солнечной системы) на фоне марсианского неба.",
+      L3: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и». Произошло на Марсе (планете Солнечной системы) на фоне марсианского неба.",
+      L4: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и». Произошло на Марсе (планете Солнечной системы) на фоне марсианского неба.",
+      L5: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и». Произошло на Марсе (планете Солнечной системы) на фоне марсианского неба.",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "A past act of seeing with the eyes.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Действие в прошлом: восприятие глазами (жен. род).",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 9, value: "The word 'and'. It joins what came before to what comes next.", weight: 1.0 },
+            { fromTokenIndex: 9, value: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше.", weight: 1.0 },
           ],
-          contribution: "previous token is 'and'",
+          contribution: "предыдущий токен — «и»",
         },
       },
       L2: {
         location: {
           kind: "content",
-          inputRep: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'.",
-          query: "a scene-location",
+          inputRep: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и».",
+          query: "место действия сцены",
           pulls: [
             {
               fromTokenIndex: IDX_MARS,
-              key: "a scene-location",
-              value: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
+              key: "место действия сцены",
+              value: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
               weight: 0.5,
             },
             {
               fromTokenIndex: IDX_SKY,
-              key: "a scene-location",
-              value: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'.",
+              key: "место действия сцены",
+              value: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо (предыдущее слово «тёмное»).",
               weight: 0.5,
             },
           ],
-          contribution: "binds the seeing to happen on Mars",
+          contribution: "привязывает действие «увидела» к Марсу",
         },
       },
       L4: {
         prev: {
           kind: "positional",
           interesting: false,
-          inputRep: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'. Happened on Mars. Mars is another planet in our solar system. Took place against the Martian sky.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и». Произошло на Марсе (планете Солнечной системы) на фоне марсианского неба.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 9, value: "The word 'and'. It joins what came before to what comes next. The word right before is 'sky'.", weight: 1.0 },
+            { fromTokenIndex: 9, value: "Союз «и». Соединяет то, что было раньше, с тем, что идёт дальше. Слово прямо перед ним — «небо».", weight: 1.0 },
           ],
-          contribution: "previous token is 'and'; its representation was not updated by intervening layers",
+          contribution: "предыдущий токен — «и»; его представление не изменилось на промежуточных слоях",
         },
       },
     },
   },
-  // 11: her
+  // 11: свою
   {
-    token: "her",
+    token: "свою",
     clickable: true,
     reps: {
-      L0: "A feminine possessive pronoun.",
-      L1: "A feminine possessive pronoun. The owner of whatever was seen.",
-      L2: "A feminine possessive pronoun. The owner of whatever was seen. The scene is on Mars. The backdrop is the Martian sky.",
-      L3: "A feminine possessive pronoun. The owner of whatever was seen. The scene is on Mars. The backdrop is the Martian sky. 'Her' refers to the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars.",
-      L4: "A feminine possessive pronoun. The owner of whatever was seen. The scene is on Mars. The backdrop is the Martian sky. 'Her' refers to the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars. The act of seeing happened on Mars and against the Martian sky.",
-      L5: "A feminine possessive pronoun. The owner of whatever was seen. The scene is on Mars. The backdrop is the Martian sky. 'Her' refers to the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars. The act of seeing happened on Mars and against the Martian sky.",
+      L0: "Возвратное притяжательное местоимение («свою»).",
+      L1: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта.",
+      L2: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта. Сцена происходит на Марсе на фоне марсианского неба.",
+      L3: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта. Сцена происходит на Марсе на фоне марсианского неба. «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе.",
+      L4: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта. Сцена происходит на Марсе на фоне марсианского неба. «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе. Действие «увидела» произошло на Марсе на фоне марсианского неба.",
+      L5: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта. Сцена происходит на Марсе на фоне марсианского неба. «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе. Действие «увидела» произошло на Марсе на фоне марсианского неба.",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "A feminine possessive pronoun.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Возвратное притяжательное местоимение («свою»).",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 10, value: "A past act of seeing with the eyes.", weight: 1.0 },
+            { fromTokenIndex: 10, value: "Действие в прошлом: восприятие глазами (жен. род).", weight: 1.0 },
           ],
-          contribution: "previous token is 'saw'",
+          contribution: "предыдущий токен — «увидела»",
         },
       },
       L2: {
         location: {
           kind: "content",
-          inputRep: "A feminine possessive pronoun. The owner of whatever was seen.",
-          query: "a scene-location",
+          inputRep: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта.",
+          query: "место действия сцены",
           pulls: [
             {
               fromTokenIndex: IDX_MARS,
-              key: "a scene-location",
-              value: "The planet Mars. The fourth planet from the sun. A cold, reddish desert world. Another planet in our solar system, like Earth. Here, it's the location of this scene.",
+              key: "место действия сцены",
+              value: "Планета Марс. Четвёртая планета от Солнца. Холодный красноватый пустынный мир. Ещё одна планета Солнечной системы, как и Земля. Здесь это место действия сцены.",
               weight: 0.5,
             },
             {
               fromTokenIndex: IDX_SKY,
-              key: "a scene-location",
-              value: "The sky. The expanse above. Where clouds and celestial objects appear. A specific sky — the previous word was 'the'.",
+              key: "место действия сцены",
+              value: "Небо. Пространство над головой, где видны облака и небесные тела. Это тёмное небо (предыдущее слово «тёмное»).",
               weight: 0.5,
             },
           ],
-          contribution: "ties 'her' to the Martian scene and the Martian sky (whoever 'her' refers to belongs in this scene under that sky)",
+          contribution: "связывает «свою» с марсианской сценой и марсианским небом (тот, к кому относится «свою», находится в этой сцене под этим небом)",
         },
       },
       L3: {
         refers: {
           kind: "content",
-          inputRep: "A feminine possessive pronoun. The owner of whatever was seen. The scene is on Mars. The backdrop is the Martian sky.",
-          query: "a human person",
+          inputRep: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта. Сцена происходит на Марсе на фоне марсианского неба.",
+          query: "человек / субъект",
           pulls: [
             {
               fromTokenIndex: IDX_ASTRONAUT,
-              key: "a human person",
-              value: "An astronaut. A human trained to travel in space. The previous word was 'the' — so this is a specific astronaut. Currently on Mars. Mars is the fourth planet from the sun. Mars is a cold, reddish desert world. Mars is another planet in our solar system, like Earth.",
+              key: "человек / субъект",
+              value: "Астронавт. Человек, подготовленный к полётам в космос. Предыдущее слово «эта» — значит, речь о конкретной женщине-астронавте. Сейчас находится на Марсе. Марс — четвёртая планета от Солнца, холодный пустынный мир в нашей Солнечной системе, как и Земля.",
               weight: 1.0,
             },
           ],
-          contribution: "resolves 'her' to the astronaut on Mars",
+          contribution: "связывает «свою» с астронавтом на Марсе",
         },
       },
       L4: {
         prev: {
           kind: "positional",
-          inputRep: "A feminine possessive pronoun. The owner of whatever was seen. The scene is on Mars. The backdrop is the Martian sky. 'Her' refers to the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта. Сцена происходит на Марсе на фоне марсианского неба. «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
             {
               fromTokenIndex: IDX_SAW,
-              value: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'. Happened on Mars. Mars is another planet in our solar system. Took place against the Martian sky.",
+              value: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и». Произошло на Марсе (планете Солнечной системы) на фоне марсианского неба.",
               weight: 1.0,
             },
           ],
-          contribution: "previous token is 'saw'; its representation has since been enriched by intervening layers",
+          contribution: "предыдущий токен — «увидела»; его представление уже обогатилось на промежуточных слоях",
         },
       },
       L5: {
         "verb-of-object": {
           kind: "content",
-          inputRep: "A feminine possessive pronoun. The owner of whatever was seen. The scene is on Mars. The backdrop is the Martian sky. 'Her' refers to the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars. The act of seeing happened on Mars and against the Martian sky.",
-          query: "a verb acting on this thing",
+          inputRep: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта. Сцена происходит на Марсе на фоне марсианского неба. «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе. Действие «увидела» произошло на Марсе на фоне марсианского неба.",
+          query: "глагол, действующий на этот объект",
           pulls: [
             {
               fromTokenIndex: IDX_SAW,
-              key: "a verb whose object this is",
-              value: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'. Happened on Mars. Mars is another planet in our solar system. Took place against the Martian sky.",
+              key: "глагол, к которому относится дополнение",
+              value: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и». Произошло на Марсе (планете Солнечной системы) на фоне марсианского неба.",
               weight: 1.0,
             },
           ],
-          contribution: "her binds to the act of seeing as the possessor of the thing seen",
+          contribution: "«свою» связывается с действием «увидела» как принадлежность увиденного объекта",
         },
       },
     },
   },
-  // 12: blue
+  // 12: голубую
   {
-    token: "blue",
+    token: "голубую",
     clickable: true,
     reps: {
-      L0: "The color blue.",
-      L1: "The color blue. It modifies a thing. The thing belongs to her.",
-      L2: "The color blue. It modifies a thing. The thing belongs to her.",
-      L3: "The color blue. It modifies a thing. The thing belongs to her.",
-      L4: "The color blue. It modifies a thing. The thing belongs to her. 'Her' is the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars.",
-      L5: "The color blue. It modifies a thing. The thing belongs to her. 'Her' is the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars. The thing was the object of an act of seeing. The seeing happened with the eyes, on Mars, against the Martian sky.",
+      L0: "Голубой цвет.",
+      L1: "Голубой цвет. Описывает некий объект. Этот объект принадлежит ей («свою»).",
+      L2: "Голубой цвет. Описывает некий объект. Этот объект принадлежит ей («свою»).",
+      L3: "Голубой цвет. Описывает некий объект. Этот объект принадлежит ей («свою»).",
+      L4: "Голубой цвет. Описывает некий объект. Этот объект принадлежит ей («свою»). «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе.",
+      L5: "Голубой цвет. Описывает некий объект. Этот объект принадлежит ей («свою»). «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе. Этот объект увидели глазами, с Марса, на фоне марсианского неба.",
     },
     headCards: {
       L1: {
         prev: {
           kind: "positional",
-          inputRep: "The color blue.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Голубой цвет.",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
-            { fromTokenIndex: 11, value: "A feminine possessive pronoun.", weight: 1.0 },
+            { fromTokenIndex: 11, value: "Возвратное притяжательное местоимение («свою»).", weight: 1.0 },
           ],
-          contribution: "previous token is 'her'",
+          contribution: "предыдущий токен — «свою»",
         },
       },
       L4: {
         prev: {
           kind: "positional",
-          inputRep: "The color blue. It modifies a thing. The thing belongs to her.",
-          positionalRule: "attend to the token at position N-1",
+          inputRep: "Голубой цвет. Описывает некий объект. Этот объект принадлежит ей («свою»).",
+          positionalRule: "обратиться к токену на позиции N-1",
           pulls: [
             {
               fromTokenIndex: IDX_HER,
-              value: "A feminine possessive pronoun. The owner of whatever was seen. The scene is on Mars. The backdrop is the Martian sky. 'Her' refers to the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars.",
+              value: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта. Сцена происходит на Марсе на фоне марсианского неба. «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе.",
               weight: 1.0,
             },
           ],
-          contribution: "previous token is 'her'; its representation has since been enriched by intervening layers",
+          contribution: "предыдущий токен — «свою»; его представление уже обогатилось на промежуточных слоях",
         },
       },
       L5: {
         "verb-of-object": {
           kind: "content",
-          inputRep: "The color blue. It modifies a thing. The thing belongs to her. 'Her' is the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars.",
-          query: "the verb context for this thing",
+          inputRep: "Голубой цвет. Описывает некий объект. Этот объект принадлежит ей («свою»). «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе.",
+          query: "контекст глагола для этого объекта",
           pulls: [
             {
               fromTokenIndex: IDX_SAW,
-              key: "the verb whose object this is",
-              value: "A past act of seeing with the eyes. Joins what came before — the previous word is 'and'. Happened on Mars. Mars is another planet in our solar system. Took place against the Martian sky.",
+              key: "глагол, к которому относится дополнение",
+              value: "Действие в прошлом: восприятие глазами. Соединяется с предыдущим — перед ним союз «и». Произошло на Марсе (планете Солнечной системы) на фоне марсианского неба.",
               weight: 0.5,
             },
             {
               fromTokenIndex: IDX_HER,
-              key: "the noun next to me that carries the verb's context",
-              value: "A feminine possessive pronoun. The owner of whatever was seen. The scene is on Mars. The backdrop is the Martian sky. 'Her' refers to the astronaut. An astronaut is a human trained to travel in space. The astronaut is currently on Mars. The act of seeing happened on Mars and against the Martian sky.",
+              key: "слово рядом, несущее контекст глагола",
+              value: "Возвратное притяжательное местоимение («свою»). Указывает на владельца увиденного объекта. Сцена происходит на Марсе на фоне марсианского неба. «Свою» относится к астронавту (человеку, подготовленному к полётам в космос). Астронавт сейчас находится на Марсе. Действие «увидела» произошло на Марсе на фоне марсианского неба.",
               weight: 0.5,
             },
           ],
-          contribution: "blue pulls both saw (the verb directly) and her (which already carries the verb's context). Combining them gives blue everything about the seeing without needing saw to know its own subject.",
+          contribution: "«голубую» подтягивает и «увидела» (сам глагол), и «свою» (которое уже несёт контекст глагола). Их объединение даёт слову «голубую» всю информацию о том, что именно увидели.",
         },
       },
     },
@@ -756,13 +756,13 @@ const tokens: ExampleData["tokens"] = [
 
 export const astronautExample: ExampleData = {
   name: "astronaut",
-  sentence: "On Mars, the astronaut looked to the sky and saw her blue ___",
+  sentence: "На Марсе, эта астронавт посмотрела на тёмное небо и увидела свою голубую ___",
   tokens,
   layers,
   predictions,
   answerEmbedding: {
-    token: "Earth",
-    description: "a blue planet, home to humans, visible from other planets in the solar system",
+    token: "Землю",
+    description: "голубая планета, родной дом человечества, видимый с других планет Солнечной системы",
   },
 };
 

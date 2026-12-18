@@ -1,40 +1,43 @@
-# Learn AI Layer by Layer
+# Изучаем ИИ слой за слоем
 
-An interactive, visual tutorial site for understanding AI from first principles. Tinker with real models, break things on purpose, and discover why neural networks work the way they do.
+Интерактивный визуальный учебник о том, как устроен ИИ с самых основ. Экспериментируйте с настоящими моделями, намеренно ломайте их и открывайте для себя, почему нейронные сети работают именно так.
 
-🌐 **Live site:** https://learnai.robennals.org
-📨 **New chapter notifications:** [messyprogress.substack.com](https://messyprogress.substack.com)
+> **Неофициальный перевод проекта [robennals/ai-explained](https://github.com/robennals/ai-explained) на русский язык. Файлы 
+контента, глоссария, интерфейса, виджетов и ноутбуков изменены при переводе. Распространяется по оригинальной лицензии. [Apache 
+License 2.0](./LICENSE).
+ 🌐 **Сайт:** https://learnai.robennals.org
+📨 **Уведомления о новых главах:** [messyprogress.substack.com](https://messyprogress.substack.com)
 
-## What's here
+## Что здесь есть
 
-The site walks through the big ideas behind modern AI — neural networks, embeddings, attention, transformers, and on to post-training, reasoning, agents, and what AI means for society and its risks — using interactive widgets you can play with. Each chapter is a standalone article with playgrounds inline. A companion Jupyter notebook for each chapter lets you run real PyTorch code in Google Colab.
+Сайт шаг за шагом разбирает главные идеи современного ИИ — нейронные сети, эмбеддинги, внимание, трансформеры, а затем постобучение, рассуждения, агентов, а также влияние ИИ на общество и связанные с ним риски — с помощью интерактивных виджетов, с которыми можно играть. Каждая глава представляет собой самостоятельную статью со встроенными песочницами. К каждой главе прилагается блокнот Jupyter, который можно запустить с настоящим кодом PyTorch в Google Colab.
 
-See `src/lib/curriculum.ts` for the full chapter list.
+Полный список глав смотрите в `src/lib/curriculum.ts`.
 
-## Develop
+## Разработка
 
 ```bash
 pnpm install
-pnpm dev              # dev server at localhost:3000
-pnpm build            # production build
-pnpm lint             # ESLint + MDX validation
-pnpm test:notebooks   # execute all Jupyter notebooks (needs Python + torch)
-npx playwright test   # E2E tests (needs dev server running)
+pnpm dev              # сервер разработки на localhost:3000
+pnpm build            # продакшн-сборка
+pnpm lint             # ESLint + проверка MDX
+pnpm test:notebooks   # запуск всех блокнотов Jupyter (требуются Python + torch)
+npx playwright test   # E2E-тесты (требуется запущенный dev-сервер)
 ```
 
-## Project structure
+## Структура проекта
 
-- `src/app/(tutorial)/{slug}/` — chapter pages (`page.tsx` + `content.mdx` + `widgets.tsx`)
-- `src/components/widgets/{topic}/` — interactive React widgets, one folder per chapter
-- `src/components/mdx/` — custom MDX components (`<Callout>`, `<KeyInsight>`, `<TryIt>`, etc.)
-- `src/lib/curriculum.ts` — chapter metadata (titles, slugs, prerequisites)
-- `notebooks/` — companion Jupyter notebooks, one per chapter
-- `docs/plans/` — design and planning docs
+- `src/app/(tutorial)/{slug}/` — страницы глав (`page.tsx` + `content.mdx` + `widgets.tsx`)
+- `src/components/widgets/{topic}/` — интерактивные React-виджеты, по одной папке на главу
+- `src/components/mdx/` — пользовательские MDX-компоненты (`<Callout>`, `<KeyInsight>`, `<TryIt>` и др.)
+- `src/lib/curriculum.ts` — метаданные глав (названия, слаги, пререквизиты)
+- `notebooks/` — сопутствующие блокноты Jupyter, по одному на главу
+- `docs/plans/` — документы по проектированию и планированию
 
-## Found an issue?
+## Нашли проблему?
 
-Please [open an issue](https://github.com/robennals/ai-explained/issues) or use the feedback form at the bottom of any chapter.
+Пожалуйста, [откройте issue](https://github.com/robennals/ai-explained/issues) или воспользуйтесь формой обратной связи внизу любой главы.
 
-## License
+## Лицензия
 
-See [LICENSE](./LICENSE).
+См. [LICENSE](./LICENSE).

@@ -81,7 +81,7 @@ function ApproxLabel({
       fontSize={fontSize}
       className={`${below ? "fill-muted" : "fill-white/70"} pointer-events-none select-none`}
     >
-      approx
+      прибл.
     </text>
   );
 }
@@ -212,22 +212,22 @@ export function TwoNeuronXOR() {
 
   const sel = neurons[selected];
   const neuronLabels: Record<NeuronId, string> = {
-    h1: "Hidden Neuron 1",
-    h2: "Hidden Neuron 2",
-    out: "Output neuron",
+    h1: "Скрытый нейрон 1",
+    h2: "Скрытый нейрон 2",
+    out: "Выходной нейрон",
   };
 
   // Input labels for the selected neuron's sliders
   const inputLabelsForSelected: Record<NeuronId, [string, string]> = {
-    h1: ["Input A", "Input B"],
-    h2: ["Input A", "Input B"],
-    out: ["From H1", "From H2"],
+    h1: ["Вход A", "Вход B"],
+    h2: ["Вход A", "Вход B"],
+    out: ["От H1", "От H2"],
   };
 
   return (
     <WidgetContainer
-      title="Two Neurons Solve XOR"
-      description="Tap a neuron to select it and adjust its weights. Tap an input to toggle it."
+      title="Два нейрона решают XOR"
+      description="Нажмите на нейрон, чтобы выбрать его и настроить веса. Нажмите на вход, чтобы переключить его."
       onReset={reset}
     >
       <div className="flex flex-col lg:flex-row gap-4">
@@ -385,7 +385,7 @@ export function TwoNeuronXOR() {
                 fontSize={nodeTextSize(9)}
                 className="fill-white font-semibold pointer-events-none select-none"
               >
-                Out
+                Вых.
               </text>
               <text
                 x={OUT_X}
@@ -403,13 +403,13 @@ export function TwoNeuronXOR() {
 
             {/* Layer labels */}
             <text x={IN_X} y={30} textAnchor="middle" className="fill-muted font-medium pointer-events-none select-none" fontSize={fontSize(10)}>
-              Inputs
+              Входы
             </text>
             <text x={HID_X} y={30} textAnchor="middle" className="fill-muted font-medium pointer-events-none select-none" fontSize={fontSize(10)}>
-              Hidden
+              Скрытый
             </text>
             <text x={OUT_X} y={30} textAnchor="middle" className="fill-muted font-medium pointer-events-none select-none" fontSize={fontSize(10)}>
-              Output
+              Выход
             </text>
           </svg>
 
@@ -420,9 +420,9 @@ export function TwoNeuronXOR() {
             </div>
             <div className="flex flex-col gap-2">
               {[
-                { label: `Weight (${inputLabelsForSelected[selected][0]})`, field: "w1" as const, value: sel.w1 },
-                { label: `Weight (${inputLabelsForSelected[selected][1]})`, field: "w2" as const, value: sel.w2 },
-                { label: "Bias", field: "bias" as const, value: sel.bias },
+                { label: `Вес (${inputLabelsForSelected[selected][0]})`, field: "w1" as const, value: sel.w1 },
+                { label: `Вес (${inputLabelsForSelected[selected][1]})`, field: "w2" as const, value: sel.w2 },
+                { label: "Смещение", field: "bias" as const, value: sel.bias },
               ].map((s) => (
                 <div key={s.field} className="flex items-center gap-2">
                   <span className="text-[11px] text-muted w-28 shrink-0">
@@ -451,7 +451,7 @@ export function TwoNeuronXOR() {
         {/* Truth table + optimize */}
         <div className="lg:w-72">
           <div className="text-xs font-semibold text-foreground mb-2">
-            XOR Truth Table
+            Таблица истинности XOR
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
@@ -461,7 +461,7 @@ export function TwoNeuronXOR() {
                   <th className="px-1.5 py-1.5 text-left font-medium text-muted">B</th>
                   <th className="px-1.5 py-1.5 text-left font-medium text-muted">H1</th>
                   <th className="px-1.5 py-1.5 text-left font-medium text-muted">H2</th>
-                  <th className="px-1.5 py-1.5 text-left font-medium text-muted">Out</th>
+                  <th className="px-1.5 py-1.5 text-left font-medium text-muted">Вых.</th>
                   <th className="px-1.5 py-1.5 text-left font-medium text-muted">XOR</th>
                   <th className="px-1.5 py-1.5 text-center font-medium text-muted"></th>
                 </tr>
@@ -492,7 +492,7 @@ export function TwoNeuronXOR() {
                             {row.h1.toFixed(2)}
                           </span>
                           <span className="text-[10px] sm:text-[8px] text-muted h-3 leading-3">
-                            {isApproxSigmoid(row.h1) ? "approx" : ""}
+                            {isApproxSigmoid(row.h1) ? "прибл." : ""}
                           </span>
                         </div>
                       </td>
@@ -505,7 +505,7 @@ export function TwoNeuronXOR() {
                             {row.h2.toFixed(2)}
                           </span>
                           <span className="text-[10px] sm:text-[8px] text-muted h-3 leading-3">
-                            {isApproxSigmoid(row.h2) ? "approx" : ""}
+                            {isApproxSigmoid(row.h2) ? "прибл." : ""}
                           </span>
                         </div>
                       </td>
@@ -518,7 +518,7 @@ export function TwoNeuronXOR() {
                             {row.out.toFixed(2)}
                           </span>
                           <span className="text-[10px] sm:text-[8px] text-muted h-3 leading-3">
-                            {isApproxSigmoid(row.out) ? "approx" : ""}
+                            {isApproxSigmoid(row.out) ? "прибл." : ""}
                           </span>
                         </div>
                       </td>
@@ -553,11 +553,11 @@ export function TwoNeuronXOR() {
                   : "bg-accent text-white hover:bg-accent/80"
               }`}
             >
-              {isOptimizing ? "Stop" : "Optimize"}
+              {isOptimizing ? "Стоп" : "Оптимизировать"}
             </button>
             {allCorrect && (
               <div className="text-[11px] font-medium text-success text-center">
-                XOR solved!
+                XOR решён!
               </div>
             )}
           </div>

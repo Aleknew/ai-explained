@@ -1,95 +1,95 @@
 <Quiz slug="embeddings">
 
 <Question>
-An *embedding* is:
+*Эмбеддинг* — это:
 
-<Choice>A label assigned by a human to each word</Choice>
-<Choice>A list of all possible words in the language</Choice>
-<Choice correct>A vector representation of something like a word</Choice>
-<Choice>A rule for spelling unusual words</Choice>
+<Choice>Метка, присвоенная человеком каждому слову</Choice>
+<Choice>Список всех возможных слов в языке</Choice>
+<Choice correct>Векторное представление чего-либо, например слова</Choice>
+<Choice>Правило написания редких слов</Choice>
 
 <Feedback>
-An embedding is a learned vector — a list of numbers — that represents something (often a word, but the same idea works for images, audio, even molecules). Similar things end up near each other in the space; the dimensions aren't labeled with specific properties like in last chapter's animal vectors.
+Эмбеддинг — это обученный вектор (список чисел), который представляет какой-то объект (часто слово, но та же идея работает для изображений, звука и даже молекул). Похожие объекты оказываются рядом друг с другом в пространстве; при этом измерения не подписаны конкретными свойствами, как в векторах животных из прошлой главы.
 </Feedback>
 </Question>
 
 <Question>
-What is *one-hot encoding*?
+Что такое *one-hot кодирование*?
 
-<Choice correct>A vector with one 1 and rest zeros</Choice>
-<Choice>A compressed format for storing common words</Choice>
-<Choice>A way to turn an embedding into text</Choice>
-<Choice>A method for combining two embeddings together</Choice>
+<Choice correct>Вектор с одной единицей и остальными нулями</Choice>
+<Choice>Сжатый формат для хранения частых слов</Choice>
+<Choice>Способ превратить эмбеддинг обратно в текст</Choice>
+<Choice>Метод объединения двух эмбеддингов вместе</Choice>
 
 <Feedback>
-Each token has its own position in the one-hot vector. To represent a token, you set that one position to 1 and everything else to 0 — like raising your hand in a crowd when your name is called. This becomes the input to a network's first layer; the weights from that layer are the embedding.
+У каждого токена есть своя позиция в one-hot векторе. Чтобы представить токен, вы ставите 1 в эту единственную позицию, а всё остальное заполняете нулями — словно поднимаете руку в толпе, когда называют ваше имя. Этот вектор подаётся на вход первого слоя сети; веса этого слоя и являются эмбеддингом.
 </Feedback>
 </Question>
 
 <Question>
-Animal vectors used hand-picked dimensions (size, scariness, etc.). Why don't embeddings work the same way for words?
+В векторах животных использовались выбранные вручную измерения (размер, пугаемость и т. д.). Почему для слов эмбеддинги так не работают?
 
-<Choice>There aren't enough words to label</Choice>
-<Choice>Computers can't handle labeled dimensions</Choice>
-<Choice>Labels make the math too slow</Choice>
-<Choice correct>No properties work for all words</Choice>
+<Choice>Не хватает слов, чтобы их разметить</Choice>
+<Choice>Компьютеры не умеют работать с подписанными измерениями</Choice>
+<Choice>Подписи делают математику слишком медленной</Choice>
+<Choice correct>Нет свойств, которые подходили бы ко всем словам сразу</Choice>
 
 <Feedback>
-Animal vectors worked because all animals could be rated on the same properties: size, speed, danger. But words include everything — colors, abstract ideas, actions. "How big is the color blue?" isn't a meaningful question. Embeddings sidestep this by letting the dimensions emerge from training rather than being labeled by hand.
+Векторы животных работали, потому что всех животных можно было оценить по одним и тем же свойствам: размер, скорость, опасность. Но слова охватывают всё — цвета, абстрактные идеи, действия. «Насколько велик синий цвет?» — бессмысленный вопрос. Эмбеддинги обходят это, позволяя измерениям возникать в ходе обучения, а не задаваться вручную.
 </Feedback>
 </Question>
 
 <Question>
-In a well-trained embedding, you compute *elephant − mouse + rabbit*. What does the result land near?
+В хорошо обученном эмбеддинге вы вычисляете *elephant − mouse + rabbit* (слон − мышь + кролик). Рядом с чем окажется результат?
 
-<Choice>A point with no clear meaning</Choice>
-<Choice>Near the general word 'mammal'</Choice>
-<Choice correct>Near a large animal like 'lion'</Choice>
-<Choice>A point midway between elephant and rabbit</Choice>
+<Choice>Точка без ясного смысла</Choice>
+<Choice>Рядом с общим словом «mammal» (млекопитающее)</Choice>
+<Choice correct>Рядом с крупным животным вроде «lion» (лев)</Choice>
+<Choice>Точка посередине между слоном и кроликом</Choice>
 
 <Feedback>
-Subtracting *mouse* from *elephant* extracts a "bigger animal" vector. Adding it to *rabbit* applies that transformation, landing near larger animals like lion, giraffe, or rhino. This is the famous embedding-arithmetic phenomenon: directions encode relationships, and you can move along them by adding vectors.
+Вычитание *mouse* из *elephant* извлекает вектор «животное побольше». Прибавление его к *rabbit* применяет это преобразование, приводя к более крупным животным вроде льва, жирафа или носорога. Это знаменитая арифметика эмбеддингов: направления кодируют отношения, и вдоль них можно двигаться, складывая векторы.
 </Feedback>
 </Question>
 
 <Question>
-Why do real language models break text into subword *tokens* (like "tree", "-ish", "-ness") instead of using full words?
+Почему настоящие языковые модели разбивают текст на подсловные *токены* (вроде «tree», «-ish», «-ness») вместо использования целых слов?
 
-<Choice>To speed up the math</Choice>
-<Choice correct>To handle rare or unseen words</Choice>
-<Choice>To save memory in the dictionary</Choice>
-<Choice>To match how humans pronounce words</Choice>
+<Choice>Чтобы ускорить математические вычисления</Choice>
+<Choice correct>Чтобы справляться с редкими или незнакомыми словами</Choice>
+<Choice>Чтобы экономить память в словаре</Choice>
+<Choice>Чтобы соответствовать тому, как люди произносят слова</Choice>
 
 <Feedback>
-If you had one token per English word, you'd run out — people invent new words, use misspellings, and combine roots constantly. Breaking words into subword tokens lets the model handle any new combination by composing pieces it already knows. A model that's never seen "treeishness" can still understand it from "tree", "-ish", and "-ness".
+Если бы на каждое слово приходилось по одному токену, словарь быстро бы переполнился — люди придумывают новые слова, ошибаются в написании и постоянно комбинируют корни. Разбиение слов на подсловные токены позволяет модели справляться с любой новой комбинацией, собирая её из уже знакомых кусочков. Модель, которая никогда не видела слово «treeishness», всё равно сможет понять его по частям «tree», «-ish» и «-ness».
 </Feedback>
 </Question>
 
 <Question>
-A reader argues: "For an embedding to work, engineers must hand-design each word's vector position so similar words end up nearby." What's wrong with this view?
+Читатель возражает: «Чтобы эмбеддинг работал, инженеры должны вручную задать позицию вектора каждого слова, чтобы похожие слова оказались рядом». Что не так с этим мнением?
 
-<Choice>Yes — that's why building embeddings is so hard</Choice>
-<Choice>Programmers design only the most common words</Choice>
-<Choice>Each language requires its own design team</Choice>
-<Choice correct>Positions are found by training, not engineers</Choice>
+<Choice>Да — именно поэтому создавать эмбеддинги так сложно</Choice>
+<Choice>Программисты размечают вручную только самые частые слова</Choice>
+<Choice>Для каждого языка требуется отдельная команда разметчиков</Choice>
+<Choice correct>Позиции находятся обучением, а не инженерами</Choice>
 
 <Feedback>
-Embeddings are just the weights of the network's first layer. They start out random and are shaped by gradient descent during training — the network naturally moves similar words near each other because doing so helps it predict better. Nobody tells it where "dog" or "happy" should go; the geometry is discovered, not designed.
+Эмбеддинги — это просто веса первого слоя сети. Они начинаются со случайных значений и формируются градиентным спуском во время обучения: сеть естественным образом сближает похожие слова, потому что это помогает ей лучше предсказывать. Никто не указывает ей, куда поместить «dog» или «happy» — геометрия открывается сама, а не проектируется вручную.
 </Feedback>
 </Question>
 
 <Question>
-A direction in an embedding might encode "bigger" near animal words (it takes you from "mouse" to "elephant"). If you take this same direction and add it to a color word like "red", what happens?
+Направление в эмбеддинге может кодировать «больше» рядом со словами о животных (оно ведёт от «mouse» к «elephant»). Если взять это же направление и прибавить к названию цвета вроде «red» (красный), что произойдёт?
 
-<Choice>It always gives a darker shade of red</Choice>
-<Choice correct>It depends on what training learned for colors</Choice>
-<Choice>It always produces a different color</Choice>
-<Choice>It returns the average of all colors</Choice>
+<Choice>Оно всегда даст более тёмный оттенок красного</Choice>
+<Choice correct>Это зависит от того, чему модель научилась для цветов</Choice>
+<Choice>Оно всегда выдаст другой цвет</Choice>
+<Choice>Оно вернёт среднее всех цветов</Choice>
 
 <Feedback>
-The magic of embeddings is that they don't require dimensions to mean specific things. They only require that similar things end up near each other; directions take on whatever meanings the model could learn from its training data.
+Магия эмбеддингов в том, что они не требуют, чтобы измерения имели единый смысл повсюду. Они требуют лишь, чтобы похожие вещи оказывались рядом; направления принимают те значения, которые модель смогла извлечь из обучающих данных.
 
-Sometimes the analogy does carry over: humans say "a big idea" or "a big deal" all the time, so the "bigger" direction can naturally extend to abstract ideas. Colors might not work the same way. If training never linked colors to size in any consistent way, the "bigger" vector applied to "red" lands somewhere without a clean meaning — the same direction simply has no learned story in that region of the space.
+Иногда аналогия переносится: люди постоянно говорят «большая идея» или «большое дело», так что направление «больше» может естественно распространиться на абстрактные понятия. С цветами так может не сработать. Если обучение никогда последовательно не связывало цвета с размером, вектор «больше», приложенный к «red», попадёт куда-то без чёткого смысла — у этого направления просто нет выученной истории в данной области пространства.
 </Feedback>
 </Question>
 

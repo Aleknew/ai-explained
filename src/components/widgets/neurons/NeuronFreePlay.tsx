@@ -113,18 +113,18 @@ const COMPACT = {
 
 // What a number between 0 and 1 means in words, when it stands for "how true is this?"
 const MEANINGS: [number, string][] = [
-  [0.05, "definitely not"],
-  [0.15, "almost certainly not"],
-  [0.35, "probably not"],
-  [0.45, "maybe not"],
-  [0.55, "not sure"],
-  [0.65, "maybe"],
-  [0.85, "probably"],
-  [0.95, "almost certainly"],
+  [0.05, "точно нет"],
+  [0.15, "почти точно нет"],
+  [0.35, "скорее нет"],
+  [0.45, "возможно, нет"],
+  [0.55, "неуверенно"],
+  [0.65, "возможно"],
+  [0.85, "скорее да"],
+  [0.95, "почти точно да"],
 ];
 
 function meaning(v: number): string {
-  return MEANINGS.find(([below]) => v < below)?.[1] ?? "definitely";
+  return MEANINGS.find(([below]) => v < below)?.[1] ?? "точно да";
 }
 
 export type NeuronFreePlayVariant = "neuron" | "cutoff" | "AND" | "OR" | "NOT";
@@ -177,40 +177,40 @@ interface VariantSettings {
 
 const VARIANTS: Record<NeuronFreePlayVariant, VariantSettings> = {
   neuron: {
-    title: "Your First Neuron",
-    description: "Slide the inputs, weights, and bias, or pick a gate and watch the weights glide to it.",
+    title: "Ваш первый нейрон",
+    description: "Двигайте ползунки входов, весов и смещения или выберите вентиль, чтобы увидеть, как веса плавно подстроятся.",
     formula: (
       <>
-        output = sigmoid(weight<sub>A</sub> &times; input<sub>A</sub> + weight<sub>B</sub> &times; input<sub>B</sub> + bias)
+        выход = sigmoid(вес<sub>A</sub> &times; вход<sub>A</sub> + вес<sub>B</sub> &times; вход<sub>B</sub> + смещение)
       </>
     ),
     activation: "sigmoid",
     threshold: 0,
     sumMin: -10,
     sumMax: 10,
-    boxLabel: "Activation",
+    boxLabel: "Активация",
     fixedWeights: null,
     presets: NEURON_PRESETS,
     truthTable: true,
     footnote:
-      "XOR (output 1 when exactly one input is 1) is missing: no settings of a single neuron can compute it. You'll see why, and how to fix it, soon.",
+      "Вентиль XOR (выход 1, когда ровно один вход равен 1) отсутствует: ни при каких настройках один нейрон не сможет его вычислить. Скоро вы узнаете почему и как это исправить.",
     initial: { a: 0.5, b: 0.5, w1: 5.0, w2: -3.0, bias: 0 },
     weightRange: 15,
     biasRange: 20,
   },
   cutoff: {
-    title: "One Machine, Every Gate",
-    description: "Set the weights and bias to turn the same machine into AND, OR, or NOT.",
+    title: "Одна машина — любой вентиль",
+    description: "Настройте веса и смещение, чтобы превратить одну и ту же машину в AND, OR или NOT.",
     formula: (
       <>
-        output = 1 if (weight<sub>A</sub> &times; input<sub>A</sub> + weight<sub>B</sub> &times; input<sub>B</sub> + bias) &gt; 0, otherwise 0
+        выход = 1, если (вес<sub>A</sub> &times; вход<sub>A</sub> + вес<sub>B</sub> &times; вход<sub>B</sub> + смещение) &gt; 0, иначе 0
       </>
     ),
     activation: "cutoff",
     threshold: 0,
     sumMin: -3,
     sumMax: 3,
-    boxLabel: "Cutoff",
+    boxLabel: "Порог",
     fixedWeights: null,
     presets: CUTOFF_PRESETS,
     truthTable: true,
@@ -219,18 +219,18 @@ const VARIANTS: Record<NeuronFreePlayVariant, VariantSettings> = {
     biasRange: 3,
   },
   AND: {
-    title: "AND by Adding Up",
-    description: "Add the inputs. Output 1 if the total is more than 1.5.",
+    title: "AND через сложение",
+    description: "Сложите входы. Выход 1, если сумма больше 1.5.",
     formula: (
       <>
-        output = 1 if input<sub>A</sub> + input<sub>B</sub> &gt; 1.5, otherwise 0
+        выход = 1, если вход<sub>A</sub> + вход<sub>B</sub> &gt; 1.5, иначе 0
       </>
     ),
     activation: "cutoff",
     threshold: 1.5,
     sumMin: 0,
     sumMax: 2,
-    boxLabel: "More than 1.5?",
+    boxLabel: "Больше 1.5?",
     fixedWeights: [1, 1],
     presets: [],
     truthTable: true,
@@ -239,18 +239,18 @@ const VARIANTS: Record<NeuronFreePlayVariant, VariantSettings> = {
     biasRange: 3,
   },
   OR: {
-    title: "OR by Adding Up",
-    description: "Add the inputs. Output 1 if the total is more than 0.5.",
+    title: "OR через сложение",
+    description: "Сложите входы. Выход 1, если сумма больше 0.5.",
     formula: (
       <>
-        output = 1 if input<sub>A</sub> + input<sub>B</sub> &gt; 0.5, otherwise 0
+        выход = 1, если вход<sub>A</sub> + вход<sub>B</sub> &gt; 0.5, иначе 0
       </>
     ),
     activation: "cutoff",
     threshold: 0.5,
     sumMin: 0,
     sumMax: 2,
-    boxLabel: "More than 0.5?",
+    boxLabel: "Больше 0.5?",
     fixedWeights: [1, 1],
     presets: [],
     truthTable: true,
@@ -259,18 +259,18 @@ const VARIANTS: Record<NeuronFreePlayVariant, VariantSettings> = {
     biasRange: 3,
   },
   NOT: {
-    title: "NOT by Adding Up",
-    description: "Multiply the input by −1. Output 1 if the total is more than −0.5.",
+    title: "NOT через сложение",
+    description: "Умножьте вход на −1. Выход 1, если итог больше −0.5.",
     formula: (
       <>
-        output = 1 if &minus;1 &times; input<sub>A</sub> &gt; &minus;0.5, otherwise 0
+        выход = 1, если &minus;1 &times; вход<sub>A</sub> &gt; &minus;0.5, иначе 0
       </>
     ),
     activation: "cutoff",
     threshold: -0.5,
     sumMin: -1,
     sumMax: 0,
-    boxLabel: "More than −0.5?",
+    boxLabel: "Больше −0.5?",
     fixedWeights: [-1, null],
     presets: [],
     truthTable: true,
@@ -428,13 +428,13 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
   const inputLabel = (v: number) => `${v.toFixed(1)} · ${meaning(v)}`;
   const oneDecimal = (v: number) => v.toFixed(1);
   const inputSliders: PhoneSlider[] = [
-    { param: "inputA", label: "Input A", value: inputA, min: 0, max: 1, set: setInputA, format: inputLabel },
-    { param: "inputB", label: "Input B", value: inputB, min: 0, max: 1, set: setInputB, format: inputLabel },
+    { param: "inputA", label: "Вход A", value: inputA, min: 0, max: 1, set: setInputA, format: inputLabel },
+    { param: "inputB", label: "Вход B", value: inputB, min: 0, max: 1, set: setInputB, format: inputLabel },
   ];
   const knobSliders: PhoneSlider[] = [
-    { param: "w1", label: "Weight A", value: w1, min: -settings.weightRange, max: settings.weightRange, set: setW1, format: oneDecimal },
-    { param: "w2", label: "Weight B", value: w2, min: -settings.weightRange, max: settings.weightRange, set: setW2, format: oneDecimal },
-    { param: "bias", label: "Bias", value: bias, min: -settings.biasRange, max: settings.biasRange, set: setBias, format: oneDecimal },
+    { param: "w1", label: "Вес A", value: w1, min: -settings.weightRange, max: settings.weightRange, set: setW1, format: oneDecimal },
+    { param: "w2", label: "Вес B", value: w2, min: -settings.weightRange, max: settings.weightRange, set: setW2, format: oneDecimal },
+    { param: "bias", label: "Смещение", value: bias, min: -settings.biasRange, max: settings.biasRange, set: setBias, format: oneDecimal },
   ];
   const phoneSliders = [
     ...(singleInput ? inputSliders.slice(0, 1) : inputSliders),
@@ -465,7 +465,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
         ref={svgRef}
         viewBox={singleInput ? `0 ${SINGLE_TOP} ${W} ${SINGLE_H}` : `0 0 ${W} ${H}`}
         className="w-full"
-        aria-label="Interactive neuron diagram"
+        aria-label="Интерактивная схема нейрона"
       >
         <defs>
           <marker
@@ -488,7 +488,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Input A
+          Вход A
         </text>
         {compact && active === "inputA" && (
           <circle cx={IN_X} cy={IN_A_Y} r={27} fill="#3b82f6" opacity={0.18} />
@@ -527,7 +527,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
               fill="transparent"
               className="cursor-pointer"
               role="button"
-              aria-label="Adjust Input A"
+              aria-label="Настроить Вход A"
               onClick={() => selectFromDiagram("inputA")}
             />
           </>
@@ -557,7 +557,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
               textAnchor="middle"
               className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
             >
-              Input B
+              Вход B
             </text>
             {compact && active === "inputB" && (
               <circle cx={IN_X} cy={IN_B_Y} r={27} fill="#3b82f6" opacity={0.18} />
@@ -596,7 +596,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
                   fill="transparent"
                   className="cursor-pointer"
                   role="button"
-                  aria-label="Adjust Input B"
+                  aria-label="Настроить Вход B"
                   onClick={() => selectFromDiagram("inputB")}
                 />
               </>
@@ -658,7 +658,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
                 max={settings.weightRange}
                 step={0.1}
                 onChange={setW1}
-                label="Weight A"
+                label="Вес A"
                 width={90}
               />
             )}
@@ -667,7 +667,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
                 x={waX}
                 y={waY}
                 text={`×${w1.toFixed(1)}`}
-                label="Weight A"
+                label="Вес A"
                 active={active === "w1"}
                 onSelect={() => selectFromDiagram("w1")}
               />
@@ -726,7 +726,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
                     max={settings.weightRange}
                     step={0.1}
                     onChange={setW2}
-                    label="Weight B"
+                    label="Вес B"
                     width={90}
                   />
                 )}
@@ -735,7 +735,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
                     x={wbX}
                     y={wbY}
                     text={`×${w2.toFixed(1)}`}
-                    label="Weight B"
+                    label="Вес B"
                     active={active === "w2"}
                     onSelect={() => selectFromDiagram("w2")}
                   />
@@ -762,7 +762,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Sum
+          Сумма
         </text>
         <circle
           cx={SUM_X}
@@ -803,7 +803,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
                 max={settings.biasRange}
                 step={0.1}
                 onChange={setBias}
-                label="Bias"
+                label="Смещение"
                 width={90}
               />
             )}
@@ -813,7 +813,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
                   x={SUM_X}
                   y={SUM_Y + 52}
                   text={`${bias >= 0 ? "+" : ""}${bias.toFixed(1)}`}
-                  label="Bias"
+                  label="Смещение"
                   active={active === "bias"}
                   onSelect={() => selectFromDiagram("bias")}
                 />
@@ -823,7 +823,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
                   textAnchor="middle"
                   className="fill-muted text-[12px] font-semibold pointer-events-none select-none"
                 >
-                  bias
+                  смещение
                 </text>
               </>
             )}
@@ -920,7 +920,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
           textAnchor="middle"
           className="fill-foreground text-[12px] font-bold pointer-events-none select-none"
         >
-          Output
+          Выход
         </text>
         <circle
           cx={OUT_X}
@@ -957,7 +957,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
             fontSize={fontSize(8)}
             className={`${compact ? "fill-muted" : "fill-white/70"} pointer-events-none select-none`}
           >
-            approx
+            прибл.
           </text>
         )}
       </svg>
@@ -985,7 +985,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
               <tr className="text-muted">
                 <th className="px-3 py-1 font-semibold">A</th>
                 {!singleInput && <th className="px-3 py-1 font-semibold">B</th>}
-                <th className="px-3 py-1 font-semibold">output</th>
+                <th className="px-3 py-1 font-semibold">выход</th>
               </tr>
             </thead>
             <tbody>
@@ -1013,11 +1013,11 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
             <div className="text-xs text-muted">
               {matchingPreset ? (
                 <>
-                  These settings compute <strong className="text-foreground">{matchingPreset.name}</strong>
-                  {settings.activation === "sigmoid" ? " (reading outputs above 0.5 as 1)" : ""}.
+                  Эти настройки вычисляют <strong className="text-foreground">{matchingPreset.name}</strong>
+                  {settings.activation === "sigmoid" ? " (если считать выход выше 0.5 за 1)" : ""}.
                 </>
               ) : (
-                `These settings don't match ${settings.presets.map((p) => p.name).join(", ")}.`
+                `Эти настройки не соответствуют ${settings.presets.map((p) => p.name).join(", ")}.`
               )}
             </div>
           )}
@@ -1032,7 +1032,7 @@ export function NeuronFreePlay({ variant = "neuron" }: { variant?: NeuronFreePla
             onClick={() => applyPreset(nextPreset)}
             className="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-dark"
           >
-            Try the Next Logic Gate →
+            Попробовать следующий вентиль →
           </button>
         </div>
       )}

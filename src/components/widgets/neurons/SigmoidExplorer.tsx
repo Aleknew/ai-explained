@@ -92,8 +92,8 @@ export function SigmoidExplorer() {
 
   return (
     <WidgetContainer
-      title="The Sigmoid Function"
-      description="Drag the slider to trace the S-shaped curve."
+      title="Функция Sigmoid"
+      description="Перетащите ползунок, чтобы проследить S-образную кривую."
       onReset={reset}
     >
       <div className="flex flex-col items-center">
@@ -241,7 +241,7 @@ export function SigmoidExplorer() {
             className="fill-muted"
             transform={`rotate(-90, 12, ${PAD_T + PLOT_H / 2})`}
           >
-            output
+            выход
           </text>
           {/* Sigmoid curve */}
           <path
@@ -295,7 +295,7 @@ export function SigmoidExplorer() {
             fontSize={fontSize(9)}
             className="fill-muted"
           >
-            {isApproxSigmoid(output) ? "≈ output" : "output"}
+            {isApproxSigmoid(output) ? "≈ выход" : "выход"}
           </text>
 
           {/* ── SVG slider track, perfectly aligned with x-axis ── */}
@@ -355,7 +355,7 @@ export function SigmoidExplorer() {
             fontSize={fontSize(9)}
             className="fill-muted"
           >
-            input
+            вход
           </text>
 
           {/* Invisible hit area for pointer events */}

@@ -23,7 +23,7 @@ export function ChapterMenu({ onNavigate }: ChapterMenuProps) {
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
-        aria-label="Switch chapter"
+        aria-label="Переключить главу"
         className="flex w-full items-center gap-2 rounded-lg border border-border px-3 py-2 text-left transition-colors hover:bg-surface"
       >
         <span className="min-w-0 flex-1 leading-snug">
@@ -33,7 +33,7 @@ export function ChapterMenu({ onNavigate }: ChapterMenuProps) {
             </span>
           )}
           <span className="block text-sm font-medium text-foreground">
-            {chapter?.title ?? "Chapters"}
+            {chapter?.title ?? "Главы"}
           </span>
         </span>
         <svg

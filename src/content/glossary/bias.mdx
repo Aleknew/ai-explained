@@ -1,17 +1,17 @@
 ---
-term: bias
-aliases: [biases]
+term: смещение
+aliases: [смещения, смещений, смещению, смещениям, смещением, смещениями, смещении, смещениях, bias]
 firstAppearance: neurons
 ---
 
-A **bias** is a constant a neuron adds to its weighted sum to control how easily it fires.
+**Смещение** — это константа, которую нейрон прибавляет к своей взвешенной сумме, чтобы управлять тем, насколько легко он активируется.
 
-A large positive bias makes the neuron easy to activate — it fires even with weak input. A negative bias makes it stubborn — it stays quiet unless the inputs strongly argue for firing.
+Большое положительное смещение делает нейрон «сговорчивым» — он срабатывает даже при слабом входном сигнале. Отрицательное смещение делает его «упрямым» — он молчит, если только входы не голосуют за активацию очень убедительно.
 
-Some examples:
+Несколько примеров:
 
-- **bias = 0** — the neuron flips around the zero crossing of its weighted sum; no built-in preference for firing or staying quiet.
-- **bias = +5** — the neuron leans toward firing; it activates unless the inputs strongly argue against it.
-- **bias = −5** — the neuron leans against firing; it stays quiet unless the inputs strongly support firing.
+- **смещение = 0** — нейрон переключается вокруг нуля взвешенной суммы; нет встроенной склонности ни к срабатыванию, ни к молчанию.
+- **смещение = +5** — нейрон склонен к активации; он срабатывает, если только входы не возражают слишком сильно.
+- **смещение = −5** — нейрон склонен молчать; он не активируется, пока входы не дадут веских оснований.
 
-Every neuron in a network has one bias of its own — millions across a typical mid-size model, hundreds of millions in large language models. Together with weights, biases are the parameters of a neural network; training adjusts all of them.
+У каждого нейрона в сети есть одно собственное смещение — миллионы в обычной модели среднего размера и сотни миллионов в больших языковых моделях. Вместе с весами смещения образуют параметры нейронной сети; обучение настраивает их все.

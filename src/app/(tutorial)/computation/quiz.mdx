@@ -1,84 +1,84 @@
 <Quiz slug="computation">
 
 <Question>
-According to the chapter, every color you've ever seen can be described by:
+Согласно этой главе, любой цвет, который вы когда-либо видели, можно описать с помощью:
 
-<Choice correct>Three numbers</Choice>
-<Choice>One number</Choice>
-<Choice>Two numbers</Choice>
-<Choice>A million numbers</Choice>
+<Choice correct>Трёх чисел</Choice>
+<Choice>Одного числа</Choice>
+<Choice>Двух чисел</Choice>
+<Choice>Миллиона чисел</Choice>
 
 <Feedback>
-Every color can be described by three numbers: how much red, green, and blue light to mix. (Or three numbers for cyan/magenta/yellow if you're painting.) Change the three numbers and you get a different color — a foundational example of *everything inside a computer is numbers*.
+Любой цвет можно описать тремя числами: сколько красного, зелёного и синего света нужно смешать (или тремя числами для голубого, пурпурного и жёлтого, если вы рисуете красками). Измените эти три числа — получите другой цвет. Это базовый пример того, как *внутри компьютера всё является числами*.
 </Feedback>
 </Question>
 
 <Question>
-The chapter describes an AI model as a "machine with knobs." What's the technical name for those knobs?
+В главе модель ИИ описывается как «машина с регуляторами». Как эти регуляторы называются технически?
 
-<Choice>Functions</Choice>
-<Choice correct>Parameters</Choice>
-<Choice>Algorithms</Choice>
-<Choice>Tokens</Choice>
+<Choice>Функции</Choice>
+<Choice correct>Параметры</Choice>
+<Choice>Алгоритмы</Choice>
+<Choice>Токены</Choice>
 
 <Feedback>
-The adjustable numbers inside a model are called *parameters*. Different parameter settings make the same model compute different functions, so the whole game of AI becomes "find the right knob settings." (Algorithms, functions, and tokens are all real AI words, but only *parameter* means a knob you can adjust.)
+Настраиваемые числа внутри модели называются *параметрами*. Разные значения параметров заставляют одну и ту же модель вычислять разные функции, поэтому вся задача ИИ сводится к тому, чтобы «найти правильные настройки регуляторов». (Алгоритмы, функции и токены — всё это реальные термины из ИИ, но только *параметр* означает регулятор, который можно настраивать.)
 </Feedback>
 </Question>
 
 <Question>
-Three very different tasks — recognizing whether a photo shows a cat, translating English to French, and generating a sunset image from a prompt — have something deep in common according to this chapter. What?
+Согласно этой главе, у трёх совершенно разных задач — распознавания кошки на фото, перевода с английского на французский и создания изображения заката по описанию — есть нечто глубоко общее. Что именно?
 
-<Choice>They all require AGI (artificial general intelligence)</Choice>
-<Choice>They all need a giant lookup table to work</Choice>
-<Choice correct>They all have the same shape: numbers go in, numbers come out</Choice>
-<Choice>They all involve text somewhere</Choice>
+<Choice>Все они требуют ОИИ (общего искусственного интеллекта)</Choice>
+<Choice>Для работы всех трёх нужна гигантская таблица поиска</Choice>
+<Choice correct>У всех трёх одинаковая форма: числа на входе, числа на выходе</Choice>
+<Choice>Во всех трёх так или иначе используется текст</Choice>
 
 <Feedback>
-Every kind of intelligent task is a *function*: numbers in, numbers out. The inputs and outputs look totally different from the outside (pixels vs. words vs. audio), but inside the computer they're all just numbers, and the problem is always the same shape: find the right function from in-numbers to out-numbers.
+Любая интеллектуальная задача — это *функция*: числа на входе, числа на выходе. Снаружи входы и выходы выглядят совершенно по-разному (пиксели, слова, звук), но внутри компьютера это всегда просто числа, и задача всегда имеет одну и ту же форму: найти правильную функцию от входных чисел к выходным.
 </Feedback>
 </Question>
 
 <Question>
-Tuning a model with just 4 parameters by hand was already hard. Real AI models have *billions* of parameters. According to the chapter, what follows?
+Настраивать вручную модель всего с 4 параметрами уже оказалось трудно. У настоящих моделей ИИ *миллиарды* параметров. Что из этого следует согласно главе?
 
-<Choice>Most real AI models actually use far fewer parameters in practice</Choice>
-<Choice>Real models only solve simple problems where billions of knobs are manageable</Choice>
-<Choice>Real AI models don't have parameters at all; they use a different approach</Choice>
-<Choice correct>The parameters must be set by an automatic process, not by humans</Choice>
+<Choice>Большинство реальных моделей ИИ на практике используют гораздо меньше параметров</Choice>
+<Choice>Настоящие модели решают только простые задачи, где миллиардами регуляторов легко управлять</Choice>
+<Choice>У настоящих моделей ИИ вообще нет параметров — они используют другой подход</Choice>
+<Choice correct>Параметры должны настраиваться автоматически, а не вручную людьми</Choice>
 
 <Feedback>
-Tuning four knobs by hand is already frustrating. Tuning billions is unimaginable, so we need an *automatic* process to find the right knob settings. That automatic process is what *optimization* is about.
+Настраивать вручную четыре регулятора уже утомительно. Настроить миллиарды вручную немыслимо, поэтому нам нужен *автоматический* процесс для поиска правильных значений. Именно этому автоматическому процессу посвящена *оптимизация*.
 </Feedback>
 </Question>
 
 <Question>
-Why can't we just build a giant lookup table for image recognition — every possible image paired with its correct label?
+Почему мы не можем просто построить гигантскую таблицу поиска для распознавания изображений — сопоставить каждой возможной картинке правильную подпись?
 
-<Choice>Looking up the answer in such a table would be too slow to be useful</Choice>
-<Choice correct>The table would need too many entries to ever build</Choice>
-<Choice>Lookup tables can hold only text, not images or sound</Choice>
-<Choice>There's no actual function that maps images to labels</Choice>
+<Choice>Поиск ответа в такой таблице был бы слишком медленным для практического применения</Choice>
+<Choice correct>В таблице потребовалось бы слишком много записей — её невозможно построить</Choice>
+<Choice>Таблицы поиска могут хранить только текст, но не изображения или звук</Choice>
+<Choice>Не существует реальной функции, которая сопоставляет изображениям подписи</Choice>
 
 <Feedback>
-Even for a tiny 8×8 grayscale image, the number of possible inputs is 256⁶⁴, far more than the atoms in the observable universe. The lookup table works *in principle* but is impossible *in practice* because the number of combinations is too big.
+Даже для крошечного изображения 8×8 в оттенках серого число возможных входов равно 256⁶⁴ — это намного больше числа атомов в наблюдаемой Вселенной. Таблица поиска работает *в принципе*, но невозможна *на практике*, потому что число комбинаций слишком велико.
 
-(A) sounds plausible — yes, searching that table would be slow — but the actual killer is that the table can't even be *built*. (D) is tempting too, but the function does exist in principle: there is some assignment of labels to images that would be correct; we just couldn't write them all down.
+Вариант (A) звучит правдоподобно — да, поиск по такой таблице был бы медленным, — но главная проблема в том, что саму таблицу невозможно даже *построить*. Вариант (D) тоже заманчив, однако в принципе такая функция существует: есть некоторая расстановка подписей по картинкам, которая была бы верной, мы просто не смогли бы записать их все.
 </Feedback>
 </Question>
 
 <Question>
-A friend argues: "The Church-Turing thesis says that if all intellectual tasks a human can do are computable functions (and we believe they are), then any sufficiently powerful computer can compute all of them. So building any AI is just a matter of getting a more powerful computer." What's the most important thing this argument misses?
+Ваш друг рассуждает: «Тезис Чёрча — Тьюринга гласит, что если все интеллектуальные задачи, на которые способен человек, — это вычислимые функции (а мы считаем, что так и есть), то любой достаточно мощный компьютер сможет вычислить их все. Значит, создание любого ИИ — это просто вопрос покупки более мощного компьютера». Что самое важное упускает этот аргумент?
 
-<Choice correct>Even if the function is computable, we still need to find the right one</Choice>
-<Choice>Some tasks (like emotion) might simply be impossible for a computer</Choice>
-<Choice>Computers will never be fast enough to match what a human brain does</Choice>
-<Choice>The Church-Turing thesis only applies to math problems, not to language</Choice>
+<Choice correct>Даже если функция вычислима, нам всё равно нужно найти, какая именно функция нужна</Choice>
+<Choice>Некоторые задачи (например, эмоции) могут оказаться принципиально невозможными для компьютера</Choice>
+<Choice>Компьютеры никогда не станут достаточно быстрыми, чтобы сравниться с человеческим мозгом</Choice>
+<Choice>Тезис Чёрча — Тьюринга применим только к математическим задачам, а не к языку</Choice>
 
 <Feedback>
-Church-Turing tells us a sufficiently powerful computer *could* compute the function. But we still have to find *which* function — out of all the functions a model with billions of knobs could compute, which is the one that recognizes cats, or translates French, or writes poems? That search problem is what training is all about.
+Тезис Чёрча — Тьюринга говорит нам, что достаточно мощный компьютер *сможет* вычислить нужную функцию. Но нам всё равно придётся найти, *какую именно* функцию: среди всех функций, которые способна вычислить модель с миллиардами регуляторов, какая из них распознаёт кошек, переводит на французский или пишет стихи? Именно этот поиск и составляет суть обучения.
 
-(B) and (C) reject ideas we should accept — thinking *is* computation, and in principle computers can match minds. (D) is just false; the thesis covers any function, not only mathematical ones.
+Варианты (B) и (C) отвергают идеи, которые мы как раз принимаем: мышление *есть* вычисление, и в принципе компьютеры могут сравниться с разумом. Вариант (D) попросту неверен: тезис охватывает любые функции, а не только математические.
 </Feedback>
 </Question>
 

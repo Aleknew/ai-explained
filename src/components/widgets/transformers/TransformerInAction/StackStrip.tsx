@@ -13,7 +13,7 @@ export function StackStrip({ layers, selectedId, onSelect }: StackStripProps) {
     // Tighter on phones so the strip wraps into a few lines, not one per layer.
     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
       <span className="mr-1 text-xs font-medium uppercase tracking-wider text-muted sm:mr-2">
-        Layers
+        Слои
       </span>
       {layers.map((layer, idx) => (
         <div key={layer.id} className="flex items-center gap-1.5 sm:gap-2">

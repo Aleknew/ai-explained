@@ -8,7 +8,7 @@ import { useIsPhone } from "../shared/useMediaQuery";
 
 type Tab = "text" | "image" | "color" | "sound";
 
-const INITIAL_TEXT = "Hello!";
+const INITIAL_TEXT = "Привет!";
 const GRID_SIZE = 8;
 const COLORS = [
   "#000000",
@@ -54,7 +54,7 @@ function TextTab() {
         value={text}
         onChange={(e) => setText(e.target.value.slice(0, 30))}
         className="mb-4 w-full rounded-lg border border-border bg-surface px-4 py-2 font-mono text-lg text-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-        placeholder="Type something..."
+        placeholder="Введите текст..."
         maxLength={30}
       />
       <div className="flex flex-wrap gap-2">
@@ -79,10 +79,10 @@ function TextTab() {
       )}
       <div className="mt-4 rounded-lg border-l-4 border-accent bg-accent/5 px-4 py-3 text-sm text-muted">
         <p className="mb-1">
-          Characters use a system called <strong className="text-foreground">Unicode</strong> that covers symbols, emoji, and every language — so the numbers are bigger than simple alphabet positions.
+          Символы используют систему <strong className="text-foreground">Unicode</strong>, которая охватывает знаки, эмодзи и все языки мира — поэтому числа больше простых порядковых номеров в алфавите.
         </p>
         <p>
-          Uppercase and lowercase get different numbers (A&nbsp;=&nbsp;65, a&nbsp;=&nbsp;97) — to a computer they&apos;re as different as &quot;A&quot; and &quot;7&quot;.
+          Заглавные и строчные буквы получают разные числа (A&nbsp;=&nbsp;65, a&nbsp;=&nbsp;97) — для компьютера они так же различны, как &quot;A&quot; и &quot;7&quot;.
         </p>
       </div>
     </div>
@@ -162,7 +162,7 @@ export function ImageTab() {
   return (
     <div>
       <div className="mb-3 flex items-center gap-2">
-        <span className="text-xs font-medium text-muted">Color:</span>
+        <span className="text-xs font-medium text-muted">Цвет:</span>
         {COLORS.map((c) => (
           <button
             key={c}
@@ -173,7 +173,7 @@ export function ImageTab() {
                 : "border-border hover:scale-105"
             }`}
             style={{ backgroundColor: c }}
-            aria-label={`Select color ${c}`}
+            aria-label={`Выбрать цвет ${c}`}
           />
         ))}
       </div>
@@ -214,7 +214,7 @@ export function ImageTab() {
                       paint(r, c);
                     }
                   }}
-                  aria-label={`Pixel ${r},${c}`}
+                  aria-label={`Пиксель ${r},${c}`}
                 />
               ))
             )}
@@ -226,7 +226,7 @@ export function ImageTab() {
             {focusCell && focusRgb ? (
               <>
                 <span className="text-xs font-sans font-medium text-muted">
-                  Pixel [{focusCell[0]}, {focusCell[1]}] ={" "}
+                  Пиксель [{focusCell[0]}, {focusCell[1]}] ={" "}
                 </span>
                 [<span className="text-red-500">{focusRgb[0]}</span>,{" "}
                 <span className="text-green-600">{focusRgb[1]}</span>,{" "}
@@ -234,7 +234,7 @@ export function ImageTab() {
               </>
             ) : (
               <span className="font-sans text-xs text-muted">
-                Tap or drag to paint. Each pixel is three numbers.
+                Нажмите или проведите, чтобы рисовать. Каждый пиксель — это три числа.
               </span>
             )}
           </p>
@@ -246,7 +246,7 @@ export function ImageTab() {
             {focusCell && focusRgb ? (
               <div className="rounded-lg border border-border bg-surface p-3">
                 <p className="mb-1 text-xs font-medium text-muted">
-                  Pixel [{focusCell[0]}, {focusCell[1]}]
+                  Пиксель [{focusCell[0]}, {focusCell[1]}]
                 </p>
                 <div className="flex items-center gap-2">
                   <div
@@ -264,7 +264,7 @@ export function ImageTab() {
               </div>
             ) : (
               <p className="text-sm text-muted">
-                Hover over a pixel to see its RGB values. Tap or drag to paint.
+                Наведите на пиксель, чтобы увидеть его значения RGB. Нажмите или проведите, чтобы рисовать.
               </p>
             )}
           </div>
@@ -272,7 +272,7 @@ export function ImageTab() {
           <div ref={numbersListRef} className={`relative max-h-48 overflow-auto rounded border border-border bg-surface p-2 ${compact ? "" : "mt-2"}`}>
             {grid.map((row, r) => (
               <div key={r} data-row-index={r} className={`${r > 0 ? "mt-1 border-t border-border/50 pt-1" : ""}`}>
-                <span className="mr-1.5 text-[10px] font-medium text-muted/60">Row {r}</span>
+                <span className="mr-1.5 text-[10px] font-medium text-muted/60">Строка {r}</span>
                 <div className="flex flex-wrap gap-1">
                   {row.map((color, c) => {
                     const [rv, gv, bv] = hexToRgb(color);
@@ -362,7 +362,7 @@ function ColorTab() {
                 mode === "rgb" ? "bg-accent text-white" : "bg-surface text-muted hover:text-foreground"
               }`}
             >
-              Light
+              Свет
             </button>
             <button
               onClick={() => setMode("cmy")}
@@ -370,7 +370,7 @@ function ColorTab() {
                 mode === "cmy" ? "bg-accent text-white" : "bg-surface text-muted hover:text-foreground"
               }`}
             >
-              Paint
+              Краска
             </button>
           </div>
         </div>
@@ -378,7 +378,7 @@ function ColorTab() {
       {mode === "rgb" ? (
         <div className="space-y-3">
           <SliderControl
-            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#ef4444" }} />Red</span>}
+            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#ef4444" }} />Красный</span>}
             value={r}
             min={0}
             max={255}
@@ -387,7 +387,7 @@ function ColorTab() {
             formatValue={(v) => String(Math.round(v))}
           />
           <SliderControl
-            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#22c55e" }} />Green</span>}
+            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#22c55e" }} />Зелёный</span>}
             value={g}
             min={0}
             max={255}
@@ -396,7 +396,7 @@ function ColorTab() {
             formatValue={(v) => String(Math.round(v))}
           />
           <SliderControl
-            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#3b82f6" }} />Blue</span>}
+            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#3b82f6" }} />Синий</span>}
             value={b}
             min={0}
             max={255}
@@ -408,7 +408,7 @@ function ColorTab() {
       ) : (
         <div className="space-y-3">
           <SliderControl
-            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#06b6d4" }} />Cyan</span>}
+            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#06b6d4" }} />Голубой</span>}
             value={c}
             min={0}
             max={255}
@@ -417,7 +417,7 @@ function ColorTab() {
             formatValue={(v) => String(Math.round(v))}
           />
           <SliderControl
-            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#ec4899" }} />Magenta</span>}
+            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#ec4899" }} />Пурпурный</span>}
             value={m}
             min={0}
             max={255}
@@ -426,7 +426,7 @@ function ColorTab() {
             formatValue={(v) => String(Math.round(v))}
           />
           <SliderControl
-            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#eab308" }} />Yellow</span>}
+            label={<span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-3 rounded-full border border-border/50" style={{ backgroundColor: "#eab308" }} />Жёлтый</span>}
             value={y}
             min={0}
             max={255}
@@ -438,7 +438,7 @@ function ColorTab() {
       )}
       <div className="mt-4 rounded-lg border-l-4 border-accent bg-accent/5 px-4 py-3 text-sm text-muted">
         <p>
-          You may be more familiar with mixing <strong className="text-foreground">paint</strong> than mixing <strong className="text-foreground">light</strong>. They work differently: mixing red and green paint makes brown, but mixing red and green light makes yellow! Computers typically use light mixing (Red, Green, Blue) because screens emit light. Paint mixing uses Cyan, Magenta, and Yellow — sometimes called &quot;red, yellow, and blue&quot; in art class.
+          Возможно, вы привыкли смешивать <strong className="text-foreground">краски</strong>, а не <strong className="text-foreground">свет</strong>. Они работают по-разному: при смешивании красной и зелёной краски получается коричневый, но при смешивании красного и зелёного света получается жёлтый! Компьютеры обычно используют смешивание света (красный, зелёный, синий — RGB), потому что экраны излучают свет. Для красок используются голубой, пурпурный и жёлтый (CMY) — на уроках рисования их иногда называют «красный, жёлтый и синий».
         </p>
       </div>
     </div>
@@ -446,10 +446,10 @@ function ColorTab() {
 }
 
 const SOUND_PRESETS = [
-  { label: '"eeee"', f1: 270, f2: 2300 },
-  { label: '"aaah"', f1: 730, f2: 1090 },
-  { label: '"oooh"', f1: 300, f2: 870 },
-  { label: '"mmmm"', f1: 250, f2: 800 },
+  { label: '"и-и-и"', f1: 270, f2: 2300 },
+  { label: '"а-а-а"', f1: 730, f2: 1090 },
+  { label: '"у-у-у"', f1: 300, f2: 870 },
+  { label: '"м-м-м"', f1: 250, f2: 800 },
 ];
 
 function buildFormantGraph(
@@ -745,9 +745,9 @@ function SoundTab() {
               ? "bg-red-500 hover:bg-red-600"
               : "bg-accent hover:opacity-90"
           }`}
-          aria-label={isPlaying ? "Stop sound" : "Play sound"}
+          aria-label={isPlaying ? "Остановить звук" : "Воспроизвести звук"}
         >
-          {isPlaying ? "\u25A0 Stop" : "\u25B6 Play"}
+          {isPlaying ? "\u25A0 Стоп" : "\u25B6 Играть"}
         </button>
       </div>
 
@@ -764,13 +764,13 @@ function SoundTab() {
 
       <div className="mb-4 space-y-3">
         <SliderControl
-          label="Pitch"
+          label="Высота тона"
           value={pitch}
           min={80}
           max={300}
           step={1}
           onChange={setPitch}
-          formatValue={(v) => `${Math.round(v)} Hz`}
+          formatValue={(v) => `${Math.round(v)} Гц`}
         />
         <SliderControl
           label="F1"
@@ -779,7 +779,7 @@ function SoundTab() {
           max={1000}
           step={1}
           onChange={setF1}
-          formatValue={(v) => `${Math.round(v)} Hz`}
+          formatValue={(v) => `${Math.round(v)} Гц`}
         />
         <SliderControl
           label="F2"
@@ -788,7 +788,7 @@ function SoundTab() {
           max={3000}
           step={1}
           onChange={setF2}
-          formatValue={(v) => `${Math.round(v)} Hz`}
+          formatValue={(v) => `${Math.round(v)} Гц`}
         />
       </div>
 
@@ -809,10 +809,10 @@ function SoundTab() {
         return (
           <div className="rounded border border-border bg-surface p-2">
             <p className="mb-1 text-xs font-medium text-muted">
-              Air pressure samples (44,100 per second)
+              Отсчёты давления воздуха (44 100 в секунду)
               {selectedIdx !== null && (
                 <span>
-                  {" "}&mdash; sample #{selectedIdx} ={" "}
+                  {" "}&mdash; отсчёт #{selectedIdx} ={" "}
                   <span className="font-semibold text-accent">
                     {waveformData[selectedIdx].toFixed(4)}
                   </span>
@@ -843,7 +843,7 @@ function SoundTab() {
             </p>
             {selectedIdx === null && (
               <p className="mt-1 text-[11px] text-muted/70">
-                Tap the waveform to inspect a sample
+                Нажмите на волну, чтобы изучить отсчёт
               </p>
             )}
           </div>
@@ -854,10 +854,10 @@ function SoundTab() {
 }
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "text", label: "Text" },
-  { id: "color", label: "Color" },
-  { id: "image", label: "Image" },
-  { id: "sound", label: "Sound" },
+  { id: "text", label: "Текст" },
+  { id: "color", label: "Цвет" },
+  { id: "image", label: "Изображение" },
+  { id: "sound", label: "Звук" },
 ];
 
 export function NumbersEverywhere() {
@@ -871,8 +871,8 @@ export function NumbersEverywhere() {
 
   return (
     <WidgetContainer
-      title="Numbers Everywhere"
-      description="Everything a computer works with is just numbers"
+      title="Числа повсюду"
+      description="Всё, с чем работает компьютер, — это просто числа"
       onReset={handleReset}
     >
       <WidgetTabs tabs={TABS} activeTab={activeTab} onTabChange={setActiveTab} />

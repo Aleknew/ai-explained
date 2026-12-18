@@ -50,7 +50,7 @@ export function ReasoningArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="ra"
       css={css}
-      label="The model works out 17 × 24 step by step in a thinking box before answering 408"
+      label="Модель пошагово вычисляет 17 × 24 в блоке размышлений, прежде чем дать ответ 408"
     >
       <text x={160} y={36} fontSize={20} textAnchor="end" fill="#1e293b" fontWeight={600} fontFamily="var(--font-geist-mono)">
         17 × 24 =
@@ -64,7 +64,7 @@ export function ReasoningArt({ accent }: { accent: string }) {
       <g className="ra-box">
         <rect x={BOX.x} y={BOX.y} width={BOX.w} height={BOX.h} rx={10} fill="white" fillOpacity={0.7} stroke={accent} strokeOpacity={0.5} strokeDasharray="4 3" />
         <text x={BOX.x + 10} y={BOX.y - 5} fontSize={9} fill={accent} letterSpacing={1} fontFamily="var(--font-geist-mono)">
-          THINKING…
+          РАЗМЫШЛЕНИЕ…
         </text>
       </g>
       {STEPS.map((s, i) => (
@@ -81,7 +81,7 @@ export function ReasoningArt({ accent }: { accent: string }) {
         </text>
       ))}
       <text x={160} y={166} fontSize={10} textAnchor="middle" fill="#94a3b8" fontFamily="var(--font-geist-mono)">
-        working it out before answering
+        обдумывает решение перед ответом
       </text>
     </ArtFrame>
   );

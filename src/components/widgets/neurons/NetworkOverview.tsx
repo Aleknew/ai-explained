@@ -13,10 +13,10 @@ const W = 500;
 const H = 240;
 
 const LAYERS = [
-  { label: "Input", count: 3, color: "#3b82f6", bg: "#f0f4ff" },
-  { label: "Hidden", count: 5, color: "#f59e0b", bg: "#fef9ee" },
-  { label: "Hidden", count: 4, color: "#f59e0b", bg: "#fef9ee" },
-  { label: "Output", count: 2, color: "#10b981", bg: "#f0fdf4" },
+  { label: "Вход", count: 3, color: "#3b82f6", bg: "#f0f4ff" },
+  { label: "Скрытый", count: 5, color: "#f59e0b", bg: "#fef9ee" },
+  { label: "Скрытый", count: 4, color: "#f59e0b", bg: "#fef9ee" },
+  { label: "Выход", count: 2, color: "#10b981", bg: "#f0fdf4" },
 ];
 
 const LAYER_XS = [80, 200, 320, 430];
@@ -30,12 +30,12 @@ function getNodeY(count: number, index: number): number {
 }
 
 const LAYER_DESCRIPTIONS: Record<string, string> = {
-  Input:
-    "This is an **input neuron**. It receives information from the outside world. In an image recognizer, each input might be the brightness of one pixel.",
-  Hidden:
-    "This is a **hidden neuron**. It's neither an input nor an output — it computes some intermediate concept. For example, one hidden neuron might detect fur, while another checks for eyes.",
-  Output:
-    "This is an **output neuron**. It produces the network's answer. In an image recognizer, one output might mean 'cat' and another 'dog'.",
+  Вход:
+    "Это **входной нейрон**. Он получает информацию из внешнего мира. В распознавателе изображений каждый вход может соответствовать яркости одного пикселя.",
+  Скрытый:
+    "Это **скрытый нейрон**. Он не является ни входом, ни выходом — он вычисляет некоторое промежуточное понятие. Например, один скрытый нейрон может распознавать шерсть, а другой — проверять наличие глаз.",
+  Выход:
+    "Это **выходной нейрон**. Он выдаёт ответ сети. В распознавателе изображений один выход может означать «кошка», а другой — «собака».",
 };
 
 export function NetworkOverview() {
@@ -59,15 +59,15 @@ export function NetworkOverview() {
 
   return (
     <WidgetContainer
-      title="A Neural Network"
-      description="Layers of neurons, connected together"
+      title="Нейронная сеть"
+      description="Слои нейронов, соединённые друг с другом"
       onReset={() => setSelected(null)}
     >
       <svg
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full max-w-[560px]"
-        aria-label="Diagram of a neural network with input, hidden, and output layers"
+        aria-label="Схема нейронной сети со входным, скрытыми и выходным слоями"
       >
         {/* Connections between layers */}
         {nodePositions.map((layerNodes, li) => {
@@ -164,7 +164,7 @@ export function NetworkOverview() {
         </p>
       ) : (
         <div className="mt-3 max-w-[560px] rounded-lg border-2 border-dashed border-accent/40 bg-accent/5 px-4 py-3 text-center text-sm font-medium text-accent">
-          👆 Tap any neuron to learn what it does.
+          👆 Нажмите на любой нейрон, чтобы узнать, что он делает.
         </div>
       )}
     </WidgetContainer>

@@ -22,8 +22,8 @@ export function TranscriptViews() {
 
   return (
     <WidgetContainer
-      title="A chat is a prompt and a completion"
-      description="The same exchange as raw text, and as the messages this tutorial draws from here on."
+      title="Чат — это промпт и дополнение"
+      description="Один и тот же обмен репликами в виде сырого текста и в виде сообщений, как они показаны дальше в этом руководстве."
       onReset={() => setView("raw")}
     >
       <div className="flex gap-2">
@@ -37,7 +37,7 @@ export function TranscriptViews() {
                 : "border-border text-muted hover:bg-foreground/5"
             }`}
           >
-            {v === "raw" ? "As text" : "As messages"}
+            {v === "raw" ? "Как текст" : "Как сообщения"}
           </button>
         ))}
       </div>
@@ -47,7 +47,7 @@ export function TranscriptViews() {
           <div className="mt-5 overflow-hidden rounded-lg border border-widget-border">
             <div className="border-b border-widget-border bg-surface px-4 py-2">
               <span className="text-xs font-bold uppercase tracking-widest text-muted">
-                The prompt
+                Промпт
               </span>
             </div>
             <div className="whitespace-pre-wrap bg-surface px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
@@ -60,7 +60,7 @@ export function TranscriptViews() {
           <div className="mt-4 overflow-hidden rounded-lg border border-accent/40">
             <div className="border-b border-accent/30 bg-accent/10 px-4 py-2">
               <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                The completion
+                Дополнение
               </span>
             </div>
             <div className="whitespace-pre-wrap bg-accent/5 px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
@@ -84,8 +84,8 @@ export function TranscriptViews() {
 
       <p className="mt-4 text-base leading-relaxed text-foreground">
         {view === "raw"
-          ? "The prompt ends with the marker that opens the model's turn, and post-training is what taught it to write a response and end with an end token."
-          : "Same text, drawn as messages, which is easier to follow. The dashed one is in the prompt but never shown to the human. The rest of this tutorial draws conversations this way."}
+          ? "Промпт заканчивается маркером, который открывает ход модели, а дообучение научило её писать ответ и ставить в конце токен завершения."
+          : "Тот же текст, но показанный в виде сообщений — так его проще читать. Пунктирная рамка означает, что это есть в промпте, но человеку не показывается. Дальше в руководстве диалоги изображаются именно так."}
       </p>
     </WidgetContainer>
   );

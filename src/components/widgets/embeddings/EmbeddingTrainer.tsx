@@ -22,18 +22,18 @@ const LEARNING_RATE = 0.2;
 // everyday writing, out of 100. They are not measured from a real corpus.
 const TRAINING_DATA: TrainingData = {
   words: [
-    "cat", "dog", "rabbit", "wolf", "snake", "bear",
-    "pizza", "cake", "chicken", "car", "bus", "truck",
+    "кот", "пёс", "кролик", "волк", "змея", "медведь",
+    "пицца", "торт", "курица", "машина", "автобус", "грузовик",
   ],
   sentences: [
-    { id: "pet", text: "I like to pet my", counts: { dog: 50, cat: 40, rabbit: 8, chicken: 1, snake: 1 } },
-    { id: "bitten", text: "I was bitten by a", counts: { dog: 60, snake: 25, cat: 8, bear: 3, wolf: 2, rabbit: 2 } },
-    { id: "woods", text: "In the woods we saw a", counts: { bear: 35, rabbit: 30, wolf: 15, snake: 15, dog: 5 } },
-    { id: "dinner", text: "For dinner we had", counts: { pizza: 50, chicken: 40, cake: 5, rabbit: 5 } },
-    { id: "baked", text: "She baked a", counts: { cake: 85, pizza: 10, chicken: 5 } },
-    { id: "farmer", text: "The farmer fed the", counts: { chicken: 55, dog: 20, cat: 15, rabbit: 10 } },
-    { id: "work", text: "I got to work by", counts: { car: 60, bus: 35, truck: 5 } },
-    { id: "road", text: "The road was blocked by a", counts: { truck: 50, car: 25, bus: 20, bear: 3, dog: 2 } },
+    { id: "pet", text: "Я люблю гладить: мой", counts: { пёс: 50, кот: 40, кролик: 8, курица: 1, змея: 1 } },
+    { id: "bitten", text: "Меня укусил", counts: { пёс: 60, змея: 25, кот: 8, медведь: 3, волк: 2, кролик: 2 } },
+    { id: "woods", text: "В лесу мы увидели:", counts: { медведь: 35, кролик: 30, волк: 15, змея: 15, пёс: 5 } },
+    { id: "dinner", text: "На ужин у нас была", counts: { пицца: 50, курица: 40, торт: 5, кролик: 5 } },
+    { id: "baked", text: "Она испекла", counts: { торт: 85, пицца: 10, курица: 5 } },
+    { id: "farmer", text: "Фермер покормил:", counts: { курица: 55, пёс: 20, кот: 15, кролик: 10 } },
+    { id: "work", text: "Я добрался на работу:", counts: { машина: 60, автобус: 35, грузовик: 5 } },
+    { id: "road", text: "Дорогу перегородил", counts: { грузовик: 50, машина: 25, автобус: 20, медведь: 3, пёс: 2 } },
   ],
 };
 const { words: WORDS, sentences: SENTENCES } = TRAINING_DATA;
@@ -198,8 +198,8 @@ function SentenceShares({ model, sentence }: { model: EmbeddingModel; sentence: 
             {word}
           </span>
           <div>
-            <ShareBar label="Real" share={real?.[i] ?? 0} color={COLORS[word]} />
-            <ShareBar label="Guess" share={guess[i]} color="var(--color-muted)" />
+            <ShareBar label="Цель" share={real?.[i] ?? 0} color={COLORS[word]} />
+            <ShareBar label="Прогноз" share={guess[i]} color="var(--color-muted)" />
           </div>
         </div>
       ))}
@@ -238,8 +238,8 @@ export function EmbeddingTrainer() {
 
   return (
     <WidgetContainer
-      title="Learn an Embedding"
-      description="Every word and every prefix starts at a random spot. Training moves them until the prefixes predict the right words."
+      title="Обучение эмбеддинга"
+      description="Каждое слово и каждая фраза начинают со случайной точки. Обучение сдвигает их так, чтобы фразы предсказывали нужные слова."
       onReset={reset}
     >
       <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -250,13 +250,13 @@ export function EmbeddingTrainer() {
               <svg width={12} height={12} viewBox="0 0 12 12">
                 <circle cx={6} cy={6} r={4.5} fill="var(--color-muted)" />
               </svg>
-              word
+              слово
             </span>
             <span className="flex items-center gap-1">
               <svg width={14} height={14} viewBox="0 0 14 14">
                 <Diamond x={7} y={7} size={8} color="var(--color-muted)" />
               </svg>
-              prefix
+              фраза
             </span>
           </div>
         </div>
@@ -288,7 +288,7 @@ export function EmbeddingTrainer() {
               disabled={isTraining}
               className="rounded-md bg-foreground/10 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-foreground/20 disabled:opacity-40"
             >
-              Step
+              Шаг
             </button>
             <button
               onClick={() => setIsTraining((t) => !t)}
@@ -296,17 +296,17 @@ export function EmbeddingTrainer() {
                 isTraining ? "bg-error hover:bg-error/80" : "bg-accent hover:bg-accent/80"
               }`}
             >
-              {isTraining ? "Pause" : "Train"}
+              {isTraining ? "Пауза" : "Обучать"}
             </button>
             <button
               onClick={() => setState(startState())}
               className="rounded-md bg-foreground/10 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-foreground/20"
             >
-              Scramble
+              Перемешать
             </button>
           </div>
           <div className="text-xs text-muted">
-            Step <span className="font-mono text-foreground">{steps}</span> · Error{" "}
+            Шаг <span className="font-mono text-foreground">{steps}</span> · Ошибка{" "}
             <span className="font-mono text-foreground">{totalError(model, TRAINING_DATA).toFixed(2)}</span>
           </div>
         </div>
@@ -315,7 +315,7 @@ export function EmbeddingTrainer() {
       <div className="mt-5 rounded-lg border border-border p-3">
         <div className="mb-3">
           <SelectControl
-            label="Which words fill this blank?"
+            label="Какие слова подходят в этот пропуск?"
             value={selected.id}
             options={SENTENCES.map((sentence) => ({ value: sentence.id, label: sentenceLabel(sentence) }))}
             onChange={setSelectedId}

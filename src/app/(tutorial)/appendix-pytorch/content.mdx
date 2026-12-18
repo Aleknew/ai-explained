@@ -1,116 +1,116 @@
-Every chapter in this tutorial has an optional "Try it in PyTorch" section at the bottom. This appendix gets you set up so you can actually run that code, and teaches you enough PyTorch to understand what it's doing.
+В каждой главе этого руководства внизу есть необязательный раздел «Попробовать в PyTorch». Это приложение поможет вам всё настроить, чтобы вы действительно могли запускать этот код, и даст достаточно знаний о PyTorch, чтобы понимать, что в нём происходит.
 
-## What Is PyTorch?
+## Что такое PyTorch?
 
-PyTorch is the most popular framework for building AI. It's what researchers at Anthropic, OpenAI, Meta, Google DeepMind, and most universities use to train neural networks. If you read an AI paper, the code is almost certainly PyTorch.
+PyTorch — самый популярный фреймворк для создания ИИ. Именно его используют исследователи в Anthropic, OpenAI, Meta, Google DeepMind и большинстве университетов для обучения нейросетей. Если вы откроете научную статью по ИИ, код к ней почти наверняка будет на PyTorch.
 
-At its core, PyTorch does two things:
+По сути, PyTorch делает две вещи:
 
-1. **Tensor math**: fast operations on big arrays of numbers, running on your GPU if you have one
-2. **Automatic differentiation**: it tracks every operation you do, so it can automatically compute gradients for training
+1. **Тензорная математика**: быстрые операции над большими массивами чисел, выполняющиеся на вашем GPU, если он у вас есть
+2. **Автоматическое дифференцирование**: он отслеживает каждую выполненную вами операцию, чтобы автоматически вычислять градиенты для обучения
 
-That's it. Everything else (neural network layers, optimizers, data loaders) is built on top of those two primitives.
+Вот и всё. Всё остальное (слои нейросетей, оптимизаторы, загрузчики данных) построено поверх этих двух базовых примитивов.
 
-## Google Colab: The Easy Way
+## Google Colab: простой путь
 
-You don't need to install anything on your own machine. **Google Colab** gives you a free Python environment in your browser with PyTorch already installed. It even gives you access to a GPU.
+Вам не нужно ничего устанавливать на свой компьютер. **Google Colab** предоставляет вам бесплатную среду Python прямо в браузере, где PyTorch уже установлен. Более того, он даёт доступ к GPU.
 
-Every "Try it in PyTorch" section in this tutorial links directly to a Colab notebook. You click the link, and you're running code. No setup, no installation, no fighting with Python environments.
+Каждый раздел «Попробовать в PyTorch» в этом руководстве ведёт напрямую на блокнот Colab. Вы нажимаете на ссылку — и сразу запускаете код. Никакой настройки, никакой установки, никакой борьбы с окружениями Python.
 
-To use Colab:
+Чтобы воспользоваться Colab:
 
-1. Click any "Open in Google Colab" button in this tutorial
-2. Sign in with a Google account (free)
-3. Click a code cell and press Shift+Enter to run it
-4. The notebook runs on Google's servers; your computer just shows the results
+1. Нажмите любую кнопку «Open in Google Colab» в этом руководстве
+2. Войдите в аккаунт Google (это бесплатно)
+3. Нажмите на ячейку с кодом и нажмите Shift+Enter, чтобы запустить её
+4. Блокнот выполняется на серверах Google; ваш компьютер только показывает результаты
 
-Colab is genuinely the easiest way to get started. If you just want to run the tutorial notebooks, you can skip the rest of this section entirely.
+Colab — действительно самый простой способ начать. Если вы просто хотите запускать блокноты из руководства, можете смело пропустить остаток этого раздела.
 
-## Installing PyTorch Locally
+## Установка PyTorch локально
 
-If you want PyTorch on your own machine (maybe you want to experiment beyond the notebooks, or you prefer working in your own editor), here's how.
+Если вы хотите установить PyTorch на свой компьютер (возможно, вы хотите поэкспериментировать за пределами блокнотов или предпочитаете работать в собственном редакторе), вот как это сделать.
 
-First, you need Python (3.9 or newer). Then install PyTorch with pip:
+Сначала вам понадобится Python (версии 3.9 или новее). Затем установите PyTorch с помощью pip:
 
 ```bash
 pip install torch
 ```
 
-Verify it worked:
+Проверьте, что всё сработало:
 
 ```python
 import torch
-print(torch.__version__)  # e.g. "2.5.1"
+print(torch.__version__)  # например, "2.5.1"
 ```
 
-That's the CPU-only version, which is fine for everything in this tutorial. But PyTorch can also use your GPU to run tensor math much faster:
+Это версия только для CPU, чего вполне достаточно для всего в этом руководстве. Но PyTorch также может использовать ваш GPU, чтобы выполнять тензорную математику намного быстрее:
 
-- **NVIDIA GPUs**: PyTorch supports CUDA acceleration. See the [official install guide](https://pytorch.org/get-started/locally/) for CUDA-specific instructions.
-- **Apple Silicon Macs**: If you have an M1/M2/M3/M4 Mac, PyTorch can use the GPU via Apple's **MPS** (Metal Performance Shaders) backend. It works out of the box with the standard `pip install torch`, no extra setup needed. Move tensors to the GPU with `x.to("mps")`.
+- **Видеокарты NVIDIA**: PyTorch поддерживает ускорение CUDA. Инструкции для CUDA смотрите в [официальном руководстве по установке](https://pytorch.org/get-started/locally/).
+- **Mac на Apple Silicon**: если у вас Mac с чипом M1/M2/M3/M4, PyTorch может использовать GPU через бэкенд Apple **MPS** (Metal Performance Shaders). Он работает из коробки при обычной установке `pip install torch`, дополнительная настройка не требуется. Перенести тензоры на GPU можно с помощью `x.to("mps")`.
 
-## Tensors
+## Тензоры
 
-A **tensor** is PyTorch's word for "a box of numbers." It's the basic building block. Every piece of data in PyTorch is a tensor.
+**Тензор** — это слово в PyTorch, означающее «коробку с числами». Это базовый строительный блок. Любые данные в PyTorch — это тензор.
 
-### A Quick Python Primer
+### Краткое введение в Python
 
-Before we dive in, a few bits of Python syntax you'll see everywhere:
+Прежде чем мы начнём, вот несколько элементов синтаксиса Python, которые будут встречаться повсюду:
 
-**Decimal points make numbers precise.** Writing `3.0` instead of `3` tells Python this is a decimal number (a "float"), not a whole number (an "integer"). AI math needs decimal precision (values like `0.7` or `-1.234`) so you'll see that trailing `.0` a lot. Writing `1.` is shorthand for `1.0`.
+**Десятичная точка делает числа точными.** Запись `3.0` вместо `3` говорит Python, что это дробное число («float»), а не целое («integer»). Математике ИИ нужна дробная точность (значения вроде `0.7` или `-1.234`), поэтому вы часто будете видеть `.0` в конце. Запись `1.` — это сокращение для `1.0`.
 
-**Square brackets make lists.** In Python, `[1.0, 2.0, 3.0]` is a list of three numbers. You can picture it as a row of boxes:
+**Квадратные скобки создают списки.** В Python `[1.0, 2.0, 3.0]` — это список из трёх чисел. Его можно представить как строку ячеек:
 
-<TensorDisplay data={[1.0, 2.0, 3.0]} label="a list, one row of numbers" />
+<TensorDisplay data={[1.0, 2.0, 3.0]} label="список, одна строка чисел" />
 
-**Lists can contain lists.** `[[1.0, 2.0], [3.0, 4.0]]` is a list containing two lists, which gives you a grid:
+**Списки могут содержать списки.** `[[1.0, 2.0], [3.0, 4.0]]` — это список, содержащий два списка, что даёт таблицу (сетку):
 
-<TensorDisplay data={[[1.0, 2.0], [3.0, 4.0]]} label="a list of lists, a grid of numbers" />
+<TensorDisplay data={[[1.0, 2.0], [3.0, 4.0]]} label="список списков, сетка чисел" />
 
-This is how you build up dimensions: a list of numbers is a row, a list of rows is a grid, a list of grids is a cube, and so on. PyTorch tensors work the same way.
+Так выстраиваются размерности: список чисел — это строка, список строк — это сетка, список сеток — это куб, и так далее. Тензоры PyTorch устроены точно так же.
 
-### Creating Tensors
+### Создание тензоров
 
 ```python
 import torch
 
-# A 1D tensor (a row of numbers)
+# Одномерный (1D) тензор (строка чисел)
 x = torch.tensor([1.0, 2.0, 3.0])
 ```
 
-This creates a tensor with three numbers in a row, just like the table above. You can also create 2D tensors (grids):
+Этот код создаёт тензор из трёх чисел в строке, точно как в таблице выше. Можно создавать и двумерные (2D) тензоры (сетки):
 
 ```python
-# A 2D tensor (a table of numbers — 2 rows, 3 columns)
+# Двумерный (2D) тензор (таблица чисел — 2 строки, 3 столбца)
 m = torch.tensor([[1.0, 2.0, 3.0],
                    [4.0, 5.0, 6.0]])
 ```
 
-That's a 2-by-3 grid:
+Это сетка 2 на 3:
 
 <TensorDisplay data={[[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]} />
 
-PyTorch also has shortcuts for common patterns:
+У PyTorch также есть готовые функции для частых случаев:
 
 ```python
-z = torch.zeros(3, 4)       # 3x4 grid, all zeros
-o = torch.ones(2, 2)        # 2x2 grid, all ones
-r = torch.randn(5, 3)       # 5x3 grid, filled with random numbers
+z = torch.zeros(3, 4)       # сетка 3x4, заполненная нулями
+o = torch.ones(2, 2)        # сетка 2x2, заполненная единицами
+r = torch.randn(5, 3)       # сетка 5x3, заполненная случайными числами
 ```
 
-### Shape
+### Форма (Shape)
 
-Every tensor has a **shape**: the size of each dimension. This tells you how the numbers are arranged:
+У каждого тензора есть **форма** (**shape**) — размер каждого измерения. Она показывает, как расположены числа:
 
 ```python
 x = torch.randn(3, 4)
-print(x.shape)   # torch.Size([3, 4]) — 3 rows, 4 columns
+print(x.shape)   # torch.Size([3, 4]) — 3 строки, 4 столбца
 ```
 
-Shape matters a lot. A common source of bugs is tensors with the wrong shape. When something goes wrong, `print(x.shape)` is usually your first debugging move.
+Форма очень важна. Одна из самых частых причин ошибок — тензоры неверной формы. Когда что-то идёт не так, `print(x.shape)` — обычно ваш первый шаг при отладке.
 
-### Basic Math
+### Базовая математика
 
-When you do math on two tensors of the same shape, it happens **element by element**. Each number pairs up with the number in the same position:
+Когда вы выполняете арифметические операции над двумя тензорами одинаковой формы, они происходят **поэлементно**. Каждое число объединяется с числом на той же позиции:
 
 ```python
 a = torch.tensor([1.0, 2.0, 3.0])
@@ -121,100 +121,100 @@ a * b       # tensor([4., 10., 18.])   — 1×4, 2×5, 3×6
 a ** 2      # tensor([1., 4., 9.])     — 1², 2², 3²
 ```
 
-For **matrix multiplication** (the workhorse of neural networks; every layer of weighted sums in <Ch slug="neurons" /> is a matrix multiply under the hood), use `@`:
+Для **умножения матриц** (рабочей лошадки нейросетей; каждый слой взвешенных сумм в главе <Ch slug="neurons" /> под капотом является матричным умножением) используйте `@`:
 
 ```python
-# Matrix multiply: (2x3) @ (3x4) -> (2x4)
+# Матричное умножение: (2x3) @ (3x4) -> (2x4)
 A = torch.randn(2, 3)
 B = torch.randn(3, 4)
 C = A @ B
 print(C.shape)  # torch.Size([2, 4])
 ```
 
-## Automatic Differentiation
+## Автоматическое дифференцирование
 
-This is PyTorch's killer feature. Training a neural network means adjusting millions of parameters to reduce the error (see <Ch slug="optimization" />). To know *which direction* to adjust each parameter, you need to know: **if I nudge this parameter a tiny bit, how much does the error change?** That's called a **gradient**.
+Это главная суперсила PyTorch. Обучение нейросети означает настройку миллионов параметров для уменьшения ошибки (см. <Ch slug="optimization" />). Чтобы понимать, *в какую сторону* сдвигать каждый параметр, нужно знать: **если я чуть-чуть изменю этот параметр, насколько сильно изменится ошибка?** Это число называется **градиентом**.
 
-If you know calculus, a gradient is a derivative. If you don't, no problem. Just think of it as: "how sensitive is the output to a small change in this input?" If the gradient is large, a small nudge to the input causes a big change in the output. If it's near zero, that input barely matters.
+Если вы знакомы с математическим анализом, градиент — это производная. Если нет — не беда. Думайте о нём просто так: «насколько чувствителен выход к небольшому изменению этого входа?» Если градиент велик, крошечный сдвиг входа вызывает сильное изменение выхода. Если он близок к нулю, этот вход почти ни на что не влияет.
 
-Computing gradients by hand for millions of parameters would be completely impractical. PyTorch does it automatically.
+Вычислять градиенты вручную для миллионов параметров было бы совершенно невозможно. PyTorch делает это автоматически.
 
-### How It Works
+### Как это работает
 
-Tell PyTorch to track a tensor by setting `requires_grad=True`. Then do math with it. PyTorch silently records every operation. When you're done, call `.backward()` on the result, and PyTorch works backward through the chain of operations to figure out each input's gradient.
+Скажите PyTorch отслеживать тензор, указав `requires_grad=True`. Затем проделайте с ним математические операции. PyTorch незаметно записывает каждую операцию. Когда закончите, вызовите `.backward()` у результата, и PyTorch пройдёт в обратном направлении по всей цепочке операций, чтобы вычислить градиент каждого входа.
 
 ```python
 x = torch.tensor(3.0, requires_grad=True)
 
-# Do some math
+# Выполняем вычисления
 y = x ** 2 + 2 * x + 1
 
-# Compute gradients
+# Вычисляем градиенты
 y.backward()
 
 print(x.grad)  # tensor(8.)
 ```
 
-That `8.0` means: "if you increase `x` by a tiny amount, `y` will increase by about 8 times that amount." (You can verify: when `x` is `3.0`, `y` is `16.0`. When `x` is `3.01`, `y` is `16.0801`, an increase of `0.0801`, which is roughly `8 × 0.01`.)
+Это `8.0` означает: «если вы увеличите `x` на крошечную величину, `y` увеличится примерно в 8 раз больше». (Можете проверить: при `x = 3.0` значение `y = 16.0`. При `x = 3.01` значение `y = 16.0801`, прирост составляет `0.0801`, что примерно равно `8 × 0.01`.)
 
-### .backward() Updates Everything at Once
+### .backward() обновляет всё сразу
 
-When you call `y.backward()`, PyTorch computes the gradient of `y` with respect to **every** tracked tensor that contributed to `y`. Each of those tensors gets its gradient stored in `.grad`:
+Когда вы вызываете `y.backward()`, PyTorch вычисляет градиент `y` по отношению ко **всем** отслеживаемым тензорам, которые повлияли на `y`. У каждого из этих тензоров градиент сохраняется в `.grad`:
 
 ```python
 a = torch.tensor(2.0, requires_grad=True)
 b = torch.tensor(5.0, requires_grad=True)
 
-y = a * b + a ** 2   # y depends on both a and b
+y = a * b + a ** 2   # y зависит и от a, и от b
 
 y.backward()
 
-print(a.grad)  # tensor(9.) — how much y changes when a changes
-print(b.grad)  # tensor(2.) — how much y changes when b changes
+print(a.grad)  # tensor(9.) — насколько меняется y при изменении a
+print(b.grad)  # tensor(2.) — насколько меняется y при изменении b
 ```
 
-This is how neural networks learn: the "error" is one number at the end of the computation, and `.backward()` computes how sensitive that error is to *every parameter* in the network, all in one pass. This process is called **backpropagation**.
+Именно так обучаются нейросети: «ошибка» — это одно число в конце вычислений, и `.backward()` вычисляет, насколько чувствительна эта ошибка к *каждому параметру* сети, за один проход. Этот процесс называется **обратным распространением ошибки** (**backpropagation**).
 
-You can only call `.backward()` on a single value (not an array of values), because you're asking "how does *this one number* change when each input changes?" In a neural network, that single number is always the loss, the measure of how wrong the network is.
+Вызывать `.backward()` можно только у одного-единственного числа (а не у массива чисел), потому что вы спрашиваете: «как меняется *вот это одно число*, когда меняется каждый вход?» В нейросети этим единственным числом всегда является функция потерь (loss) — мера того, насколько сильно ошибается сеть.
 
-You almost never call `.backward()` directly. PyTorch's optimizers handle it. But understanding that it exists, and that it works by tracking operations, helps you debug when things go wrong.
+Вы почти никогда не будете вызывать `.backward()` так, в отрыве от остального кода — этим обычно управляют оптимизаторы PyTorch. Но понимание того, что такой вызов есть и что он работает за счёт отслеживания операций, помогает отлаживать код, когда что-то идёт не так.
 
-## Building a Neural Network
+## Сборка нейросети
 
-PyTorch provides `torch.nn`, a library of common neural network building blocks.
+В PyTorch есть `torch.nn` — библиотека готовых строительных блоков для нейросетей.
 
 ### nn.Linear
 
-The most basic layer. It computes `y = x @ W.T + b`, a weighted sum of the inputs plus a bias, applied to a whole layer of neurons at once (see <Ch slug="neurons" />):
+Самый базовый слой. Он вычисляет `y = x @ W.T + b` — взвешенную сумму входов плюс смещение, применённую сразу ко всему слою нейронов (см. <Ch slug="neurons" />):
 
 ```python
 import torch.nn as nn
 
 layer = nn.Linear(in_features=3, out_features=2)
-x = torch.randn(1, 3)      # one input with 3 features
-y = layer(x)                # output has 2 features
+x = torch.randn(1, 3)      # один вход с 3 признаками
+y = layer(x)                # выход содержит 2 признака
 print(y.shape)              # torch.Size([1, 2])
 ```
 
 ### nn.Sequential
 
-Stack layers together into a network:
+Позволяет сложить слои друг за другом в единую сеть:
 
 ```python
 model = nn.Sequential(
-    nn.Linear(2, 16),   # 2 inputs -> 16 hidden neurons
-    nn.ReLU(),           # activation function — see below
+    nn.Linear(2, 16),   # 2 входа -> 16 скрытых нейронов
+    nn.ReLU(),           # функция активации — см. ниже
     nn.Linear(16, 16),  # 16 -> 16
     nn.ReLU(),
-    nn.Linear(16, 1),   # 16 -> 1 output
+    nn.Linear(16, 1),   # 16 -> 1 выход
 )
 ```
 
-This is a three-layer neural network. **ReLU** ("rectified linear unit") is just `max(0, x)`. It passes positive values through unchanged and clamps negative values to zero. It plays the same role as the sigmoid in <Ch slug="neurons" />: a nonlinear activation function applied after each weighted sum. Most modern networks use ReLU instead of sigmoid because it's faster and easier to train. The activations between linear layers are essential. Without a nonlinearity in the middle, two stacked linear layers collapse mathematically into a single linear layer, no matter how many you stack.
+Это трёхслойная нейросеть. **ReLU** («rectified linear unit» — выпрямленный линейный блок) — это просто `max(0, x)`. Она пропускает положительные значения без изменений, а отрицательные обнуляет. Она играет ту же роль, что и сигмоида в главе <Ch slug="neurons" />: это нелинейная функция активации, применяемая после каждой взвешенной суммы. Большинство современных сетей используют ReLU вместо сигмоиды, потому что она быстрее и проще обучается. Активации между линейными слоями абсолютно необходимы. Без нелинейности посередине два поставленных друг за другом линейных слоя математически схлопываются в один линейный слой, сколько бы вы их ни добавляли.
 
-## The Training Loop
+## Цикл обучения
 
-Training a neural network follows the same pattern every time:
+Обучение нейросети каждый раз следует одному и тому же шаблону:
 
 ```python
 model = nn.Sequential(
@@ -222,36 +222,36 @@ model = nn.Sequential(
     nn.Linear(16, 1),
 )
 
-loss_fn = nn.MSELoss()                        # mean squared error
-optimizer = torch.optim.SGD(model.parameters(), lr=0.01)  # stochastic gradient descent
+loss_fn = nn.MSELoss()                        # среднеквадратичная ошибка
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01)  # стохастический градиентный спуск
 
 for epoch in range(1000):
-    predictions = model(inputs)               # 1. Forward pass
-    loss = loss_fn(predictions, targets)       # 2. Compute loss
-    optimizer.zero_grad()                      # 3. Clear old gradients
-    loss.backward()                            # 4. Compute new gradients
-    optimizer.step()                           # 5. Update parameters
+    predictions = model(inputs)               # 1. Прямой проход (forward pass)
+    loss = loss_fn(predictions, targets)       # 2. Вычисление потерь
+    optimizer.zero_grad()                      # 3. Обнуление старых градиентов
+    loss.backward()                            # 4. Вычисление новых градиентов
+    optimizer.step()                           # 5. Обновление параметров
 ```
 
-Five lines, repeated thousands of times. That's the core of how every neural network is trained, from a toy example to GPT-4. The model, loss function, and optimizer change, but the loop stays the same.
+Пять строк, повторяющиеся тысячи раз. В этом суть обучения любой нейросети — от игрушечного примера до GPT-4. Меняются модель, функция потерь и оптимизатор, но сам цикл остаётся прежним.
 
-To break it down:
+Разберём его по шагам:
 
-1. **Forward pass**: run inputs through the model to get predictions
-2. **Compute loss**: measure how wrong the predictions are (see <Ch slug="optimization" />)
-3. **Zero gradients**: clear gradients from the previous step (PyTorch accumulates them by default)
-4. **Backward pass**: compute how much each parameter contributed to the error
-5. **Update parameters**: nudge each parameter in the direction that reduces the error
+1. **Прямой проход**: прогоняем входы через модель, чтобы получить предсказания
+2. **Вычисление потерь**: измеряем, насколько ошибочны предсказания (см. <Ch slug="optimization" />)
+3. **Обнуление градиентов**: очищаем градиенты с предыдущего шага (по умолчанию PyTorch их накапливает)
+4. **Обратный проход**: вычисляем, насколько каждый параметр повлиял на ошибку
+5. **Обновление параметров**: слегка сдвигаем каждый параметр в сторону, уменьшающую ошибку
 
-## Putting It Together: Learning XOR
+## Собираем всё вместе: обучение XOR
 
-Let's train a network to learn XOR, a problem that a single neuron can't solve (see <Ch slug="neurons" />) but a two-layer network can.
+Обучим сеть функции XOR («исключающее ИЛИ») — задаче, которую один нейрон решить не может (см. <Ch slug="neurons" />), а двухслойная сеть может.
 
-XOR returns 1 when its inputs differ, and 0 when they're the same:
+XOR возвращает 1, когда её входы различаются, и 0, когда они одинаковы:
 
 <table>
   <thead>
-    <tr><th>Input A</th><th>Input B</th><th>Output</th></tr>
+    <tr><th>Вход A</th><th>Вход B</th><th>Выход</th></tr>
   </thead>
   <tbody>
     <tr><td>0</td><td>0</td><td>0</td></tr>
@@ -261,28 +261,28 @@ XOR returns 1 when its inputs differ, and 0 when they're the same:
   </tbody>
 </table>
 
-Here's the complete code:
+Вот полный код:
 
 ```python
 import torch
 import torch.nn as nn
 
-# Training data
+# Обучающие данные
 inputs = torch.tensor([[0., 0.], [0., 1.], [1., 0.], [1., 1.]])
 targets = torch.tensor([[0.], [1.], [1.], [0.]])
 
-# Model: 2 inputs -> 8 hidden neurons -> 1 output
+# Модель: 2 входа -> 8 скрытых нейронов -> 1 выход
 model = nn.Sequential(
     nn.Linear(2, 8),
     nn.ReLU(),
     nn.Linear(8, 1),
-    nn.Sigmoid(),       # squash output to 0-1
+    nn.Sigmoid(),       # сжимаем выход в диапазон 0–1
 )
 
-loss_fn = nn.BCELoss()  # binary cross-entropy for 0/1 classification
+loss_fn = nn.BCELoss()  # бинарная кросс-энтропия для классификации 0/1
 optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
 
-# Train
+# Обучение
 for epoch in range(2000):
     predictions = model(inputs)
     loss = loss_fn(predictions, targets)
@@ -291,34 +291,34 @@ for epoch in range(2000):
     optimizer.step()
 
     if epoch % 500 == 0:
-        print(f"Epoch {epoch}: loss = {loss.item():.4f}")
+        print(f"Эпоха {epoch}: потери = {loss.item():.4f}")
 
-# Test
+# Проверка
 with torch.no_grad():
     results = model(inputs)
-    print("\nResults:")
+    print("\nРезультаты:")
     for inp, out in zip(inputs, results):
         print(f"  {inp.tolist()} -> {out.item():.3f}")
 ```
 
-Run this and you'll see the loss drop over time, and the final outputs will be close to `[0, 1, 1, 0]`. The network learned XOR.
+Запустите этот код, и вы увидите, как потери со временем падают, а итоговые выходы приближаются к `[0, 1, 1, 0]`. Сеть выучила XOR.
 
-A few things about this code:
+Несколько деталей об этом коде:
 
-- **`nn.Sigmoid()`** squashes the output to the 0–1 range, which is what we want for a yes/no answer
-- **`nn.BCELoss()`** (<nog>binary</nog> cross-entropy) is the right loss function for <nog>binary</nog> classification
-- **`torch.no_grad()`** tells PyTorch not to track gradients during testing, which saves memory and speeds things up
-- **`Adam`** instead of `SGD`. Adam is a smarter optimizer that adapts its learning rate per-parameter. It usually works better out of the box
+- **`nn.Sigmoid()`** сжимает выход в диапазон от 0 до 1 — именно то, что нам нужно для ответа «да/нет»
+- **`nn.BCELoss()`** (<nog>бинарная</nog> кросс-энтропия) — подходящая функция потерь для <nog>бинарной</nog> классификации
+- **`torch.no_grad()`** говорит PyTorch не отслеживать градиенты во время проверки, что экономит память и ускоряет работу
+- **`Adam`** вместо `SGD`. Adam — более умный оптимизатор, который подбирает скорость обучения отдельно для каждого параметра. Обычно он лучше работает «из коробки»
 
-## Where to Go Next
+## Куда двигаться дальше
 
-You now know enough PyTorch to follow every notebook in this tutorial. A few directions from here:
+Теперь вы знаете достаточно PyTorch, чтобы разобраться в каждом блокноте этого руководства. Несколько направлений отсюда:
 
-- **Run the chapter notebooks**: each chapter has a "Try it in PyTorch" section with a link to a Colab notebook
-- **[PyTorch official tutorials](https://pytorch.org/tutorials/)**: well-written guides for going deeper
-- **[PyTorch documentation](https://pytorch.org/docs/stable/)**: the reference for every function and module
-- **Experiment**: change the XOR example above. Try different hidden sizes, learning rates, or optimizers. Break things. That's how you learn.
+- **Запустите блокноты из глав**: в каждой главе есть раздел «Попробовать в PyTorch» со ссылкой на блокнот Colab
+- **[Официальные руководства PyTorch](https://pytorch.org/tutorials/)**: хорошо написанные пособия для более глубокого изучения
+- **[Документация PyTorch](https://pytorch.org/docs/stable/)**: справочник по каждой функции и модулю
+- **Экспериментируйте**: измените пример с XOR выше. Попробуйте другие размеры скрытого слоя, скорости обучения или оптимизаторы. Ломайте код — именно так и учатся.
 
 <TryItInPyTorch notebook="appendix-pytorch">
-All the code from this appendix in a single runnable notebook. Create tensors, compute gradients, build a neural network, and train it to learn XOR, all in Google Colab, no setup required.
+Весь код из этого приложения в одном готовом к запуску блокноте. Создавайте тензоры, вычисляйте градиенты, собирайте нейросеть и обучайте её функции XOR — всё в Google Colab, без всякой настройки.
 </TryItInPyTorch>

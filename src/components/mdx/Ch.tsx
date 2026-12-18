@@ -11,7 +11,7 @@ interface ChProps {
 
 /**
  * Links to another chapter, labelled the way this tutorial refers to chapters:
- * `<Ch slug="vectors" />` → "Chapter 4".
+ * `<Ch slug="vectors" />` → "Глава 4".
  *
  * Use this only when explicitly referring the reader to another chapter. For
  * defining a term inline, rely on the glossary (which auto-links known terms)
@@ -28,7 +28,7 @@ export function Ch({ slug }: ChProps) {
     if (process.env.NODE_ENV !== "production") {
       console.warn(`<Ch>: no chapter for slug "${slug}"`);
     }
-    return <>that chapter</>;
+    return <>эта глава</>;
   }
 
   return <Link href={`/${chapter.slug}`}>{getChapterRefLabel(chapter)}</Link>;

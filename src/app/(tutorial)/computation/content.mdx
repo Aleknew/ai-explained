@@ -1,109 +1,109 @@
-Modern AI does things that would have seemed impossible for a computer a few years ago. It can translate between hundreds of languages, generate a photorealistic image from a description, write complex computer programs from scratch, or perform expert tasks better than most experts. Underneath all of it is math, and less math than you would expect. This chapter is about what kind of math, and why a foundation this simple can do so much.
+Современный ИИ способен на вещи, которые ещё несколько лет назад казались для компьютера невозможными. Он умеет переводить между сотнями языков, создавать фотореалистичные изображения по описанию, писать сложные компьютерные программы с нуля или выполнять экспертные задачи лучше большинства специалистов. В основе всего этого лежит математика — причём куда более простая, чем можно было бы ожидать. В этой главе мы разберём, что это за математика и почему столь простой фундамент способен на так много.
 
-## Everything Is Numbers
+## Всё — это числа
 
-You probably think of a text message as letters, a photo as colors, a song as sound. Inside a computer, all of them are lists of numbers.
+Вы, вероятно, воспринимаете текстовое сообщение как буквы, фотографию — как цвета, а песню — как звук. Внутри компьютера всё это — списки чисел.
 
-Throughout this tutorial, the boxes that look like the one below are interactive *playgrounds*. Tap the tabs, type things in, drag the sliders. The point is to mess around with them.
+На протяжении всего учебника блоки вроде того, что расположен ниже, — это интерактивные *площадки*. Переключайте вкладки, вводите текст, двигайте ползунки. Главная цель — поэкспериментировать с ними.
 
 <NumbersEverywhereWidget>
-Type your name in the Text tab and watch each letter become a number. Mix a color using three sliders in the Color tab. Paint something in the Image tab. The computer only ever sees the numbers. In the Sound tab, tap a preset like "aaah" or "eeee" and press Play. You'll hear a synthesized vowel, and see the raw numbers that produce it.
+Введите своё имя на вкладке Text и посмотрите, как каждая буква превращается в число. Смешайте цвет с помощью трёх ползунков на вкладке Color. Нарисуйте что-нибудь на вкладке Image — компьютер видит только числа. На вкладке Sound выберите пресет вроде «aaah» или «eeee» и нажмите Play: вы услышите синтезированный гласный звук и увидите сырые числа, которые его порождают.
 </NumbersEverywhereWidget>
 
-Here's what's going on in each tab:
+Вот что происходит на каждой вкладке:
 
-- **Text** is numbers. Every character has a number assigned to it. The letter "H" is one number, "e" is another, the space between words is yet another. Your text message is a sequence of numbers.
-- **Colors** are numbers. Every color you've ever seen can be described by three numbers: how much red, green, and blue light to mix. (Or how much cyan, magenta, and yellow ink, if you're painting.) Change those three numbers and you get a different color.
-- **Images** are numbers. Every pixel is a color, and every color is three numbers. A photo is a giant grid of number-triplets.
-- **Sound** is numbers. A microphone samples the air pressure thousands of times per second. Each sample is one number. A three-minute song is about 8 million numbers.
+- **Текст** — это числа. Каждому символу присвоено своё число. Буква «H» — это одно число, «e» — другое, пробел между словами — третье. Ваше текстовое сообщение — это последовательность чисел.
+- **Цвета** — это числа. Любой цвет, который вы когда-либо видели, можно описать тремя числами: сколько красного, зелёного и синего света нужно смешать (или сколько голубой, пурпурной и жёлтой краски, если вы рисуете). Измените эти три числа — получите другой цвет.
+- **Изображения** — это числа. Каждый пиксель — это цвет, а каждый цвет — это три числа. Фотография — это огромная сетка из троек чисел.
+- **Звук** — это числа. Микрофон измеряет давление воздуха тысячи раз в секунду. Каждое измерение — одно число. Трёхминутная песня — это около 8 миллионов чисел.
 
 <KeyInsight>
-**Every input a computer ever sees is a list of numbers. Every output it produces is also a list of numbers.** So every kind of computer thinking is the act of turning one list of numbers into another.
+**Любые входные данные, которые видит компьютер, — это список чисел. Любой результат, который он выдаёт, — это тоже список чисел.** Значит, любое «мышление» компьютера сводится к превращению одного списка чисел в другой.
 </KeyInsight>
 
-## Thinking Is a Function
+## Мышление — это функция
 
-Once you accept that everything is numbers, something useful follows. Every kind of intelligent behavior is a *function*: something that takes numbers in and produces numbers out.
+Стоит принять, что всё вокруг — числа, как из этого следует полезный вывод. Любое разумное поведение — это *функция*: нечто, что принимает числа на вход и выдаёт числа на выход.
 
-- **"Is this a cat?"** takes pixel values and returns a number representing how confident it is.
-- **"Translate to French"** takes English character codes and returns French character codes.
-- **"Write a poem about rain"** takes prompt characters and returns poem characters.
-- **"Generate an image of a sunset"** takes text and returns pixel values.
+- **«Это кошка?»** принимает значения пикселей и возвращает число, отражающее степень уверенности.
+- **«Переведи на французский»** принимает коды английских символов и возвращает коды французских символов.
+- **«Напиши стихотворение о дожде»** принимает символы запроса и возвращает символы стихотворения.
+- **«Сгенерируй изображение заката»** принимает текст и возвращает значения пикселей.
 
-The shape is the same in every case: numbers in, numbers out.
+Форма задачи всегда одинакова: числа на входе, числа на выходе.
 
 <FunctionMachineWidget>
-Tap through the different tasks. Despite doing wildly different things (recognizing images, translating text, generating art), they all have the same shape. A list of numbers goes in, a list of numbers comes out. The only thing that changes is what the function does in the middle.
+Переключайтесь между разными задачами. Несмотря на то что они делают совершенно разные вещи (распознают изображения, переводят текст, создают иллюстрации), у всех у них одна и та же форма. Список чисел входит, список чисел выходит. Меняется только то, что функция делает посередине.
 </FunctionMachineWidget>
 
-So all of AI reduces to one problem: build the right function.
+Таким образом, весь ИИ сводится к одной задаче: построить правильную функцию.
 
-If you could build the function that maps photo pixels to the word "cat", that's image recognition. If you could build the function that maps English to French, that's translation. If you could build the function that maps prompts to good answers, that's a chatbot.
+Если вам удалось построить функцию, которая сопоставляет пикселям фотографии слово «кошка», — это распознавание изображений. Если удалось построить функцию, которая переводит английский в французский, — это машинный перевод. Если удалось построить функцию, которая превращает запросы в хорошие ответы, — это чат-бот.
 
-But how do you build a function?
+Но как построить такую функцию?
 
-## Functions with Knobs
+## Функции с регуляторами
 
-The trick is to start with a *model*: a general purpose function whose behavior you can change using adjustable knobs called *parameters*. Change the knob settings and you get a function that does something different. 
+Хитрость в том, чтобы начать с *модели*: универсальной функции, поведение которой можно менять с помощью настраиваемых регуляторов, называемых *параметрами*. Поменяйте положение регуляторов — и вы получите функцию, которая делает что-то другое.
 
-Here's a concrete example. The model below has four parameters (a, b, c, d) and computes:
+Вот конкретный пример. Модель ниже имеет четыре параметра (a, b, c, d) и вычисляет:
 
 **y = a + b·x + c·x² + d·x³**
 
-There's a target curve (the blue one) we want the model to match. Your job is to adjust the four knobs so the red curve sits on top of the blue one. The error shows how different the curves currently are.
+Есть целевая кривая (синяя), которую наша модель должна повторить. Ваша задача — настроить четыре регулятора так, чтобы красная кривая легла поверх синей. Значение ошибки показывает, насколько сильно кривые сейчас отличаются друг от друга.
 
 <ParameterPlaygroundWidget>
-Try to match the target curve by adjusting the sliders. Pay attention to how each parameter changes the shape. Then hit "Reveal best fit" to see the answer. Even with four parameters, hand-tuning is harder than you might expect.
+Попробуйте подогнать кривую с помощью ползунков. Обратите внимание, как каждый параметр меняет её форму. Затем нажмите «Reveal best fit», чтобы увидеть точный ответ. Даже с четырьмя параметрами ручная настройка оказывается сложнее, чем можно было ожидать.
 </ParameterPlaygroundWidget>
 
 <KeyInsight>
-**A model is a function with adjustable knobs.** Different settings compute different functions, and building the function you want becomes a matter of finding the right knob settings. With four knobs, hand-tuning is already frustrating. Real AI models have *billions*. We'll need a way to set them automatically.
+**Модель — это функция с настраиваемыми регуляторами.** Разные настройки вычисляют разные функции, и построение нужной функции сводится к поиску правильных положений регуляторов. Уже с четырьмя параметрами ручная настройка утомительна. У настоящих моделей ИИ их *миллиарды*. Нам понадобится способ настраивать их автоматически.
 </KeyInsight>
 
-## Can One Model Compute Everything?
+## Может ли одна модель вычислить всё что угодно?
 
-Before going further, a question worth asking: is it possible to create a model that can build any function we might possibly want?
+Прежде чем двигаться дальше, стоит задать важный вопрос: можно ли вообще создать модель, способную построить любую функцию, какая только может нам понадобиться?
 
-In 1936, two mathematicians, Alan Turing and Alonzo Church, independently came up with two models, the *Turing machine* and the *lambda calculus*, that they claimed could compute any function that can be computed at all. Not just math. Anything. This claim is called the *Church-Turing thesis*. It can't be formally proven, but no one has ever found anything computable that these models cannot.
+В 1936 году два математика, Алан Тьюринг и Алонзо Чёрч, независимо друг от друга предложили две модели — *машину Тьюринга* и *лямбда-исчисление*, — о которых они заявили, что те способны вычислить любую функцию, которую вообще можно вычислить. Не только в математике, а вообще любую. Это утверждение называется *тезисом Чёрча — Тьюринга*. Его нельзя строго доказать, но никто так и не нашёл ничего вычислимого, с чем бы эти модели не справились.
 
-The simple cubic model we gave above is very limited in what it can compute. But the models used in AI are *universal approximators*: make one big enough and find the right parameters, and it can match any function whose inputs and outputs are of finite size.
+Простая кубическая модель, которую мы привели выше, сильно ограничена в своих возможностях. Но модели, используемые в ИИ, являются *универсальными аппроксиматорами*: сделайте такую модель достаточно большой и подберите правильные параметры — и она сможет воспроизвести любую функцию с конечным размером входа и выхода.
 
-So if "thinking" is computation (turning numbers into numbers), then a computer can in principle do anything a human mind can do. The question isn't whether the right function exists. The question is whether we can find the right parameters.
+Так что если «мышление» — это вычисление (превращение чисел в числа), то компьютер в принципе способен на всё, на что способен человеческий разум. Вопрос не в том, существует ли нужная функция. Вопрос в том, сможем ли мы найти правильные параметры.
 
-## The Lazy Solution: A Giant Lookup Table
+## Ленивое решение: гигантская таблица поиска
 
-Here's a thought experiment. Forget about clever math. What if we just made a giant table? For every possible input, store the correct output.
+Проведём мысленный эксперимент. Забудем про хитрую математику. Что, если просто составить гигантскую таблицу? Для каждого возможного входа заранее записать правильный ответ.
 
-Want image recognition? Build a table with one row for every possible image, and write down what's in it. Want translation? A row for every possible English sentence, paired with its French translation.
+Нужно распознавание изображений? Составим таблицу, где для каждой возможной картинки есть строка, и подпишем, что на ней изображено. Нужен перевод? Строка для каждого возможного английского предложения в паре с его французским переводом.
 
-This sounds crazy, but it's worth taking seriously. The number of possible inputs is always finite. A 512×512 image has a fixed number of pixels, and each pixel has a fixed number of possible colors, so there's a definite, countable number of possible 512×512 images. A text message has a maximum length, and each character comes from a finite set, so the number of possible messages is also finite. In principle, you could list every one and write the correct answer next to it.
+Звучит безумно, но отнесёмся к идее серьёзно. Число возможных входов всегда конечно. У изображения размером 512×512 фиксированное количество пикселей, а у каждого пикселя — фиксированное количество возможных цветов, поэтому число возможных картинок 512×512 конечно и счётно. У текстового сообщения есть максимальная длина, а каждый символ берётся из конечного набора, так что число возможных сообщений тоже конечно. В принципе вы могли бы перечислить их все и рядом записать правильный ответ.
 
-Problem solved, right?
+Задача решена, верно?
 
-Not quite. Look at how big that table needs to be:
+Не совсем. Посмотрите, какого размера должна быть такая таблица:
 
 <LookupTableExplosionWidget>
-Start with a tiny 2&times;2 black-and-white image. Only 16 entries: completely manageable. Step up to a 4&times;4 image. Switch to grayscale. Try a 28&times;28 image (the size used in a classic AI benchmark). The number of entries blows past the atoms in the universe. Try the Text and Sound tabs too. A single tweet in Unicode already requires an incomprehensibly large table.
+Начните с крошечного чёрно-белого изображения 2&times;2. Всего 16 записей — вполне управляемо. Перейдите к изображению 4&times;4. Переключитесь на оттенки серого. Попробуйте изображение 28&times;28 (размер из классического теста для ИИ). Число записей стремительно превышает количество атомов во Вселенной. Попробуйте также вкладки Text и Sound: даже один твит в Unicode уже требует невообразимо огромной таблицы.
 </LookupTableExplosionWidget>
 
-The lookup table approach fails completely. Even for a tiny 8×8 grayscale image (smaller than the smallest image used in real AI), the number of possible inputs is 256⁶⁴: a number with over 150 digits. That already dwarfs the number of atoms in the observable universe. A real photo has millions of pixels. You could never build a table that big. You could never even count that high.
+Подход с таблицей поиска полностью проваливается. Даже для крошечной картинки 8×8 в оттенках серого (меньше самого маленького изображения, используемого в реальном ИИ) число возможных входов равно 256⁶⁴ — это число с более чем 150 цифрами. Оно уже многократно превосходит число атомов в наблюдаемой Вселенной. У настоящей фотографии миллионы пикселей. Вы никогда не смогли бы построить такую таблицу. Вы не смогли бы даже досчитать до такого числа.
 
-## The Real Challenge
+## Настоящая задача
 
-So here's where this leaves us:
+Итак, к чему мы пришли:
 
-1. **Everything is numbers.** Text, images, sound, all of it.
-2. **Thinking is a function.** Every intelligent task is numbers in, numbers out.
-3. **Models are functions with knobs.** Different settings compute different functions.
-4. **Some models can compute anything.** We call such models "universal approximators".
-5. **Brute force is impossible.** A lookup table would be bigger than the universe.
+1. **Всё — это числа.** Текст, изображения, звук — абсолютно всё.
+2. **Мышление — это функция.** Любая интеллектуальная задача — это числа на входе, числа на выходе.
+3. **Модели — это функции с регуляторами.** Разные настройки вычисляют разные функции.
+4. **Некоторые модели могут вычислить что угодно.** Такие модели называют «универсальными аппроксиматорами».
+5. **Грубый перебор невозможен.** Таблица поиска оказалась бы больше Вселенной.
 
-What's needed are models that *compress*: capture the right pattern with far fewer parameters than a lookup table would need entries. And a way to find the right parameter values automatically rather than by hand.
+Нам нужны модели, которые *сжимают* информацию: улавливают нужную закономерность с гораздо меньшим числом параметров, чем потребовалось бы записей в таблице. И нужен способ находить правильные значения параметров автоматически, а не вручную.
 
-That process of automatically finding the right knob settings is called *learning*, and the rest of this tutorial is about how it works.
+Этот процесс автоматического поиска правильных настроек регуляторов называется *обучением*, и вся остальная часть этого учебника посвящена тому, как оно устроено.
 
-In <Ch slug="optimization" /> we'll see the surprising answer: you don't need to work out the knob settings by hand. You only need a way to make reliable tiny improvements, and then to make a lot of them, very fast. The same algorithm behind biological evolution, A/B testing, and the scientific method can find the right parameter values automatically. It's called *incremental optimization*, and it's the engine behind all of modern AI.
+В <Ch slug="optimization" /> мы увидим удивительный ответ: подбирать настройки регуляторов вручную не нужно. Достаточно иметь способ делать надёжные крошечные улучшения — и делать их очень много и очень быстро. Тот же алгоритм, что лежит в основе биологической эволюции, A/B-тестирования и научного метода, способен находить правильные значения параметров автоматически. Он называется *инкрементальной оптимизацией*, и это главный двигатель всего современного ИИ.
 
 <TryItInPyTorch notebook="computation">
-Encode text, images, and sound as PyTorch tensors, visualize a parameterized function with different knob settings, and calculate why lookup tables are impossibly large.
+Закодируйте текст, изображения и звук в виде тензоров PyTorch, визуализируйте параметризованную функцию с разными настройками регуляторов и посчитайте, почему таблицы поиска оказываются невероятно огромными.
 </TryItInPyTorch>

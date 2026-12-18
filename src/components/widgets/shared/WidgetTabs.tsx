@@ -57,7 +57,7 @@ export function WidgetTabs<T extends string>({
     [onTabChange]
   );
 
-  // When the active tab changes (e.g. via "Go to Next Tab"), scroll the
+  // When the active tab changes (e.g. via "К следующей вкладке"), scroll the
   // tablist horizontally so the active button is in view. We adjust
   // scrollLeft directly so this never affects page scroll.
   const tablistRef = useRef<HTMLDivElement>(null);
@@ -178,7 +178,7 @@ function Cue({ side, onClick }: { side: "left" | "right"; onClick: () => void })
       <button
         type="button"
         onClick={onClick}
-        aria-label={side === "left" ? "Scroll back" : "Show more"}
+        aria-label={side === "left" ? "Прокрутить назад" : "Показать ещё"}
         className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-border bg-[var(--color-widget-bg)] text-muted shadow-sm"
       >
         {side === "left" ? "‹" : "›"}

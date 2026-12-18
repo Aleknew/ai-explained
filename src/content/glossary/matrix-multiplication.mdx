@@ -1,18 +1,18 @@
 ---
-term: matrix multiplication
-aliases: [matrix multiplications, matrix multiply, matmul]
+term: умножение матриц
+aliases: [умножения матриц, умножению матриц, умножением матриц, умножении матриц, матричное умножение, матричного умножения, matrix multiplication, matmul]
 firstAppearance: matrix-math
 ---
 
-**Matrix multiplication** is an operation that combines two matrices to produce a new matrix.
+**Умножение матриц** — это операция, которая объединяет две матрицы, образуя новую матрицу.
 
-Each cell in the result is the dot product of one row from the first matrix and one column from the second. Sounds fiddly, but it's the most common operation in a neural network — every layer's forward pass is mostly matrix multiplications.
+Каждая ячейка результата равна скалярному произведению одной строки первой матрицы на один столбец второй. Звучит кропотливо, но это самая частая операция в нейронной сети — прямой проход каждого слоя в основном состоит из умножений матриц.
 
-Some examples:
+Несколько примеров:
 
-- **A 2×2 times a 2×2** — four dot products, one for each cell of the resulting 2×2 matrix.
-- **A neural-network layer** — multiply the input vector (treated as a 1×N matrix) by the layer's N×M weight matrix to get the 1×M output.
-- **An attention head** — comparing every token's query with every other token's key is one big matrix multiplication.
-- **Training GPT-3** — trillions of matrix multiplications, repeated for every forward pass and every backward pass during training.
+- **2×2 на 2×2** — четыре скалярных произведения, по одному на каждую ячейку итоговой матрицы 2×2.
+- **Слой нейронной сети** — умножьте входной вектор (рассматриваемый как матрицу 1×N) на матрицу весов слоя размером N×M, чтобы получить выход 1×M.
+- **Голова внимания** — сравнение запроса каждого токена с ключом каждого другого токена представляет собой одно большое умножение матриц.
+- **Обучение GPT-3** — триллионы умножений матриц, повторяемых на каждом прямом и каждом обратном проходе во время обучения.
 
-GPUs exist mainly to do matrix multiplications fast in parallel — that's why running modern AI requires them.
+GPU существуют главным образом для того, чтобы быстро выполнять умножение матриц параллельно — именно поэтому для работы современного ИИ требуются видеокарты.

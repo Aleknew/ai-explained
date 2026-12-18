@@ -4,110 +4,110 @@ import { useState, useCallback } from "react";
 import { WidgetContainer } from "../shared/WidgetContainer";
 
 const STORY_DATA: Record<string, { word: string; prob: number }[]> = {
-  "Once upon a time there was a little": [
-    { word: "girl", prob: 0.28 },
-    { word: "boy", prob: 0.24 },
-    { word: "dog", prob: 0.12 },
-    { word: "cat", prob: 0.09 },
-    { word: "rabbit", prob: 0.06 },
+  "Жила-была одна маленькая": [
+    { word: "девочка", prob: 0.28 },
+    { word: "принцесса", prob: 0.24 },
+    { word: "собачка", prob: 0.12 },
+    { word: "кошка", prob: 0.09 },
+    { word: "лисичка", prob: 0.06 },
   ],
-  "Once upon a time there was a little girl": [
-    { word: "named", prob: 0.35 },
-    { word: "who", prob: 0.28 },
-    { word: "with", prob: 0.1 },
-    { word: "called", prob: 0.08 },
-    { word: "and", prob: 0.05 },
+  "Жила-была одна маленькая девочка": [
+    { word: "по имени", prob: 0.35 },
+    { word: "которая", prob: 0.28 },
+    { word: "с", prob: 0.1 },
+    { word: "и", prob: 0.08 },
+    { word: "в", prob: 0.05 },
   ],
-  "Once upon a time there was a little girl named": [
-    { word: "Lily", prob: 0.18 },
-    { word: "Emma", prob: 0.12 },
-    { word: "Sara", prob: 0.1 },
-    { word: "Mia", prob: 0.09 },
-    { word: "Lucy", prob: 0.08 },
+  "Жила-была одна маленькая девочка по имени": [
+    { word: "Лиза", prob: 0.18 },
+    { word: "Аня", prob: 0.12 },
+    { word: "Маша", prob: 0.1 },
+    { word: "Соня", prob: 0.09 },
+    { word: "Катя", prob: 0.08 },
   ],
-  "Once upon a time there was a little girl named Lily": [
-    { word: "who", prob: 0.32 },
+  "Жила-была одна маленькая девочка по имени Лиза": [
+    { word: "которая", prob: 0.32 },
     { word: ".", prob: 0.2 },
-    { word: "and", prob: 0.12 },
-    { word: "that", prob: 0.08 },
+    { word: "и", prob: 0.12 },
+    { word: "она", prob: 0.08 },
     { word: ",", prob: 0.07 },
   ],
-  "Once upon a time there was a little girl named Lily who": [
-    { word: "loved", prob: 0.25 },
-    { word: "lived", prob: 0.18 },
-    { word: "had", prob: 0.12 },
-    { word: "wanted", prob: 0.1 },
-    { word: "was", prob: 0.08 },
+  "Жила-была одна маленькая девочка по имени Лиза которая": [
+    { word: "любила", prob: 0.25 },
+    { word: "жила", prob: 0.18 },
+    { word: "мечтала", prob: 0.12 },
+    { word: "хотела", prob: 0.1 },
+    { word: "умела", prob: 0.08 },
   ],
-  "Once upon a time there was a little girl named Lily who loved": [
-    { word: "to", prob: 0.4 },
-    { word: "her", prob: 0.12 },
-    { word: "animals", prob: 0.08 },
-    { word: "flowers", prob: 0.06 },
-    { word: "playing", prob: 0.05 },
+  "Жила-была одна маленькая девочка по имени Лиза которая любила": [
+    { word: "играть", prob: 0.4 },
+    { word: "читать", prob: 0.12 },
+    { word: "животных", prob: 0.08 },
+    { word: "цветы", prob: 0.06 },
+    { word: "рисовать", prob: 0.05 },
   ],
-  "Once upon a time there was a little girl named Lily who loved to": [
-    { word: "play", prob: 0.3 },
-    { word: "sing", prob: 0.12 },
-    { word: "dance", prob: 0.1 },
-    { word: "read", prob: 0.08 },
-    { word: "explore", prob: 0.07 },
+  "Жила-была одна маленькая девочка по имени Лиза которая любила играть": [
+    { word: "в саду", prob: 0.3 },
+    { word: "с котятами", prob: 0.12 },
+    { word: "на лугу", prob: 0.1 },
+    { word: "с друзьями", prob: 0.08 },
+    { word: "дома", prob: 0.07 },
   ],
-  "The big brown dog": [
-    { word: "was", prob: 0.25 },
-    { word: "ran", prob: 0.18 },
-    { word: "sat", prob: 0.12 },
-    { word: "jumped", prob: 0.1 },
-    { word: "barked", prob: 0.08 },
+  "Большой бурый пёс": [
+    { word: "побежал", prob: 0.25 },
+    { word: "залаял", prob: 0.18 },
+    { word: "сидел", prob: 0.12 },
+    { word: "прыгнул", prob: 0.1 },
+    { word: "спал", prob: 0.08 },
   ],
-  "The big brown dog ran": [
-    { word: "to", prob: 0.22 },
-    { word: "through", prob: 0.15 },
-    { word: "across", prob: 0.12 },
-    { word: "into", prob: 0.1 },
-    { word: "around", prob: 0.08 },
+  "Большой бурый пёс побежал": [
+    { word: "в", prob: 0.22 },
+    { word: "через", prob: 0.15 },
+    { word: "к", prob: 0.12 },
+    { word: "по", prob: 0.1 },
+    { word: "вокруг", prob: 0.08 },
   ],
-  "The big brown dog ran to": [
-    { word: "the", prob: 0.35 },
-    { word: "his", prob: 0.12 },
-    { word: "her", prob: 0.1 },
-    { word: "its", prob: 0.08 },
-    { word: "a", prob: 0.07 },
+  "Большой бурый пёс побежал в": [
+    { word: "парк", prob: 0.35 },
+    { word: "сад", prob: 0.12 },
+    { word: "лес", prob: 0.1 },
+    { word: "дом", prob: 0.08 },
+    { word: "двор", prob: 0.07 },
   ],
-  "The big brown dog ran to the": [
-    { word: "park", prob: 0.18 },
-    { word: "door", prob: 0.12 },
-    { word: "garden", prob: 0.1 },
-    { word: "little", prob: 0.08 },
-    { word: "river", prob: 0.07 },
+  "Большой бурый пёс побежал в парк": [
+    { word: "к реке", prob: 0.18 },
+    { word: "поиграть", prob: 0.12 },
+    { word: "утром", prob: 0.1 },
+    { word: "за мячом", prob: 0.08 },
+    { word: "сразу", prob: 0.07 },
   ],
-  "It was a sunny day and the children were": [
-    { word: "playing", prob: 0.3 },
-    { word: "happy", prob: 0.15 },
-    { word: "excited", prob: 0.1 },
-    { word: "running", prob: 0.08 },
-    { word: "laughing", prob: 0.06 },
+  "Был солнечный день и дети": [
+    { word: "играли", prob: 0.3 },
+    { word: "смеялись", prob: 0.15 },
+    { word: "бегали", prob: 0.1 },
+    { word: "гуляли", prob: 0.08 },
+    { word: "радовались", prob: 0.06 },
   ],
-  "It was a sunny day and the children were playing": [
-    { word: "in", prob: 0.35 },
-    { word: "outside", prob: 0.15 },
-    { word: "with", prob: 0.12 },
-    { word: "together", prob: 0.08 },
-    { word: "happily", prob: 0.06 },
+  "Был солнечный день и дети играли": [
+    { word: "во", prob: 0.35 },
+    { word: "на", prob: 0.15 },
+    { word: "вместе", prob: 0.12 },
+    { word: "с", prob: 0.08 },
+    { word: "весело", prob: 0.06 },
   ],
-  "It was a sunny day and the children were playing in": [
-    { word: "the", prob: 0.45 },
-    { word: "a", prob: 0.1 },
-    { word: "their", prob: 0.08 },
-    { word: "his", prob: 0.05 },
-    { word: "her", prob: 0.04 },
+  "Был солнечный день и дети играли во": [
+    { word: "дворе", prob: 0.45 },
+    { word: "все", prob: 0.1 },
+    { word: "мраке", prob: 0.08 },
+    { word: "время", prob: 0.05 },
+    { word: "всём", prob: 0.04 },
   ],
-  "It was a sunny day and the children were playing in the": [
-    { word: "park", prob: 0.25 },
-    { word: "garden", prob: 0.18 },
-    { word: "yard", prob: 0.12 },
-    { word: "water", prob: 0.08 },
-    { word: "field", prob: 0.06 },
+  "Был солнечный день и дети играли во дворе": [
+    { word: "дома", prob: 0.25 },
+    { word: "школы", prob: 0.18 },
+    { word: "в мяч", prob: 0.12 },
+    { word: "весь", prob: 0.08 },
+    { word: "с собакой", prob: 0.06 },
   ],
 };
 
@@ -115,17 +115,17 @@ const ATTENTION_HINTS: Record<
   string,
   { from: string; to: string; strength: string }[]
 > = {
-  "Once upon a time there was a little girl named Lily who loved to": [
-    { from: "loved", to: "Lily", strength: "strong" },
-    { from: "loved", to: "girl", strength: "medium" },
-    { from: "to", to: "loved", strength: "strong" },
+  "Жила-была одна маленькая девочка по имени Лиза которая любила играть": [
+    { from: "любила", to: "Лиза", strength: "strong" },
+    { from: "любила", to: "девочка", strength: "medium" },
+    { from: "играть", to: "любила", strength: "strong" },
   ],
 };
 
 const PRESETS = [
-  "Once upon a time there was a little",
-  "The big brown dog",
-  "It was a sunny day and the children were",
+  "Жила-была одна маленькая",
+  "Большой бурый пёс",
+  "Был солнечный день и дети",
 ];
 
 export function StoryTransformer() {
@@ -174,8 +174,8 @@ export function StoryTransformer() {
 
   return (
     <WidgetContainer
-      title="Story Transformer"
-      description="See how a transformer predicts the next word, one step at a time"
+      title="Трансформер-рассказчик"
+      description="Посмотрите, как трансформер шаг за шагом предсказывает следующее слово"
       onReset={handleReset}
     >
       {/* Preset buttons */}
@@ -201,7 +201,7 @@ export function StoryTransformer() {
       {/* Current text display */}
       <div className="mb-4 rounded-lg border border-border bg-surface p-4">
         <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-muted">
-          Current text
+          Текущий текст
         </div>
         <div className="flex flex-wrap gap-x-1.5 gap-y-1 leading-relaxed">
           {normalWords.map((word, i) => {
@@ -243,10 +243,10 @@ export function StoryTransformer() {
           <span className="inline-block h-4 w-0.5 animate-pulse bg-accent" />
         </div>
         <div className="mt-2 flex items-center justify-between">
-          <span className="text-[10px] text-muted">{wordCount} words</span>
+          <span className="text-[10px] text-muted">Слов: {wordCount}</span>
           {currentAttentionHints.length > 0 && (
             <span className="text-[10px] text-accent">
-              Hover words to see attention patterns
+              Наведите на слова, чтобы увидеть паттерны внимания
             </span>
           )}
         </div>
@@ -256,7 +256,7 @@ export function StoryTransformer() {
       {predictions ? (
         <div>
           <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-            Top-5 next word predictions (click to extend)
+            Топ-5 предсказаний следующего слова (нажмите, чтобы продолжить)
           </div>
           <div className="flex flex-col gap-1.5">
             {predictions.map(({ word, prob }) => {
@@ -289,8 +289,7 @@ export function StoryTransformer() {
       ) : (
         <div className="rounded-lg border border-border bg-surface/50 p-6 text-center">
           <div className="text-sm text-muted">
-            This path isn&apos;t pre-computed &mdash; try one of the preset prompts to
-            start fresh!
+            Этот путь не предвычислен — выберите один из готовых промптов, чтобы начать заново!
           </div>
           <button
             onClick={() => {
@@ -299,7 +298,7 @@ export function StoryTransformer() {
             }}
             className="mt-3 rounded-md bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
           >
-            Start Over
+            Начать заново
           </button>
         </div>
       )}
@@ -314,7 +313,7 @@ export function StoryTransformer() {
             }}
             className="rounded-md bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
           >
-            Start Over
+            Начать заново
           </button>
         </div>
       )}

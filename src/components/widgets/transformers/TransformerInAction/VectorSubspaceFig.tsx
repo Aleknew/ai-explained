@@ -12,7 +12,7 @@ export function VectorSubspaceFig() {
         viewBox="0 0 520 260"
         className="max-w-full text-foreground"
         role="img"
-        aria-label="A vector carrying two ideas — self-info on one axis, pulled-in info on another — both read by a feed-forward network."
+        aria-label="Вектор, хранящий две идеи — собственную информацию по одной оси и подтянутую информацию по другой — обе считываются сетью Feed-Forward."
       >
         {/* Vector box */}
         <rect
@@ -23,19 +23,19 @@ export function VectorSubspaceFig() {
           strokeWidth="1.5"
         />
         <text x="170" y="72" textAnchor="middle" fontSize="12" fill="currentColor">
-          one token&apos;s vector
+          вектор одного токена
         </text>
 
         {/* Self arrow (horizontal) */}
         <line x1="90" y1="130" x2="250" y2="130" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
         <text x="170" y="148" textAnchor="middle" fontSize="11" fill="#3b82f6" fontWeight="600">
-          self (original meaning)
+          своё (исходный смысл)
         </text>
 
         {/* Pulled-in arrow (vertical) */}
         <line x1="170" y1="170" x2="170" y2="95" stroke="#f59e0b" strokeWidth="2" markerEnd="url(#arrow-amber)" />
         <text x="175" y="110" fontSize="11" fill="#f59e0b" fontWeight="600">
-          pulled-in info
+          подтянутое инфо
         </text>
 
         {/* FFN reads both */}
@@ -57,10 +57,10 @@ export function VectorSubspaceFig() {
           FFN
         </text>
         <text x="410" y="180" textAnchor="middle" fontSize="11" fill="currentColor">
-          reads across
+          считывает из
         </text>
         <text x="410" y="195" textAnchor="middle" fontSize="11" fill="currentColor">
-          both subspaces
+          обоих подпространств
         </text>
 
         <defs>

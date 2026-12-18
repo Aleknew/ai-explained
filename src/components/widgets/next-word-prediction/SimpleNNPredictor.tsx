@@ -245,8 +245,8 @@ function appendToken(text: string, token: string): string {
 type Tab = "explore" | "generate";
 
 const NN_TABS: { id: Tab; label: string }[] = [
-  { id: "explore", label: "Explore" },
-  { id: "generate", label: "Generate" },
+  { id: "explore", label: "Исследование" },
+  { id: "generate", label: "Генерация" },
 ];
 
 export function SimpleNNPredictor() {
@@ -285,7 +285,7 @@ export function SimpleNNPredictor() {
         setLoading(false);
       } catch (e) {
         if (cancelled) return;
-        setError(e instanceof Error ? e.message : "Failed to load model");
+        setError(e instanceof Error ? e.message : "Не удалось загрузить модель");
         setLoading(false);
       }
     })();
@@ -365,12 +365,12 @@ export function SimpleNNPredictor() {
   if (error) {
     return (
       <WidgetContainer
-        title="Neural Network Predictor"
-        description="A real neural network predicting the next word"
+        title="Нейросетевой предсказатель"
+        description="Настоящая нейросеть, предсказывающая следующее слово"
         onReset={resetState}
       >
         <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
-          Failed to load model: {error}
+          Не удалось загрузить модель: {error}
         </div>
       </WidgetContainer>
     );
@@ -378,8 +378,8 @@ export function SimpleNNPredictor() {
 
   return (
     <WidgetContainer
-      title="Neural Network Predictor"
-      description="A real neural network trained on children's stories"
+      title="Нейросетевой предсказатель"
+      description="Настоящая нейросеть, обученная на английских детских сказках"
       onReset={resetState}
     >
       {/* Tab switcher */}
@@ -398,7 +398,7 @@ export function SimpleNNPredictor() {
       {loading ? (
         <div className="flex items-center justify-center gap-2 py-12 text-sm text-muted">
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-accent border-t-transparent" />
-          Loading model...
+          Загрузка модели...
         </div>
       ) : tab === "explore" ? (
         <ExploreTab
@@ -425,11 +425,11 @@ export function SimpleNNPredictor() {
       {/* Model info */}
       {!loading && modelConfig && (
         <div className="mt-4 border-t border-border pt-3 text-xs text-muted">
-          Trained on 50,000 children&apos;s stories. Architecture: embedding
-          (dim&nbsp;{modelConfig.embed_dim}) &rarr; dense
-          ({modelConfig.hidden_dim} neurons, ReLU) &rarr;{" "}
-          {modelConfig.vocab_size.toLocaleString()} word
-          probabilities. Context: {modelConfig.context_len} tokens.
+          Обучена на 50 000 английских детских сказок. Архитектура: эмбеддинг
+          (разм.&nbsp;{modelConfig.embed_dim}) &rarr; полносвязный слой
+          ({modelConfig.hidden_dim} нейронов, ReLU) &rarr;{" "}
+          вероятности для {modelConfig.vocab_size.toLocaleString()} слов.
+          Контекст: {modelConfig.context_len} токена.
         </div>
       )}
     </WidgetContainer>
@@ -464,14 +464,14 @@ function ExploreTab({
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Type some text..."
+          placeholder="Введите текст на английском..."
           className="w-full rounded-lg border border-border bg-white px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent/30"
         />
       </div>
 
       {tokens.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs text-muted">Tokens:</span>
+          <span className="text-xs text-muted">Токены:</span>
           {tokens.map((t, i) => {
             const isContext = i >= tokens.length - contextLen;
             return (
@@ -489,8 +489,8 @@ function ExploreTab({
           })}
           {tokens.length < contextLen && (
             <span className="text-xs text-muted italic">
-              (need {contextLen - tokens.length} more token
-              {contextLen - tokens.length > 1 ? "s" : ""})
+              (нужно ещё {contextLen - tokens.length} токен
+              {contextLen - tokens.length === 1 ? "" : contextLen - tokens.length < 5 ? "а" : "ов"})
             </span>
           )}
         </div>
@@ -498,18 +498,18 @@ function ExploreTab({
 
       {contextTokens.length === contextLen && (
         <div className="flex items-center gap-2 text-xs text-muted">
-          <span>Model sees:</span>
+          <span>Модель видит:</span>
           <span className="font-mono font-medium text-accent">
             [{contextTokens.map((t) => t.token).join(", ")}]
           </span>
-          <span>&rarr; predict next</span>
+          <span>&rarr; предсказывает следующее</span>
         </div>
       )}
 
       {predictions.length > 0 ? (
         <div className="space-y-1">
           <div className="text-xs font-medium text-muted mb-2">
-            Top predictions (tap to extend):
+            Лучшие предсказания (нажмите, чтобы продолжить):
           </div>
           {predictions.map((pred) => (
             <button
@@ -537,7 +537,7 @@ function ExploreTab({
         </div>
       ) : tokens.length > 0 ? (
         <div className="rounded-lg bg-surface px-4 py-3 text-center text-sm text-muted">
-          Need at least {contextLen} tokens to make a prediction.
+          Для предсказания нужно минимум {contextLen} токена.
         </div>
       ) : null}
     </div>
@@ -568,14 +568,14 @@ function GenerateTab({
 }) {
   const tempLabel =
     temperature < 0.3
-      ? "Very predictable"
+      ? "Очень предсказуемо"
       : temperature < 0.6
-        ? "Conservative"
+        ? "Консервативно"
         : temperature < 1.0
-          ? "Balanced"
+          ? "Сбалансированно"
           : temperature < 1.5
-            ? "Creative"
-            : "Wild";
+            ? "Креативно"
+            : "Дико";
 
   return (
     <div className="space-y-4">
@@ -586,7 +586,7 @@ function GenerateTab({
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           disabled={generating}
-          placeholder="Enter a prompt..."
+          placeholder="Введите начало фразы на английском..."
           className="flex-1 rounded-lg border border-border bg-white px-3 py-2 font-mono text-sm text-foreground outline-none transition-colors placeholder:text-muted/50 focus:border-accent focus:ring-1 focus:ring-accent/30 disabled:opacity-50"
         />
         {generating ? (
@@ -594,21 +594,21 @@ function GenerateTab({
             onClick={onStop}
             className="rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-200"
           >
-            Stop
+            Стоп
           </button>
         ) : (
           <button
             onClick={onGenerate}
             className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent/90"
           >
-            Generate
+            Сгенерировать
           </button>
         )}
       </div>
 
       {/* Temperature slider */}
       <SliderControl
-        label="Temperature"
+        label="Температура"
         value={temperature}
         onChange={setTemperature}
         min={0.1}
@@ -631,7 +631,7 @@ function GenerateTab({
 
       {!output && !generating && (
         <div className="rounded-lg bg-surface px-4 py-8 text-center text-sm text-muted">
-          Enter a prompt and hit Generate to watch the model write word by word.
+          Введите начало фразы (на английском) и нажмите «Сгенерировать», чтобы увидеть, как модель пишет слово за словом.
         </div>
       )}
     </div>

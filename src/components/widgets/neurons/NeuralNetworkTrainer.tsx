@@ -100,6 +100,13 @@ const PRESETS: Record<PresetName, () => DataPoint[]> = {
   checkerboard: makeCheckerboard,
 };
 
+const PRESET_LABELS: Record<PresetName, string> = {
+  xor: "XOR",
+  circle: "Круг",
+  spirals: "Спирали",
+  checkerboard: "Шахматы",
+};
+
 const ACTIVATION_OPTIONS = [
   { value: "sigmoid", label: "Sigmoid" },
   { value: "relu", label: "ReLU" },
@@ -107,17 +114,17 @@ const ACTIVATION_OPTIONS = [
 ];
 
 const LAYER_OPTIONS = [
-  { value: "1", label: "1 layer" },
-  { value: "2", label: "2 layers" },
-  { value: "3", label: "3 layers" },
-  { value: "4", label: "4 layers" },
+  { value: "1", label: "1 слой" },
+  { value: "2", label: "2 слоя" },
+  { value: "3", label: "3 слоя" },
+  { value: "4", label: "4 слоя" },
 ];
 
 const NEURON_OPTIONS = [
-  { value: "2", label: "2 neurons" },
-  { value: "4", label: "4 neurons" },
-  { value: "6", label: "6 neurons" },
-  { value: "8", label: "8 neurons" },
+  { value: "2", label: "2 нейрона" },
+  { value: "4", label: "4 нейрона" },
+  { value: "6", label: "6 нейронов" },
+  { value: "8", label: "8 нейронов" },
 ];
 
 export function NeuralNetworkTrainer() {
@@ -267,8 +274,8 @@ export function NeuralNetworkTrainer() {
 
   return (
     <WidgetContainer
-      title="Neural Network Trainer"
-      description="Place points and watch a network learn to classify them in real time"
+      title="Тренажёр нейронной сети"
+      description="Расставьте точки и наблюдайте, как сеть учится классифицировать их в реальном времени"
       onReset={fullReset}
     >
       <div className="flex flex-col gap-4 xl:flex-row">
@@ -310,14 +317,14 @@ export function NeuralNetworkTrainer() {
             ))}
           </svg>
           <div className="mt-2 flex items-center gap-3">
-            <span className="text-[10px] text-muted">Click to add:</span>
+            <span className="text-[10px] text-muted">Клик добавляет:</span>
             <button
               onClick={() => setBrushLabel(0)}
               className={`flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-medium ${
                 brushLabel === 0 ? "bg-blue-500/20 text-blue-600" : "bg-foreground/5 text-muted"
               }`}
             >
-              <span className="inline-block h-2 w-2 rounded-full bg-blue-500" /> Blue
+              <span className="inline-block h-2 w-2 rounded-full bg-blue-500" /> Синие
             </button>
             <button
               onClick={() => setBrushLabel(1)}
@@ -325,13 +332,13 @@ export function NeuralNetworkTrainer() {
                 brushLabel === 1 ? "bg-orange-500/20 text-orange-600" : "bg-foreground/5 text-muted"
               }`}
             >
-              <span className="inline-block h-2 w-2 rounded-full bg-orange-400" /> Orange
+              <span className="inline-block h-2 w-2 rounded-full bg-orange-400" /> Оранжевые
             </button>
             <button
               onClick={() => setData([])}
               className="ml-auto rounded px-2 py-0.5 text-[10px] font-medium text-muted hover:bg-foreground/5"
             >
-              Clear points
+              Очистить точки
             </button>
           </div>
         </div>
@@ -340,15 +347,15 @@ export function NeuralNetworkTrainer() {
         <div className="flex flex-col gap-3 xl:w-56">
           {/* Presets */}
           <div>
-            <div className="mb-1.5 text-[10px] font-semibold text-muted uppercase tracking-wider">Presets</div>
+            <div className="mb-1.5 text-[10px] font-semibold text-muted uppercase tracking-wider">Шаблоны</div>
             <div className="flex flex-wrap gap-1">
               {(Object.keys(PRESETS) as PresetName[]).map((name) => (
                 <button
                   key={name}
                   onClick={() => loadPreset(name)}
-                  className="rounded-md bg-foreground/5 px-2.5 py-1 text-[10px] font-medium text-muted transition-colors hover:bg-foreground/10 hover:text-foreground capitalize"
+                  className="rounded-md bg-foreground/5 px-2.5 py-1 text-[10px] font-medium text-muted transition-colors hover:bg-foreground/10 hover:text-foreground"
                 >
-                  {name}
+                  {PRESET_LABELS[name]}
                 </button>
               ))}
             </div>
@@ -356,17 +363,17 @@ export function NeuralNetworkTrainer() {
 
           {/* Architecture */}
           <div>
-            <div className="mb-1.5 text-[10px] font-semibold text-muted uppercase tracking-wider">Architecture</div>
+            <div className="mb-1.5 text-[10px] font-semibold text-muted uppercase tracking-wider">Архитектура</div>
             <div className="flex flex-col gap-2">
-              <SelectControl label="Layers" value={layers} options={LAYER_OPTIONS} onChange={setLayers} />
-              <SelectControl label="Neurons" value={neurons} options={NEURON_OPTIONS} onChange={setNeurons} />
-              <SelectControl label="Activation" value={activation} options={ACTIVATION_OPTIONS} onChange={setActivation} />
+              <SelectControl label="Слои" value={layers} options={LAYER_OPTIONS} onChange={setLayers} />
+              <SelectControl label="Нейроны" value={neurons} options={NEURON_OPTIONS} onChange={setNeurons} />
+              <SelectControl label="Активация" value={activation} options={ACTIVATION_OPTIONS} onChange={setActivation} />
             </div>
           </div>
 
           {/* Learning rate */}
           <SliderControl
-            label="Learn rate"
+            label="Скорость обучения"
             value={learningRate}
             min={0.1}
             max={5}
@@ -384,22 +391,22 @@ export function NeuralNetworkTrainer() {
                 : "bg-accent/10 text-accent hover:bg-accent/20"
             } disabled:opacity-40`}
           >
-            {training ? "Stop" : "Train"}
+            {training ? "Стоп" : "Обучить"}
           </button>
 
           {/* Stats */}
           {epoch > 0 && (
             <div className="text-xs text-muted space-y-0.5">
               <div>
-                Epoch: <span className="font-mono font-bold text-foreground">{epoch}</span>
+                Эпоха: <span className="font-mono font-bold text-foreground">{epoch}</span>
               </div>
               {loss !== null && (
                 <div>
-                  Loss: <span className="font-mono font-bold text-foreground">{loss.toFixed(4)}</span>
+                  Потери: <span className="font-mono font-bold text-foreground">{loss.toFixed(4)}</span>
                 </div>
               )}
               <div>
-                Points: <span className="font-mono text-foreground">{data.length}</span>
+                Точек: <span className="font-mono text-foreground">{data.length}</span>
               </div>
             </div>
           )}

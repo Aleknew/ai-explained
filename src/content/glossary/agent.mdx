@@ -1,18 +1,18 @@
 ---
-term: agent
-aliases: [agents, agentic]
+term: агент
+aliases: [агенты, агента, агентов, агенту, агентам, агентом, агентами, агенте, агентах, агентный, агентная, агентное, агентные]
 firstAppearance: agents
 ---
 
-An **agent** is a model wrapped in a program that reads what the model writes, acts on it, and writes back.
+**Агент** — это модель, обёрнутая в программу, которая читает то, что пишет модель, выполняет действия и передаёт ответ обратно.
 
-The model itself only turns text into more text. On its own it can tell you how to book a table; it cannot book one. Put a program around it that spots when the model asks for something and goes and does it, and the pair together can get things done. The program is called the harness, and the model inside is exactly the same model as before.
+Сама по себе модель умеет лишь превращать текст в другой текст. В одиночку она может рассказать, как забронировать столик, но не может его забронировать. Окружите её программой, которая замечает, когда модель о чём-то просит, и выполняет это — и вместе они уже способны решать реальные задачи. Такая программа называется обвязкой (harness), а модель внутри остаётся точно такой же, как раньше.
 
-What that lets the pair do:
+Что это позволяет делать такой паре:
 
-- **Look something up** — the model writes a search, the harness runs it, and the results come back as another message for the model to read.
-- **Work in steps** — the model reads what came back, decides what to do next, and writes again, round and round until it has an answer for you.
-- **Fetch instructions** — the model asks for a skill, and a page of instructions arrives, which it then follows.
-- **Remember** — the model saves a note in one conversation and searches for it in another, weeks later.
+- **Искать информацию** — модель пишет поисковый запрос, обвязка выполняет его, и результаты возвращаются в виде нового сообщения, которое модель читает.
+- **Работать по шагам** — модель читает полученный результат, решает, что делать дальше, и снова пишет ответ — шаг за шагом, пока не получит решение для вас.
+- **Загружать инструкции** — модель запрашивает навык, получает страницу с инструкциями и следует им.
+- **Запоминать** — модель сохраняет заметку в одном разговоре и находит её в другом, спустя недели.
 
-Two products built on the same model can feel very different, because most of what an agent can do is decided by the harness around it.
+Два продукта, построенные на одной и той же модели, могут ощущаться совершенно по-разному, потому что большая часть возможностей агента определяется окружающей его обвязкой.

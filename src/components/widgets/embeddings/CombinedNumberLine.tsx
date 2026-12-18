@@ -30,101 +30,101 @@ interface Preset {
 const PRESETS: Preset[] = [
   {
     id: "animals-foods",
-    label: "Animals + Foods",
+    label: "Животные + Еда",
     groups: [
       {
-        name: "Animals",
-        ordering: "by size",
+        name: "Животные",
+        ordering: "по размеру",
         color: "#22c55e",
         items: [
-          { word: "ant", value: 0.3 },
-          { word: "mouse", value: 1.0 },
-          { word: "cat", value: 1.8 },
-          { word: "dog", value: 2.3 },
-          { word: "horse", value: 3.2 },
-          { word: "elephant", value: 4.2 },
+          { word: "муравей", value: 0.3 },
+          { word: "мышь", value: 1.0 },
+          { word: "кошка", value: 1.8 },
+          { word: "собака", value: 2.3 },
+          { word: "лошадь", value: 3.2 },
+          { word: "слон", value: 4.2 },
         ],
       },
       {
-        name: "Foods",
-        ordering: "by sweetness",
+        name: "Еда",
+        ordering: "по сладости",
         color: "#ef4444",
         items: [
-          { word: "bread", value: 5.8 },
-          { word: "cheese", value: 6.4 },
-          { word: "apple", value: 7.2 },
-          { word: "cake", value: 8.2 },
-          { word: "chocolate", value: 9.0 },
-          { word: "honey", value: 9.7 },
+          { word: "хлеб", value: 5.8 },
+          { word: "сыр", value: 6.4 },
+          { word: "яблоко", value: 7.2 },
+          { word: "торт", value: 8.2 },
+          { word: "шоколад", value: 9.0 },
+          { word: "мёд", value: 9.7 },
         ],
       },
     ],
   },
   {
     id: "vehicles-instruments",
-    label: "Vehicles + Instruments",
+    label: "Транспорт + Инструменты",
     groups: [
       {
-        name: "Vehicles",
-        ordering: "by speed",
+        name: "Транспорт",
+        ordering: "по скорости",
         color: "#3b82f6",
         items: [
-          { word: "bicycle", value: 0.5 },
-          { word: "boat", value: 1.5 },
-          { word: "car", value: 2.5 },
-          { word: "train", value: 3.3 },
-          { word: "airplane", value: 4.3 },
+          { word: "велосипед", value: 0.5 },
+          { word: "лодка", value: 1.5 },
+          { word: "машина", value: 2.5 },
+          { word: "поезд", value: 3.3 },
+          { word: "самолёт", value: 4.3 },
         ],
       },
       {
-        name: "Instruments",
-        ordering: "by size",
+        name: "Инструменты",
+        ordering: "по размеру",
         color: "#f97316",
         items: [
-          { word: "flute", value: 5.8 },
-          { word: "violin", value: 6.6 },
-          { word: "guitar", value: 7.5 },
-          { word: "drum", value: 8.4 },
-          { word: "piano", value: 9.5 },
+          { word: "флейта", value: 5.8 },
+          { word: "скрипка", value: 6.6 },
+          { word: "гитара", value: 7.5 },
+          { word: "барабан", value: 8.4 },
+          { word: "пианино", value: 9.5 },
         ],
       },
     ],
   },
   {
     id: "animals-foods-instruments",
-    label: "Animals + Foods + Instruments",
+    label: "Животные + Еда + Инструменты",
     groups: [
       {
-        name: "Animals",
-        ordering: "by size",
+        name: "Животные",
+        ordering: "по размеру",
         color: "#22c55e",
         items: [
-          { word: "ant", value: 0.2 },
-          { word: "mouse", value: 0.9 },
-          { word: "cat", value: 1.6 },
-          { word: "dog", value: 2.2 },
-          { word: "elephant", value: 3.0 },
+          { word: "муравей", value: 0.2 },
+          { word: "мышь", value: 0.9 },
+          { word: "кошка", value: 1.6 },
+          { word: "собака", value: 2.2 },
+          { word: "слон", value: 3.0 },
         ],
       },
       {
-        name: "Foods",
-        ordering: "by sweetness",
+        name: "Еда",
+        ordering: "по сладости",
         color: "#ef4444",
         items: [
-          { word: "bread", value: 4.2 },
-          { word: "cheese", value: 5.1 },
-          { word: "cake", value: 6.0 },
+          { word: "хлеб", value: 4.2 },
+          { word: "сыр", value: 5.1 },
+          { word: "торт", value: 6.0 },
         ],
       },
       {
-        name: "Instruments",
-        ordering: "by size",
+        name: "Инструменты",
+        ordering: "по размеру",
         color: "#f97316",
         items: [
-          { word: "flute", value: 7.3 },
-          { word: "guitar", value: 8.2 },
-          { word: "drum", value: 9.0 },
-          { word: "piano", value: 9.7 },
+          { word: "флейта", value: 7.3 },
+          { word: "гитара", value: 8.2 },
+          { word: "барабан", value: 9.0 },
+          { word: "пианино", value: 9.7 },
         ],
       },
     ],
@@ -262,8 +262,8 @@ export function CombinedNumberLine() {
 
   return (
     <WidgetContainer
-      title="One Dimension, Multiple Meanings"
-      description="A single number line can encode both the category a word belongs to AND a property within that category — and you can pack as many categories onto the line as you like."
+      title="Одно измерение, несколько смыслов"
+      description="Одна числовая прямая может кодировать и категорию слова, и свойство внутри этой категории — причём категорий может быть сколько угодно."
       onReset={resetState}
     >
       <WidgetTabs tabs={tabs} activeTab={activePreset} onTabChange={(id) => { setActivePreset(id); setHoveredWord(null); }} />
@@ -359,7 +359,7 @@ export function CombinedNumberLine() {
       </div>
 
       <div className="mt-2 rounded-lg bg-surface p-3 text-xs text-muted">
-        One number encodes <em>two</em> things: which category something belongs to (which region of the line it falls in) and a property <em>within</em> that category. Different regions of the number line mean different things, and you can add as many regions as you need.
+        Одно число кодирует <em>две</em> вещи: к какой категории относится слово (в какой участок прямой оно попадает) и свойство <em>внутри</em> этой категории. Разные участки числовой прямой означают разное, и таких участков можно добавить сколько угодно.
       </div>
     </WidgetContainer>
   );

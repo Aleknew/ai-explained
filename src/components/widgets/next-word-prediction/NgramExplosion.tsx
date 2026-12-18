@@ -5,10 +5,10 @@ import { WidgetContainer } from "../shared/WidgetContainer";
 import { SliderControl } from "../shared/SliderControl";
 
 const COMPARISONS = [
-  { label: "Words in a book", exponent: 5 },
-  { label: "Words on Wikipedia", exponent: 9 },
-  { label: "Words on the internet", exponent: 13 },
-  { label: "Atoms in the observable universe", exponent: 80 },
+  { label: "Слов в книге", exponent: 5 },
+  { label: "Слов в Википедии", exponent: 9 },
+  { label: "Слов во всём интернете", exponent: 13 },
+  { label: "Атомов в наблюдаемой Вселенной", exponent: 80 },
 ];
 
 export function NgramExplosion() {
@@ -37,13 +37,13 @@ export function NgramExplosion() {
 
   return (
     <WidgetContainer
-      title="N-gram Context Explosion"
-      description="How many possible contexts exist for a given n-gram size?"
+      title="Комбинаторный взрыв N-грамм"
+      description="Сколько возможных контекстов существует для заданного размера n-граммы?"
       onReset={resetState}
     >
       <div className="space-y-4">
         <SliderControl
-          label="Context size (n)"
+          label="Размер контекста (n)"
           value={contextSize}
           min={1}
           max={10}
@@ -53,7 +53,7 @@ export function NgramExplosion() {
         />
 
         <SliderControl
-          label="Vocabulary size"
+          label="Размер словаря"
           value={vocabSize}
           min={100}
           max={100000}
@@ -67,7 +67,7 @@ export function NgramExplosion() {
           <div className="mb-1 text-xs text-muted">
             <span className="font-mono">{vocabSize.toLocaleString()}</span>
             <sup className="font-mono text-[10px] sm:text-[9px]">{contextSize}</sup>
-            {" "}= possible contexts
+            {" "}= возможных контекстов
           </div>
           <div
             className="font-mono text-3xl font-bold transition-colors duration-300"
@@ -83,7 +83,7 @@ export function NgramExplosion() {
               </>
             )}
           </div>
-          <div className="mt-1 text-xs text-muted">unique {contextSize}-word contexts</div>
+          <div className="mt-1 text-xs text-muted">уникальных контекстов из {contextSize} слов</div>
         </div>
 
         {/* Comparison bars */}
@@ -111,8 +111,8 @@ export function NgramExplosion() {
 
         {exceedsText && (
           <div className="rounded-lg bg-error/10 px-4 py-3 text-center text-sm font-medium text-error">
-            There isn&apos;t enough text in the world to have seen every{" "}
-            {contextSize}-word combination. We need a smarter approach.
+            В мире просто не существует столько текста, чтобы встретить каждую{" "}
+            комбинацию из {contextSize} слов. Нам нужен более умный подход.
           </div>
         )}
       </div>

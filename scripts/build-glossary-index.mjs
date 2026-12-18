@@ -34,20 +34,21 @@ function listChapterMdxFiles() {
 
 /**
  * Derive the card-summary `short` from the body's first paragraph by
- * stripping the leading "A **term** is " (or "An …", or just "**Term** is")
- * and resolving Markdown links and inline emphasis. Lets each entry be a
- * single source of truth — author writes the opening sentence, the card
- * summary follows automatically.
+ * stripping the leading "A **term** is " (or "An …", or just "**Term** is",
+ * or Russian "**Термин** — это …") and resolving Markdown links and inline
+ * emphasis. Lets each entry be a single source of truth — author writes the
+ * opening sentence, the card summary follows automatically.
  */
 function deriveShort(content) {
   const para = content.split(/\n\s*\n/)[0]?.trim() ?? "";
   if (!para) return "";
   // Take only the first sentence (up to a sentence-ending punctuation
   // followed by whitespace+capital, or end of paragraph).
-  const sentMatch = /^.*?[.!?](?=\s+[A-Z]|\s*$)/.exec(para);
+  const sentMatch = /^.*?[.!?](?=\s+[A-ZА-ЯЁ]|\s*$)/.exec(para);
   let s = sentMatch ? sentMatch[0] : para;
-  // Drop leading article + bolded term + " is ".
+  // Drop leading article + bolded term + " is ", or Russian "**Термин** — это ".
   s = s.replace(/^(?:An?\s+)?\*\*[^*]+\*\*\s+is\s+/i, "");
+  s = s.replace(/^\*\*[^*]+\*\*\s*(?:—|–|-)?\s*(?:это\s+)?/i, "");
   // [text](url) -> text
   s = s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   // **bold** -> bold, *italic* -> italic
@@ -69,17 +70,18 @@ function parseEntries() {
       if (!short) {
         throw new Error(
           `${f}: could not derive 'short' from body. Ensure the body opens with ` +
-            `"A **${data.term}** is …" (or "An …" / just "**${data.term}** is …").`,
+            `"A **${data.term}** is …" (or "**${data.term}** — это …").`,
         );
       }
+      const slug = f.replace(/\.mdx$/, "");
       return {
         term: data.term,
         aliases: Array.isArray(data.aliases) ? data.aliases : [],
         short,
         firstAppearance: data.firstAppearance,
         illustration: data.illustration,
-        importName: data.term.replace(/[^a-zA-Z0-9]/g, "_") + "Body",
-        slug: f.replace(/\.mdx$/, ""),
+        importName: slug.replace(/[^a-zA-Z0-9]/g, "_") + "Body",
+        slug,
       };
     })
     .sort((a, b) => a.term.localeCompare(b.term));
@@ -128,8 +130,8 @@ function buildBacklinks(entries, chapterFiles) {
   const sorted = [...aliasMap.keys()].sort((a, b) => b.length - a.length);
   const escaped = sorted.map((a) => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const regex = new RegExp(
-    `(?<![A-Za-z0-9_])(?:${escaped.join("|")})(?![A-Za-z0-9_])`,
-    "gi",
+    `(?<![\\p{L}\\p{N}_])(?:${escaped.join("|")})(?![\\p{L}\\p{N}_])`,
+    "giu",
   );
 
   const map = new Map(); // entry slug -> Set<chapterSlug>

@@ -28,7 +28,7 @@ export interface Example {
 }
 
 const DEFAULT_DESCRIPTION =
-  "Each token's key scores against the query. Softmax turns those scores into attention percentages, and each token hands over its value weighted by that share.";
+  "Ключ каждого токена оценивается относительно запроса. Softmax превращает эти оценки в проценты внимания, и каждый токен передаёт своё значение с весом, равным этой доле.";
 
 // The scores are chosen to follow naturally from how well each token's key
 // matches the query, so a single round of query-key matching produces the
@@ -36,36 +36,36 @@ const DEFAULT_DESCRIPTION =
 const VALUE_EXAMPLES: Example[] = [
   {
     id: "winner",
-    label: "A clear value",
-    words: ["I", "dropped", "the", "glass", "and", "it", "broke", "."],
+    label: "Чёткое значение",
+    words: ["Я", "уронил", "этот", "стакан", "и", "он", "разбился", "."],
     asker: 5,
-    query: "the thing being referred to",
+    query: "предмет, о котором идёт речь",
     scores: [1, 2, 1, 8, 1, 0, 2, 1],
-    keys: { 3: "a physical object" },
-    values: { 3: "the glass" },
-    result: "the glass",
+    keys: { 3: "физический объект" },
+    values: { 3: "стакан" },
+    result: "стакан",
   },
   {
     id: "split",
-    label: "An even split",
-    words: ["The", "cat", "and", "the", "dog", "were", "napping", "when", "it", "woke", "up", "."],
+    label: "Равное разделение",
+    words: ["Рыжий", "кот", "и", "чёрный", "пёс", "тихо", "дремали", "—", "он", "вдруг", "проснулся", "."],
     asker: 8,
-    query: "the thing being referred to",
+    query: "существо, о котором идёт речь",
     scores: [1, 6, 1, 1, 6, 1, 2, 1, 0, 2, 1, 1],
-    keys: { 1: "an animal", 4: "an animal" },
-    values: { 1: "the cat", 4: "the dog" },
-    result: "either the cat or the dog",
+    keys: { 1: "животное", 4: "животное" },
+    values: { 1: "кот", 4: "пёс" },
+    result: "либо кот, либо пёс",
   },
   {
     id: "lean",
-    label: "A leaning blend",
-    words: ["The", "cat", "watched", "the", "dog", ",", "and", "then", "it", "pounced", "."],
+    label: "Смесь с перевесом",
+    words: ["Этот", "кот", "наблюдал", "за", "псом", ",", "и", "вдруг", "он", "прыгнул", "."],
     asker: 9,
-    query: "an animal, likely one like a cat that is known to pounce",
+    query: "животное, скорее всего похожее на кота, которое обычно прыгает из засады",
     scores: [1, 5, 2, 1, 4, 1, 1, 1, 2, 0, 1],
-    keys: { 1: "a cat", 4: "a dog" },
-    values: { 1: "the cat", 4: "the dog" },
-    result: "probably the cat, maybe the dog",
+    keys: { 1: "кот", 4: "пёс" },
+    values: { 1: "кот", 4: "пёс" },
+    result: "вероятно кот, возможно пёс",
   },
 ];
 
@@ -81,7 +81,7 @@ const ARC_HUE = 240;
 
 export function AttentionValues({
   examples = VALUE_EXAMPLES,
-  title = "Gathering the Value",
+  title = "Сбор значения (Value)",
   description = DEFAULT_DESCRIPTION,
 }: {
   examples?: Example[];
@@ -181,11 +181,11 @@ export function AttentionValues({
 
         <div className="rounded-lg border border-accent/40 bg-accent/5 px-3 py-2 text-sm">
           <div className="flex items-baseline gap-2">
-            <span className="w-12 shrink-0 text-xs font-semibold uppercase tracking-wide text-accent">query</span>
+            <span className="w-12 shrink-0 text-xs font-semibold uppercase tracking-wide text-accent">запрос</span>
             <span className="text-base font-medium text-foreground">{example.query}</span>
           </div>
           <div className="mt-1 pl-14 text-xs text-muted">
-            what &ldquo;{example.words[example.asker]}&rdquo; is looking for in the other tokens
+            что «{example.words[example.asker]}» ищет в других токенах
           </div>
         </div>
 
@@ -221,11 +221,11 @@ export function AttentionValues({
             {/* Row labels stay put while the tokens scroll under them. */}
             <div ref={labelColRef} className="sticky left-0 z-[2] flex shrink-0 flex-col border-r border-border bg-surface">
               <div className="flex h-9 items-center justify-end border-b border-border px-2 text-[10px] font-semibold uppercase tracking-normal text-muted sm:px-3 sm:tracking-wide">
-                token
+                токен
               </div>
               <div className="flex h-10 items-center justify-end border-b border-border px-2 text-[10px] font-semibold uppercase tracking-normal text-muted sm:px-3 sm:tracking-wide">
-                <span className="sm:hidden">score</span>
-                <span className="hidden sm:inline">match&nbsp;score</span>
+                <span className="sm:hidden">балл</span>
+                <span className="hidden sm:inline">совпадение</span>
               </div>
               <div className="flex h-10 items-center justify-end px-2 text-[10px] font-semibold uppercase tracking-normal text-accent sm:px-3 sm:tracking-wide">
                 softmax
@@ -274,7 +274,7 @@ export function AttentionValues({
         {/* Contributing values: each shows the key that earned its match and
             the value it hands over, so the softmax share follows from the key. */}
         <div className="flex flex-col gap-2">
-          <div className="text-xs font-semibold uppercase tracking-wide text-muted">How each value matches</div>
+          <div className="text-xs font-semibold uppercase tracking-wide text-muted">Как совпадает каждое значение</div>
           <div className="flex flex-wrap gap-2">
             {contributors.map((i) => (
               <div key={i} className="min-w-[13rem] flex-1 rounded-lg border border-indigo-400/50 bg-indigo-50 px-3 py-2 text-sm dark:bg-indigo-950/40">
@@ -283,11 +283,11 @@ export function AttentionValues({
                   <span className="font-mono text-sm font-bold text-accent">{pct(weightByIndex.get(i) ?? 0)}</span>
                 </div>
                 <div className="mt-1 flex items-baseline gap-2 text-foreground">
-                  <span className="w-9 shrink-0 text-[10px] font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">key</span>
+                  <span className="w-9 shrink-0 text-[10px] font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">ключ</span>
                   <span className="leading-snug">{example.keys[i]}</span>
                 </div>
                 <div className="mt-1 flex items-baseline gap-2 text-foreground">
-                  <span className="w-9 shrink-0 text-[10px] font-semibold uppercase tracking-wide text-muted">value</span>
+                  <span className="w-9 shrink-0 text-[10px] font-semibold uppercase tracking-wide text-muted">знач.</span>
                   <span className="leading-snug">{example.values[i]}</span>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export function AttentionValues({
         {/* Combined value */}
         <div className="rounded-lg border-2 border-accent bg-accent/10 px-4 py-3 text-center">
           <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted">
-            What &ldquo;{example.words[example.asker]}&rdquo; gathered
+            Что собрал токен «{example.words[example.asker]}»
           </div>
           <div className="text-lg font-medium text-foreground">{example.result}</div>
         </div>

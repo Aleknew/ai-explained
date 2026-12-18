@@ -70,104 +70,104 @@ interface TabDef {
 const TABS: TabDef[] = [
   {
     id: "size-danger",
-    label: "Size × Danger",
-    xAxis: "Small → Big",
-    yAxis: "Safe → Dangerous",
+    label: "Размер × Опасность",
+    xAxis: "Маленький → Большой",
+    yAxis: "Безопасный → Опасный",
     points: [
-      { word: "ant", x: 0.05, y: 0.03 },
-      { word: "dog", x: 0.45, y: 0.25 },
-      { word: "horse", x: 0.70, y: 0.20 },
-      { word: "bear", x: 0.80, y: 0.85 },
-      { word: "elephant", x: 0.95, y: 0.35 },
-      { word: "shark", x: 0.75, y: 0.90 },
-      { word: "bread", x: 0.20, y: 0.00 },
-      { word: "cake", x: 0.35, y: 0.00 },
-      { word: "pizza", x: 0.25, y: 0.00 },
-      { word: "car", x: 0.55, y: 0.40 },
-      { word: "truck", x: 0.80, y: 0.50 },
-      { word: "guitar", x: 0.35, y: 0.05 },
-      { word: "piano", x: 0.65, y: 0.00 },
-      { word: "knife", x: 0.15, y: 0.70 },
-      { word: "gun", x: 0.15, y: 1.00 },
+      { word: "муравей", x: 0.05, y: 0.03 },
+      { word: "собака", x: 0.45, y: 0.25 },
+      { word: "лошадь", x: 0.70, y: 0.20 },
+      { word: "медведь", x: 0.80, y: 0.85 },
+      { word: "слон", x: 0.95, y: 0.35 },
+      { word: "акула", x: 0.75, y: 0.90 },
+      { word: "хлеб", x: 0.20, y: 0.00 },
+      { word: "торт", x: 0.35, y: 0.00 },
+      { word: "пицца", x: 0.25, y: 0.00 },
+      { word: "машина", x: 0.55, y: 0.40 },
+      { word: "грузовик", x: 0.80, y: 0.50 },
+      { word: "гитара", x: 0.35, y: 0.05 },
+      { word: "пианино", x: 0.65, y: 0.00 },
+      { word: "нож", x: 0.15, y: 0.70 },
+      { word: "пистолет", x: 0.15, y: 1.00 },
     ],
     challenges: [
-      { name: "Dangerous", targetWords: ["bear", "shark", "knife", "gun"],
+      { name: "Опасные", targetWords: ["медведь", "акула", "нож", "пистолет"],
         solution: { layers: 1, w1: -5, w2: 20, b: -8 } },
-      { name: "Big", targetWords: ["horse", "bear", "elephant", "shark", "truck"],
+      { name: "Большие", targetWords: ["лошадь", "медведь", "слон", "акула", "грузовик"],
         solution: { layers: 1, w1: 20, w2: 0, b: -12 } },
-      { name: "Big & Dangerous", targetWords: ["bear", "shark"],
+      { name: "Большие и опасные", targetWords: ["медведь", "акула"],
         solution: { layers: 1, w1: 10, w2: 10, b: -14 } },
-      { name: "Small & Dangerous", targetWords: ["knife", "gun"],
+      { name: "Маленькие и опасные", targetWords: ["нож", "пистолет"],
         solution: { layers: 1, w1: -15, w2: 15, b: -5 } },
     ],
   },
   {
     id: "animal-food",
-    label: "Animal or Food?",
-    xAxis: "Food ← → Animal",
-    yAxis: "Small → Big",
+    label: "Животное или еда?",
+    xAxis: "Еда ← → Животное",
+    yAxis: "Маленький → Большой",
     points: [
-      { word: "ant", x: 0.80, y: 0.05 },
-      { word: "cat", x: 0.90, y: 0.25 },
-      { word: "dog", x: 0.75, y: 0.40 },
-      { word: "horse", x: 0.90, y: 0.70 },
-      { word: "elephant", x: 0.80, y: 0.95 },
-      { word: "grape", x: 0.15, y: 0.05 },
-      { word: "apple", x: 0.25, y: 0.15 },
-      { word: "bread", x: 0.10, y: 0.30 },
-      { word: "cake", x: 0.20, y: 0.40 },
-      { word: "pizza", x: 0.15, y: 0.55 },
-      { word: "shrimp", x: 0.45, y: 0.10 },
-      { word: "chicken", x: 0.55, y: 0.30 },
-      { word: "salmon", x: 0.45, y: 0.35 },
-      { word: "duck", x: 0.55, y: 0.45 },
-      { word: "lamb", x: 0.50, y: 0.60 },
+      { word: "муравей", x: 0.80, y: 0.05 },
+      { word: "кошка", x: 0.90, y: 0.25 },
+      { word: "собака", x: 0.75, y: 0.40 },
+      { word: "лошадь", x: 0.90, y: 0.70 },
+      { word: "слон", x: 0.80, y: 0.95 },
+      { word: "виноград", x: 0.15, y: 0.05 },
+      { word: "яблоко", x: 0.25, y: 0.15 },
+      { word: "хлеб", x: 0.10, y: 0.30 },
+      { word: "торт", x: 0.20, y: 0.40 },
+      { word: "пицца", x: 0.15, y: 0.55 },
+      { word: "креветка", x: 0.45, y: 0.10 },
+      { word: "курица", x: 0.55, y: 0.30 },
+      { word: "лосось", x: 0.45, y: 0.35 },
+      { word: "утка", x: 0.55, y: 0.45 },
+      { word: "ягнёнок", x: 0.50, y: 0.60 },
     ],
     challenges: [
-      { name: "Pure Animals", targetWords: ["ant", "cat", "dog", "horse", "elephant"],
+      { name: "Только животные", targetWords: ["муравей", "кошка", "собака", "лошадь", "слон"],
         solution: { layers: 1, w1: 20, w2: 0, b: -14 } },
-      { name: "Pure Food", targetWords: ["grape", "apple", "bread", "cake", "pizza"],
+      { name: "Только еда", targetWords: ["виноград", "яблоко", "хлеб", "торт", "пицца"],
         solution: { layers: 1, w1: -20, w2: 0, b: 6 } },
-      { name: "Both (Animal + Food)", targetWords: ["shrimp", "chicken", "salmon", "duck", "lamb"],
+      { name: "И то и другое", targetWords: ["креветка", "курица", "лосось", "утка", "ягнёнок"],
         solution: { layers: 2, wH1a: 20, wH1b: 0, bH1: -7, wH2a: -20, wH2b: 0, bH2: 13, wO1: 15, wO2: 15, bO: -20 } },
     ],
   },
   {
     id: "four-categories",
-    label: "Four Categories",
+    label: "Четыре категории",
     xAxis: "",
     yAxis: "",
     // Normalized from 0–10 quadrant positions to 0–1
     points: [
-      { word: "ant", x: 0.13, y: 0.63 },
-      { word: "cat", x: 0.22, y: 0.68 },
-      { word: "dog", x: 0.28, y: 0.73 },
-      { word: "horse", x: 0.37, y: 0.80 },
-      { word: "elephant", x: 0.16, y: 0.87 },
-      { word: "barn", x: 0.64, y: 0.63 },
-      { word: "church", x: 0.68, y: 0.74 },
-      { word: "l'house", x: 0.72, y: 0.70 },
-      { word: "house", x: 0.80, y: 0.67 },
-      { word: "sky'per", x: 0.86, y: 0.87 },
-      { word: "mercury", x: 0.13, y: 0.13 },
-      { word: "venus", x: 0.18, y: 0.18 },
-      { word: "mars", x: 0.23, y: 0.15 },
-      { word: "saturn", x: 0.34, y: 0.32 },
-      { word: "jupiter", x: 0.29, y: 0.37 },
-      { word: "flute", x: 0.86, y: 0.13 },
-      { word: "violin", x: 0.78, y: 0.18 },
-      { word: "guitar", x: 0.72, y: 0.26 },
-      { word: "drum", x: 0.65, y: 0.20 },
-      { word: "piano", x: 0.64, y: 0.36 },
+      { word: "муравей", x: 0.13, y: 0.63 },
+      { word: "кошка", x: 0.22, y: 0.68 },
+      { word: "собака", x: 0.28, y: 0.73 },
+      { word: "лошадь", x: 0.37, y: 0.80 },
+      { word: "слон", x: 0.16, y: 0.87 },
+      { word: "амбар", x: 0.64, y: 0.63 },
+      { word: "церковь", x: 0.68, y: 0.74 },
+      { word: "маяк", x: 0.72, y: 0.70 },
+      { word: "дом", x: 0.80, y: 0.67 },
+      { word: "небоскрёб", x: 0.86, y: 0.87 },
+      { word: "меркурий", x: 0.13, y: 0.13 },
+      { word: "венера", x: 0.18, y: 0.18 },
+      { word: "марс", x: 0.23, y: 0.15 },
+      { word: "сатурн", x: 0.34, y: 0.32 },
+      { word: "юпитер", x: 0.29, y: 0.37 },
+      { word: "флейта", x: 0.86, y: 0.13 },
+      { word: "скрипка", x: 0.78, y: 0.18 },
+      { word: "гитара", x: 0.72, y: 0.26 },
+      { word: "барабан", x: 0.65, y: 0.20 },
+      { word: "пианино", x: 0.64, y: 0.36 },
     ],
     challenges: [
-      { name: "Animals", targetWords: ["ant", "cat", "dog", "horse", "elephant"],
+      { name: "Животные", targetWords: ["муравей", "кошка", "собака", "лошадь", "слон"],
         solution: { layers: 2, wH1a: -20, wH1b: 0, bH1: 10, wH2a: 0, wH2b: 20, bH2: -10, wO1: 15, wO2: 15, bO: -20 } },
-      { name: "Buildings", targetWords: ["barn", "church", "l'house", "house", "sky'per"],
+      { name: "Здания", targetWords: ["амбар", "церковь", "маяк", "дом", "небоскрёб"],
         solution: { layers: 2, wH1a: 20, wH1b: 0, bH1: -10, wH2a: 0, wH2b: 20, bH2: -10, wO1: 15, wO2: 15, bO: -20 } },
-      { name: "Planets", targetWords: ["mercury", "venus", "mars", "saturn", "jupiter"],
+      { name: "Планеты", targetWords: ["меркурий", "венера", "марс", "сатурн", "юпитер"],
         solution: { layers: 2, wH1a: -20, wH1b: 0, bH1: 10, wH2a: 0, wH2b: -20, bH2: 10, wO1: 15, wO2: 15, bO: -20 } },
-      { name: "Instruments", targetWords: ["flute", "violin", "guitar", "drum", "piano"],
+      { name: "Инструменты", targetWords: ["флейта", "скрипка", "гитара", "барабан", "пианино"],
         solution: { layers: 2, wH1a: 20, wH1b: 0, bH1: -10, wH2a: 0, wH2b: -20, bH2: 10, wO1: 15, wO2: 15, bO: -20 } },
     ],
   },
@@ -339,8 +339,8 @@ export function EmbeddingClassifier() {
 
   return (
     <WidgetContainer
-      title="Neural Network on Embeddings"
-      description="Can a neural network learn to classify words by reading their position in an embedding?"
+      title="Нейросеть на эмбеддингах"
+      description="Сможет ли нейросеть научиться классифицировать слова по их положению в пространстве эмбеддингов?"
       onReset={reset}
     >
       <WidgetTabs tabs={widgetTabs} activeTab={activeTabId} onTabChange={handleTabChange} />
@@ -396,7 +396,7 @@ export function EmbeddingClassifier() {
 
         {/* Challenges panel */}
         <div className="flex-1 min-w-0">
-          <div className="text-[10px] font-semibold text-foreground mb-2">Challenges</div>
+          <div className="text-[10px] font-semibold text-foreground mb-2">Задания</div>
           <div className="flex flex-col gap-1.5">
             {tab.challenges.map((ch, idx) => {
               const isActive = challengeIdx === idx;
@@ -415,7 +415,7 @@ export function EmbeddingClassifier() {
                 >
                   {isSolved ? "\u2713 " : ""}{ch.name}
                   {ch.solution.layers === 2 && (
-                    <span className="ml-1.5 text-[9px] opacity-50">(2-layer)</span>
+                    <span className="ml-1.5 text-[9px] opacity-50">(2 слоя)</span>
                   )}
                 </button>
               );
@@ -434,7 +434,7 @@ export function EmbeddingClassifier() {
                     : "bg-accent text-white hover:bg-accent/80"
                 }`}
               >
-                {isAnimating ? "Stop" : challengeSolved ? "Solved!" : "Optimize"}
+                {isAnimating ? "Стоп" : challengeSolved ? "Решено!" : "Оптимизировать"}
               </button>
             </div>
           )}
@@ -450,19 +450,19 @@ export function EmbeddingClassifier() {
                 <div className="text-[10px] font-bold text-foreground mb-1">H&#8321;</div>
                 <WeightSlider value={wH1a} min={-20} max={20} step={0.1} onChange={setWH1a} label="w&#8321;" disabled={isAnimating} />
                 <WeightSlider value={wH1b} min={-20} max={20} step={0.1} onChange={setWH1b} label="w&#8322;" disabled={isAnimating} />
-                <WeightSlider value={bH1} min={-20} max={20} step={0.1} onChange={setBH1} label="bias" disabled={isAnimating} />
+                <WeightSlider value={bH1} min={-20} max={20} step={0.1} onChange={setBH1} label="смещ." disabled={isAnimating} />
               </div>
               <div className="bg-foreground/[0.03] rounded-lg p-2">
                 <div className="text-[10px] font-bold text-foreground mb-1">H&#8322;</div>
                 <WeightSlider value={wH2a} min={-20} max={20} step={0.1} onChange={setWH2a} label="w&#8321;" disabled={isAnimating} />
                 <WeightSlider value={wH2b} min={-20} max={20} step={0.1} onChange={setWH2b} label="w&#8322;" disabled={isAnimating} />
-                <WeightSlider value={bH2} min={-20} max={20} step={0.1} onChange={setBH2} label="bias" disabled={isAnimating} />
+                <WeightSlider value={bH2} min={-20} max={20} step={0.1} onChange={setBH2} label="смещ." disabled={isAnimating} />
               </div>
               <div className="bg-foreground/[0.03] rounded-lg p-2">
-                <div className="text-[10px] font-bold text-foreground mb-1">Output</div>
+                <div className="text-[10px] font-bold text-foreground mb-1">Выход</div>
                 <WeightSlider value={wO1} min={-20} max={20} step={0.1} onChange={setWO1} label="wH&#8321;" disabled={isAnimating} />
                 <WeightSlider value={wO2} min={-20} max={20} step={0.1} onChange={setWO2} label="wH&#8322;" disabled={isAnimating} />
-                <WeightSlider value={bO} min={-20} max={20} step={0.1} onChange={setBO} label="bias" disabled={isAnimating} />
+                <WeightSlider value={bO} min={-20} max={20} step={0.1} onChange={setBO} label="смещ." disabled={isAnimating} />
               </div>
             </div>
           ) : (
@@ -470,7 +470,7 @@ export function EmbeddingClassifier() {
               <div className="grid grid-cols-3 gap-3">
                 <WeightSlider value={w1} min={-20} max={20} step={0.1} onChange={setW1} label="w&#8321;" disabled={isAnimating} />
                 <WeightSlider value={w2} min={-20} max={20} step={0.1} onChange={setW2} label="w&#8322;" disabled={isAnimating} />
-                <WeightSlider value={bias} min={-30} max={30} step={0.1} onChange={setBias} label="bias" disabled={isAnimating} />
+                <WeightSlider value={bias} min={-30} max={30} step={0.1} onChange={setBias} label="смещ." disabled={isAnimating} />
               </div>
             </div>
           )}

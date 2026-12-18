@@ -768,8 +768,8 @@ function temperatureSample(
 type Mode = "explore" | "generate";
 
 const BIGRAM_TABS: { id: Mode; label: string }[] = [
-  { id: "explore", label: "Explore" },
-  { id: "generate", label: "Generate" },
+  { id: "explore", label: "Исследование" },
+  { id: "generate", label: "Генерация" },
 ];
 
 export function BigramExplorer() {
@@ -842,8 +842,8 @@ export function BigramExplorer() {
 
   return (
     <WidgetContainer
-      title="Bigram Explorer"
-      description="Given the previous word, what comes next?"
+      title="Исследователь биграмм"
+      description="Какое слово идёт следующим, если известно только предыдущее?"
       onReset={resetState}
     >
       {/* Mode tabs */}
@@ -852,7 +852,7 @@ export function BigramExplorer() {
       {mode === "explore" ? (
         <div className="space-y-4">
           <div className="text-xs text-muted">
-            Pick a starting word, then tap predictions to build a sentence one word at a time. Watch how the model only ever looks at the last word you picked.
+            Выберите начальное слово (на английском), а затем нажимайте на предсказания, чтобы собрать предложение слово за словом. Обратите внимание: модель всегда смотрит только на последнее выбранное слово.
           </div>
 
           {/* Starting word selector */}
@@ -899,7 +899,7 @@ export function BigramExplorer() {
           {bigramResults && (
             <div className="space-y-1.5">
               <div className="text-xs text-muted">
-                The model only sees &ldquo;<span className="font-mono font-bold text-foreground">{selectedWord}</span>&rdquo; — click a prediction to add it:
+                Модель видит только &laquo;<span className="font-mono font-bold text-foreground">{selectedWord}</span>&raquo; — нажмите на предсказание, чтобы добавить его:
               </div>
               {bigramResults.map((b) => (
                 <button
@@ -926,7 +926,7 @@ export function BigramExplorer() {
               ))}
               {exploreSentence.length > 2 && (
                 <div className="mt-2 text-xs text-muted">
-                  {exploreSentence.length} words so far. Each pair makes sense, but read the whole thing — nonsense! The model forgets everything before the last word.
+                  Уже {exploreSentence.length} слов. Каждая пара звучит осмысленно, но прочитайте всё целиком — бессмыслица! Модель забывает всё, что было до последнего слова.
                 </div>
               )}
             </div>
@@ -935,7 +935,7 @@ export function BigramExplorer() {
       ) : (
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <span className="text-xs font-medium text-muted">Start with:</span>
+            <span className="text-xs font-medium text-muted">Начать со слова:</span>
             <select
               value={startWord}
               onChange={(e) => setStartWord(e.target.value)}
@@ -950,7 +950,7 @@ export function BigramExplorer() {
           </div>
 
           <SliderControl
-            label="Temperature"
+            label="Температура"
             value={temperature}
             min={0}
             max={2}
@@ -959,8 +959,8 @@ export function BigramExplorer() {
             formatValue={(v) => v.toFixed(1)}
           />
           <div className="-mt-1 flex justify-between text-[11px] text-muted sm:px-24 sm:text-[10px]">
-            <span>Always pick top word</span>
-            <span>Pick more randomly</span>
+            <span>Всегда выбирать лучшее слово</span>
+            <span>Выбирать более случайно</span>
           </div>
 
           <div className="flex gap-2">
@@ -968,13 +968,13 @@ export function BigramExplorer() {
               onClick={handleGenerate}
               className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
             >
-              {isGenerating ? "Stop" : "Generate"}
+              {isGenerating ? "Стоп" : "Сгенерировать"}
             </button>
             <button
               onClick={handleClear}
               className="rounded-md border border-border px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
             >
-              Clear
+              Очистить
             </button>
           </div>
 
@@ -987,8 +987,8 @@ export function BigramExplorer() {
                 )}
               </div>
               <div className="text-xs text-muted">
-                {generatedWords.length} words generated.
-                {" "}Each pair of words makes sense, but the overall text is nonsense — the model can only see one word at a time.
+                Сгенерировано слов: {generatedWords.length}.
+                {" "}Каждая пара слов звучит логично, но весь текст целиком — бессмыслица: модель видит только одно слово за раз.
               </div>
             </>
           )}

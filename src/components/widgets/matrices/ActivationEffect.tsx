@@ -37,9 +37,9 @@ const ARROW_POINTS = [
 type ShapeId = "arrow" | "cat" | "mona-lisa";
 
 const SHAPE_OPTIONS: { id: ShapeId; label: string }[] = [
-  { id: "arrow", label: "Arrow" },
-  { id: "cat", label: "Cat" },
-  { id: "mona-lisa", label: "Mona Lisa" },
+  { id: "arrow", label: "Стрелка" },
+  { id: "cat", label: "Кот" },
+  { id: "mona-lisa", label: "Мона Лиза" },
 ];
 
 const IMAGE_SHAPES: Record<string, string> = {
@@ -93,29 +93,29 @@ function interpolatePolygon(
 }
 
 const PRESETS = [
-  { label: "Identity", w: [1, 0, 0, 1] as const, bias: [0, 0] as const },
+  { label: "Тождественная", w: [1, 0, 0, 1] as const, bias: [0, 0] as const },
   {
-    label: "Stretch 3\u00d7",
+    label: "Растянуть 3\u00d7",
     w: [3, 0, 0, 3] as const,
     bias: [0, 0] as const,
   },
   {
-    label: "Spin & grow",
+    label: "Поворот и рост",
     w: [0, -3, 3, 0] as const,
     bias: [0, 0] as const,
   },
-  { label: "Shift up", w: [1, 0, 0, 1] as const, bias: [0, 2] as const },
+  { label: "Сдвиг вверх", w: [1, 0, 0, 1] as const, bias: [0, 2] as const },
   {
-    label: "Funhouse",
+    label: "Комната смеха",
     w: [4, 1, -1, 2] as const,
     bias: [-1, 0.5] as const,
   },
   {
-    label: "Squish flat",
+    label: "Сплющить",
     w: [4, 0, 0, 0.3] as const,
     bias: [0, 0] as const,
   },
-  { label: "Swirl", w: [2, -3, 3, 2] as const, bias: [0, 0] as const },
+  { label: "Вихрь", w: [2, -3, 3, 2] as const, bias: [0, 0] as const },
 ];
 
 // --- Sigmoid curve diagram ---
@@ -602,14 +602,14 @@ export function ActivationEffect() {
 
   return (
     <WidgetContainer
-      title="The Effect of Activation Functions"
-      description="Applies sigmoid(matrix * input + bias) to every point. The 0-1 box shows the sigmoid's output range."
+      title="Эффект функций активации"
+      description="Применяет sigmoid(матрица × вход + смещение) к каждой точке. Квадрат 0–1 показывает диапазон выхода сигмоиды."
       onReset={handleReset}
     >
       {/* Top row: shape selector + sigmoid curve */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-muted">Shape:</span>
+          <span className="text-xs font-medium text-muted">Фигура:</span>
           {SHAPE_OPTIONS.map((s) => (
             <button
               key={s.id}
@@ -652,14 +652,14 @@ export function ActivationEffect() {
       {/* Sliders */}
       <div className="mx-auto mt-4 grid max-w-md grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <div className="text-xs font-medium text-muted">Weights</div>
+          <div className="text-xs font-medium text-muted">Веса</div>
           <SliderRow label="a" value={a} onChange={setA} color="#ef4444" />
           <SliderRow label="b" value={b} onChange={setB} color="#22c55e" />
           <SliderRow label="c" value={c} onChange={setC} color="#3b82f6" />
           <SliderRow label="d" value={d} onChange={setD} color="#a855f7" />
         </div>
         <div className="flex flex-col gap-2">
-          <div className="text-xs font-medium text-muted">Biases</div>
+          <div className="text-xs font-medium text-muted">Смещения</div>
           <SliderRow
             label="b&#x2081;"
             value={b1}
@@ -678,7 +678,7 @@ export function ActivationEffect() {
       {/* Presets */}
       <div className="mt-4 flex flex-wrap gap-2">
         <span className="self-center text-xs font-medium text-muted">
-          Try:
+          Попробуйте:
         </span>
         {PRESETS.map((preset) => (
           <button

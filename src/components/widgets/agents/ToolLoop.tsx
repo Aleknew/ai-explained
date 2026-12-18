@@ -18,8 +18,8 @@ export function ToolLoop() {
 
   return (
     <WidgetContainer
-      title="The tool-use loop"
-      description="One conversation. The dashed messages are part of it too, the human is just never shown them."
+      title="Цикл использования инструментов"
+      description="Один диалог. Сообщения в пунктирной рамке тоже его часть — просто человеку их не показывают."
       onReset={() => setScenarioId(scenarios[0].id)}
     >
       <WidgetTabs

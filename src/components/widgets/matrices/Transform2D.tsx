@@ -61,10 +61,10 @@ const IMAGE_SHAPES: Record<string, ImageShapeConfig> = {
 };
 
 const SHAPE_OPTIONS: { id: ShapeId; label: string }[] = [
-  { id: "arrow", label: "Arrow" },
-  { id: "cat", label: "Cat" },
-  { id: "rocket", label: "Rocket" },
-  { id: "mona-lisa", label: "Mona Lisa" },
+  { id: "arrow", label: "Стрелка" },
+  { id: "cat", label: "Кот" },
+  { id: "rocket", label: "Ракета" },
+  { id: "mona-lisa", label: "Мона Лиза" },
 ];
 
 // --- Presets (expressed as basis vectors) ---
@@ -76,14 +76,14 @@ interface Preset {
 }
 
 const PRESETS: Preset[] = [
-  { label: "Identity", e1: [1, 0], e2: [0, 1] },
-  { label: "Rotate 90\u00b0", e1: [0, 1], e2: [-1, 0] },
-  { label: "Rotate 45\u00b0", e1: [0.707, 0.707], e2: [-0.707, 0.707] },
-  { label: "Scale 2\u00d7", e1: [2, 0], e2: [0, 2] },
-  { label: "Stretch X", e1: [2, 0], e2: [0, 1] },
-  { label: "Shear", e1: [1, 0], e2: [0.5, 1] },
-  { label: "Reflect", e1: [-1, 0], e2: [0, 1] },
-  { label: "Collapse", e1: [1, 0], e2: [0, 0] },
+  { label: "Тождественная", e1: [1, 0], e2: [0, 1] },
+  { label: "Поворот 90\u00b0", e1: [0, 1], e2: [-1, 0] },
+  { label: "Поворот 45\u00b0", e1: [0.707, 0.707], e2: [-0.707, 0.707] },
+  { label: "Масштаб 2\u00d7", e1: [2, 0], e2: [0, 2] },
+  { label: "Растянуть X", e1: [2, 0], e2: [0, 1] },
+  { label: "Сдвиг", e1: [1, 0], e2: [0.5, 1] },
+  { label: "Отразить", e1: [-1, 0], e2: [0, 1] },
+  { label: "Схлопнуть", e1: [1, 0], e2: [0, 0] },
 ];
 
 export function Transform2D() {
@@ -183,13 +183,13 @@ export function Transform2D() {
 
   return (
     <WidgetContainer
-      title="2D Matrix Transformation"
-      description="Four numbers control where two basis vectors land — and all of 2D space follows"
+      title="2D-преобразование матрицей"
+      description="Четыре числа задают, куда попадут два базисных вектора — и за ними следует всё 2D-пространство"
       onReset={handleReset}
     >
       {/* Shape selector */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-muted">Shape:</span>
+        <span className="text-xs font-medium text-muted">Фигура:</span>
         {SHAPE_OPTIONS.map((s) => (
           <button
             key={s.id}
@@ -442,10 +442,10 @@ export function Transform2D() {
           </div>
           <div className="mt-1 text-xs text-muted">
             {Math.abs(det) < 0.01
-              ? "Singular \u2014 a dimension collapses!"
+              ? "Вырожденная \u2014 измерение схлопнулось!"
               : det < 0
-                ? "Orientation flipped"
-                : `Area \u00d7 ${Math.abs(det).toFixed(2)}`}
+                ? "Ориентация перевёрнута"
+                : `Площадь \u00d7 ${Math.abs(det).toFixed(2)}`}
           </div>
         </div>
       </div>
@@ -455,7 +455,7 @@ export function Transform2D() {
         {/* ê₁ (red) — where x-axis lands */}
         <div className="rounded-lg border-2 border-red-400 bg-red-500/5 p-2.5">
           <div className="mb-1.5 text-xs font-semibold text-red-500">
-            ê&#x2081; &mdash; where x-axis lands
+            ê&#x2081; &mdash; куда попадает ось x
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -496,7 +496,7 @@ export function Transform2D() {
         {/* ê₂ (green) — where y-axis lands */}
         <div className="rounded-lg border-2 border-green-500 bg-green-500/5 p-2.5">
           <div className="mb-1.5 text-xs font-semibold text-green-600">
-            ê&#x2082; &mdash; where y-axis lands
+            ê&#x2082; &mdash; куда попадает ось y
           </div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">

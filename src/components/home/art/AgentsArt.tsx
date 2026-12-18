@@ -4,14 +4,14 @@ import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 // to-do list each time round.
 
 const LOOP_MS = 2000;
-const TASKS = ["find flights", "compare prices", "book a seat"];
+const TASKS = ["найти рейсы", "сравнить цены", "купить билет"];
 const PERIOD_MS = LOOP_MS * (TASKS.length + 1);
 const CENTER = { x: 98, y: 86 };
 const R = 52;
 const STATIONS = [
-  { label: "think", deg: 0 },
-  { label: "use a tool", deg: 120 },
-  { label: "check result", deg: 240 },
+  { label: "думать", deg: 0 },
+  { label: "инструмент", deg: 120 },
+  { label: "проверка", deg: 240 },
 ];
 const LIST_X = 192;
 const LIST_Y0 = 62;
@@ -60,15 +60,15 @@ export function AgentsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="ag"
       css={css}
-      label="An agent cycling through think, use a tool, and check result, ticking off tasks on a to-do list"
+      label="Агент проходит цикл: думать, использовать инструмент, проверять результат и отмечать задачи в списке"
     >
       <circle cx={CENTER.x} cy={CENTER.y} r={R} fill="none" stroke="#cbd5e1" strokeWidth={2} strokeDasharray="3 4" />
       <text x={CENTER.x} y={CENTER.y + 5} fontSize={14} textAnchor="middle" fill="#334155" fontWeight={700} fontFamily="var(--font-geist-mono)">
-        AI
+        ИИ
       </text>
       {STATIONS.map((s) => {
         const p = pointAt(s.deg);
-        // "think" is labelled above its station; the others below theirs.
+        // "думать" is labelled above its station; the others below theirs.
         const labelY = s.deg === 0 ? p.y - 15 : p.y + 25;
         return (
           <g key={s.label}>

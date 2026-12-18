@@ -65,7 +65,7 @@ function Node({
       className={onToggle ? "cursor-pointer" : undefined}
       onClick={onToggle}
       role={onToggle ? "button" : undefined}
-      aria-label={onToggle ? `${label}: ${value}. Tap to flip.` : undefined}
+      aria-label={onToggle ? `${label}: ${value}. Нажмите, чтобы переключить.` : undefined}
     >
       {/* Invisible, larger tap area, so the target is big enough on a phone */}
       {onToggle && <circle cx={x} cy={y} r={r + 9} fill="transparent" />}
@@ -138,9 +138,9 @@ function OneGate({ fontSize }: { fontSize: FontSize }) {
       <Wire from={outOfNode(pb, k)} to={into(g, 1, k)} on={b} />
       <Wire from={outOfGate(g, k)} to={intoNode(out, k)} on={result} />
       <Gate {...g} label="AND" fontSize={fontSize} />
-      <Node {...pa} label="raining?" value={a} fontSize={fontSize} onToggle={flip("a")} />
-      <Node {...pb} label="going out?" value={b} fontSize={fontSize} onToggle={flip("b")} />
-      <Node {...out} label="need umbrella?" value={result} fontSize={fontSize} output />
+      <Node {...pa} label="идёт дождь?" value={a} fontSize={fontSize} onToggle={flip("a")} />
+      <Node {...pb} label="выходим?" value={b} fontSize={fontSize} onToggle={flip("b")} />
+      <Node {...out} label="нужен зонт?" value={result} fontSize={fontSize} output />
     </>
   );
 }
@@ -169,10 +169,10 @@ function HalfAdder({ fontSize }: { fontSize: FontSize }) {
       <Wire from={outOfGate(and, k)} to={intoNode(pCarry, k)} on={carry} />
       <Gate {...xor} label="XOR" fontSize={fontSize} />
       <Gate {...and} label="AND" fontSize={fontSize} />
-      <Node {...pa} label="digit A" value={a} fontSize={fontSize} onToggle={flip("a")} />
-      <Node {...pb} label="digit B" value={b} fontSize={fontSize} onToggle={flip("b")} />
-      <Node {...pSum} label="sum digit" value={sum} fontSize={fontSize} output />
-      <Node {...pCarry} label="carry digit" value={carry} fontSize={fontSize} output />
+      <Node {...pa} label="цифра A" value={a} fontSize={fontSize} onToggle={flip("a")} />
+      <Node {...pb} label="цифра B" value={b} fontSize={fontSize} onToggle={flip("b")} />
+      <Node {...pSum} label="цифра суммы" value={sum} fontSize={fontSize} output />
+      <Node {...pCarry} label="перенос" value={carry} fontSize={fontSize} output />
     </>
   );
 }
@@ -238,13 +238,13 @@ function TwoDigitAdder({ fontSize }: { fontSize: FontSize }) {
       {gates.map(([p, label], i) => (
         <Gate key={i} {...p} label={label} fontSize={fontSize} />
       ))}
-      <Node {...a2} label="A 2s" value={bits.a2} fontSize={fontSize} onToggle={flip("a2")} />
-      <Node {...b2} label="B 2s" value={bits.b2} fontSize={fontSize} onToggle={flip("b2")} />
-      <Node {...a1} label="A 1s" value={bits.a1} fontSize={fontSize} onToggle={flip("a1")} />
-      <Node {...b1} label="B 1s" value={bits.b1} fontSize={fontSize} onToggle={flip("b1")} />
-      <Node {...four} label="sum 4s" value={carry4v} fontSize={fontSize} output />
-      <Node {...two} label="sum 2s" value={sum2v} fontSize={fontSize} output />
-      <Node {...one} label="sum 1s" value={sum1v} fontSize={fontSize} output />
+      <Node {...a2} label="A (2)" value={bits.a2} fontSize={fontSize} onToggle={flip("a2")} />
+      <Node {...b2} label="B (2)" value={bits.b2} fontSize={fontSize} onToggle={flip("b2")} />
+      <Node {...a1} label="A (1)" value={bits.a1} fontSize={fontSize} onToggle={flip("a1")} />
+      <Node {...b1} label="B (1)" value={bits.b1} fontSize={fontSize} onToggle={flip("b1")} />
+      <Node {...four} label="сумма 4" value={carry4v} fontSize={fontSize} output />
+      <Node {...two} label="сумма 2" value={sum2v} fontSize={fontSize} output />
+      <Node {...one} label="сумма 1" value={sum1v} fontSize={fontSize} output />
     </>
   );
 }
@@ -297,10 +297,10 @@ function EightDigitAdder({ fontSize }: { fontSize: FontSize }) {
         );
       })}
       <text x={W / 2} y={38} textAnchor="middle" fontSize={fontSize(11)} className="fill-foreground font-semibold select-none">
-        8 digits of A and 8 digits of B come in
+        На вход поступают 8 цифр числа A и 8 цифр числа B
       </text>
       <text x={W / 2} y={y + 105} textAnchor="middle" fontSize={fontSize(11)} className="fill-foreground font-semibold select-none">
-        The sum comes out, with each block passing its carry to the next
+        На выходе — сумма: каждый блок передаёт перенос следующему
       </text>
     </>
   );
@@ -367,7 +367,7 @@ function PhoneChip({ fontSize }: { fontSize: FontSize }) {
         </g>
       ))}
       <text x={W / 2} y={235} textAnchor="middle" fontSize={fontSize(11)} className="fill-foreground font-semibold select-none">
-        Far too many gates to draw: each dot here stands for about a million
+        Слишком много вентилей для рисунка: каждая точка здесь — около миллиона
       </text>
     </>
   );
@@ -387,59 +387,59 @@ interface Stage {
 const STAGES: Stage[] = [
   {
     id: "one",
-    tab: "1 gate",
+    tab: "1 вентиль",
     gates: 1,
-    title: "One gate answers one yes-or-no question",
-    text: "An AND gate on its own: you need an umbrella if it's raining AND you're going outside. Tap an input to flip it between 0 and 1.",
+    title: "Один вентиль отвечает на один вопрос «да или нет»",
+    text: "Вентиль AND сам по себе: вам нужен зонт, если идёт дождь AND (И) вы выходите на улицу. Нажмите на вход, чтобы переключить его между 0 и 1.",
     draw: (fontSize) => <OneGate fontSize={fontSize} />,
   },
   {
     id: "two",
-    tab: "2 gates",
+    tab: "2 вентиля",
     gates: 2,
-    title: "Two gates add two 1-digit numbers",
-    text: "Computers write numbers in binary, using only the digits 0 and 1. Adding two such digits takes just an XOR (the sum digit) and an AND (whether to carry a 1). Tap the inputs to try 0 + 0, 0 + 1, and 1 + 1.",
+    title: "Два вентиля складывают два однозначных числа",
+    text: "Компьютеры записывают числа в двоичной системе, используя только 0 и 1. Для сложения двух таких цифр достаточно одного XOR (цифра суммы) и одного AND (нужен ли перенос 1). Нажимайте на входы, чтобы проверить 0 + 0, 0 + 1 и 1 + 1.",
     draw: (fontSize) => <HalfAdder fontSize={fontSize} />,
   },
   {
     id: "seven",
-    tab: "7 gates",
+    tab: "7 вентилей",
     gates: 7,
-    title: "Seven gates add two 2-digit numbers",
-    text: "Two-digit binary numbers go up to 3, so this circuit can work out anything from 0 + 0 up to 3 + 3. Tap the inputs to change the numbers.",
+    title: "Семь вентилей складывают два двузначных числа",
+    text: "Двузначные двоичные числа доходят до 3, поэтому эта схема может посчитать что угодно от 0 + 0 до 3 + 3. Нажимайте на входы, чтобы менять числа.",
     draw: (fontSize) => <TwoDigitAdder fontSize={fontSize} />,
     height: (k) => spreadY(H, k),
   },
   {
     id: "forty",
-    tab: "40 gates",
+    tab: "40 вентилей",
     gates: 40,
-    title: "About 40 gates add two 8-digit numbers",
-    text: "Chain eight small adders together, each passing its carry to the next, and you can add any two numbers up to 255.",
+    title: "Около 40 вентилей складывают два 8-значных числа",
+    text: "Соедините восемь небольших сумматоров в цепочку, передавая перенос от каждого к следующему, — и вы сможете складывать любые два числа до 255.",
     draw: (fontSize) => <EightDigitAdder fontSize={fontSize} />,
   },
   {
     id: "multiply",
-    tab: "350 gates",
+    tab: "350 вентилей",
     gates: 350,
-    title: "About 350 gates multiply two 8-digit numbers",
-    text: "Multiplying is lots of adding, so a multiplier is a grid of small adders: a few hundred gates in all.",
+    title: "Около 350 вентилей умножают два 8-значных числа",
+    text: "Умножение — это многократное сложение, поэтому умножитель представляет собой сетку из небольших сумматоров: всего несколько сотен вентилей.",
     draw: () => <Multiplier />,
   },
   {
     id: "apollo",
-    tab: "5,600 gates",
+    tab: "5 600 вентилей",
     gates: 5600,
-    title: "About 5,600 gates flew astronauts to the Moon",
-    text: "The Apollo Guidance Computer, which steered the 1969 Moon landing, was built from about 5,600 gates, all of a single kind. Each dot below is one gate.",
+    title: "Около 5 600 вентилей доставили астронавтов на Луну",
+    text: "Бортовой компьютер «Аполлона», управлявший посадкой на Луну в 1969 году, был построен примерно из 5 600 вентилей — все одного типа. Каждая точка ниже — один вентиль.",
     draw: () => <DenseGates count={5600} cols={112} color="#f59e0b" />,
   },
   {
     id: "phone",
-    tab: "Billions",
+    tab: "Миллиарды",
     gates: 3e9,
-    title: "Billions of gates fit in your pocket",
-    text: "A modern phone chip, such as Apple's A17 Pro, packs 19 billion transistors (the tiny switches that gates are made from) into a square about a centimeter across. That works out to billions of gates.",
+    title: "Миллиарды вентилей помещаются у вас в кармане",
+    text: "Современный процессор смартфона, например Apple A17 Pro, вмещает 19 миллиардов транзисторов (крошечных переключателей, из которых строятся вентили) на квадрате размером около сантиметра. Это даёт миллиарды вентилей.",
     draw: (fontSize) => <PhoneChip fontSize={fontSize} />,
   },
 ];
@@ -448,9 +448,9 @@ const STAGES: Stage[] = [
 const SCALE_MAX_POWER = 10;
 const SCALE_TICKS = [
   { power: 0, label: "1" },
-  { power: 3, label: "1,000" },
-  { power: 6, label: "1 million" },
-  { power: 9, label: "1 billion" },
+  { power: 3, label: "1 000" },
+  { power: 6, label: "1 миллион" },
+  { power: 9, label: "1 миллиард" },
 ];
 
 function GateScale({ gates, fontSize, svgRef }: { gates: number; fontSize: FontSize; svgRef: RefObject<SVGSVGElement | null> }) {
@@ -458,7 +458,7 @@ function GateScale({ gates, fontSize, svgRef }: { gates: number; fontSize: FontS
   const right = W - 40;
   const toX = (n: number) => left + (Math.log10(n) / SCALE_MAX_POWER) * (right - left);
   return (
-    <svg ref={svgRef} viewBox={`0 0 ${W} 60`} className="mt-3 w-full" aria-label={`About ${gates.toLocaleString()} gates on a scale from 1 to 10 billion`}>
+    <svg ref={svgRef} viewBox={`0 0 ${W} 60`} className="mt-3 w-full" aria-label={`Около ${gates.toLocaleString()} вентилей на шкале от 1 до 10 миллиардов`}>
       <line x1={left} y1={24} x2={right} y2={24} stroke="#d1d5db" strokeWidth={4} strokeLinecap="round" />
       <line x1={left} y1={24} x2={toX(gates)} y2={24} stroke="#f59e0b" strokeWidth={4} strokeLinecap="round" />
       {STAGES.map((s) => (
@@ -497,8 +497,8 @@ export function GateScaleTour() {
 
   return (
     <WidgetContainer
-      title="From One Gate to Billions"
-      description="Bigger jobs are just more gates, wired together. You don't need to follow the wiring."
+      title="От одного вентиля до миллиардов"
+      description="Более сложные задачи — это просто больше соединённых вместе вентилей. Следить за каждым проводом не обязательно."
       onReset={reset}
     >
       <WidgetTabs tabs={STAGES.map((s) => ({ id: s.id, label: s.tab }))} activeTab={stageId} onTabChange={setStageId} />

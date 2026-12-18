@@ -1,18 +1,18 @@
 ---
-term: generalisation
-aliases: [generalization, generalize, generalise, generalizes, generalises, generalized, generalised, generalizing, generalising]
+term: обобщение
+aliases: [обобщения, обобщению, обобщением, обобщении, обобщать, обобщает, обобщая, генерализация, генерализации, generalisation, generalization]
 firstAppearance: next-word-prediction
 ---
 
-**Generalisation** is when a model makes good predictions on inputs it has never seen before, because it has learned the underlying patterns rather than just memorising its training data.
+**Обобщение** — это способность модели делать хорошие предсказания на входах, которых она никогда раньше не видела, потому что она выучила глубинные закономерности, а не просто зазубрила обучающие данные.
 
-The thing that genuinely *can't* generalise is pure memorisation — a lookup table that needs the exact input it was trained on. Anything that extracts a pattern and reuses it can generalise to some degree; the interesting question is *how* it generalises and *how far*.
+Единственное, что по-настоящему *не умеет* обобщать, — это чистое запоминание: таблица поиска, которой требуется точное совпадение с тем, на чём её обучали. Всё, что извлекает закономерность и применяет её повторно, способно обобщать в той или иной мере; главный вопрос в том, *как* именно оно обобщает и *насколько далеко*.
 
-Different models generalise in different ways:
+Разные модели обобщают по-разному:
 
-- **A bigram model** — generalises by assuming only the previous word matters. It can score any sentence where the individual word-to-word transitions appeared in training, even if it has never seen the whole sentence. What it *can't* do is generalise across word similarity: it has no idea that "cat" and "kitten" are related, so seeing one teaches it nothing about the other.
-- **A neural-network language model** — generalises further through embeddings: similar words have similar vectors, so similar contexts produce similar predictions. It can answer "the kitten sat on the ___" sensibly even if its training only ever mentioned cats, because "kitten" and "cat" sit near each other in embedding space.
-- **An image classifier** — generalises by learning features (edges, textures, shapes) that apply to photos it has never seen; that's why a cat detector still works on a brand-new cat photo.
-- **A model that overfits** — has tuned itself so closely to the training set that it predicts well on training data but poorly on anything new. Memorisation has crowded out useful generalisation.
+- **Биграммная модель** — обобщает, предполагая, что важно только предыдущее слово. Она может оценить любое предложение, в котором отдельные пары соседних слов встречались при обучении, даже если всё предложение целиком она видит впервые. Но она *не умеет* обобщать по сходству слов: она понятия не имеет, что «кот» и «котёнок» связаны, поэтому знание одного ничего не говорит ей о другом.
+- **Нейросетевая языковая модель** — обобщает глубже за счёт эмбеддингов: похожие слова имеют похожие векторы, поэтому похожие контексты дают похожие предсказания. Она может осмысленно продолжить «котёнок сидел на ___», даже если в обучении встречались только коты, потому что «котёнок» и «кот» находятся рядом в пространстве эмбеддингов.
+- **Классификатор изображений** — обобщает, изучая признаки (границы, текстуры, формы), применимые к фотографиям, которых он никогда не видел; поэтому детектор кошек срабатывает и на совершенно новом фото кота.
+- **Переобученная модель** — подстроилась под обучающую выборку так точно, что хорошо предсказывает на обучающих данных, но плохо на всём новом. Запоминание вытеснило полезное обобщение.
 
-Generalisation is the whole point of training. A model that can only repeat its training data hasn't really learned anything; a model that generalises well is the one that's actually useful.
+Обобщение — это весь смысл обучения. Модель, способная лишь повторять обучающие данные, на самом деле ничему не научилась; действительно полезна та модель, которая хорошо обобщает.

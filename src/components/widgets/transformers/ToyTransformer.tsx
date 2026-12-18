@@ -5,9 +5,9 @@ import { WidgetContainer } from "../shared/WidgetContainer";
 
 type SymbolShape = "circle" | "square" | "triangle";
 const COLORS = [
-  { name: "red", hex: "#f87171" },
-  { name: "blue", hex: "#60a5fa" },
-  { name: "green", hex: "#4ade80" },
+  { name: "красный", hex: "#f87171" },
+  { name: "синий", hex: "#60a5fa" },
+  { name: "зелёный", hex: "#4ade80" },
 ];
 
 interface Token {
@@ -28,7 +28,7 @@ interface Example {
 
 const EXAMPLES: Example[] = [
   {
-    name: "Example 1",
+    name: "Пример 1",
     input: [
       { shape: "circle", color: 0 },
       { shape: "square", color: 1 },
@@ -48,7 +48,7 @@ const EXAMPLES: Example[] = [
     prediction: 0,
   },
   {
-    name: "Example 2",
+    name: "Пример 2",
     input: [
       { shape: "square", color: 1 },
       { shape: "triangle", color: 2 },
@@ -68,7 +68,7 @@ const EXAMPLES: Example[] = [
     prediction: 1,
   },
   {
-    name: "Example 3",
+    name: "Пример 3",
     input: [
       { shape: "triangle", color: 2 },
       { shape: "circle", color: 2 },
@@ -90,11 +90,11 @@ const EXAMPLES: Example[] = [
 ];
 
 const STEP_LABELS = [
-  "Input Sequence",
-  "Embeddings",
-  "Attention",
+  "Вход",
+  "Эмбеддинги",
+  "Внимание",
   "Feed-Forward",
-  "Output",
+  "Выход",
 ];
 
 function ShapeIcon({
@@ -201,18 +201,18 @@ function StepInput({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-2 text-xs font-medium text-muted">
-        The transformer receives 4 colored symbols as input:
+        Трансформер получает на вход 4 цветных символа:
       </div>
       <div className="flex items-center justify-center gap-4">
         {example.input.map((token, i) => (
           <div key={i} className="flex flex-col items-center gap-1">
             <ShapeIcon shape={token.shape} color={COLORS[token.color].hex} size={40} />
-            <span className="text-[10px] text-muted">pos {i}</span>
+            <span className="text-[10px] text-muted">поз. {i}</span>
           </div>
         ))}
       </div>
       <div className="mt-3 text-center text-xs text-muted">
-        Task: predict the next symbol&apos;s color (the most frequent color wins)
+        Задача: предсказать цвет следующего символа (побеждает самый частый цвет)
       </div>
     </div>
   );
@@ -222,7 +222,7 @@ function StepEmbeddings({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-3 text-xs font-medium text-muted">
-        Each symbol is converted to a 4-dimensional embedding vector:
+        Каждый символ преобразуется в 4-мерный вектор эмбеддинга:
       </div>
       <div className="flex flex-wrap items-start justify-center gap-4">
         {example.input.map((token, i) => (
@@ -236,7 +236,7 @@ function StepEmbeddings({ example }: { example: Example }) {
         ))}
       </div>
       <div className="mt-3 text-center text-xs text-muted">
-        The embedding captures both the shape and color as numbers
+        Эмбеддинг кодирует и форму, и цвет в виде чисел
       </div>
     </div>
   );
@@ -248,7 +248,7 @@ function StepAttention({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-3 text-xs font-medium text-muted">
-        The last position attends to all positions to gather context:
+        Последняя позиция обращает внимание на все позиции для сбора контекста:
       </div>
       <div className="flex flex-col items-center">
         {/* Shapes row */}
@@ -256,7 +256,7 @@ function StepAttention({ example }: { example: Example }) {
           {positions.map((token, i) => (
             <div key={i} className="flex flex-col items-center">
               <ShapeIcon shape={token.shape} color={COLORS[token.color].hex} size={28} />
-              <span className="mt-0.5 text-[10px] text-muted">pos {i}</span>
+              <span className="mt-0.5 text-[10px] text-muted">поз. {i}</span>
             </div>
           ))}
         </div>
@@ -290,7 +290,7 @@ function StepAttention({ example }: { example: Example }) {
         {/* Context vector */}
         <div className="mt-2 flex flex-col items-center">
           <div className="mb-1 text-[10px] font-medium text-muted">
-            Context vector (weighted mix):
+            Вектор контекста (взвешенная смесь):
           </div>
           <div className="rounded border border-border bg-surface px-3 py-1.5">
             <span className="font-mono text-[11px] text-foreground">
@@ -307,12 +307,12 @@ function StepFeedForward({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-3 text-xs font-medium text-muted">
-        A small neural network processes what attention gathered:
+        Небольшая нейросеть обрабатывает то, что собрало внимание:
       </div>
       <div className="flex flex-col items-center gap-3">
         <div className="flex items-center gap-3">
           <div className="rounded border border-border bg-surface px-3 py-2">
-            <div className="mb-1 text-[9px] font-medium text-muted">Input</div>
+            <div className="mb-1 text-[9px] font-medium text-muted">Вход</div>
             <EmbeddingBars values={example.afterAttention} color="var(--color-accent)" />
           </div>
           <FlowArrow direction="right" />
@@ -320,16 +320,16 @@ function StepFeedForward({ example }: { example: Example }) {
             <div className="text-[10px] font-bold uppercase tracking-wider text-accent">
               Feed-Forward
             </div>
-            <div className="mt-1 text-[9px] text-accent/60">Neural network</div>
+            <div className="mt-1 text-[9px] text-accent/60">Нейросеть</div>
           </div>
           <FlowArrow direction="right" />
           <div className="rounded border border-border bg-surface px-3 py-2">
-            <div className="mb-1 text-[9px] font-medium text-muted">Output</div>
+            <div className="mb-1 text-[9px] font-medium text-muted">Выход</div>
             <EmbeddingBars values={example.afterFF} color="var(--color-accent)" />
           </div>
         </div>
         <div className="text-center text-xs text-muted">
-          The feed-forward network transforms the context into a richer representation
+          Сеть Feed-Forward преобразует контекст в более богатое представление
         </div>
       </div>
     </div>
@@ -340,7 +340,7 @@ function StepOutput({ example }: { example: Example }) {
   return (
     <div>
       <div className="mb-3 text-xs font-medium text-muted">
-        Output scores determine the predicted color:
+        Выходные оценки определяют предсказанный цвет:
       </div>
       <div className="flex flex-col items-center gap-4">
         {/* Bar chart */}
@@ -373,7 +373,7 @@ function StepOutput({ example }: { example: Example }) {
                 </span>
                 {isPredicted && (
                   <span className="rounded-full bg-accent/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-accent">
-                    predicted
+                    предсказано
                   </span>
                 )}
               </div>
@@ -382,7 +382,7 @@ function StepOutput({ example }: { example: Example }) {
         </div>
         {/* Prediction */}
         <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2">
-          <span className="text-xs text-muted">Next symbol:</span>
+          <span className="text-xs text-muted">Следующий символ:</span>
           <ShapeIcon
             shape="circle"
             color={COLORS[example.prediction].hex}
@@ -394,7 +394,7 @@ function StepOutput({ example }: { example: Example }) {
           >
             {COLORS[example.prediction].name}
           </span>
-          <span className="text-xs text-muted">(most common in input)</span>
+          <span className="text-xs text-muted">(самый частый на входе)</span>
         </div>
       </div>
     </div>
@@ -431,8 +431,8 @@ export function ToyTransformer() {
 
   return (
     <WidgetContainer
-      title="Toy Transformer"
-      description="Step through a tiny 1-layer transformer processing colored symbols"
+      title="Игрушечный трансформер"
+      description="Пройдите по шагам работу мини-трансформера с 1 слоем на цветных символах"
       onReset={handleReset}
     >
       {/* Example selector */}
@@ -498,17 +498,17 @@ export function ToyTransformer() {
           disabled={step === 0}
           className="rounded-md bg-surface px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-foreground/5 disabled:cursor-not-allowed disabled:opacity-30"
         >
-          Previous Step
+          Назад
         </button>
         <span className="text-xs text-muted">
-          Step {step + 1} of {STEP_LABELS.length}
+          Шаг {step + 1} из {STEP_LABELS.length}
         </span>
         <button
           onClick={() => setStep((s) => Math.min(STEP_LABELS.length - 1, s + 1))}
           disabled={step === STEP_LABELS.length - 1}
           className="rounded-md bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-30"
         >
-          Next Step
+          Далее
         </button>
       </div>
     </WidgetContainer>

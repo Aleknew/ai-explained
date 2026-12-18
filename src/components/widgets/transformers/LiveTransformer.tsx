@@ -50,7 +50,7 @@ export function LiveTransformer() {
         setLoading(false);
       })
       .catch((e) => {
-        setError(`Failed to load model: ${e.message}`);
+        setError(`Не удалось загрузить модель: ${e.message}`);
         setLoading(false);
       });
   }, []);
@@ -127,8 +127,8 @@ export function LiveTransformer() {
   if (loading) {
     return (
       <WidgetContainer
-        title="Story Transformer"
-        description="A real transformer generating stories in your browser"
+        title="Трансформер-рассказчик"
+        description="Настоящий трансформер, генерирующий истории прямо в браузере"
       >
         <div className="flex items-center justify-center py-12">
           <div className="flex items-center gap-3 text-sm text-muted">
@@ -152,7 +152,7 @@ export function LiveTransformer() {
                 strokeLinecap="round"
               />
             </svg>
-            Loading story transformer model…
+            Загрузка модели трансформера…
           </div>
         </div>
       </WidgetContainer>
@@ -162,12 +162,11 @@ export function LiveTransformer() {
   if (error) {
     return (
       <WidgetContainer
-        title="Story Transformer"
-        description="A real transformer generating stories in your browser"
+        title="Трансформер-рассказчик"
+        description="Настоящий трансформер, генерирующий истории прямо в браузере"
       >
         <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-700 dark:text-amber-400">
-          {error} — The model hasn&apos;t been trained and uploaded yet. This
-          widget will work once the model weights are available on R2.
+          {error} — Модель ещё не обучена и не загружена. Виджет заработает, когда веса станут доступны.
         </div>
       </WidgetContainer>
     );
@@ -175,8 +174,8 @@ export function LiveTransformer() {
 
   return (
     <WidgetContainer
-      title="Story Transformer"
-      description="Watch a real transformer write stories, word by word"
+      title="Трансформер-рассказчик"
+      description="Наблюдайте, как настоящий трансформер сочиняет истории слово за словом (на английском)"
       onReset={handleReset}
     >
       {/* Prompt selector */}
@@ -206,7 +205,7 @@ export function LiveTransformer() {
       {/* Temperature */}
       <div className="mb-1">
         <SliderControl
-          label="Temperature"
+          label="Температура"
           value={temperature}
           min={0}
           max={2}
@@ -216,8 +215,8 @@ export function LiveTransformer() {
         />
       </div>
       <div className="mb-4 flex justify-between px-1 text-[10px] text-muted">
-        <span>Safe &amp; predictable</span>
-        <span>Creative &amp; wild</span>
+        <span>Надёжно и предсказуемо</span>
+        <span>Креативно и смело</span>
       </div>
 
       {/* Generate / Stop */}
@@ -227,14 +226,14 @@ export function LiveTransformer() {
             onClick={generate}
             className="rounded-md bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
           >
-            {generated.length > 0 ? "Generate Again" : "Generate"}
+            {generated.length > 0 ? "Сгенерировать снова" : "Сгенерировать"}
           </button>
         ) : (
           <button
             onClick={handleStop}
             className="rounded-md bg-red-500 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-red-600"
           >
-            Stop
+            Стоп
           </button>
         )}
       </div>
@@ -258,7 +257,7 @@ export function LiveTransformer() {
                   : "text-foreground"
               }`}
               style={{ opacity: isSelected ? 1 : opacity }}
-              title={`${(confidence * 100).toFixed(1)}% confident`}
+              title={`уверенность ${(confidence * 100).toFixed(1)}%`}
             >
               {g.token}{" "}
             </span>
@@ -273,8 +272,7 @@ export function LiveTransformer() {
       {selectedTokenIdx !== null && generated[selectedTokenIdx] && (
         <div className="rounded-lg border border-accent/20 bg-accent/5 p-3">
           <div className="mb-2 text-xs font-semibold text-accent">
-            &ldquo;{generated[selectedTokenIdx].token}&rdquo; — what the model
-            was considering:
+            «{generated[selectedTokenIdx].token}» — какие варианты рассматривала модель:
           </div>
           <div className="flex flex-col gap-1">
             {generated[selectedTokenIdx].alternatives.map((alt, i) => {
@@ -306,8 +304,8 @@ export function LiveTransformer() {
       {/* Post-generation info */}
       {generated.length > 0 && !isGenerating && (
         <div className="mt-3 text-[10px] text-muted">
-          Click any generated word to see what alternatives the model
-          considered. Words with lower opacity = lower confidence.
+          Нажмите на любое сгенерированное слово, чтобы увидеть альтернативы, которые
+          рассматривала модель. Более бледные слова = ниже уверенность.
         </div>
       )}
     </WidgetContainer>

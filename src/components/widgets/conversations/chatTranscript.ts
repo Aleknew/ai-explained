@@ -13,17 +13,17 @@ export interface TranscriptTurn {
 }
 
 export const transcript: TranscriptTurn[] = [
-  { role: "user", text: "What's the capital of Australia?" },
-  { role: "assistant", text: "Canberra." },
-  { role: "user", text: "Are you sure? I thought it was Sydney." },
+  { role: "user", text: "Какая столица у Австралии?" },
+  { role: "assistant", text: "Канберра." },
+  { role: "user", text: "Ты уверен? Я думал, это Сидней." },
   {
     role: "assistant",
-    text: "Sure. Sydney is bigger and better known, which is where the confusion comes from, but Canberra has been the capital since 1913.",
+    text: "Да. Сидней больше и известнее, из-за чего их часто путают, но столица с 1913 года — Канберра.",
   },
-  { role: "user", text: "How big is it?" },
+  { role: "user", text: "И насколько она большая?" },
   {
     role: "assistant",
-    text: "Canberra has just over 450,000 people, which makes it about an eighth the size of Sydney.",
+    text: "В Канберре чуть больше 450 000 жителей — примерно в восемь раз меньше, чем в Сиднее.",
   },
 ];
 
@@ -81,8 +81,8 @@ export function completionFor(assistantIndex: number): string {
 /** The hidden message a product puts at the top, introduced in its own section. */
 export const systemPrompt: TranscriptTurn = {
   role: "system",
-  text: "You are Otter, a friendly assistant who keeps answers short. "
-    + "Today is 29 August 2026. The user is in Bristol.",
+  text: "Ты Выдра (Otter), дружелюбный ассистент, который отвечает коротко. "
+    + "Сегодня 29 августа 2026 года. Пользователь находится в Бристоле.",
 };
 
 /** The same conversation with the system prompt in front of it. */
@@ -94,10 +94,10 @@ export function withSystemPrompt(
 
 export function senderLabel(turn: TranscriptTurn): string {
   return turn.role === "system"
-    ? "System prompt"
+    ? "Системный промпт"
     : turn.role === "user"
-      ? "Human"
-      : "Model";
+      ? "Человек"
+      : "Модель";
 }
 
 export function senderKind(

@@ -92,13 +92,13 @@ export function ParameterPlayground() {
 
   return (
     <WidgetContainer
-      title="Parameter Playground"
-      description="Tune 4 parameters to match the target curve"
+      title="Песочница параметров"
+      description="Настройте 4 параметра, чтобы повторить целевую кривую"
       onReset={resetParams}
     >
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2 rounded-lg bg-surface px-3 py-1.5">
-          <span className="text-xs font-medium text-muted">Error:</span>
+          <span className="text-xs font-medium text-muted">Ошибка:</span>
           <span
             className={`font-mono text-sm font-bold ${
               error < 0.01
@@ -112,7 +112,7 @@ export function ParameterPlayground() {
           </span>
         </div>
         {error < 0.01 && (
-          <span className="text-xs font-medium text-success">Great fit!</span>
+          <span className="text-xs font-medium text-success">Отличное совпадение!</span>
         )}
       </div>
 
@@ -197,7 +197,7 @@ export function ParameterPlayground() {
           fontSize={11 * ts}
           opacity={0.6}
         >
-          Target
+          Цель
         </text>
         <line
           x1={SVG_WIDTH - 140 * ts}
@@ -214,7 +214,7 @@ export function ParameterPlayground() {
           fontSize={11 * ts}
           opacity={0.6}
         >
-          Your model
+          Ваша модель
         </text>
       </svg>
 
@@ -263,7 +263,7 @@ export function ParameterPlayground() {
         onClick={revealBestFit}
         className="rounded-md bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent/20"
       >
-        Reveal best fit
+        Показать точный подбор
       </button>
     </WidgetContainer>
   );

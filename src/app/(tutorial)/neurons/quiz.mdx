@@ -1,84 +1,84 @@
 <Quiz slug="neurons">
 
 <Question>
-According to the chapter, a single neuron does just two things. They are:
+Согласно главе, одиночный нейрон делает всего две вещи. Какие?
 
-<Choice correct>Weighted sum followed by an activation function</Choice>
-<Choice>Memorizes facts and recalls them on demand</Choice>
-<Choice>Compares two inputs and picks the larger one</Choice>
-<Choice>Multiplies all its inputs together</Choice>
+<Choice correct>Взвешенную сумму, а затем функцию активации</Choice>
+<Choice>Запоминает факты и вспоминает их по запросу</Choice>
+<Choice>Сравнивает два входа и выбирает больший</Choice>
+<Choice>Перемножает все свои входы друг с другом</Choice>
 
 <Feedback>
-A neuron does two operations: multiply each input by a weight, sum them up (plus a bias), then pass the result through an activation function. Multiplication, addition, and one function. Stack enough of these together and you get GPT or the human brain.
+Нейрон выполняет две операции: умножает каждый вход на вес, складывает их (плюс смещение), а затем пропускает результат через функцию активации. Умножение, сложение и одна функция. Сложите достаточно таких элементов вместе — и получите GPT или человеческий мозг.
 </Feedback>
 </Question>
 
 <Question>
-In this chapter, the *sigmoid* is described as:
+В этой главе *сигмоида* описывается как:
 
-<Choice>A function that doubles its input</Choice>
-<Choice>A way to randomly initialize the weights</Choice>
-<Choice correct>A curve that squashes numbers into 0–1</Choice>
-<Choice>The error signal that flows backward through layers</Choice>
+<Choice>Функция, которая удваивает свой вход</Choice>
+<Choice>Способ случайной инициализации весов</Choice>
+<Choice correct>Кривая, которая сжимает числа в диапазон 0–1</Choice>
+<Choice>Сигнал ошибки, идущий назад через слои</Choice>
 
 <Feedback>
-The sigmoid is an S-shape that smoothly turns any input number into something between 0 and 1. Large positive inputs become close to 1, large negative ones become close to 0, and middle values get smoothly graded. Think of it as a dimmer switch instead of a light switch.
+Сигмоида — это S-образная кривая, которая плавно превращает любое входное число в значение между 0 и 1. Большие положительные входы становятся близки к 1, большие отрицательные — близки к 0, а средние значения меняются плавно. Представьте её как диммер вместо обычного выключателя.
 </Feedback>
 </Question>
 
 <Question>
-The chapter says hidden layers in a deep network might detect, in order: edges → shapes → eyes/ears → whole cats. What's the pattern?
+В главе говорится, что скрытые слои глубокой сети могут распознавать по порядку: края → формы → глаза/уши → целые кошки. В чём здесь закономерность?
 
-<Choice>The network re-reads the original input at each layer</Choice>
-<Choice>Engineers hand-pick what each layer should detect</Choice>
-<Choice>Layers reduce the number of weights needed</Choice>
-<Choice correct>Each layer builds richer features from the previous</Choice>
+<Choice>Сеть заново считывает исходный вход на каждом слое</Choice>
+<Choice>Инженеры вручную выбирают, что должен искать каждый слой</Choice>
+<Choice>Слои уменьшают количество необходимых весов</Choice>
+<Choice correct>Каждый слой строит более сложные признаки из предыдущего</Choice>
 
 <Feedback>
-Each layer takes the previous layer's outputs and combines them into something more complex. Early layers detect simple things like edges; middle layers combine those into parts like eyes; later layers combine those into whole objects. Depth is what lets a network build up from simple features to complex concepts.
+Каждый слой берёт выходы предыдущего слоя и объединяет их во что-то более сложное. Ранние слои находят простые вещи вроде краёв; средние объединяют их в детали вроде глаз; поздние собирают из них целые объекты. Именно глубина позволяет сети подниматься от простых признаков к сложным понятиям.
 </Feedback>
 </Question>
 
 <Question>
-Why can't you train a network of logic gates using the optimization methods from Chapter 2?
+Почему нельзя обучить сеть из логических вентилей с помощью методов оптимизации из главы 2?
 
-<Choice correct>Their outputs jump all-or-nothing with no smooth gradient</Choice>
-<Choice>Logic gates are too small to add weights to</Choice>
-<Choice>Logic gates can't compute non-binary arithmetic operations</Choice>
-<Choice>There aren't enough logic gates in modern computers</Choice>
+<Choice correct>Их выходы скачут по принципу «всё или ничего» без гладкого градиента</Choice>
+<Choice>Логические вентили слишком малы, чтобы добавлять к ним веса</Choice>
+<Choice>Логические вентили не умеют выполнять недвоичную арифметику</Choice>
+<Choice>В современных компьютерах недостаточно логических вентилей</Choice>
 
 <Feedback>
-Logic gates jump from 0 to 1 with nothing in between, so there's no smooth gradient to follow. You can't ask "how should I adjust this gate to make the answer a little more correct?" — same problem you'd face trying to crack a password by tweaking guesses. Without a continuous signal, optimization has nothing to work with.
+Логические вентили перескакивают с 0 на 1 без каких-либо промежуточных значений, поэтому здесь нет гладкого градиента, за которым можно следовать. Нельзя спросить «как подкрутить этот вентиль, чтобы ответ стал чуть-чуть правильнее?» — та же проблема, что при попытке подобрать пароль мелкими правками. Без непрерывного сигнала оптимизации не за что зацепиться.
 </Feedback>
 </Question>
 
 <Question>
-A reader argues: "The bigger a neural network, the smarter it is. Just keep adding connections." How does the chapter complicate this view?
+Читатель рассуждает: «Чем больше нейронная сеть, тем она умнее. Просто добавляйте больше связей». Как глава усложняет эту картину?
 
-<Choice>Real AI hasn't actually become smarter recently</Choice>
-<Choice correct>The quality of the weights matters most</Choice>
-<Choice>Bigger networks can't be trained with gradient descent</Choice>
-<Choice>Bigger networks always become unstable during training</Choice>
+<Choice>Настоящий ИИ на самом деле не стал умнее в последнее время</Choice>
+<Choice correct>Больше всего имеет значение качество весов</Choice>
+<Choice>Более крупные сети нельзя обучать градиентным спуском</Choice>
+<Choice>Более крупные сети всегда становятся нестабильными при обучении</Choice>
 
 <Feedback>
-Consider two examples: today's largest language models have roughly as many parameters as a mouse brain has synapses, yet they can write essays while mice can't. And elephants have *more* brain neurons than humans, without being smarter. What separates them is the quality of the connections — the weights — which is exactly what training optimizes.
+Посмотрите на два примера: у современных крупнейших языковых моделей примерно столько же параметров, сколько синапсов в мозге мыши, но модели умеют писать эссе, а мыши нет. А у слонов *больше* нейронов в мозге, чем у людей, но они не умнее нас. Разницу определяет качество связей — весов, — которое и настраивается при обучении.
 </Feedback>
 </Question>
 
 <Question>
-A neuron with two inputs (each 0 or 1) uses a sigmoid: the activation maps a big positive number to near 1, and a big negative number to near 0. Which weights and bias make it compute the AND gate (output near 1 only when both inputs are 1)?
+Нейрон с двумя входами (каждый равен 0 или 1) использует сигмоиду: активация переводит большое положительное число в значение около 1, а большое отрицательное — в значение около 0. Какие веса и смещение заставят его вычислять вентиль AND (выход около 1 только когда оба входа равны 1)?
 
-<Choice>weights = (10, 10), bias = −5</Choice>
-<Choice>weights = (−10, −10), bias = 15</Choice>
-<Choice correct>weights = (10, 10), bias = −15</Choice>
-<Choice>weights = (−10, 0), bias = 5</Choice>
+<Choice>веса = (10, 10), смещение = −5</Choice>
+<Choice>веса = (−10, −10), смещение = 15</Choice>
+<Choice correct>веса = (10, 10), смещение = −15</Choice>
+<Choice>веса = (−10, 0), смещение = 5</Choice>
 
 <Feedback>
-Recall what the neuron computes: multiply each input by its weight, add the bias, then pass the result through the sigmoid. With weights (10, 10) and bias −15, that's sigmoid(10 × input<sub>A</sub> + 10 × input<sub>B</sub> − 15). Run every row of the truth table through it:
+Вспомните, что вычисляет нейрон: умножает каждый вход на его вес, прибавляет смещение, затем пропускает результат через сигмоиду. При весах (10, 10) и смещении −15 это sigmoid(10 × вход<sub>A</sub> + 10 × вход<sub>B</sub> − 15). Прогоним через неё каждую строку таблицы истинности:
 
 <table>
 <thead>
-<tr><th>input<sub>A</sub></th><th>input<sub>B</sub></th><th>10 × input<sub>A</sub> + 10 × input<sub>B</sub> − 15</th><th>after sigmoid</th></tr>
+<tr><th>вход<sub>A</sub></th><th>вход<sub>B</sub></th><th>10 × вход<sub>A</sub> + 10 × вход<sub>B</sub> − 15</th><th>после сигмоиды</th></tr>
 </thead>
 <tbody>
 <tr><td>0</td><td>0</td><td>−15</td><td>≈ 0</td></tr>
@@ -88,22 +88,22 @@ Recall what the neuron computes: multiply each input by its weight, add the bias
 </tbody>
 </table>
 
-The output is near 1 only when both inputs are 1 — that's AND. The big weight magnitudes push the sum far from zero, so the sigmoid lands crisply near 0 or 1 instead of hovering in the wishy-washy middle.
+Выход близок к 1 только тогда, когда оба входа равны 1 — это и есть AND. Большие по модулю веса уводят сумму далеко от нуля, поэтому сигмоида чётко ложится рядом с 0 или 1, а не зависает в неопределённой середине.
 
-The other choices are real logic gates, just not AND. (A) bias = −5 fires whenever any input is 1 — that's OR. (B) weights = (−10, −10), bias = 15 fires *unless* both inputs are 1 — that's NAND. (D) weights = (−10, 0), bias = 5 ignores the second input and flips the first — that's NOT applied to the first input.
+Остальные варианты — это тоже настоящие логические вентили, просто не AND. (A) смещение = −5 срабатывает, когда равен 1 хотя бы один вход — это OR. (B) веса = (−10, −10), смещение = 15 срабатывает *если только не* оба входа равны 1 — это NAND. (D) веса = (−10, 0), смещение = 5 игнорирует второй вход и переворачивает первый — это NOT для первого входа.
 </Feedback>
 </Question>
 
 <Question>
-The chapter shows three neurons in two layers solving XOR, while a single neuron can't. What does the second layer let you do that one layer alone can't?
+В главе показано, как три нейрона в двух слоях решают задачу XOR, тогда как один нейрон не может. Что позволяет сделать второй слой, чего не может один слой?
 
-<Choice>Train faster on the same data</Choice>
-<Choice>Use a different activation function</Choice>
-<Choice>Reduce the number of weights needed</Choice>
-<Choice correct>Combine facts computed by hidden neurons</Choice>
+<Choice>Обучаться быстрее на тех же данных</Choice>
+<Choice>Использовать другую функцию активации</Choice>
+<Choice>Сократить количество необходимых весов</Choice>
+<Choice correct>Комбинировать факты, вычисленные скрытыми нейронами</Choice>
 
 <Feedback>
-A single neuron is limited to one weighted sum followed by one activation — too simple for XOR. With two layers, the hidden neurons compute *intermediate facts* (say, OR and NAND), which the output neuron then combines. The output doesn't have to solve XOR on its own — it just needs to AND together what the hidden neurons figured out. That's what depth buys you.
+Один нейрон ограничен одной взвешенной суммой и одной активацией — этого слишком мало для XOR. При двух слоях скрытые нейроны вычисляют *промежуточные факты* (скажем, OR и NAND), которые затем объединяет выходной нейрон. Выходу не нужно решать XOR в одиночку — ему достаточно применить AND к тому, что выяснили скрытые нейроны. Именно это и даёт глубина сети.
 </Feedback>
 </Question>
 

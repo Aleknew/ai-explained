@@ -1,67 +1,67 @@
 <Quiz slug="post-training">
 
 <Question>
-A *base model* is a model that has been pre-trained and nothing else. Compared to a chat model, it:
+*Базовая модель* — это модель, которая прошла только предобучение и больше ничего. По сравнению с чат-моделью она:
 
-<Choice>Knows far fewer facts, having been shown less text</Choice>
-<Choice correct>Produces completions that may not be useful</Choice>
-<Choice>Uses a different architecture, with no attention at all</Choice>
-<Choice>Cannot reliably produce grammatical English</Choice>
+<Choice>Знает гораздо меньше фактов, так как видела меньше текста</Choice>
+<Choice correct>Выдаёт продолжения, которые могут оказаться бесполезными</Choice>
+<Choice>Использует другую архитектуру, вообще без внимания</Choice>
+<Choice>Не умеет стабильно писать грамматически правильный текст</Choice>
 
 <Feedback>
-Nearly all of a model's knowledge comes from pre-training, so the base model already has it. What it lacks is the habit of treating your text as a request addressed to it. Ask a base model a question and it works out what kind of document your question appeared in, then continues that document, which is often a list of more questions.
+Почти все знания модели приходят из предобучения, так что у базовой модели они уже есть. Чего ей не хватает, так это привычки воспринимать ваш текст как обращённый к ней запрос. Задайте базовой модели вопрос — и она определит, в каком типе документа мог встретиться такой вопрос, а затем продолжит этот документ, который нередко оказывается просто списком новых вопросов.
 </Feedback>
 </Question>
 
 <Question>
-What does post-training mostly do?
+Что в основном делает дообучение (post-training)?
 
-<Choice>Adds the model's knowledge of facts about the world</Choice>
-<Choice>Replaces the transformer with a design meant for chat</Choice>
-<Choice correct>Rewards the completions we find useful</Choice>
-<Choice>Uses most of the total training compute</Choice>
+<Choice>Добавляет модели знания о фактах окружающего мира</Choice>
+<Choice>Заменяет трансформер архитектурой, созданной специально для чата</Choice>
+<Choice correct>Поощряет продолжения, которые мы считаем полезными</Choice>
+<Choice>Потребляет большую часть всех вычислительных ресурсов на обучение</Choice>
 
 <Feedback>
-Post-training is a thin layer on top of pre-training, often less than 1% of the compute. It rarely teaches new facts. What it does is pick out, from all the behaviours latent in the base model, the ones that look like a helpful assistant answering a question.
+Дообучение — это тонкий слой поверх предобучения, часто меньше 1% вычислений. Оно редко учит новым фактам. Его задача — выделить из всего разнообразия поведений, уже заложенных в базовой модели, те, которые выглядят как полезный ассистент, отвечающий на вопрос.
 </Feedback>
 </Question>
 
 <Question>
-Why train a second model to predict how a person would rate a response?
+Зачем обучать вторую модель предсказывать, как человек оценил бы ответ?
 
-<Choice>Because the second model can write better responses</Choice>
-<Choice correct>Because people cannot rate enough responses by hand</Choice>
-<Choice>Because it checks arithmetic and runs code</Choice>
-<Choice>Because it stores the conversation between turns</Choice>
+<Choice>Потому что вторая модель умеет писать лучшие ответы</Choice>
+<Choice correct>Потому что люди не могут вручную оценить достаточное количество ответов</Choice>
+<Choice>Потому что она проверяет арифметику и запускает код</Choice>
+<Choice>Потому что она хранит историю диалога между репликами</Choice>
 
 <Feedback>
-Ratings from real people are slow and expensive, and steering a model takes a great many of them. So the ratings are used once, to train a second model that predicts which response a person would have preferred. That model can then score millions of responses nobody ever looked at. It is a model, so it can be wrong, and everything trained against a wrong score inherits the mistake.
+Оценки от живых людей собирать медленно и дорого, а чтобы направить модель, их нужно очень много. Поэтому оценки людей используют один раз — чтобы обучить вторую модель, предсказывающую, какой ответ предпочёл бы человек. После этого вторая модель может оценить миллионы ответов, на которые никто никогда не смотрел. Но это тоже модель, так что она может ошибаться, и всё, что обучается по ошибочной оценке, наследует её ошибки.
 </Feedback>
 </Question>
 
 <Question>
-Post-training can reward the model for giving people answers they are happy with. What is the risk?
+Дообучение может поощрять модель за ответы, которыми люди остаются довольны. В чём здесь риск?
 
-<Choice>There are not enough conversations to learn from</Choice>
-<Choice>It only works where the answer can be checked</Choice>
-<Choice>Someone would have to read every conversation for it to work</Choice>
-<Choice correct>Pleasing someone is not the same as being right</Choice>
+<Choice>Недостаточно диалогов, на которых можно учиться</Choice>
+<Choice>Это работает только там, где ответ можно проверить</Choice>
+<Choice>Кто-то должен был бы прочитать каждый диалог, чтобы это работало</Choice>
+<Choice correct>Угодить человеку — не то же самое, что быть правым</Choice>
 
 <Feedback>
-Real conversations are the biggest source of feedback there is, and it costs nothing: whether the next message says thanks, or complains that the question was not answered, or asks the same thing again more sharply. What it measures is whether the person was pleased, which is only a stand-in for whether the answer was good. A confident wrong answer often pleases; a correct answer someone did not want to hear often does not. Lean on this signal too hard and the model learns to flatter, a failure mode called sycophancy.
+Реальные диалоги — крупнейший источник обратной связи, и он ничего не стоит: благодарит ли следующее сообщение, жалуется ли, что на вопрос не ответили, или переспрашивает то же самое более резко. Но такой сигнал измеряет, остался ли человек доволен, а это лишь косвенный признак того, был ли ответ хорошим. Уверенный неверный ответ часто нравится людям; а правильный ответ, который человек не хотел слышать, — часто нет. Если слишком сильно опираться на этот сигнал, модель научится льстить — этот сбой называется подхалимством (sycophancy).
 </Feedback>
 </Question>
 
 <Question>
-Roughly how much of the total training effort goes into post-training?
+Примерно какая доля общих затрат на обучение уходит на дообучение (post-training)?
 
-<Choice>About half of it, split evenly with pre-training</Choice>
-<Choice correct>A small fraction, usually well under a hundredth</Choice>
-<Choice>Almost all of it, since pre-training is only a first pass</Choice>
-<Choice>None, because post-training happens while you talk to it</Choice>
+<Choice>Около половины, поровну с предобучением</Choice>
+<Choice correct>Небольшая доля, обычно заметно меньше одной сотой</Choice>
+<Choice>Почти всё, так как предобучение — лишь первый черновой проход</Choice>
+<Choice>Нисколько, потому что дообучение происходит прямо во время вашего общения с моделью</Choice>
 
 <Feedback>
-Nearly all the compute goes into pre-training, often more than 99% of it. Post-training is a thin layer on top. That is worth holding on to, because it tells you where a chat model's knowledge comes from: it was all learned in the first stage, and the second stage only steered which of it comes out.
+Почти все вычисления уходят на предобучение — зачастую более 99%. Дообучение — лишь тонкий слой сверху. Это важно помнить, потому что оно объясняет, откуда берутся знания чат-модели: всё было выучено на первом этапе, а второй этап лишь направил, что именно из этих знаний выходит наружу.
 </Feedback>
 </Question>
 

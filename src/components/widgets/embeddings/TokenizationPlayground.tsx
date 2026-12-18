@@ -47,7 +47,7 @@ export function TokenizationPlayground() {
       })
       .catch(() => {
         if (cancelled) return;
-        setError("Failed to load tokenizer.");
+        setError("Не удалось загрузить токенизатор.");
         setLoading(false);
       });
 
@@ -62,7 +62,7 @@ export function TokenizationPlayground() {
       setPieces(tokenizer.encode(text));
       setError(null);
     } catch {
-      setError("Failed to tokenize input.");
+      setError("Не удалось разбить текст на токены.");
     }
   }, []);
 
@@ -89,9 +89,9 @@ export function TokenizationPlayground() {
 
   if (loading) {
     return (
-      <WidgetContainer title="BPE Tokenizer Playground" description="Loading...">
+      <WidgetContainer title="Песочница токенизатора" description="Загрузка...">
         <div className="flex items-center justify-center p-8 text-sm text-muted">
-          Loading TinyStories tokenizer...
+          Загрузка токенизатора TinyStories...
         </div>
       </WidgetContainer>
     );
@@ -99,12 +99,12 @@ export function TokenizationPlayground() {
 
   return (
     <WidgetContainer
-      title="Tokenizer Playground"
-      description="Enter some text and see how a tokenizer breaks it into sub-words. This is using a 4096 word WordPiece model."
+      title="Песочница токенизатора"
+      description="Введите текст (лучше на английском) и посмотрите, как токенизатор разбивает его на подслова. Используется модель WordPiece со словарём на 4096 токенов."
       onReset={resetState}
     >
       <div className="mb-3 flex flex-wrap gap-2">
-        <span className="self-center text-[10px] font-medium uppercase tracking-wider text-muted">Try:</span>
+        <span className="self-center text-[10px] font-medium uppercase tracking-wider text-muted">Примеры:</span>
         {EXAMPLES.map((example) => (
           <button
             key={example}
@@ -121,7 +121,7 @@ export function TokenizationPlayground() {
       </div>
 
       <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-muted">
-        Input Text
+        Входной текст
       </label>
       <textarea
         value={inputText}
@@ -135,14 +135,14 @@ export function TokenizationPlayground() {
       ) : (
         <>
           <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-muted">
-            <span className="rounded bg-surface px-2 py-1">Tokens: {tokenCount}</span>
-            <span className="rounded bg-surface px-2 py-1">Unique token IDs: {uniqueCount}</span>
+            <span className="rounded bg-surface px-2 py-1">Токенов: {tokenCount}</span>
+            <span className="rounded bg-surface px-2 py-1">Уникальных ID токенов: {uniqueCount}</span>
           </div>
 
           <div className="mt-3 rounded-lg border border-border bg-surface/40 p-3">
-            <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">Tokenized Output</div>
+            <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">Результат токенизации</div>
             {pieces.length === 0 ? (
-              <div className="text-xs text-muted">Type some text to see tokens.</div>
+              <div className="text-xs text-muted">Введите текст, чтобы увидеть токены.</div>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {pieces.map((piece, i) => (
@@ -151,7 +151,7 @@ export function TokenizationPlayground() {
                     className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-xs ${
                       TOKEN_COLORS[i % TOKEN_COLORS.length]
                     }`}
-                    title={`token ${piece.token}`}
+                    title={`токен ${piece.token}`}
                   >
                     <span className="font-mono text-foreground">{visualizeWhitespace(piece.text)}</span>
                   </span>

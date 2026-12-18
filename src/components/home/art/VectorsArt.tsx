@@ -1,17 +1,17 @@
 import { ArtFrame, keyframes, timeline } from "./ArtFrame";
 
-// Animals become arrows on "size" and "fluffiness" axes; the small angle
-// between cat and dog shows they are similar.
+// Animals become arrows on "размер" and "пушистость" axes; the small angle
+// between кот and собака shows they are similar.
 
 const PERIOD_MS = 7500;
 const ORIGIN = { x: 44, y: 150 };
 const X_SCALE = 250;
 const Y_SCALE = 122;
 const ANIMALS = [
-  { name: "mouse", size: 0.12, fluffy: 0.5 },
-  { name: "cat", size: 0.32, fluffy: 0.86 },
-  { name: "dog", size: 0.5, fluffy: 0.78 },
-  { name: "elephant", size: 0.92, fluffy: 0.12 },
+  { name: "мышь", size: 0.12, fluffy: 0.5 },
+  { name: "кот", size: 0.32, fluffy: 0.86 },
+  { name: "собака", size: 0.5, fluffy: 0.78 },
+  { name: "слон", size: 0.92, fluffy: 0.12 },
 ];
 const CAT = 1;
 const DOG = 2;
@@ -78,7 +78,7 @@ export function VectorsArt({ accent }: { accent: string }) {
     <ArtFrame
       prefix="va"
       css={css}
-      label="Animals drawn as arrows on size and fluffiness axes, with cat and dog pointing in similar directions"
+      label="Животные изображены как стрелки на осях «размер» и «пушистость», где «кот» и «собака» смотрят в похожих направлениях"
     >
       <path
         d={`M${ORIGIN.x},18 V${ORIGIN.y} H306`}
@@ -87,10 +87,10 @@ export function VectorsArt({ accent }: { accent: string }) {
         strokeWidth={1.5}
       />
       <text x={306} y={ORIGIN.y + 16} fontSize={10} textAnchor="end" fill="#94a3b8" fontFamily="var(--font-geist-mono)">
-        size →
+        размер →
       </text>
       <text x={ORIGIN.x - 8} y={22} fontSize={10} textAnchor="end" fill="#94a3b8" fontFamily="var(--font-geist-mono)" transform={`rotate(-90 ${ORIGIN.x - 8} 22)`}>
-        fluffy →
+        пушистость →
       </text>
       <g className="va-arc">
         <path
@@ -100,7 +100,7 @@ export function VectorsArt({ accent }: { accent: string }) {
           strokeWidth={2}
         />
         <text x={arcMid.x + 8} y={arcMid.y - 4} fontSize={10} fill={accent} fontFamily="var(--font-geist-mono)">
-          similar
+          похожи
         </text>
       </g>
       {tips.map((t, i) => {

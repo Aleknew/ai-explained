@@ -280,8 +280,8 @@ export function CoordinateDescentTrap() {
 
   return (
     <WidgetContainer
-      title="The Coordinate Descent Trap"
-      description="Why you must optimize all parameters together."
+      title="Ловушка покоординатного спуска"
+      description="Почему нужно оптимизировать все параметры одновременно."
       onReset={reset}
     >
       <div className="flex flex-col items-center gap-4">
@@ -310,7 +310,7 @@ export function CoordinateDescentTrap() {
               textAnchor="middle"
               className="fill-foreground text-[10px] font-medium"
             >
-              Parameter 1
+              Параметр 1
             </text>
             <text
               x={8}
@@ -319,7 +319,7 @@ export function CoordinateDescentTrap() {
               transform={`rotate(-90, 8, ${(CANVAS_H - PAD_B) / 2})`}
               className="fill-foreground text-[10px] font-medium"
             >
-              Parameter 2
+              Параметр 2
             </text>
             {/* Tick marks */}
             {ticks.map((t) => (
@@ -375,7 +375,7 @@ export function CoordinateDescentTrap() {
               className="fill-white text-[9px] font-bold"
               style={{ textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}
             >
-              min
+              мин
             </text>
 
             {/* Coordinate descent path */}
@@ -459,7 +459,7 @@ export function CoordinateDescentTrap() {
                   className="fill-white text-[9px] font-bold"
                   style={{ textShadow: "0 1px 3px rgba(0,0,0,0.8)" }}
                 >
-                  start
+                  старт
                 </text>
               </>
             )}
@@ -472,7 +472,7 @@ export function CoordinateDescentTrap() {
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-error" />
               <span className="text-muted">
-                One at a time: {coordPath.length - 1} steps, loss{" "}
+                По одному: {coordPath.length - 1} шагов, потери{" "}
                 {coordLoss !== null ? coordLoss.toFixed(1) : "—"}
               </span>
             </div>
@@ -481,7 +481,7 @@ export function CoordinateDescentTrap() {
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-full bg-success" />
               <span className="text-muted">
-                Together: {gradPath.length - 1} steps, loss{" "}
+                Вместе: {gradPath.length - 1} шагов, потери{" "}
                 {gradLoss !== null ? gradLoss.toFixed(1) : "—"}
               </span>
             </div>
@@ -499,7 +499,7 @@ export function CoordinateDescentTrap() {
                 : "bg-error/10 text-error hover:bg-error/20 disabled:opacity-40"
             }`}
           >
-            {isAnimating === "coord" ? "Stop" : "One at a time"}
+            {isAnimating === "coord" ? "Стоп" : "По одному"}
           </button>
           <button
             onClick={startGradDescent}
@@ -510,7 +510,7 @@ export function CoordinateDescentTrap() {
                 : "bg-success/10 text-success hover:bg-success/20 disabled:opacity-40"
             }`}
           >
-            {isAnimating === "grad" ? "Stop" : "Together"}
+            {isAnimating === "grad" ? "Стоп" : "Вместе"}
           </button>
           <button
             onClick={startBoth}
@@ -521,13 +521,13 @@ export function CoordinateDescentTrap() {
                 : "bg-accent/10 text-accent hover:bg-accent/20 disabled:opacity-40"
             }`}
           >
-            {isAnimating === "both" ? "Stop" : "Compare both"}
+            {isAnimating === "both" ? "Стоп" : "Сравнить оба"}
           </button>
         </div>
 
         {/* Color scale legend */}
         <div className="flex items-center gap-2 text-[10px] text-muted">
-          <span>Low loss</span>
+          <span>Малые потери</span>
           <div
             className="w-24 h-2 rounded-full"
             style={{
@@ -535,7 +535,7 @@ export function CoordinateDescentTrap() {
                 "linear-gradient(to right, rgb(10,30,120), rgb(30,130,180), rgb(230,230,60), rgb(255,255,255))",
             }}
           />
-          <span>High loss</span>
+          <span>Большие потери</span>
         </div>
       </div>
     </WidgetContainer>

@@ -35,13 +35,13 @@ export function useMessageForm(toPayload: (field: FieldReader) => FeedbackPayloa
         const responseBody = await res.json().catch(() => ({}));
         throw new Error(
           (responseBody as { error?: string }).error ??
-            `Request failed (${res.status})`,
+            `Ошибка запроса (${res.status})`,
         );
       }
       setStatus("success");
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setError(err instanceof Error ? err.message : "Что-то пошло не так.");
     }
   }
 

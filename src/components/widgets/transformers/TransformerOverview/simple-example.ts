@@ -38,19 +38,19 @@ export interface OverviewExample {
   predictRep: string;
 }
 
-// Token indices: 0=the, 1=dog, 2=chased, 3=its
+// Индексы токенов: 0=этот, 1=пёс, 2=ловил, 3=свой
 const tokens: OverviewToken[] = [
-  { token: "the",    reps: { L0: "the",             L1: "the",                               L2: "the" } },
-  { token: "dog",    reps: { L0: "dog",             L1: "a specific dog",                    L2: "a specific dog" } },
-  { token: "chased", reps: { L0: "chased",          L1: "chased by a dog",                   L2: "chased by a dog" } },
-  { token: "its",    reps: { L0: "its",              L1: "belonging to the thing chasing it", L2: "belonging to a specific dog that is chasing it" } },
+  { token: "этот",  reps: { L0: "этот",             L1: "этот",                                       L2: "этот" } },
+  { token: "пёс",   reps: { L0: "пёс",              L1: "конкретный пёс",                             L2: "конкретный пёс" } },
+  { token: "ловил", reps: { L0: "ловил",            L1: "ловил (действие пса)",                       L2: "ловил (действие пса)" } },
+  { token: "свой",  reps: { L0: "свой",             L1: "принадлежащий тому, кто ловит",              L2: "принадлежащий конкретному псу, который ловит" } },
 ];
 
 const layers: OverviewLayer[] = [
-  { id: "L0", label: "Input", attention: [] },
+  { id: "L0", label: "Вход", attention: [] },
   {
     id: "L1",
-    label: "Previous-token",
+    label: "Предыдущий токен",
     attention: [
       { fromTokenIndex: 0, toTokenIndex: 1, weight: 1.0, headId: "prev" },
       { fromTokenIndex: 1, toTokenIndex: 2, weight: 1.0, headId: "prev" },
@@ -59,24 +59,24 @@ const layers: OverviewLayer[] = [
   },
   {
     id: "L2",
-    label: "Resolve pronouns",
+    label: "Связь местоимений",
     attention: [
-      // its (3) ← dog (1) — picks up the noun "a specific dog"
+      // свой (3) ← пёс (1) — подхватывает существительное «конкретный пёс»
       { fromTokenIndex: 1, toTokenIndex: 3, weight: 0.5, headId: "refers" },
-      // its (3) ← chased (2) — picks up the noun via "a dog that is chasing"
+      // свой (3) ← ловил (2) — подхватывает существительное через «действие пса»
       { fromTokenIndex: 2, toTokenIndex: 3, weight: 0.5, headId: "refers" },
     ],
   },
-  { id: "Predict", label: "Predict", attention: [] },
+  { id: "Predict", label: "Прогноз", attention: [] },
 ];
 
 export const simpleOverviewExample: OverviewExample = {
   tokens,
   layers,
   predictions: [
-    { token: "tail", probability: 0.42 },
-    { token: "owner", probability: 0.21 },
-    { token: "leash", probability: 0.11 },
+    { token: "хвост", probability: 0.42 },
+    { token: "мяч", probability: 0.21 },
+    { token: "поводок", probability: 0.11 },
   ],
-  predictRep: "tail",
+  predictRep: "хвост",
 };

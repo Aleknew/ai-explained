@@ -20,24 +20,24 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Learn AI Layer by Layer",
-    template: "%s — Learn AI Layer by Layer",
+    default: "Изучаем ИИ слой за слоем",
+    template: "%s — Изучаем ИИ слой за слоем",
   },
   description:
-    "An interactive, visual guide to understanding AI from first principles. Learn neural networks, transformers, and modern AI through hands-on experimentation.",
+    "Интерактивный визуальный путеводитель по устройству ИИ с самых основ. Изучайте нейронные сети, трансформеры и современный ИИ через живые эксперименты.",
   openGraph: {
     type: "website",
-    siteName: "Learn AI Layer by Layer",
-    title: "Learn AI Layer by Layer",
+    siteName: "Изучаем ИИ слой за слоем",
+    title: "Изучаем ИИ слой за слоем",
     description:
-      "An interactive, visual guide to understanding AI from first principles.",
+      "Интерактивный визуальный путеводитель по устройству ИИ с самых основ.",
     images: ["/og/site.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Learn AI Layer by Layer",
+    title: "Изучаем ИИ слой за слоем",
     description:
-      "An interactive, visual guide to understanding AI from first principles.",
+      "Интерактивный визуальный путеводитель по устройству ИИ с самых основ.",
     images: ["/og/site.png"],
   },
 };
@@ -53,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

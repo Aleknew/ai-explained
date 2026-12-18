@@ -36,162 +36,162 @@ export interface SkillScenario {
 function offered(text: string): SkillTurn {
   return {
     role: "system",
-    text: `You have these skills available. Load one with load_skill(name).\n\n${text}`,
+    text: `У тебя есть следующие навыки. Загрузи нужный с помощью load_skill(name).\n\n${text}`,
   };
 }
 
 export const skillScenarios: SkillScenario[] = [
   {
     id: "tool-use",
-    label: "Using a tool properly",
+    label: "Правильная работа с инструментом",
     turns: [
       offered(
-        `  report-fault  reporting something broken to the council
-  bin-day       what goes in which bin, and when they are collected
-  bus-times     checking when the next one is`
+        `  report-fault  сообщить о поломке в городской совет
+  bin-day       что в какой контейнер выбрасывать и когда их вывозят
+  bus-times     проверить, когда следующий автобус`
       ),
       {
         role: "user",
-        text: "Can you report the streetlight outside the chemist on Fore Street? It's been out for a week.",
+        text: "Можешь сообщить о неработающем фонаре у аптеки на Форе-стрит? Он не горит уже неделю.",
       },
       { role: "skill-request", text: 'load_skill("report-fault")' },
       {
         role: "skill-document",
-        text: `Reporting a fault to the council
+        text: `Сообщение о поломке в городской совет
 
-If something is broken, report it using the "report_fault" tool, defined as follows:
+Если что-то сломалось, сообщите об этом через инструмент "report_fault", устроенный так:
 
 report_fault(
-  service: "lighting", "roads", "waste" or "parks"
-  street:  the street name on its own, with no number
-  detail:  whereabouts on that street, in a few words
-  urgent:  true only if somebody could be hurt before it is fixed
+  service: "lighting", "roads", "waste" или "parks"
+  street:  только название улицы, без номера дома
+  detail:  где именно на этой улице, в нескольких словах
+  urgent:  true только если кто-то может пострадать до починки
 )
 
-One dark streetlight is not urgent. A whole dark street is.`,
+Один неработающий фонарь — не срочно. Вся тёмная улица — срочно.`,
       },
       {
         role: "tool-call",
-        tool: "Council website",
-        text: 'report_fault(service="lighting", street="Fore Street",\n             detail="outside the chemist", urgent=false)',
+        tool: "Сайт городского совета",
+        text: 'report_fault(service="lighting", street="Fore Street",\n             detail="у аптеки", urgent=false)',
       },
       {
         role: "tool-result",
-        tool: "Council website",
-        text: "Logged as FS-40118. Lighting faults are fixed within five working days.",
+        tool: "Сайт городского совета",
+        text: "Зарегистрировано под номером FS-40118. Неисправности освещения устраняют в течение пяти рабочих дней.",
       },
       {
         role: "assistant",
-        text: "Reported it. Reference FS-40118, and they fix lighting within five working days. I didn't mark it urgent, since it's one light rather than the whole street being dark.",
+        text: "Заявку отправил. Номер обращения FS-40118, освещение чинят в течение пяти рабочих дней. Срочной её не отмечал, так как не горит один фонарь, а не вся улица.",
       },
     ],
     takeaway:
-      "The whole skill is how to use one tool: what the four arguments are called, what they will accept, and one rule about when something counts as urgent. The model had never seen this council's website before.",
+      "Весь навык сводится к инструкции по одному инструменту: как называются четыре аргумента, какие значения они принимают и одно правило о том, когда случай считается срочным. Модель никогда раньше не видела сайт этого городского совета.",
   },
   {
     id: "rules",
-    label: "Following someone's rules",
+    label: "Соблюдение чужих правил",
     turns: [
       offered(
-        `  family-food  what this family eats
-  weekly-shop  where we buy what, and roughly what it costs
-  birthdays    who gets a card, and when`
+        `  family-food  что ест эта семья
+  weekly-shop  где мы что покупаем и сколько это примерно стоит
+  birthdays    кому дарим открытки и когда`
       ),
       {
         role: "user",
-        text: "What should I cook on Saturday? There'll be eight of us and I'd rather do one thing in the oven.",
+        text: "Что приготовить в субботу? Нас будет восемь человек, и хочется сделать что-то одно в духовке.",
       },
       { role: "skill-request", text: 'load_skill("family-food")' },
       {
         role: "skill-document",
-        text: `What this family eats
+        text: `Что ест эта семья
 
-Read this before planning a meal or booking anywhere to eat.
+Прочитай это перед тем, как планировать меню или бронировать столик.
 
-Nobody puts nuts on the table, ever. The allergy is severe.
-Two of us are vegetarian, though both of them eat fish.
-Nobody likes coriander, so leave it out rather than serving it alongside.
-Sunday is the roast, so Saturday should be something else.`,
+Орехов на столе быть не должно — никогда. Аллергия очень сильная.
+Двое из нас вегетарианцы, но оба едят рыбу.
+Кинзу никто не любит, так что лучше обойтись без неё и не подавать даже отдельно.
+В воскресенье традиционное жаркое, поэтому в субботу нужно что-то другое.`,
       },
       {
         role: "assistant",
-        text: "How about fish pie? One dish in the oven, feeds eight, and it suits everyone: no nuts, no coriander, and the two who don't eat meat do eat fish. It also leaves the roast for Sunday.",
+        text: "Как насчёт рыбного пирога? Одно блюдо в духовке, хватит на восьмерых и подходит всем: без орехов, без кинзы, а те двое, кто не ест мясо, едят рыбу. И воскресное жаркое останется на воскресенье.",
       },
     ],
     takeaway:
-      "No tool involved. The skill is one household's rules, written down once, and every constraint in it shows up in the answer. None of it could have been in the model's weights, because it is true only of this family.",
+      "Здесь вообще нет никаких инструментов. Навык — это просто правила одной семьи, записанные один раз, и каждое ограничение из него отражается в ответе. Ничего из этого не могло быть в весах модели, потому что это касается только этой семьи.",
   },
   {
     id: "chained",
-    label: "One skill leading to another",
+    label: "Один навык ведёт к другому",
     turns: [
       offered(
-        `  restaurant-search  finding somewhere to eat
-  book-a-table       booking a table once you have picked one
-  weekly-shop        where we buy what`
+        `  restaurant-search  поиск места, где поесть
+  book-a-table       бронирование столика, когда место уже выбрано
+  weekly-shop        где мы что покупаем`
       ),
       {
         role: "user",
-        text: "Book an Italian place near the office for lunch tomorrow. Four of us.",
+        text: "Забронируй итальянский ресторан рядом с офисом на завтрашний обед. Нас четверо.",
       },
       { role: "skill-request", text: 'load_skill("restaurant-search")' },
       {
         role: "skill-document",
-        text: `Finding somewhere to eat
+        text: `Поиск места, где поесть
 
-Call the "find_restaurants" tool, defined as follows:
+Вызови инструмент "find_restaurants":
 
 find_restaurants(
-  area:    where to look
-  cuisine: the kind of food
-  people:  how many are coming
+  area:    где искать
+  cuisine: какая кухня
+  people:  сколько человек
 )
 
-Ignore anything rated below 4.0. Once you have picked one, book it with load_skill("book-a-table").`,
+Игнорируй всё с рейтингом ниже 4.0. Когда выберешь место, забронируй его с помощью load_skill("book-a-table").`,
       },
       {
         role: "tool-call",
-        tool: "Restaurant finder",
-        text: 'find_restaurants(area="near the office", cuisine="Italian", people=4)',
+        tool: "Поиск ресторанов",
+        text: 'find_restaurants(area="рядом с офисом", cuisine="итальянская", people=4)',
       },
       {
         role: "tool-result",
-        tool: "Restaurant finder",
-        text: `Trattoria Vera   4.5   10 minute walk, takes bookings
-Pizza Nova       3.7   5 minute walk`,
+        tool: "Поиск ресторанов",
+        text: `Trattoria Vera   4.5   10 минут пешком, есть бронь
+Pizza Nova       3.7   5 минут пешком`,
       },
       { role: "skill-request", text: 'load_skill("book-a-table")' },
       {
         role: "skill-document",
-        text: `Booking a table
+        text: `Бронирование столика
 
-Call the "book_table" tool, defined as follows:
+Вызови инструмент "book_table":
 
 book_table(
-  place:  the name of the restaurant
-  date:   when, in whatever form they said it
-  people: how many are coming
+  place:  название ресторана
+  date:   когда, в том виде, как сказал пользователь
+  people: сколько человек
 )
 
-Confirm back with the name and the time.`,
+Подтверди бронь, указав название и время.`,
       },
       {
         role: "tool-call",
-        tool: "Booking site",
-        text: 'book_table(place="Trattoria Vera", date="tomorrow 12:30", people=4)',
+        tool: "Сервис бронирования",
+        text: 'book_table(place="Trattoria Vera", date="завтра 12:30", people=4)',
       },
       {
         role: "tool-result",
-        tool: "Booking site",
-        text: "Booked. Trattoria Vera, 12:30 tomorrow, table for 4.",
+        tool: "Сервис бронирования",
+        text: "Забронировано. Trattoria Vera, завтра в 12:30, столик на 4 человек.",
       },
       {
         role: "assistant",
-        text: "Booked: Trattoria Vera, 12.30 tomorrow, table for four. Ten minutes from the office. Pizza Nova is closer but only rated 3.7, so I left it.",
+        text: "Готово: Trattoria Vera, завтра в 12:30, столик на четверых. В десяти минутах от офиса. Pizza Nova ближе, но у неё рейтинг 3,7, поэтому я её не рассматривал.",
       },
     ],
     takeaway:
-      "Two small skills, and the first skill recommended using the second skill as a follow up.  An agent will often chain together many skills to complete a task.",
+      "Два небольших навыка, и первый сам подсказал обратиться ко второму. Агент часто связывает несколько навыков подряд, чтобы довести задачу до конца.",
   },
 ];
 
@@ -202,17 +202,17 @@ export function getSkillScenario(id: string): SkillScenario {
 export function skillSenderLabel(turn: SkillTurn): string {
   switch (turn.role) {
     case "system":
-      return "System prompt";
+      return "Системный промпт";
     case "user":
-      return "Human";
+      return "Человек";
     case "assistant":
     case "skill-request":
     case "tool-call":
-      return "Model";
+      return "Модель";
     case "skill-document":
-      return "Skill library";
+      return "Библиотека навыков";
     case "tool-result":
-      return turn.tool ?? "Tool";
+      return turn.tool ?? "Инструмент";
   }
 }
 

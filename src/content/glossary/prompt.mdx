@@ -1,20 +1,20 @@
 ---
-term: prompt
-aliases: [prompts, prompting, prompted]
+term: промпт
+aliases: [промпты, промпта, промптов, промпту, промптам, промптом, промптами, промпте, промптах, запрос, prompt]
 firstAppearance: computation
 ---
 
-A **prompt** is the text you give a language model as input.
+**Промпт** — это текст, который вы подаёте языковой модели на вход.
 
-In a chat model like ChatGPT, the prompt is everything before the model starts replying — your current message, any earlier messages in the conversation, and any "system" instructions the developer set up to steer the model's behaviour. By default, what's in the prompt is the model's only working knowledge of the current conversation.
+В чат-модели вроде ChatGPT промптом является всё, что предшествует началу ответа модели: ваше текущее сообщение, все более ранние сообщения в беседе и любые «системные» инструкции, которые разработчик задал для управления поведением модели. По умолчанию то, что находится в промпте, — единственное рабочее знание модели о текущем разговоре.
 
-Some examples:
+Несколько примеров:
 
-- **A simple question** — "What's the capital of France?" The model reads this and predicts the next tokens, which happen to spell out "Paris".
-- **A code completion** — your half-written code is the prompt; the model predicts what comes next.
-- **A multi-turn chat** — every message in the history (yours and the model's) is concatenated into one big prompt for predicting the next response.
-- **A system prompt** — developers can put detailed instructions in front of every user message ("You are a helpful coding assistant…") so the model behaves consistently across users.
+- **Простой вопрос** — «Какая столица у Франции?» Модель читает это и предсказывает следующие токены, которые складываются в слово «Париж».
+- **Дополнение кода** — ваш недописанный код служит промптом; модель предсказывает, что идёт дальше.
+- **Многоходовой чат** — каждое сообщение из истории (ваше и модели) склеивается в один большой промпт для предсказания следующего ответа.
+- **Системный промпт** — разработчики могут поместить подробные инструкции перед каждым сообщением пользователя («Ты полезный ассистент по программированию…»), чтобы модель вела себя единообразно для всех пользователей.
 
-Most of what a language model "knows" about the current conversation lives in the prompt — change the prompt and the response changes.
+Большая часть того, что языковая модель «знает» о текущей беседе, содержится в промпте — измените промпт, и изменится ответ.
 
-What the model writes back is called the completion.
+То, что модель пишет в ответ, называется дополнением.

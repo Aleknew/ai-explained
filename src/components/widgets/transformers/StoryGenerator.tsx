@@ -5,26 +5,26 @@ import { WidgetContainer } from "../shared/WidgetContainer";
 import { SliderControl } from "../shared/SliderControl";
 
 const PROMPTS = [
-  "Once upon a time",
-  "The little robot",
-  "In a magical forest",
+  "Давным-давно",
+  "Маленький робот",
+  "В волшебном лесу",
 ];
 
 const STORIES: Record<string, Record<string, string[]>> = {
-  "Once upon a time": {
-    low: ["there", "was", "a", "little", "girl", "named", "Lily.", "She", "lived", "in", "a", "small", "house", "with", "her", "mom", "and", "dad.", "One", "day,", "Lily", "went", "to", "the", "park.", "She", "saw", "a", "big", "red", "ball.", "She", "picked", "it", "up", "and", "played", "with", "it.", "She", "was", "very", "happy."],
-    medium: ["there", "was", "a", "curious", "fox", "named", "Rusty.", "He", "loved", "to", "explore", "the", "meadow", "near", "his", "den.", "One", "morning,", "he", "found", "a", "sparkling", "stone", "by", "the", "river.", "It", "glowed", "softly", "in", "the", "sunlight.", "Rusty", "carried", "it", "home", "and", "showed", "his", "friends.", "They", "were", "amazed!"],
-    high: ["there", "was", "a", "dancing", "teapot", "named", "Professor", "Bubbles.", "Every", "Tuesday,", "he", "would", "fly", "over", "the", "rainbow", "mountains", "searching", "for", "lost", "socks.", "The", "clouds", "whispered", "secrets", "about", "invisible", "sandwiches.", "A", "penguin", "librarian", "joined", "his", "quest.", "Together,", "they", "discovered", "that", "the", "moon", "was", "actually", "made", "of", "cheese!"],
+  "Давным-давно": {
+    low: ["жила", "была", "маленькая", "девочка", "Лиля.", "Она", "жила", "в", "небольшом", "доме", "с", "мамой", "и", "папой.", "Однажды", "Лиля", "пошла", "в", "парк.", "Она", "увидела", "большой", "красный", "мяч.", "Она", "взяла", "его", "и", "стала", "играть.", "Ей", "было", "очень", "весело."],
+    medium: ["жил", "любопытный", "лисёнок", "Рыжик.", "Он", "любил", "исследовать", "луг", "возле", "своей", "норы.", "Однажды", "утром", "он", "нашёл", "блестящий", "камешек", "у", "реки.", "Тот", "мягко", "светился", "на", "солнце.", "Рыжик", "принёс", "его", "домой", "и", "показал", "друзьям.", "Все", "были", "в", "восторге!"],
+    high: ["жил", "танцующий", "чайник", "по", "имени", "Профессор", "Пузырьков.", "Каждый", "вторник", "он", "летал", "над", "радужными", "горами", "в", "поисках", "потерянных", "носков.", "Облака", "шептали", "тайны", "о", "невидимых", "бутербродах.", "Пингвин-библиотекарь", "присоединился", "к", "его", "походу.", "Вместе", "они", "выяснили,", "что", "луна", "сделана", "из", "сыра!"],
   },
-  "The little robot": {
-    low: ["was", "very", "small.", "He", "lived", "in", "a", "big", "house.", "He", "liked", "to", "help", "his", "friend.", "One", "day,", "he", "went", "to", "the", "store.", "He", "bought", "some", "food.", "He", "came", "home", "and", "made", "dinner.", "His", "friend", "was", "happy.", "They", "ate", "together.", "It", "was", "a", "good", "day."],
-    medium: ["blinked", "its", "tiny", "blue", "eyes.", "It", "had", "been", "built", "by", "a", "kind", "inventor", "named", "Maya.", "Every", "morning,", "the", "robot", "would", "water", "the", "garden", "and", "sing", "a", "cheerful", "song.", "The", "flowers", "seemed", "to", "grow", "taller", "whenever", "it", "sang.", "Maya", "smiled", "and", "called", "it", "her", "best", "creation."],
-    high: ["decided", "to", "become", "a", "pirate.", "It", "built", "a", "ship", "from", "cardboard", "and", "dreams.", "The", "ocean", "was", "actually", "a", "puddle,", "but", "the", "robot", "didn't", "mind.", "Fish", "made", "of", "origami", "swam", "alongside.", "A", "thunderstorm", "of", "confetti", "erupted!", "The", "robot", "declared", "itself", "emperor", "of", "all", "rubber", "ducks."],
+  "Маленький робот": {
+    low: ["был", "совсем", "крошечным.", "Он", "жил", "в", "большом", "доме.", "Ему", "нравилось", "помогать", "своему", "другу.", "Однажды", "он", "пошёл", "в", "магазин.", "Купил", "немного", "еды.", "Вернулся", "домой", "и", "приготовил", "ужин.", "Друг", "был", "рад.", "Они", "поели", "вместе.", "Это", "был", "хороший", "день."],
+    medium: ["моргнул", "крошечными", "синими", "глазками.", "Его", "собрала", "добрая", "изобретательница", "Майя.", "Каждое", "утро", "робот", "поливал", "сад", "и", "напевал", "весёлую", "песенку.", "Казалось,", "цветы", "росли", "быстрее,", "когда", "он", "пел.", "Майя", "улыбалась", "и", "называла", "его", "своим", "лучшим", "творением."],
+    high: ["решил", "стать", "пиратом.", "Он", "построил", "корабль", "из", "картона", "и", "мечтаний.", "Океаном", "служила", "обычная", "лужа,", "но", "робот", "не", "смутился.", "Рядом", "плыли", "рыбы", "из", "оригами.", "Разразилась", "гроза", "из", "конфетти!", "Робот", "провозгласил", "себя", "императором", "всех", "резиновых", "уточек."],
   },
-  "In a magical forest": {
-    low: ["there", "lived", "a", "little", "bunny.", "The", "bunny", "was", "soft", "and", "white.", "She", "liked", "to", "hop", "around", "the", "trees.", "One", "day,", "she", "found", "a", "pretty", "flower.", "She", "picked", "it", "up", "and", "took", "it", "home.", "Her", "mom", "liked", "the", "flower.", "They", "put", "it", "in", "a", "vase."],
-    medium: ["the", "trees", "whispered", "ancient", "stories.", "A", "young", "deer", "named", "Hazel", "listened", "carefully.", "The", "oldest", "oak", "told", "her", "about", "a", "hidden", "waterfall", "deep", "in", "the", "woods.", "Hazel", "decided", "to", "find", "it.", "She", "walked", "through", "ferns", "and", "moss", "until", "she", "heard", "the", "sound", "of", "rushing", "water."],
-    high: ["the", "mushrooms", "held", "parliament", "every", "Wednesday.", "A", "confused", "wizard", "accidentally", "turned", "gravity", "sideways.", "Squirrels", "filed", "tax", "returns", "using", "acorn", "calculators.", "The", "river", "flowed", "upward", "into", "a", "sky", "made", "of", "marmalade.", "Nobody", "questioned", "why", "the", "butterflies", "wore", "tiny", "top", "hats.", "It", "was", "perfectly", "normal."],
+  "В волшебном лесу": {
+    low: ["жил", "маленький", "зайчик.", "Зайчик", "был", "мягкий", "и", "белый.", "Он", "любил", "прыгать", "между", "деревьев.", "Однажды", "он", "нашёл", "красивый", "цветок.", "Сорвал", "его", "и", "принёс", "домой.", "Маме", "понравился", "цветок.", "Они", "поставили", "его", "в", "вазу."],
+    medium: ["деревья", "шептали", "древние", "истории.", "Молодой", "оленёнок", "внимательно", "слушал.", "Старейший", "дуб", "рассказал", "ему", "о", "скрытом", "водопаде", "в", "глубине", "чащи.", "Оленёнок", "решил", "найти", "его.", "Он", "шёл", "сквозь", "папоротники", "и", "мох,", "пока", "не", "услышал", "шум", "бегущей", "воды."],
+    high: ["грибы", "проводили", "заседания", "парламента", "каждую", "среду.", "Рассеянный", "волшебник", "случайно", "повернул", "гравитацию", "набок.", "Белки", "сдавали", "налоги", "на", "калькуляторах", "из", "желудей.", "Река", "текла", "вверх", "в", "небо", "из", "мармелада.", "Никто", "не", "удивлялся,", "почему", "бабочки", "носят", "цилиндры.", "Это", "было", "совершенно", "нормально."],
   },
 };
 
@@ -108,8 +108,8 @@ export function StoryGenerator() {
 
   return (
     <WidgetContainer
-      title="Story Generator"
-      description="Watch auto-regressive generation with temperature control"
+      title="Генератор историй"
+      description="Наблюдайте за авторегрессионной генерацией с управлением температурой"
       onReset={handleReset}
     >
       {/* Prompt selector */}
@@ -132,7 +132,7 @@ export function StoryGenerator() {
       {/* Temperature slider */}
       <div className="mb-2">
         <SliderControl
-          label="Temperature"
+          label="Температура"
           value={temperature}
           min={0}
           max={2}
@@ -142,8 +142,8 @@ export function StoryGenerator() {
         />
       </div>
       <div className="mb-4 flex justify-between px-1 text-[10px] text-muted">
-        <span>Safe &amp; predictable</span>
-        <span>Creative &amp; wild</span>
+        <span>Надёжно и предсказуемо</span>
+        <span>Креативно и смело</span>
       </div>
 
       {/* Generate / Stop buttons */}
@@ -153,14 +153,14 @@ export function StoryGenerator() {
             onClick={handleGenerate}
             className="rounded-md bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent/90"
           >
-            {isDone ? "Generate Again" : "Generate"}
+            {isDone ? "Сгенерировать снова" : "Сгенерировать"}
           </button>
         ) : (
           <button
             onClick={handleStop}
             className="rounded-md bg-red-500 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-red-600"
           >
-            Stop
+            Стоп
           </button>
         )}
       </div>
@@ -180,18 +180,18 @@ export function StoryGenerator() {
       {isDone && (
         <div className="mt-3 space-y-2">
           <div className="rounded-md border border-border bg-surface/50 px-3 py-2 text-xs text-muted">
-            Temperature {temperature.toFixed(1)} gives{" "}
+            Температура {temperature.toFixed(1)} даёт{" "}
             {tempKey === "low"
-              ? "the same predictable story every time"
+              ? "одну и ту же предсказуемую историю каждый раз"
               : tempKey === "medium"
-                ? "a balanced mix of coherence and creativity"
-                : "wild, unpredictable text"}
-            . Temperature 0 always gives the same story. Higher temperature = more
-            randomness = more creative (or more nonsensical).
+                ? "сбалансированное сочетание связности и креативности"
+                : "смелый, непредсказуемый текст"}
+            . При температуре 0 история всегда одинакова. Выше температура = больше
+            случайности = больше креативности (или бессмыслицы).
           </div>
           <div className="text-[10px] text-muted">
-            This is exactly how ChatGPT and Claude generate text &mdash; the same
-            architecture, much bigger.
+            Именно так ChatGPT и Claude генерируют текст &mdash; та же
+            архитектура, только в гораздо большем масштабе.
           </div>
         </div>
       )}

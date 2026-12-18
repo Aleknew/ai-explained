@@ -38,10 +38,10 @@ function ChapterItem({ ch, isActive, label, onNavigate }: ChapterItemProps) {
           {ch.title}
           {ch.polishing && (
             <span
-              title="I'm still polishing this chapter — it's good enough to read, but isn't yet at the point where my 11-year-old fully understands it."
+              title="Эта глава ещё дорабатывается — её уже можно читать, но она пока не доведена до уровня, когда её полностью понимает мой 11-летний ребёнок."
               className="ml-1.5 inline-flex items-center rounded-full bg-amber-50 px-1.5 py-0 text-[9px] font-semibold uppercase tracking-wide text-amber-800 ring-1 ring-inset ring-amber-200 align-middle"
             >
-              Polishing
+              Дорабатывается
             </span>
           )}
         </span>
@@ -65,7 +65,7 @@ export function ChapterList({ onNavigate }: ChapterListProps) {
   return (
     <>
       <h2 className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-muted">
-        Chapters
+        Главы
       </h2>
       <ul className="space-y-0.5">
         {introChapter?.ready && (
@@ -92,7 +92,7 @@ export function ChapterList({ onNavigate }: ChapterListProps) {
         <>
           <div className="my-4 mx-3 border-t border-border" />
           <h2 className="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-muted">
-            Appendixes
+            Приложения
           </h2>
           <ul className="space-y-0.5">
             {appendixChapters.map((ch) => (

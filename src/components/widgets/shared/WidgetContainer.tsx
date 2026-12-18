@@ -11,7 +11,7 @@ interface TryItValue {
 
 const TryItContext = createContext<TryItValue | null>(null);
 
-export function TryItProvider({ content, label = "Try it", children }: { content: ReactNode; label?: string; children: ReactNode }) {
+export function TryItProvider({ content, label = "Попробуйте", children }: { content: ReactNode; label?: string; children: ReactNode }) {
   const value = content ? { content, label } : null;
   return <TryItContext.Provider value={value}>{children}</TryItContext.Provider>;
 }
@@ -68,12 +68,12 @@ export function WidgetContainer({
           <h3 className="text-sm font-semibold text-foreground">{title}</h3>
         </div>
         <div className="flex flex-col items-center justify-center gap-3 p-12 text-center">
-          <p className="text-sm text-muted">Something went wrong with this widget.</p>
+          <p className="text-sm text-muted">С этим виджетом что-то пошло не так.</p>
           <button
             onClick={handleReset}
             className="rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-accent-dark"
           >
-            Reset Widget
+            Сбросить виджет
           </button>
         </div>
       </div>
@@ -97,9 +97,9 @@ export function WidgetContainer({
           <button
             onClick={handleReset}
             className="rounded-md px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
-            aria-label="Reset widget"
+            aria-label="Сбросить виджет"
           >
-            Reset
+            Сбросить
           </button>
         )}
       </div>
@@ -113,7 +113,7 @@ export function WidgetContainer({
               onClick={tabVisit.goToNext}
               className="rounded-lg bg-accent px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-accent-dark"
             >
-              Go to Next Tab →
+              К следующей вкладке →
             </button>
           </div>
         )}

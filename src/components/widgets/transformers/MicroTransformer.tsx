@@ -24,9 +24,9 @@ const PRESETS = [
 
 type TabId = "predictions" | "attention" | "internals";
 const TABS: { id: TabId; label: string }[] = [
-  { id: "predictions", label: "Predictions" },
-  { id: "attention", label: "Attention" },
-  { id: "internals", label: "Internals" },
+  { id: "predictions", label: "Предсказания" },
+  { id: "attention", label: "Внимание" },
+  { id: "internals", label: "Внутренности" },
 ];
 
 function PredictionBars({
@@ -96,7 +96,7 @@ function AttentionHeatmap({
                 : "bg-surface text-muted hover:text-foreground"
             }`}
           >
-            Head {h + 1}
+            Голова {h + 1}
           </button>
         ))}
       </div>
@@ -164,7 +164,7 @@ function InternalsView({
   return (
     <div>
       <div className="mb-3 text-xs text-muted">
-        The last token&apos;s representation as it flows through each layer:
+        Представление последнего токена при прохождении через каждый слой:
       </div>
       <div className="flex flex-wrap gap-4">
         {result.layerOutputs.map((output, l) => {
@@ -178,7 +178,7 @@ function InternalsView({
           return (
             <div key={l} className="flex flex-col items-center">
               <div className="mb-1 text-[9px] font-medium text-muted">
-                Layer {l + 1}
+                Слой {l + 1}
               </div>
               <div className="flex gap-px">
                 {Array.from(
@@ -207,9 +207,9 @@ function InternalsView({
         })}
       </div>
       <div className="mt-3 text-[10px] text-muted">
-        Blue = positive, red = negative. Each bar is one dimension of the{" "}
-        {config.embed_dim}-dimensional embedding. Notice how the pattern
-        changes as information flows through layers.
+        Синий = положительное, красный = отрицательное. Каждая полоска — одно измерение{" "}
+        {config.embed_dim}-мерного эмбеддинга. Обратите внимание, как меняется паттерн
+        при прохождении через слои.
       </div>
     </div>
   );
@@ -232,7 +232,7 @@ export function MicroTransformer() {
         setLoading(false);
       })
       .catch((e) => {
-        setError(`Failed to load model: ${e.message}`);
+        setError(`Не удалось загрузить модель: ${e.message}`);
         setLoading(false);
       });
   }, []);
@@ -269,8 +269,8 @@ export function MicroTransformer() {
   if (loading) {
     return (
       <WidgetContainer
-        title="Micro Transformer (50K params)"
-        description="A real transformer running in your browser"
+        title="Микро-трансформер (50 тыс. параметров)"
+        description="Настоящий трансформер, работающий в вашем браузере"
       >
         <div className="flex items-center justify-center py-12">
           <div className="flex items-center gap-3 text-sm text-muted">
@@ -294,7 +294,7 @@ export function MicroTransformer() {
                 strokeLinecap="round"
               />
             </svg>
-            Loading micro transformer model…
+            Загрузка микро-трансформера…
           </div>
         </div>
       </WidgetContainer>
@@ -304,12 +304,11 @@ export function MicroTransformer() {
   if (error) {
     return (
       <WidgetContainer
-        title="Micro Transformer (50K params)"
-        description="A real transformer running in your browser"
+        title="Микро-трансформер (50 тыс. параметров)"
+        description="Настоящий трансформер, работающий в вашем браузере"
       >
         <div className="rounded-md border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-700 dark:text-amber-400">
-          {error} — The model hasn&apos;t been trained and uploaded yet. This
-          widget will work once the model weights are available on R2.
+          {error} — Модель ещё не обучена и не загружена. Виджет заработает, когда веса станут доступны.
         </div>
       </WidgetContainer>
     );
@@ -317,8 +316,8 @@ export function MicroTransformer() {
 
   return (
     <WidgetContainer
-      title="Micro Transformer (50K params)"
-      description="A real transformer running in your browser — see every computation"
+      title="Микро-трансформер (50 тыс. параметров)"
+      description="Настоящий трансформер в вашем браузере — рассмотрите каждое вычисление (на английском)"
       onReset={handleReset}
     >
       {/* Preset buttons */}
@@ -346,13 +345,13 @@ export function MicroTransformer() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           className="w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-          placeholder="Type a prompt..."
+          placeholder="Введите начало фразы на английском..."
         />
         <div className="mt-1 flex items-center justify-between text-[10px] text-muted">
-          <span>{tokens.length} tokens</span>
+          <span>токенов: {tokens.length}</span>
           <span>
-            {model!.config.num_layers} layer, {model!.config.num_heads} heads,{" "}
-            {model!.config.embed_dim}d embeddings
+            слоёв: {model!.config.num_layers}, голов: {model!.config.num_heads},{" "}
+            эмбеддинги {model!.config.embed_dim}d
           </span>
         </div>
       </div>
@@ -365,7 +364,7 @@ export function MicroTransformer() {
         {tab === "predictions" && (
           <div>
             <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-muted">
-              Top predictions (click to extend)
+              Топ предсказаний (нажмите, чтобы продолжить)
             </div>
             {predictions.length > 0 ? (
               <PredictionBars
@@ -374,7 +373,7 @@ export function MicroTransformer() {
               />
             ) : (
               <div className="py-8 text-center text-sm text-muted">
-                Type something to see predictions
+                Введите что-нибудь, чтобы увидеть предсказания
               </div>
             )}
           </div>

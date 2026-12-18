@@ -1,18 +1,18 @@
 ---
-term: transformer
-aliases: [transformers]
+term: трансформер
+aliases: [трансформеры, трансформера, трансформеров, трансформеру, трансформерам, трансформером, трансформерами, трансформере, трансформерах, transformer]
 firstAppearance: transformers
 ---
 
-A **transformer** is the neural-network architecture behind every major modern AI — ChatGPT, Claude, Gemini, Llama — built by stacking many layers, each of which uses attention to let every token gather information from every other token.
+**Трансформер** — это архитектура нейронных сетей, лежащая в основе всех крупных современных систем ИИ — ChatGPT, Claude, Gemini, Llama — построенная путём наложения множества слоёв, каждый из которых использует внимание, чтобы позволить каждому токену собирать информацию от каждого другого токена.
 
-A passage of text enters as token embeddings. Each layer creates a richer representation of every token by combining what's already known about that token with information attention pulls in from other tokens. After many layers, the final representation of the last token has enough context to predict what should come next. The architecture's defining trick is attention: instead of fixed wiring between neurons, attention decides at runtime which token's information should flow where.
+Фрагмент текста поступает на вход в виде эмбеддингов токенов. Каждый слой создаёт более богатое представление каждого токена, объединяя то, что уже известно об этом токене, с информацией, которую внимание подтягивает от других токенов. После множества слоёв итоговое представление последнего токена содержит достаточно контекста, чтобы предсказать, что должно идти дальше. Главный приём архитектуры — внимание: вместо жёстких связей между нейронами внимание прямо во время работы решает, какая информация от какого токена и куда должна перетечь.
 
-Some examples:
+Несколько примеров:
 
-- **A toy 5-layer transformer** — one attention head per layer, a few hundred parameters. Enough to demonstrate the wiring; not enough to do anything useful.
-- **GPT-2** — 12 layers, 12 heads per layer, 768-dimensional embeddings, ~117 million parameters. Generates short stories.
-- **GPT-3** — 96 layers, 96 heads per layer, 12 288-dimensional embeddings, 175 billion parameters. Surprised everyone with its emergent abilities.
-- **Frontier models like Claude or GPT-4** — exact dimensions undisclosed but believed to be substantially larger.
+- **Игрушечный 5-слойный трансформер** — одна голова внимания на слой, несколько сотен параметров. Достаточно, чтобы показать схему работы, но недостаточно для практических задач.
+- **GPT-2** — 12 слоёв, 12 голов на слой, 768-мерные эмбеддинги, ~117 миллионов параметров. Генерирует короткие рассказы.
+- **GPT-3** — 96 слоёв, 96 голов на слой, 12 288-мерные эмбеддинги, 175 миллиардов параметров. Удивил всех своими эмерджентными способностями.
+- **Передовые модели вроде Claude или GPT-4** — точные размерности не раскрываются, но считается, что они существенно крупнее.
 
-The original paper introducing the architecture was called *"Attention Is All You Need"* — and the title turned out to be right. The same architecture, scaled up, is what powers nearly every conversation, translation, and code-completion tool you've used in the last few years.
+Исходная научная статья, представившая эту архитектуру, называлась *«Attention Is All You Need»* («Внимание — это всё, что вам нужно») — и название оказалось пророческим. Та же архитектура, увеличенная в масштабе, сегодня питает почти каждый диалог, перевод и инструмент автодополнения кода, которыми вы пользовались в последние годы.

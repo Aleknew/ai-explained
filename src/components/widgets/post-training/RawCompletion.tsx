@@ -52,8 +52,8 @@ export function RawCompletion() {
 
   return (
     <WidgetContainer
-      title="What a base model writes"
-      description="Two things the same model might write next. Both are plausible."
+      title="Что пишет базовая модель"
+      description="Два варианта того, что та же модель может написать дальше. Оба правдоподобны."
       onReset={() => setExampleId(completionExamples[0].id)}
     >
       <WidgetTabs
@@ -65,7 +65,7 @@ export function RawCompletion() {
       <div className="overflow-hidden rounded-lg border border-widget-border">
         <div className="border-b border-widget-border bg-surface px-4 py-2">
           <span className="text-xs font-bold uppercase tracking-widest text-muted">
-            The prompt
+            Промпт
           </span>
         </div>
         <div className="whitespace-pre-wrap bg-surface px-4 py-3 font-mono text-sm leading-relaxed text-foreground">
@@ -75,12 +75,12 @@ export function RawCompletion() {
 
       <div className="mt-4 space-y-3">
         <Completion
-          label="A completion you would want"
+          label="Дополнение, которое вы бы хотели получить"
           text={example.helpful}
           wanted
         />
         <Completion
-          label="A completion you would not want"
+          label="Дополнение, которое вы бы не хотели получить"
           text={example.sideways}
           wanted={false}
         />

@@ -83,19 +83,19 @@ function Stats({ values, label }: { values: number[]; label: string }) {
   return (
     <div className="flex gap-3 text-[10px] text-muted">
       <span>
-        {label} — mean:{" "}
+        {label} — средн.:{" "}
         <span className="font-mono font-medium text-foreground">
           {mean.toFixed(2)}
         </span>
       </span>
       <span>
-        std:{" "}
+        ст. откл.:{" "}
         <span className="font-mono font-medium text-foreground">
           {std.toFixed(2)}
         </span>
       </span>
       <span>
-        max |v|:{" "}
+        макс. |v|:{" "}
         <span
           className={`font-mono font-medium ${maxVal > 10 ? "text-red-500" : "text-foreground"}`}
         >
@@ -170,14 +170,14 @@ export function LayerNorm() {
 
   return (
     <WidgetContainer
-      title="Layer Normalization"
-      description="See how layer norm keeps values stable across many layers"
+      title="Нормализация слоя (LayerNorm)"
+      description="Посмотрите, как LayerNorm удерживает значения стабильными на протяжении многих слоёв"
       onReset={handleReset}
     >
       {/* Manual normalization section */}
       <div className="mb-6 rounded-lg border border-border bg-surface/50 p-4">
         <div className="mb-3 text-xs font-semibold text-foreground">
-          Try it: push values to extremes, watch layer norm snap them back
+          Попробуйте: выкрутите значения к краям и посмотрите, как LayerNorm возвращает их в норму
         </div>
 
         <div className="mb-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -205,10 +205,10 @@ export function LayerNorm() {
             <ValueBars
               values={manualValues}
               maxAbs={manualMaxAbs}
-              label="Before"
+              label="До"
               showValues
             />
-            <Stats values={manualValues} label="Before" />
+            <Stats values={manualValues} label="До" />
           </div>
 
           <svg
@@ -230,10 +230,10 @@ export function LayerNorm() {
             <ValueBars
               values={normalizedValues}
               maxAbs={manualMaxAbs}
-              label="After Layer Norm"
+              label="После LayerNorm"
               showValues
             />
-            <Stats values={normalizedValues} label="After" />
+            <Stats values={normalizedValues} label="После" />
           </div>
         </div>
       </div>
@@ -241,12 +241,12 @@ export function LayerNorm() {
       {/* Stacked layers section */}
       <div className="rounded-lg border border-border bg-surface/50 p-4">
         <div className="mb-3 text-xs font-semibold text-foreground">
-          Stack layers: what happens to values over time?
+          Сложите слои: что происходит со значениями со временем?
         </div>
 
         <div className="mb-2">
           <SliderControl
-            label="Layers"
+            label="Слои"
             value={numLayers}
             min={1}
             max={20}
@@ -257,7 +257,7 @@ export function LayerNorm() {
         </div>
         <div className="mb-4">
           <ToggleControl
-            label="Layer normalization"
+            label="Нормализация слоя (LayerNorm)"
             checked={normEnabled}
             onChange={setNormEnabled}
           />
@@ -279,7 +279,7 @@ export function LayerNorm() {
                   <ValueBars
                     values={values}
                     maxAbs={layerMaxAbs}
-                    label={i === 0 ? "Input" : `L${i}`}
+                    label={i === 0 ? "Вход" : `С${i}`}
                   />
                   {i < layerHistory.length - 1 && (
                     <svg
@@ -314,21 +314,21 @@ export function LayerNorm() {
         >
           {normEnabled ? (
             <>
-              <strong>With layer norm:</strong> Values stay in a stable range
-              (roughly -2 to 2) no matter how many layers. The model can learn
-              reliably.
+              <strong>С LayerNorm:</strong> Значения остаются в стабильном диапазоне
+              (примерно от -2 до 2) независимо от числа слоёв. Модель может надёжно
+              обучаться.
             </>
           ) : layerMaxAbs > 50 ? (
             <>
-              <strong>Without layer norm:</strong> After {numLayers} layers,
-              values have exploded to {layerMaxAbs.toFixed(0)}+. Gradients
-              would be enormous — learning becomes impossible. Turn layer norm
-              on to fix this!
+              <strong>Без LayerNorm:</strong> После {numLayers} слоёв
+              значения взорвались до {layerMaxAbs.toFixed(0)}+. Градиенты
+              стали бы огромными — обучение невозможно. Включите LayerNorm,
+              чтобы исправить это!
             </>
           ) : (
             <>
-              <strong>Without layer norm:</strong> Values are starting to drift.
-              Add more layers to see them explode.
+              <strong>Без LayerNorm:</strong> Значения начинают расходиться.
+              Добавьте больше слоёв, чтобы увидеть взрыв.
             </>
           )}
         </div>

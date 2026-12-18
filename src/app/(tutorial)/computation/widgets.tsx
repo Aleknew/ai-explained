@@ -41,7 +41,7 @@ function WidgetSlot({ children, tryIt, label }: { children: React.ReactNode; try
     <Suspense
       fallback={
         <div className="my-8 flex items-center justify-center rounded-xl border border-dashed border-border p-12 text-sm text-muted">
-          Loading widget...
+          Загрузка виджета...
         </div>
       }
     >
@@ -62,7 +62,7 @@ export function NumbersEverywhereWidget({ children }: { children?: React.ReactNo
 
 export function FunctionMachineWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <FunctionMachine />
     </WidgetSlot>
   );
@@ -78,7 +78,7 @@ export function ParameterPlaygroundWidget({ children }: { children?: React.React
 
 export function LookupTableExplosionWidget({ children }: { children?: React.ReactNode }) {
   return (
-    <WidgetSlot tryIt={children} label="Explore it">
+    <WidgetSlot tryIt={children} label="Исследуй">
       <LookupTableExplosion />
     </WidgetSlot>
   );

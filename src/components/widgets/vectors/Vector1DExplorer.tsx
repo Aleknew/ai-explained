@@ -5,6 +5,14 @@ import { WidgetContainer } from "../shared/WidgetContainer";
 
 const PROPERTIES = ["big", "scary", "hairy", "cuddly", "fast", "fat"] as const;
 type Property = (typeof PROPERTIES)[number];
+const PROPERTY_LABELS: Record<Property, string> = {
+  big: "Большой",
+  scary: "Страшный",
+  hairy: "Пушистый",
+  cuddly: "Милый",
+  fast: "Быстрый",
+  fat: "Упитанный",
+};
 
 interface Animal {
   name: string;
@@ -72,8 +80,8 @@ export function Vector1DExplorer() {
 
   return (
     <WidgetContainer
-      title="Vectors in 1D"
-      description="Each animal placed on a number line by a single property"
+      title="Векторы в 1D"
+      description="Каждое животное расположено на числовой прямой по одному свойству"
       onReset={handleReset}
     >
       <div className="mb-4 flex flex-wrap gap-2">
@@ -87,7 +95,7 @@ export function Vector1DExplorer() {
                 : "bg-foreground/5 text-muted hover:bg-foreground/10"
             }`}
           >
-            {p.charAt(0).toUpperCase() + p.slice(1)}
+            {PROPERTY_LABELS[p]}
           </button>
         ))}
       </div>
@@ -109,7 +117,7 @@ export function Vector1DExplorer() {
         })}
         {/* Axis label */}
         <text x={SVG_W / 2} y={LINE_Y + 28} textAnchor="middle" fontSize={10} fill="currentColor" opacity={0.5} fontWeight={600}>
-          {prop.charAt(0).toUpperCase() + prop.slice(1)}
+          {PROPERTY_LABELS[prop]}
         </text>
 
         {/* Animals */}
@@ -131,8 +139,8 @@ export function Vector1DExplorer() {
       </svg>
 
       <p className="mt-2 text-xs text-muted">
-        With one dimension, animals that differ in other ways end up right next to each other.
-        Try switching properties to see how the ordering changes completely.
+        При одном измерении животные, которые сильно отличаются по другим признакам, оказываются рядом.
+        Попробуйте переключить свойства и посмотрите, как полностью меняется порядок.
       </p>
     </WidgetContainer>
   );

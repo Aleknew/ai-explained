@@ -46,94 +46,94 @@ interface SentenceExample {
 
 const SENTENCES: SentenceExample[] = [
   {
-    label: "What does it refer to?",
-    words: ["I", "dropped", "the", "glass", "and", "it", "broke", "."],
+    label: "К чему это относится?",
+    words: ["Я", "уронил", "этот", "стакан", "и", "он", "разбился", "."],
     selectedWord: 5,
     targets: { 3: 0.95 },
     explanation:
-      'What does "it" refer to? You have to look back to "glass," the thing that was dropped.',
-    enrichedMeaning: "the glass",
-    query: "a thing",
-    keyQuestion: "a thing",
-    value: "It means the glass.",
+      'К чему относится «он»? Нужно оглянуться назад к слову «стакан» — предмету, который уронили.',
+    enrichedMeaning: "стакан",
+    query: "предмет",
+    keyQuestion: "предмет",
+    value: "Речь о стакане.",
     matchScore: 1,
     answers: {
-      3: "a thing",
-      1: "an action",
-      6: "an action",
+      3: "предмет",
+      1: "действие",
+      6: "действие",
     },
   },
   {
-    label: "Who did it?",
-    words: ["The", "chef", "who", "won", "the", "competition", "opened", "a", "restaurant", "."],
+    label: "Кто это сделал?",
+    words: ["Тот", "повар", "что", "выиграл", "главный", "конкурс", "открыл", "новый", "ресторан", "."],
     selectedWord: 6,
     targets: { 1: 0.95 },
     explanation:
-      'Who opened a restaurant? The chef, not the competition. You have to skip over the whole "who won the competition" clause to connect "opened" back to "chef."',
-    enrichedMeaning: "opened by the chef",
-    query: "a person or thing that could have opened something",
-    keyQuestion: "a person",
-    value: "The chef did it.",
+      'Кто открыл ресторан? Повар, а не конкурс. Нужно перешагнуть через весь оборот «что выиграл главный конкурс», чтобы связать «открыл» с «повар».',
+    enrichedMeaning: "открыл повар",
+    query: "человек или субъект, который мог что-то открыть",
+    keyQuestion: "человек",
+    value: "Это сделал повар.",
     matchScore: 0.9,
     answers: {
-      1: "a person",
-      5: "an event",
-      8: "a place",
+      1: "человек",
+      5: "событие",
+      8: "место",
     },
   },
   {
-    label: "Where is this?",
-    words: ["The", "astronaut", "on", "Mars", "watched", "the", "sky", "."],
+    label: "Где это?",
+    words: ["Этот", "астронавт", "на", "Марсе", "смотрел", "на", "небо", "."],
     selectedWord: 6,
     targets: { 3: 0.95 },
     explanation:
-      'Which sky? The Martian one. "sky" has to reach back to "Mars" to become "the sky of Mars," not the sky on Earth.',
-    enrichedMeaning: "the sky of Mars",
-    query: "a place with a sky",
-    keyQuestion: "a planet",
-    value: "The scene is on Mars.",
+      'Какое небо? Марсианское. Слово «небо» должно дотянуться до «Марсе», чтобы стать «небом Марса», а не небом Земли.',
+    enrichedMeaning: "небо Марса",
+    query: "место, где есть небо",
+    keyQuestion: "планета",
+    value: "Действие происходит на Марсе.",
     matchScore: 0.9,
     answers: {
-      3: "a planet",
-      1: "a person",
-      4: "an action",
+      3: "планета",
+      1: "человек",
+      4: "действие",
     },
   },
   {
-    label: "Which one?",
-    words: ["Versailles", "reshaped", "Europe", "…", "the", "treaty", "was", "hated", "."],
+    label: "Какой именно?",
+    words: ["Версаль", "перекроил", "Европу", "…", "тот", "договор", "все", "ненавидели", "."],
     selectedWord: 5,
     targets: { 0: 0.95 },
     explanation:
-      'Which treaty was hated? You have to reach back across the gap to "Versailles" to know. Once a model has been through several transformer layers, "Versailles" itself may already carry that it means the treaty, not the city. The Transformers chapter shows how.',
-    enrichedMeaning: "the Treaty of Versailles",
-    query: "a treaty",
-    keyQuestion: "a treaty, or a place",
-    value: "The Treaty of Versailles, or the place Versailles.",
+      'Какой договор ненавидели? Чтобы понять, нужно вернуться к «Версалю». После нескольких слоёв трансформера само слово «Версаль» уже может нести смысл договора, а не города. В главе о трансформерах показано, как это работает.',
+    enrichedMeaning: "Версальский договор",
+    query: "договор",
+    keyQuestion: "договор или место",
+    value: "Версальский договор или город Версаль.",
     matchScore: 0.9,
     answers: {
-      0: "a treaty, or a place",
-      2: "a place",
-      7: "an action",
+      0: "договор или место",
+      2: "место",
+      7: "действие",
     },
   },
   {
-    label: "What does it mean?",
-    words: ["The", "bank", "by", "the", "river", "was", "covered", "in", "wildflowers", "."],
+    label: "Что это значит?",
+    words: ["Тот", "ключ", "у", "этой", "реки", "был", "усыпан", "яркими", "цветами", "."],
     selectedWord: 1,
     targets: { 4: 0.95 },
     explanation:
-      '"bank" could mean a place for money or the side of a river. You need to see "river" to know which meaning is intended.',
-    enrichedMeaning: "the bank of a river",
-    query: "a river or some money",
-    keyQuestion: "a river",
-    value: "We mean a river.",
+      '«Ключ» может означать дверной ключ или водный источник. Нужно увидеть слово «реки», чтобы понять, какой смысл имеется в виду.',
+    enrichedMeaning: "родник у реки",
+    query: "река или замок",
+    keyQuestion: "река",
+    value: "Имеется в виду река.",
     matchScore: 0.6,
     inexact: true,
     answers: {
-      4: "a river",
-      8: "plants",
-      6: "an action",
+      4: "река",
+      8: "растения",
+      6: "действие",
     },
   },
 ];
@@ -189,9 +189,9 @@ function TokenCard({
         ? "text-indigo-700 dark:text-indigo-300"
         : "text-foreground";
   const rows = [
-    query !== undefined ? { label: "Query", val: query, color: "text-accent" } : null,
-    keyText !== undefined ? { label: "Key", val: keyText, color: "text-indigo-700 dark:text-indigo-300" } : null,
-    value !== undefined ? { label: "Value", val: value, color: "text-foreground/70" } : null,
+    query !== undefined ? { label: "Запрос", val: query, color: "text-accent" } : null,
+    keyText !== undefined ? { label: "Ключ", val: keyText, color: "text-indigo-700 dark:text-indigo-300" } : null,
+    value !== undefined ? { label: "Знач.", val: value, color: "text-foreground/70" } : null,
   ].filter((r): r is { label: string; val: string; color: string } => r !== null);
   return (
     <div className="rounded-lg border border-border bg-surface px-3 py-2 text-sm">
@@ -408,17 +408,17 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
 
   const title =
     mode === "qkv"
-      ? "Scoring the Match"
+      ? "Оценка совпадения"
       : mode === "answering"
-        ? "Query, Key, and Value"
-        : "Which Tokens Need Other Tokens?";
+        ? "Запрос, ключ и значение"
+        : "Каким токенам нужны другие токены?";
 
   const description =
     mode === "qkv"
-      ? "Each token's key gets a dot-product score against the query. Tap any token to compare it; the matched token's value gets pulled in."
+      ? "Ключ каждого токена получает оценку скалярного произведения с запросом. Нажмите на любой токен для сравнения; значение совпавшего токена подтягивается."
       : mode === "answering"
-        ? "The highlighted token's query lines up with one token's key, strongly or loosely. Tap other tokens to compare their keys."
-        : "The highlighted token needs help from specific other tokens. Follow the arrow.";
+        ? "Запрос выделенного токена совпадает с ключом другого токена — сильно или слабо. Нажмите на другие токены, чтобы сравнить их ключи."
+        : "Выделенному токену нужна помощь конкретных других токенов. Проследите по стрелке.";
 
   // The interactive token row, shared by the answering and dot-product modes.
   // The dot-product mode adds a match-score row; both draw the arc arrow from
@@ -461,12 +461,12 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
                 showScores ? "border-b border-border" : ""
               }`}
             >
-              token
+              токен
             </div>
             {showScores && (
               <div className="flex h-11 items-center justify-end px-2 text-[10px] font-semibold uppercase tracking-normal text-muted sm:px-3 sm:tracking-wide">
-                <span className="sm:hidden">score</span>
-                <span className="hidden sm:inline">match&nbsp;score</span>
+                <span className="sm:hidden">балл</span>
+                <span className="hidden sm:inline">совпадение</span>
               </div>
             )}
           </div>
@@ -522,7 +522,7 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
                         : `font-mono text-lg font-bold sm:text-2xl ${isTgt ? "text-accent" : "text-muted/60"}`
                     }`}
                   >
-                    {isAsker ? "query" : sc.toFixed(1)}
+                    {isAsker ? "запрос" : sc.toFixed(1)}
                   </div>
                 )}
               </button>
@@ -638,8 +638,8 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
           <div className="flex flex-col gap-4">
             <div className="text-center text-sm font-medium text-accent">
               {mode === "qkv"
-                ? `Tap any token to score its key against “${selectedWordText}”’s query.`
-                : `Tap any underlined token to compare its key against “${selectedWordText}”’s query.`}
+                ? `Нажмите на любой токен, чтобы оценить его ключ относительно запроса «${selectedWordText}»`
+                : `Нажмите на любой подчёркнутый токен, чтобы сравнить его ключ с запросом «${selectedWordText}»`}
             </div>
 
             <div ref={explodeRef} className="relative">
@@ -698,16 +698,16 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
             {mode === "qkv" ? (
               <>
                 <div className="rounded-lg border border-border bg-foreground/[0.02] px-3 py-2.5 text-center text-sm leading-relaxed">
-                  <span className="font-semibold text-accent">query</span> (&ldquo;{sentence.query}&rdquo;){" "}
+                  <span className="font-semibold text-accent">запрос</span> (&ldquo;{sentence.query}&rdquo;){" "}
                   <span className="text-lg font-bold text-muted">·</span>{" "}
-                  <span className="font-semibold text-indigo-700 dark:text-indigo-300">key</span> (&ldquo;
+                  <span className="font-semibold text-indigo-700 dark:text-indigo-300">ключ</span> (&ldquo;
                   {sentence.answers[effectiveAnswerer] ?? EMPTY}&rdquo;){" = "}
                   <span className="font-mono text-lg font-bold text-accent">{scoreFor(effectiveAnswerer).toFixed(1)}</span>
                 </div>
                 <div className="text-center text-sm text-muted">
                   {answererMatches
-                    ? `"${effectiveAnswererText}" is the best match, so its value gets pulled in.`
-                    : `Far below "${sentence.words[targetIdx]}" at ${scoreFor(targetIdx).toFixed(1)}, so it's mostly ignored.`}
+                    ? `«${effectiveAnswererText}» подходит лучше всего, поэтому его значение подтягивается.`
+                    : `Намного ниже, чем у «${sentence.words[targetIdx]}» (${scoreFor(targetIdx).toFixed(1)}), поэтому почти игнорируется.`}
                 </div>
               </>
             ) : (
@@ -721,14 +721,14 @@ export function WhyAttentionMatters({ mode = "basic" }: { mode?: Mode } = {}) {
                         : "bg-success/15 text-success"
                   }`}
                 >
-                  {!answererMatches ? "No match" : sentence.inexact ? "Loose match" : "Strong match"}
+                  {!answererMatches ? "Не совпадает" : sentence.inexact ? "Слабое совпадение" : "Точное совпадение"}
                 </span>
                 <span className="text-muted">
                   {!answererMatches
-                    ? `"${effectiveAnswererText}" advertises something else, so "${selectedWordText}" looks elsewhere.`
+                    ? `«${effectiveAnswererText}» предлагает не то, поэтому «${selectedWordText}» ищет дальше.`
                     : sentence.inexact
-                      ? "the query and the key aren't identical, but they clearly line up."
-                      : "the query and the key line up closely."}
+                      ? "запрос и ключ не идентичны, но явно перекликаются."
+                      : "запрос и ключ точно совпадают."}
                 </span>
               </div>
             )}

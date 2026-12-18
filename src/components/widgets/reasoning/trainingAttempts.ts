@@ -18,46 +18,46 @@ export interface Attempt {
 }
 
 export const problem =
-  "I am thinking of a two-digit number. It is a multiple of 7, and its two digits add up to 11. What is it?";
+  "Я задумал двузначное число. Оно делится на 7, а сумма его цифр равна 11. Что это за число?";
 
 export const correctAnswer = "56";
 
 /** What the checker does, which is all it does. */
-export const check = "56 ÷ 7 = 8, and 5 + 6 = 11.";
+export const check = "56 ÷ 7 = 8 и 5 + 6 = 11.";
 
 export const attempts: Attempt[] = [
   {
     id: "digit-sum",
     trace: [
-      "Two-digit numbers whose digits add to 11: 29, 38, 47, 56, 65, 74, 83, 92.",
-      "That is the list. I will take 65.",
+      "Двузначные числа, сумма цифр которых равна 11: 29, 38, 47, 56, 65, 74, 83, 92.",
+      "Вот весь список. Возьму 65.",
     ],
     answer: "65",
     correct: false,
-    note: "Forgot to check whether the number was a multiple of 7. Every number it listed has digits adding to 11, and it picked one without ever testing the other half of the question.",
+    note: "Забыла проверить, делится ли число на 7. У каждого числа в списке сумма цифр равна 11, и модель выбрала одно из них, так и не проверив вторую часть условия.",
   },
   {
     id: "gave-up",
     trace: [
-      "Multiples of 7: 7, 14, 21, 28, 35, 42, 49.",
-      "Digit sums: 7, 5, 3, 10, 8, 6, 13. None of them is 11.",
-      "So there is no such number.",
+      "Кратные 7: 7, 14, 21, 28, 35, 42, 49.",
+      "Суммы цифр: 7, 5, 3, 10, 8, 6, 13. Ни одна не равна 11.",
+      "Значит, такого числа нет.",
     ],
-    answer: "no such number",
+    answer: "такого числа нет",
     correct: false,
-    note: "Didn't list enough multiples of 7. It stopped at 49, and didn't list 56, which would have been the right answer.",
+    note: "Выписала недостаточно чисел, кратных 7. Остановилась на 49 и не дошла до 56, которое и было бы правильным ответом.",
   },
   {
     id: "checked",
     trace: [
-      "Go through the two-digit multiples of 7 and add the digits each time.",
+      "Переберём все двузначные числа, кратные 7, и каждый раз сложим цифры.",
       "14 → 5. 21 → 3. 28 → 10. 35 → 8. 42 → 6. 49 → 13. 56 → 11.",
-      "56 works. Keep going in case there is another: 63 → 9, 70 → 7, 77 → 14, 84 → 12, 91 → 10, 98 → 17.",
-      "Nothing else reaches 11, so 56 is the only one.",
+      "56 подходит. Проверим дальше на случай, если есть ещё: 63 → 9, 70 → 7, 77 → 14, 84 → 12, 91 → 10, 98 → 17.",
+      "Больше ни одно не даёт 11, значит 56 — единственный ответ.",
     ],
     answer: "56",
     correct: true,
-    note: "Checked every two-digit multiple of 7, and then kept going to be sure 56 was the only one.",
+    note: "Проверила все двузначные числа, кратные 7, и продолжила перебор до конца, чтобы убедиться, что 56 — единственное решение.",
   },
 ];
 

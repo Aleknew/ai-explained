@@ -1,13 +1,13 @@
 ---
-term: backpropagation
-aliases: [backprop]
+term: обратное распространение ошибки
+aliases: [обратного распространения ошибки, обратному распространению ошибки, обратным распространением ошибки, обратном распространении ошибки, backprop, backpropagation]
 firstAppearance: neurons
 ---
 
-**Backpropagation** is an efficient algorithm for calculating the gradient of every parameter in a multi-layer neural network.
+**Обратное распространение ошибки** — это эффективный алгоритм вычисления градиента для каждого параметра в многослойной нейронной сети.
 
-To train a model with gradient descent, you need to know each parameter's gradient — how much to nudge it, and in which direction, to reduce the loss. Every parameter has a gradient, even one buried several layers deep: in principle you could find it by nudging that parameter up and down a tiny amount and watching how the loss changes. But doing that one parameter at a time would mean a full forward pass through the model for every single parameter — completely impractical when a network has billions of them.
+Чтобы обучать модель с помощью градиентного спуска, нужно знать градиент каждого параметра — на сколько и в какую сторону его сдвинуть, чтобы уменьшить потери. Градиент есть у каждого параметра, даже спрятанного на несколько слоёв вглубь: в принципе, его можно было бы найти, слегка сдвигая этот параметр вверх и вниз и наблюдая, как меняются потери. Но делать так по одному параметру за раз означало бы полный прямой проход через модель для каждого отдельного параметра — совершенно непрактично, когда в сети их миллиарды.
 
-This is really just calculus. If you have a function that depends on many variables (here the loss depends on all the model's parameters), you can differentiate it with respect to any one of those variables to get that variable's gradient. Backpropagation is just how that differentiation works out in a neural network.
+На самом деле это просто математический анализ. Если у вас есть функция, зависящая от многих переменных (в данном случае потери зависят от всех параметров модели), вы можете продифференцировать её по любой из этих переменных и получить её градиент. Обратное распространение ошибки — это просто способ, которым такое дифференцирование устроено в нейросети.
 
-The trick is to start at the output and work *back* through the layers. A parameter's gradient depends on everything between it and the output, so once you know the gradients of the layer just *after* a parameter, the chain rule of calculus gives you that parameter's gradient almost for free. Starting at the output and stepping one layer back at a time, each layer's gradients fall out of the gradients of the layer in front of it — one backward pass through the network and every parameter's gradient is computed.
+Хитрость в том, чтобы начать с выхода и двигаться *назад* по слоям. Градиент параметра зависит от всего, что находится между ним и выходом, поэтому, как только вы знаете градиенты слоя, стоящего сразу *после* параметра, цепное правило дифференцирования даёт градиент этого параметра почти бесплатно. Начиная с выхода и шагая на один слой назад за раз, градиенты каждого слоя вычисляются из градиентов следующего слоя — один обратный проход через сеть, и градиент каждого параметра найден.
