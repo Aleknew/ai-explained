@@ -12,7 +12,7 @@ interface TryItInPyTorchProps {
 
 export function TryItInPyTorch({ notebook, children }: TryItInPyTorchProps) {
   const branch = process.env.NEXT_PUBLIC_GIT_BRANCH ?? "main";
-  const colabUrl = `https://colab.research.google.com/github/robennals/ai-explained/blob/${branch}/notebooks/${notebook}.ipynb`;
+  const colabUrl = `https://colab.research.google.com/github/ВАШ_НИК/ai-explained/blob/${branch}/notebooks/${notebook}.ipynb`;
 
   return (
     <div
